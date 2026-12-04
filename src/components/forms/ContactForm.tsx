@@ -82,7 +82,7 @@ export function ContactForm() {
       if (response.ok) {
         setSubmittedMessage(
           data?.message ||
-            "Thanks for reaching out! Our team will respond within one business day."
+          "Thanks for reaching out! Our team will respond within one business day."
         );
         trackEvent("form_submit", {
           form: "contact",

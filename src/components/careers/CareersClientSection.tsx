@@ -103,7 +103,7 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
         setStatus("success");
         setFeedback(
           data?.message ||
-            "Application received! Our hiring leads review portfolios every Friday."
+          "Application received! Our hiring leads review portfolios every Friday."
         );
         trackEvent("form_submit", { form: "careers", role: selectedRole });
         return;
