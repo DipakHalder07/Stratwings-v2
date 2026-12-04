@@ -149,11 +149,6 @@ export function HeroSection({ stats, summaryLine }: HeroSectionProps) {
               </span>
               <span className="mt-0.5 text-xs font-medium text-ink-secondary">
                 {stat.label}
-                {stat.isSampleData ? (
-                  <span className="ml-1 text-[10px] uppercase tracking-wider text-ink-muted">
-                    (sample)
-                  </span>
-                ) : null}
               </span>
             </div>
           ))}

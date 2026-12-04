@@ -67,7 +67,7 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
             type="button"
             onClick={() => setActiveIdx(prevIdx)}
             aria-label="Previous partner badge"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink-secondary hover:border-ink hover:text-ink cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#0E0E11]/15 bg-white/85 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_8px_-2px_rgba(14,14,17,0.08)] hover:border-[#0E0E11]/35 hover:bg-white cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -91,7 +91,7 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
             type="button"
             onClick={() => setActiveIdx(nextIdx)}
             aria-label="Next partner badge"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink-secondary hover:border-ink hover:text-ink cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#0E0E11]/15 bg-white/85 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_8px_-2px_rgba(14,14,17,0.08)] hover:border-[#0E0E11]/35 hover:bg-white cursor-pointer"
           >
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>

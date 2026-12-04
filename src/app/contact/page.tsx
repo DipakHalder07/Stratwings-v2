@@ -5,6 +5,7 @@ import { SITE_CONFIG } from "@data/site";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { buildWhatsAppUrl } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { ContactForm } from "@/components/forms/ContactForm";
@@ -118,7 +119,7 @@ export default function ContactPage() {
                   href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center justify-between rounded-full bg-[#25D366] px-6 text-sm font-bold text-[#082414] hover:bg-[#1ebe5d]"
+                  className="inline-flex h-12 items-center justify-between rounded-full border border-[#56F08A]/50 bg-gradient-to-b from-[#2FE06F] to-[#1EC35A] px-6 font-display text-sm font-bold text-[#051B0E] shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_10px_24px_-10px_rgba(37,211,102,0.45)] hover:from-[#3AE879] hover:to-[#24CF62]"
                 >
                   <span className="inline-flex items-center gap-2">
                     <MessageCircle className="h-4 w-4 fill-current" aria-hidden="true" />
@@ -129,7 +130,7 @@ export default function ContactPage() {
 
                 <a
                   href={`tel:${SITE_CONFIG.phoneRaw}`}
-                  className="inline-flex h-12 items-center justify-between rounded-full border border-line-dark px-6 text-sm font-semibold text-on-dark hover:border-accent hover:text-accent"
+                  className="inline-flex h-12 items-center justify-between rounded-full border border-white/15 bg-white/[0.04] px-6 font-display text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md hover:border-white/30 hover:bg-white/[0.09]"
                 >
                   <span className="inline-flex items-center gap-2">
                     <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
@@ -140,7 +141,7 @@ export default function ContactPage() {
 
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="inline-flex h-12 items-center justify-between rounded-full border border-line-dark px-6 text-sm font-semibold text-on-dark hover:border-accent hover:text-accent"
+                  className="inline-flex h-12 items-center justify-between rounded-full border border-white/15 bg-white/[0.04] px-6 font-display text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md hover:border-white/30 hover:bg-white/[0.09]"
                 >
                   <span className="inline-flex items-center gap-2">
                     <Mail className="h-4 w-4 text-accent" aria-hidden="true" />
@@ -165,15 +166,16 @@ export default function ContactPage() {
                 Skip the email ping-pong and pick a live slot with our Siliguri or Bangalore
                 growth leads.
               </p>
-              <a
-                href={SITE_CONFIG.bookingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-flex h-11 w-full items-center justify-between rounded-full bg-ink px-6 text-sm font-semibold text-on-dark hover:bg-accent hover:text-ink"
-              >
-                <span>Open Booking Calendar</span>
-                <ElongatedArrow />
-              </a>
+              <Button asChild variant="primary" size="md" className="mt-5 w-full justify-between">
+                <a
+                  href={SITE_CONFIG.bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Open Booking Calendar</span>
+                  <ElongatedArrow />
+                </a>
+              </Button>
             </div>
           </div>
         </div>

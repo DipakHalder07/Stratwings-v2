@@ -99,7 +99,7 @@ export function FooterNewsletter() {
             <button
               type="submit"
               disabled={status === "submitting"}
-              className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-accent px-5 text-sm font-semibold text-ink hover:bg-accent-hover disabled:opacity-60 cursor-pointer"
+              className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#FF7E5B]/60 bg-gradient-to-b from-[#FF5E33] to-[#E93B0D] px-5 font-display text-[13.5px] font-bold tracking-[-0.012em] text-[#0E0E11] shadow-[inset_0_1px_0_rgba(255,255,255,0.34),0_12px_28px_-10px_rgba(255,77,28,0.5)] hover:from-[#FF6B42] hover:to-[#F24516] disabled:opacity-60 cursor-pointer"
             >
               <span>{status === "submitting" ? "Joining..." : "Subscribe"}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

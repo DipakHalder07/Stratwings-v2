@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2 } from "lucide-react";
 import { auditSchema, type AuditFormValues } from "@/lib/validation/forms";
+import { Button } from "@/components/ui/button";
 import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
 import { trackEvent } from "@/lib/analytics";
 
@@ -79,13 +80,12 @@ export function AuditForm() {
           {successMsg}
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link
-            href="/work"
-            className="group inline-flex items-center gap-2.5 rounded-full bg-ink px-6 py-3 text-xs font-semibold text-on-dark hover:bg-accent hover:text-ink"
-          >
-            <span>Explore Case Studies While You Wait</span>
-            <ElongatedArrow />
-          </Link>
+          <Button asChild variant="primary" size="md">
+            <Link href="/work">
+              <span>Explore Case Studies While You Wait</span>
+              <ElongatedArrow />
+            </Link>
+          </Button>
         </div>
       </div>
     );
@@ -195,14 +195,16 @@ export function AuditForm() {
         </p>
       ) : null}
 
-      <button
+      <Button
         type="submit"
+        variant="primary"
+        size="lg"
         disabled={isSubmitting}
-        className="mt-7 inline-flex h-12 w-full items-center justify-center gap-3 rounded-full bg-ink px-8 text-sm font-bold text-on-dark hover:bg-accent hover:text-ink disabled:opacity-60 cursor-pointer sm:w-auto"
+        className="mt-7 w-full sm:w-auto"
       >
         <span>{isSubmitting ? "Submitting..." : "Send My Free Brand Audit"}</span>
         <ElongatedArrow />
-      </button>
+      </Button>
     </form>
   );
 }

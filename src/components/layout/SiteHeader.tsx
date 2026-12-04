@@ -309,7 +309,7 @@ export function SiteHeader({
             onClick={() =>
               trackEvent("cta_click", { location: "header", target: "/contact" })
             }
-            className="ml-5 inline-flex h-[47px] min-w-[176px] items-center justify-center gap-3 rounded-full bg-[#000000] px-8 text-[14px] font-medium text-white hover:bg-accent hover:text-ink"
+            className="ml-5 inline-flex h-[46px] min-w-[172px] items-center justify-center gap-3 rounded-full border border-[#2A2A33] bg-gradient-to-b from-[#202027] to-[#0B0B0E] px-7 font-display text-[13.5px] font-semibold tracking-[-0.012em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_10px_24px_-12px_rgba(14,14,17,0.55)] hover:from-[#282832] hover:to-[#131319] hover:border-white/25"
           >
             <span>Contact Us</span>
             <SlenderArrow />

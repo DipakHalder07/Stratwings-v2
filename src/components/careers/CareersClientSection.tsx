@@ -4,6 +4,7 @@ import * as React from "react";
 import { Briefcase, CheckCircle2, MapPin, Upload } from "lucide-react";
 import type { CareerRole } from "@data/careers";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
 import { trackEvent } from "@/lib/analytics";
 
@@ -102,7 +103,7 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
         setStatus("success");
         setFeedback(
           data?.message ||
-            "Application received! Our hiring leads review portfolios every Friday."
+          "Application received! Our hiring leads review portfolios every Friday."
         );
         trackEvent("form_submit", { form: "careers", role: selectedRole });
         return;
@@ -174,14 +175,16 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
                   </div>
                 </div>
 
-                <button
+                <Button
                   type="button"
+                  variant="primary"
+                  size="md"
                   onClick={() => handleApplyClick(role.title)}
-                  className="group inline-flex h-11 shrink-0 items-center justify-center gap-2.5 rounded-full bg-ink px-6 text-sm font-semibold text-on-dark hover:bg-accent hover:text-ink cursor-pointer"
+                  className="shrink-0"
                 >
                   <span>Apply Now</span>
                   <ElongatedArrow />
-                </button>
+                </Button>
               </div>
             </article>
           ))}
@@ -378,16 +381,12 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
             ) : null}
 
             <div className="sm:col-span-2">
-              <button
-                type="submit"
-                disabled={status === "submitting"}
-                className="inline-flex h-12 items-center gap-3 rounded-full bg-ink px-8 text-sm font-semibold text-on-dark hover:bg-accent hover:text-ink disabled:opacity-60 cursor-pointer"
-              >
+              <Button type="submit" variant="primary" size="lg" disabled={status === "submitting"}>
                 <span>
                   {status === "submitting" ? "Uploading Application..." : "Submit Application"}
                 </span>
                 <ElongatedArrow />
-              </button>
+              </Button>
             </div>
           </form>
         )}

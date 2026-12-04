@@ -132,7 +132,7 @@ export function CaseStudySliderSection({ clients }: CaseStudySliderSectionProps)
                   onClick={() => navigateToSlide(activeIndex - 1)}
                   disabled={activeIndex === 0}
                   aria-label="Previous case study"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-ink hover:border-ink hover:bg-ink hover:text-on-dark disabled:opacity-35 cursor-pointer"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0E0E11]/15 bg-white/85 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_10px_-2px_rgba(14,14,17,0.08)] backdrop-blur-sm hover:border-[#0E0E11]/35 hover:bg-white disabled:opacity-35 cursor-pointer"
                 >
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -141,7 +141,7 @@ export function CaseStudySliderSection({ clients }: CaseStudySliderSectionProps)
                   onClick={() => navigateToSlide(activeIndex + 1)}
                   disabled={activeIndex === clients.length - 1}
                   aria-label="Next case study"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-ink hover:border-ink hover:bg-ink hover:text-on-dark disabled:opacity-35 cursor-pointer"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0E0E11]/15 bg-white/85 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_10px_-2px_rgba(14,14,17,0.08)] backdrop-blur-sm hover:border-[#0E0E11]/35 hover:bg-white disabled:opacity-35 cursor-pointer"
                 >
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -203,7 +203,7 @@ export function CaseStudySliderSection({ clients }: CaseStudySliderSectionProps)
                       href={`/work/${client.slug}`}
                       data-cursor="view"
                       aria-label={`Read ${client.name} case study`}
-                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-on-dark text-ink hover:bg-accent"
+                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white text-ink shadow-[inset_0_1px_0_rgba(255,255,255,1),0_10px_24px_-8px_rgba(0,0,0,0.65)] hover:bg-accent hover:border-accent"
                     >
                       <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
                     </Link>

@@ -39,7 +39,7 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous testimonial"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink hover:border-ink hover:bg-ink hover:text-on-dark cursor-pointer"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#0E0E11]/15 bg-white/85 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_10px_-2px_rgba(14,14,17,0.08)] backdrop-blur-sm hover:border-[#0E0E11]/35 hover:bg-white cursor-pointer"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -47,7 +47,7 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
                 type="button"
                 onClick={handleNext}
                 aria-label="Next testimonial"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink hover:border-ink hover:bg-ink hover:text-on-dark cursor-pointer"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#0E0E11]/15 bg-white/85 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_10px_-2px_rgba(14,14,17,0.08)] backdrop-blur-sm hover:border-[#0E0E11]/35 hover:bg-white cursor-pointer"
               >
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>

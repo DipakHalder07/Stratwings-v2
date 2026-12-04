@@ -4,6 +4,7 @@ import * as React from "react";
 import { ArrowRight, Check, CheckCircle2 } from "lucide-react";
 import type { CalculatorServiceOption } from "@data/pricing";
 import type { ServiceSlug } from "@/types/common";
+import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
@@ -328,16 +329,18 @@ export function QuoteCalculator({ options }: QuoteCalculatorProps) {
                 </p>
               ) : null}
 
-              <button
+              <Button
                 type="submit"
+                variant="accent"
+                size="lg"
                 disabled={status === "submitting"}
-                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-bold text-ink hover:bg-accent-hover disabled:opacity-60 cursor-pointer"
+                className="w-full"
               >
                 <span>
                   {status === "submitting" ? "Sending Estimate..." : "Get My Custom Proposal"}
                 </span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+              </Button>
             </form>
           )}
         </div>

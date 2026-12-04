@@ -8,6 +8,7 @@ import { CheckCircle2, MessageCircle } from "lucide-react";
 import { INDUSTRIES } from "@data/industries";
 import { SERVICES } from "@data/services";
 import { contactSchema, type ContactFormValues } from "@/lib/validation/forms";
+import { Button } from "@/components/ui/button";
 import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
 import { buildWhatsAppUrl, cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
@@ -81,7 +82,7 @@ export function ContactForm() {
       if (response.ok) {
         setSubmittedMessage(
           data?.message ||
-            "Thanks for reaching out! Our team will respond within one business day."
+          "Thanks for reaching out! Our team will respond within one business day."
         );
         trackEvent("form_submit", {
           form: "contact",
@@ -110,22 +111,24 @@ export function ContactForm() {
           {submittedMessage}
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="md"
             onClick={() => setSubmittedMessage(null)}
-            className="rounded-full border border-ink bg-transparent px-5 py-2.5 text-xs font-semibold text-ink hover:bg-ink hover:text-on-dark cursor-pointer"
           >
             Send Another Inquiry
-          </button>
-          <a
-            href={buildWhatsAppUrl("Hi Stratwings! I just submitted a project brief on your website.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-xs font-semibold text-on-dark hover:bg-accent hover:text-ink"
-          >
-            <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-            Fast-Track on WhatsApp
-          </a>
+          </Button>
+          <Button asChild variant="primary" size="md">
+            <a
+              href={buildWhatsAppUrl("Hi Stratwings! I just submitted a project brief on your website.")}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Fast-Track on WhatsApp</span>
+            </a>
+          </Button>
         </div>
       </div>
     );
@@ -336,14 +339,10 @@ export function ContactForm() {
       ) : null}
 
       <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="inline-flex h-12 items-center gap-3 rounded-full bg-ink px-8 text-sm font-semibold text-on-dark hover:bg-accent hover:text-ink disabled:opacity-60 cursor-pointer"
-        >
+        <Button type="submit" variant="primary" size="lg" disabled={isSubmitting}>
           <span>{isSubmitting ? "Sending Brief..." : "Send Project Brief"}</span>
           <ElongatedArrow />
-        </button>
+        </Button>
 
         <p className="text-xs text-ink-muted">
           Protected by spam verification · Avg. reply &lt; 24 hours
