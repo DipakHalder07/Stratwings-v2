@@ -23,10 +23,7 @@ export default function AuditPage() {
       <section className="py-14 md:py-22">
         <div className="container-editorial grid gap-12 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
-            <p data-gsap-hero-fade className="type-eyebrow text-accent-ink">
-              Complimentary Teardown
-            </p>
-            <h1 className="type-hero mt-4 text-ink">
+            <h1 className="type-hero text-ink">
               <span className="block overflow-hidden pb-[0.06em]">
                 <span data-gsap-line className="block">
                   See what&apos;s quietly
@@ -48,7 +45,7 @@ export default function AuditPage() {
               data-gsap-hero-fade
               className="mt-8 rounded-3xl bg-dark p-6 text-on-dark sm:p-8"
             >
-              <p className="type-eyebrow text-accent">What You Receive</p>
+              <p className="font-display text-base font-bold text-on-dark">What You Receive</p>
               <ul className="mt-4 space-y-3.5">
                 {AUDIT_CHECKLIST.map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm text-on-dark/90">

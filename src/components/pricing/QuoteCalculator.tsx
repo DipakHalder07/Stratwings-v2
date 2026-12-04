@@ -1,10 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { ArrowRight, Calculator, Check, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2 } from "lucide-react";
 import type { CalculatorServiceOption } from "@data/pricing";
 import type { ServiceSlug } from "@/types/common";
-import { Badge } from "@/components/ui/badge";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
@@ -148,17 +147,7 @@ export function QuoteCalculator({ options }: QuoteCalculatorProps) {
     >
       {/* Left: Interactive Service Selector */}
       <div className="lg:col-span-7">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="type-eyebrow inline-flex items-center gap-2 text-accent-ink">
-            <Calculator className="h-4 w-4" aria-hidden="true" />
-            Interactive Quote Calculator
-          </span>
-          <Badge variant="sample" size="sm">
-            Indicative INR Ranges (TODO: verify)
-          </Badge>
-        </div>
-
-        <h2 className="type-display-2 mt-3 text-ink">
+        <h2 className="type-display-2 text-ink">
           Select services to estimate your investment
         </h2>
 
@@ -172,7 +161,7 @@ export function QuoteCalculator({ options }: QuoteCalculatorProps) {
                 aria-pressed={active}
                 onClick={() => toggleService(opt.slug)}
                 className={cn(
-                  "flex items-start justify-between gap-3 rounded-2xl border p-4 text-left transition-all duration-200 cursor-pointer",
+                  "flex items-start justify-between gap-3 rounded-2xl border p-4 text-left cursor-pointer",
                   active
                     ? "border-ink bg-canvas shadow-sm"
                     : "border-line bg-surface hover:border-ink/40"
@@ -210,7 +199,7 @@ export function QuoteCalculator({ options }: QuoteCalculatorProps) {
 
         {/* Pace / Volume Multiplier */}
         <div className="mt-7 border-t border-line pt-6">
-          <p className="type-eyebrow mb-3 text-ink-secondary">Campaign Pace &amp; Volume</p>
+          <p className="mb-3 font-display text-sm font-bold text-ink">Campaign Pace &amp; Volume</p>
           <div className="grid gap-3 sm:grid-cols-3">
             {SCOPE_MULTIPLIERS.map((item) => {
               const active = scopeId === item.id;
@@ -220,7 +209,7 @@ export function QuoteCalculator({ options }: QuoteCalculatorProps) {
                   type="button"
                   onClick={() => setScopeId(item.id)}
                   className={cn(
-                    "rounded-2xl border p-3.5 text-left transition-colors cursor-pointer",
+                    "rounded-2xl border p-3.5 text-left cursor-pointer",
                     active
                       ? "border-ink bg-ink text-on-dark"
                       : "border-line bg-canvas text-ink hover:border-ink"
@@ -245,7 +234,7 @@ export function QuoteCalculator({ options }: QuoteCalculatorProps) {
       {/* Right: Live Estimate & Lead Submission Card */}
       <div className="flex flex-col justify-between rounded-3xl bg-dark p-6 text-on-dark sm:p-8 lg:col-span-5">
         <div>
-          <p className="type-eyebrow text-accent">Your Estimated Range</p>
+          <p className="font-display text-sm font-bold text-accent">Your Estimated Range</p>
 
           {selectedSlugs.length === 0 ? (
             <p className="mt-4 text-sm text-on-dark-muted">
@@ -342,7 +331,7 @@ export function QuoteCalculator({ options }: QuoteCalculatorProps) {
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-bold text-ink transition-colors hover:bg-accent-hover disabled:opacity-60 cursor-pointer"
+                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-bold text-ink hover:bg-accent-hover disabled:opacity-60 cursor-pointer"
               >
                 <span>
                   {status === "submitting" ? "Sending Estimate..." : "Get My Custom Proposal"}

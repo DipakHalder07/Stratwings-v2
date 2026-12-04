@@ -25,8 +25,7 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
     >
       <div className="container-editorial">
         <div className="text-center">
-          <p className="type-eyebrow text-accent-ink">Ecosystem &amp; Certifications</p>
-          <h2 className="type-display-3 mt-2 text-ink">
+          <h2 className="type-display-3 text-ink">
             Platforms &amp; tools powering our client growth stacks
           </h2>
         </div>
@@ -42,7 +41,7 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
                 type="button"
                 onClick={() => setActiveIdx(partnerIdx)}
                 className={cn(
-                  "rounded-2xl p-6 text-center transition-all duration-300 cursor-pointer",
+                  "rounded-2xl p-6 text-center cursor-pointer",
                   isCenter
                     ? "border border-line bg-canvas shadow-[0_18px_40px_-24px_rgba(14,14,17,0.2)]"
                     : "hidden opacity-45 hover:opacity-80 md:block"
@@ -68,7 +67,7 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
             type="button"
             onClick={() => setActiveIdx(prevIdx)}
             aria-label="Previous partner badge"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink-secondary transition-colors hover:border-ink hover:text-ink cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink-secondary hover:border-ink hover:text-ink cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -92,7 +91,7 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
             type="button"
             onClick={() => setActiveIdx(nextIdx)}
             aria-label="Next partner badge"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink-secondary transition-colors hover:border-ink hover:text-ink cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink-secondary hover:border-ink hover:text-ink cursor-pointer"
           >
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>

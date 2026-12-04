@@ -76,7 +76,7 @@ export function Lightbox({ images, activeIndex, onIndexChange }: LightboxProps) 
               <button
                 type="button"
                 aria-label="Close lightbox"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line-dark bg-dark-elevated text-on-dark transition-colors hover:border-accent hover:text-accent cursor-pointer"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line-dark bg-dark-elevated text-on-dark hover:border-accent hover:text-accent cursor-pointer"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -91,7 +91,7 @@ export function Lightbox({ images, activeIndex, onIndexChange }: LightboxProps) 
                   type="button"
                   onClick={handlePrev}
                   aria-label="Previous image"
-                  className="absolute left-0 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-line-dark bg-dark/80 text-on-dark transition-colors hover:border-accent hover:bg-accent hover:text-ink cursor-pointer sm:left-2"
+                  className="absolute left-0 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-line-dark bg-dark/80 text-on-dark hover:border-accent hover:bg-accent hover:text-ink cursor-pointer sm:left-2"
                 >
                   <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -113,7 +113,7 @@ export function Lightbox({ images, activeIndex, onIndexChange }: LightboxProps) 
                   type="button"
                   onClick={handleNext}
                   aria-label="Next image"
-                  className="absolute right-0 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-line-dark bg-dark/80 text-on-dark transition-colors hover:border-accent hover:bg-accent hover:text-ink cursor-pointer sm:right-2"
+                  className="absolute right-0 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-line-dark bg-dark/80 text-on-dark hover:border-accent hover:bg-accent hover:text-ink cursor-pointer sm:right-2"
                 >
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
                 </button>

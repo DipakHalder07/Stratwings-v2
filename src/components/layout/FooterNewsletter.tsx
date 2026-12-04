@@ -60,8 +60,7 @@ export function FooterNewsletter() {
 
   return (
     <div className="w-full max-w-md">
-      <p className="type-eyebrow text-accent">Monthly Dispatch</p>
-      <p className="mt-2 text-sm leading-relaxed text-on-dark-muted">
+      <p className="text-sm leading-relaxed text-on-dark-muted">
         One email a month: what worked across hospitality, bridal &amp; nightlife campaigns,
         plus our latest <span className="text-on-dark">Month in a Nutshell</span>.
       </p>
@@ -100,7 +99,7 @@ export function FooterNewsletter() {
             <button
               type="submit"
               disabled={status === "submitting"}
-              className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-accent px-5 text-sm font-semibold text-ink transition-colors hover:bg-accent-hover disabled:opacity-60 cursor-pointer"
+              className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-accent px-5 text-sm font-semibold text-ink hover:bg-accent-hover disabled:opacity-60 cursor-pointer"
             >
               <span>{status === "submitting" ? "Joining..." : "Subscribe"}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

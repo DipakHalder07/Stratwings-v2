@@ -14,7 +14,6 @@ export default function PrivacyPolicyPage() {
   return (
     <GsapPageReveal className="bg-canvas pb-20">
       <EditorialPageHero
-        eyebrow="Legal · Last updated December 2026"
         lines={["Privacy Policy"]}
         subtitle={`${SITE_CONFIG.legalName} ("Stratwings", "we", "our") respects your privacy and handles business inquiry, audit, career, and newsletter information responsibly.`}
       />

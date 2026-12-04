@@ -56,7 +56,6 @@ export default async function WorkPage() {
 
       <GsapPageReveal>
         <CtaBand
-          eyebrow="Want results like these?"
           headline="Let's map your next 90 days of growth."
           description="Share your goals and category—we'll reply with relevant benchmarks and a tailored execution roadmap."
           primaryLabel="Start a Project"

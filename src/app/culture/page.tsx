@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Award, Sparkles, Trophy, UserPlus } from "lucide-react";
+import { Award, Sparkles, UserPlus } from "lucide-react";
 import { OFFICE_AND_EVENT_GALLERY, PEOPLE_MILESTONES } from "@data/culture";
 import { getAllMonthlyUpdates } from "@/lib/cms/monthly";
 import { createPageMetadata } from "@/lib/seo/metadata";
@@ -28,7 +28,6 @@ export default async function CulturePage() {
   return (
     <GsapPageReveal className="bg-canvas">
       <EditorialPageHero
-        eyebrow="Life at Stratwings"
         lines={["High craft, fast feedback,", "and celebrating our people."]}
         subtitle="Great work only comes from curious teams who enjoy building together. Here is how we recognize standout sprints, welcome new talent, and celebrate milestones across Siliguri and Bangalore."
         actions={
@@ -45,9 +44,6 @@ export default async function CulturePage() {
                 <ElongatedArrow />
               </Link>
             </Button>
-            <Badge variant="sample" size="sm">
-              Sample Team Highlights (TODO: verify)
-            </Badge>
           </>
         }
       />
@@ -56,7 +52,6 @@ export default async function CulturePage() {
       <section className="border-b border-line bg-surface py-16 md:py-24">
         <div className="container-editorial">
           <SectionHeading
-            eyebrow="Hall of Fame"
             title="Employee of the Month Archive"
             description="Updated monthly across our Siliguri and Bangalore studios—recognizing the strategists, editors, designers, and engineers setting new craft benchmarks."
             className="mb-10"
@@ -67,7 +62,7 @@ export default async function CulturePage() {
               <article
                 key={entry.month}
                 data-gsap-stagger-item
-                className="group flex flex-col"
+                className="flex flex-col"
               >
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-subtle">
                   <Image
@@ -77,18 +72,13 @@ export default async function CulturePage() {
                     height={entry.employeeOfTheMonth.photo.height}
                     loading={idx < 3 ? "eager" : "lazy"}
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    className="h-full w-full object-cover"
                   />
-                  <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-dark/85 px-3 py-1 text-xs font-semibold text-on-dark backdrop-blur-sm">
-                    <Trophy className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                    {entry.displayMonth}
-                    {idx === 0 ? " · Latest" : ""}
-                  </span>
                 </div>
                 <div className="mt-4 flex flex-1 flex-col justify-between">
                   <div>
                     <span className="text-xs font-semibold text-accent-ink">
-                      {entry.employeeOfTheMonth.office} Studio
+                      {entry.displayMonth} · {entry.employeeOfTheMonth.office} Studio
                     </span>
                     <h3 className="mt-1 font-display text-xl font-bold text-ink">
                       {entry.employeeOfTheMonth.name}
@@ -186,13 +176,11 @@ export default async function CulturePage() {
 
       {/* Event & Shoot Gallery */}
       <ClientGallerySection
-        eyebrow="Behind The Scenes"
         title="Studio events, late-night edits & production days."
         images={OFFICE_AND_EVENT_GALLERY}
       />
 
       <CtaBand
-        eyebrow="Join The Squad"
         headline="Want your name on next quarter's highlight reel?"
         description="We're always meeting sharp editors, designers, performance marketers, and engineers in Siliguri and Bangalore."
         primaryLabel="Explore Careers"

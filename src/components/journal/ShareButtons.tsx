@@ -35,7 +35,7 @@ export function ShareButtons({ title, url }: ShareButtonsProps) {
         href={`https://wa.me/?text=${encodedTitle}%20${encodedUrl}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-ink hover:bg-ink hover:text-on-dark"
+        className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink hover:border-ink hover:bg-ink hover:text-on-dark"
       >
         WhatsApp
       </a>
@@ -44,7 +44,7 @@ export function ShareButtons({ title, url }: ShareButtonsProps) {
         href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-ink hover:bg-ink hover:text-on-dark"
+        className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink hover:border-ink hover:bg-ink hover:text-on-dark"
       >
         LinkedIn
       </a>
@@ -53,7 +53,7 @@ export function ShareButtons({ title, url }: ShareButtonsProps) {
         href={`https://x.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-ink hover:bg-ink hover:text-on-dark"
+        className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink hover:border-ink hover:bg-ink hover:text-on-dark"
       >
         X
       </a>
@@ -61,7 +61,7 @@ export function ShareButtons({ title, url }: ShareButtonsProps) {
       <button
         type="button"
         onClick={handleCopy}
-        className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-ink hover:bg-ink hover:text-on-dark cursor-pointer"
+        className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink hover:border-ink hover:bg-ink hover:text-on-dark cursor-pointer"
       >
         {copied ? (
           <>

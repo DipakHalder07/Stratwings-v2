@@ -70,7 +70,6 @@ export default async function HomePage() {
 
       {/* 13. Final CTA Band with Contact Shortcut */}
       <CtaBand
-        eyebrow="Start Something Memorable"
         headline="Ready to make your brand the one everyone in your city talks about?"
         description="Book a 20-minute discovery call with our Siliguri or Bangalore strategists, or request a complimentary digital & Instagram teardown."
         primaryLabel="Start a Project"

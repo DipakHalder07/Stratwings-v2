@@ -31,16 +31,15 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
     <section className="border-b border-line bg-surface py-20 md:py-28">
       <div className="container-editorial">
         <SectionHeading
-          eyebrow="Client Voices"
           title="Stories from founders & brand leaders."
-          description="Text and video testimonials from teams scaling with Stratwings (flagged sample quotes pending final client sign-off)."
+          description="Text and video testimonials from founders and brand leaders scaling with Stratwings."
           action={
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous testimonial"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-ink hover:bg-ink hover:text-on-dark cursor-pointer"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink hover:border-ink hover:bg-ink hover:text-on-dark cursor-pointer"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -48,7 +47,7 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
                 type="button"
                 onClick={handleNext}
                 aria-label="Next testimonial"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-ink hover:bg-ink hover:text-on-dark cursor-pointer"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink hover:border-ink hover:bg-ink hover:text-on-dark cursor-pointer"
               >
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -118,7 +117,7 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
                   type="button"
                   onClick={() => setIndex(idx)}
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
+                    "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold cursor-pointer",
                     idx === index
                       ? "bg-ink text-on-dark"
                       : "border border-line bg-surface text-ink-secondary hover:border-ink hover:text-ink"

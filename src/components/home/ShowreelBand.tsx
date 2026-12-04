@@ -50,14 +50,6 @@ export function ShowreelBand({ showreel }: ShowreelBandProps) {
       className="relative z-10 rounded-t-[1.75rem] bg-[#0A0A0D] py-8 text-on-dark sm:py-12 md:rounded-t-[2.5rem] lg:py-14"
     >
       <div className="container-editorial">
-        <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2 text-xs text-on-dark-muted">
-          <span className="type-eyebrow inline-flex items-center gap-2 text-on-dark">
-            <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-            Agency Showreel · 2026
-          </span>
-          <span>Click to play with sound · Siliguri &amp; Bangalore Studios</span>
-        </div>
-
         <div ref={frameRef} className="overflow-hidden will-change-transform">
           <VideoPlayer
             video={showreel}

@@ -72,7 +72,7 @@ export function JournalExplorer({ posts }: JournalExplorerProps) {
               <span className="inline-flex rounded-full border border-line-dark px-3 py-1 text-xs font-semibold text-accent">
                 {featuredPost.category}
               </span>
-              <h2 className="type-display-2 mt-4 text-on-dark transition-colors group-hover:text-accent">
+              <h2 className="type-display-2 mt-4 text-on-dark group-hover:text-accent">
                 {featuredPost.title}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-on-dark-muted sm:text-base">
@@ -103,7 +103,7 @@ export function JournalExplorer({ posts }: JournalExplorerProps) {
               aria-selected={active}
               onClick={() => setCategory(cat)}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-colors cursor-pointer",
+                "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium cursor-pointer",
                 active
                   ? "bg-ink text-on-dark"
                   : "border border-line bg-surface text-ink-secondary hover:border-ink hover:text-ink"
@@ -139,7 +139,7 @@ export function JournalExplorer({ posts }: JournalExplorerProps) {
                 height={post.coverImage.height}
                 loading={idx < 3 ? "eager" : "lazy"}
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                className="h-full w-full object-cover"
               />
             </div>
 
@@ -150,7 +150,7 @@ export function JournalExplorer({ posts }: JournalExplorerProps) {
               </span>
             </div>
 
-            <h3 className="mt-2 font-display text-xl font-bold leading-snug tracking-tight text-ink transition-colors group-hover:text-accent-ink">
+            <h3 className="mt-2 font-display text-xl font-bold leading-snug tracking-tight text-ink group-hover:text-accent-ink">
               {post.title}
             </h3>
 
@@ -158,7 +158,7 @@ export function JournalExplorer({ posts }: JournalExplorerProps) {
               {post.excerpt}
             </p>
 
-            <div className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-ink transition-colors group-hover:text-accent-ink">
+            <div className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-ink group-hover:text-accent-ink">
               <span>Read article</span>
               <ElongatedArrow />
             </div>

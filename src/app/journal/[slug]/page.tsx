@@ -154,7 +154,7 @@ async function JournalArticleContent({ params }: JournalArticleProps) {
           <div className="container-editorial">
             <Link
               href="/journal"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-secondary transition-colors hover:text-ink"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-secondary hover:text-ink"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>Back to Journal</span>
@@ -220,7 +220,7 @@ async function JournalArticleContent({ params }: JournalArticleProps) {
             {post.toc.length > 0 ? (
               <aside className="lg:col-span-4">
                 <div className="sticky top-24 rounded-2xl border border-line bg-surface p-6">
-                  <p className="type-eyebrow text-accent-ink">Table of Contents</p>
+                  <p className="font-display text-sm font-bold text-ink">Table of Contents</p>
                   <nav aria-label="Article table of contents" className="mt-4">
                     <ul className="space-y-2.5 text-sm">
                       {post.toc.map((heading) => (
@@ -230,7 +230,7 @@ async function JournalArticleContent({ params }: JournalArticleProps) {
                         >
                           <a
                             href={`#${heading.id}`}
-                            className="block leading-snug text-ink-secondary transition-colors hover:text-accent-ink"
+                            className="block leading-snug text-ink-secondary hover:text-accent-ink"
                           >
                             {heading.text}
                           </a>
@@ -285,7 +285,7 @@ async function JournalArticleContent({ params }: JournalArticleProps) {
                   key={rel.slug}
                   data-gsap-stagger-item
                   href={`/journal/${rel.slug}`}
-                  className="group flex flex-col justify-between rounded-2xl border border-line bg-canvas p-6 transition-colors hover:border-ink"
+                  className="group flex flex-col justify-between rounded-2xl border border-line bg-canvas p-6 hover:border-ink"
                 >
                   <div>
                     <span className="text-xs font-semibold text-accent-ink">
@@ -308,7 +308,6 @@ async function JournalArticleContent({ params }: JournalArticleProps) {
       ) : null}
 
       <CtaBand
-        eyebrow="Put This Playbook Into Action"
         headline="Want our Siliguri & Bangalore team to execute this for your brand?"
         primaryLabel="Start a Project"
         primaryHref="/contact"

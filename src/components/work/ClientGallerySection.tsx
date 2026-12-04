@@ -9,7 +9,6 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 import { cn } from "@/lib/utils";
 
 interface ClientGallerySectionProps {
-  eyebrow?: string;
   title: string;
   description?: string;
   images: MediaAsset[];
@@ -17,7 +16,6 @@ interface ClientGallerySectionProps {
 }
 
 export function ClientGallerySection({
-  eyebrow = "Photoshoot Gallery",
   title,
   description = "Click any frame to open the full-screen lightbox (Esc / Arrow keys supported).",
   images,
@@ -33,7 +31,6 @@ export function ClientGallerySection({
     <section className={cn("border-b border-line bg-surface py-16 md:py-22", className)}>
       <div className="container-editorial">
         <SectionHeading
-          eyebrow={eyebrow}
           title={title}
           description={description}
           className="mb-10"
@@ -57,7 +54,7 @@ export function ClientGallerySection({
                 data-cursor="view"
                 onClick={() => setActiveIndex(idx)}
                 className={cn(
-                  "group relative block w-full overflow-hidden rounded-2xl border border-line bg-subtle text-left cursor-pointer",
+                  "relative block w-full overflow-hidden rounded-2xl border border-line bg-subtle text-left cursor-pointer",
                   useTwoColGrid
                     ? "aspect-[16/10]"
                     : isHeroSpan
@@ -76,16 +73,11 @@ export function ClientGallerySection({
                         ? "(max-width: 768px) 100vw, 66vw"
                         : "(max-width: 768px) 100vw, 33vw"
                   }
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  className="object-cover"
                 />
-                <span className="absolute right-3.5 bottom-3.5 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-dark/80 text-on-dark backdrop-blur-sm transition-transform group-hover:scale-110 group-hover:bg-accent group-hover:text-ink">
+                <span className="absolute right-3.5 bottom-3.5 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-dark/80 text-on-dark backdrop-blur-sm">
                   <Maximize2 className="h-4 w-4" aria-hidden="true" />
                 </span>
-                {image.caption ? (
-                  <span className="pointer-events-none absolute right-14 bottom-3.5 left-3.5 z-10 truncate rounded-full bg-dark/75 px-3 py-1.5 text-xs text-on-dark opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
-                    {image.caption}
-                  </span>
-                ) : null}
               </button>
             );
           })}

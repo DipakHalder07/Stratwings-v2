@@ -52,7 +52,7 @@ export function MobileMenu({ open, onOpenChange, services }: MobileMenuProps) {
               <button
                 type="button"
                 aria-label="Close navigation menu"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line-dark text-on-dark transition-colors hover:border-accent hover:text-accent cursor-pointer"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line-dark text-on-dark hover:border-accent hover:text-accent cursor-pointer"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -100,7 +100,7 @@ export function MobileMenu({ open, onOpenChange, services }: MobileMenuProps) {
                         <Link
                           href={`/services/${service.slug}`}
                           onClick={closeMenu}
-                          className="flex items-center gap-2.5 py-1.5 text-sm text-on-dark-muted transition-colors hover:text-on-dark"
+                          className="flex items-center gap-2.5 py-1.5 text-sm text-on-dark-muted hover:text-on-dark"
                         >
                           <span className="font-display text-xs text-accent tabular-nums">
                             {service.index}
@@ -124,11 +124,11 @@ export function MobileMenu({ open, onOpenChange, services }: MobileMenuProps) {
                   <Link
                     href={item.href}
                     onClick={closeMenu}
-                    className="group flex items-center justify-between font-display text-3xl font-bold tracking-tight text-on-dark transition-colors hover:text-accent"
+                    className="group flex items-center justify-between font-display text-3xl font-bold tracking-tight text-on-dark hover:text-accent"
                   >
                     <span>{item.label}</span>
                     <ArrowUpRight
-                      className="h-5 w-5 text-on-dark-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+                      className="h-5 w-5 text-on-dark-muted group-hover:text-accent"
                       aria-hidden="true"
                     />
                   </Link>

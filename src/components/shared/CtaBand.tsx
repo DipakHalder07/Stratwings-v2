@@ -5,7 +5,6 @@ import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
 import { buildWhatsAppUrl, cn } from "@/lib/utils";
 
 interface CtaBandProps {
-  eyebrow?: string;
   headline?: string;
   description?: string;
   primaryLabel?: string;
@@ -18,7 +17,6 @@ interface CtaBandProps {
 }
 
 export function CtaBand({
-  eyebrow = "Ready to scale?",
   headline = "Let's build campaigns your audience actually remembers—and buys from.",
   description = "Tell us where your brand wants to go over the next two quarters. Our Siliguri and Bangalore teams respond within one business day.",
   primaryLabel = "Start a Project",
@@ -54,22 +52,7 @@ export function CtaBand({
 
           <div className="relative z-10 grid gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
-              <p
-                className={cn(
-                  "type-eyebrow inline-flex items-center gap-2",
-                  isAccent ? "text-ink/80" : "text-accent"
-                )}
-              >
-                <span
-                  className={cn(
-                    "h-1.5 w-1.5 rounded-full",
-                    isAccent ? "bg-ink" : "bg-accent"
-                  )}
-                  aria-hidden="true"
-                />
-                {eyebrow}
-              </p>
-              <h2 className="type-display-2 mt-4">{headline}</h2>
+              <h2 className="type-display-2">{headline}</h2>
               <p
                 className={cn(
                   "type-lead mt-4 max-w-2xl",
@@ -113,7 +96,7 @@ export function CtaBand({
                   target="_blank"
                   rel="noopener noreferrer"
                   className={cn(
-                    "mt-1 inline-flex items-center justify-center gap-2 text-xs font-semibold transition-colors lg:justify-center",
+                    "mt-1 inline-flex items-center justify-center gap-2 text-xs font-semibold lg:justify-center",
                     isAccent
                       ? "text-ink/80 hover:text-ink"
                       : "text-on-dark-muted hover:text-accent"

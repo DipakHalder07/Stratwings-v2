@@ -20,7 +20,6 @@ export default function CareersPage() {
     <GsapPageReveal className="bg-canvas">
       {/* Bold Editorial Hero modeled after crisp studio careers rhythm */}
       <EditorialPageHero
-        eyebrow="Careers · Siliguri & Bangalore"
         lines={["Taking bold regional & Indian", "creative talent to the next level."]}
         subtitle="Zero bureaucratic ladders. Direct creative ownership, real on-location shoots, and performance budgets where great ideas win immediately."
         showHairline={false}
@@ -115,7 +114,7 @@ export default function CareersPage() {
               <div
                 key={perk.title}
                 data-gsap-stagger-item
-                className="rounded-3xl border border-line bg-surface p-7 transition-colors hover:border-ink/40"
+                className="rounded-3xl border border-line bg-surface p-7 hover:border-ink/40"
               >
                 <span className="font-display text-sm font-bold text-accent-ink tabular-nums">
                   {perk.index}

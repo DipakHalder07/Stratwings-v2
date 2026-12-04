@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import type { ClientCaseStudy } from "@/types/client";
-import { Badge } from "@/components/ui/badge";
 import { Counter } from "@/components/shared/Counter";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { getGsap } from "@/lib/gsap";
@@ -45,14 +44,10 @@ export function ClientResultsSection({ client }: ClientResultsSectionProps) {
       <div className="container-editorial">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <SectionHeading
-            eyebrow="Measured Impact"
             title={`Results delivered for ${client.name}`}
             description="Performance lift tracked across reach, engagement quality, and direct conversion pipeline."
             tone="dark"
           />
-          {client.isSampleData ? (
-            <Badge variant="sample">Sample Data — Pending Client Verification</Badge>
-          ) : null}
         </div>
 
         {/* Animated Counter KPI Strip */}
@@ -85,8 +80,7 @@ export function ClientResultsSection({ client }: ClientResultsSectionProps) {
           >
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="type-eyebrow text-accent">Before vs. After Stratwings</p>
-                <h3 className="mt-1 font-display text-xl font-bold text-on-dark">
+                <h3 className="font-display text-xl font-bold text-on-dark">
                   Baseline vs. Post-Campaign Benchmark
                 </h3>
               </div>

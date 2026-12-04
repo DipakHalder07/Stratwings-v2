@@ -122,12 +122,8 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
       <div>
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="type-eyebrow text-accent-ink">Open Positions</p>
-            <h2 className="type-display-2 mt-2 text-ink">Current openings across studios</h2>
+            <h2 className="type-display-2 text-ink">Current openings across studios</h2>
           </div>
-          <Badge variant="sample" size="sm">
-            TODO: Confirm live roles in /data/careers.ts
-          </Badge>
         </div>
 
         <div data-gsap-stagger-group className="space-y-4">
@@ -135,7 +131,7 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
             <article
               key={role.slug}
               data-gsap-stagger-item
-              className="rounded-3xl border border-line bg-surface p-6 transition-colors hover:border-ink/40 sm:p-8"
+              className="rounded-3xl border border-line bg-surface p-6 hover:border-ink/40 sm:p-8"
             >
               <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-start">
                 <div className="max-w-3xl">
@@ -160,7 +156,7 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
 
                   <div className="mt-5 grid gap-5 sm:grid-cols-2">
                     <div>
-                      <p className="type-eyebrow text-ink-muted">What you&apos;ll own</p>
+                      <p className="font-display text-xs font-bold text-ink-muted">What you&apos;ll own</p>
                       <ul className="mt-2 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-ink-secondary sm:text-[13px]">
                         {role.responsibilities.map((r) => (
                           <li key={r}>{r}</li>
@@ -168,7 +164,7 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
                       </ul>
                     </div>
                     <div>
-                      <p className="type-eyebrow text-ink-muted">What we look for</p>
+                      <p className="font-display text-xs font-bold text-ink-muted">What we look for</p>
                       <ul className="mt-2 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-ink-secondary sm:text-[13px]">
                         {role.requirements.map((req) => (
                           <li key={req}>{req}</li>
@@ -181,7 +177,7 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
                 <button
                   type="button"
                   onClick={() => handleApplyClick(role.title)}
-                  className="group inline-flex h-11 shrink-0 items-center justify-center gap-2.5 rounded-full bg-ink px-6 text-sm font-semibold text-on-dark transition-colors hover:bg-accent hover:text-ink cursor-pointer"
+                  className="group inline-flex h-11 shrink-0 items-center justify-center gap-2.5 rounded-full bg-ink px-6 text-sm font-semibold text-on-dark hover:bg-accent hover:text-ink cursor-pointer"
                 >
                   <span>Apply Now</span>
                   <ElongatedArrow />
@@ -199,8 +195,7 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
         className="rounded-[2rem] border border-line bg-surface p-6 sm:p-10"
       >
         <div className="max-w-2xl">
-          <p className="type-eyebrow text-accent-ink">Direct Application</p>
-          <h2 className="type-display-2 mt-2 text-ink">Send your portfolio &amp; resume</h2>
+          <h2 className="type-display-2 text-ink">Send your portfolio &amp; resume</h2>
           <p className="mt-2 text-sm text-ink-secondary">
             Don&apos;t see your exact title? Choose &ldquo;General Application&rdquo; and show
             us what you&apos;ve built, shot, or scaled.
@@ -331,7 +326,7 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
               </label>
               <label
                 htmlFor="career-resume"
-                className="mt-2 flex cursor-pointer items-center justify-between gap-4 rounded-2xl border border-dashed border-ink/30 bg-canvas px-5 py-4 transition-colors hover:border-accent"
+                className="mt-2 flex cursor-pointer items-center justify-between gap-4 rounded-2xl border border-dashed border-ink/30 bg-canvas px-5 py-4 hover:border-accent"
               >
                 <div className="flex items-center gap-3">
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface text-accent-ink">
@@ -386,7 +381,7 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="group inline-flex h-12 items-center gap-3 rounded-full bg-ink px-8 text-sm font-semibold text-on-dark transition-colors hover:bg-accent hover:text-ink disabled:opacity-60 cursor-pointer"
+                className="inline-flex h-12 items-center gap-3 rounded-full bg-ink px-8 text-sm font-semibold text-on-dark hover:bg-accent hover:text-ink disabled:opacity-60 cursor-pointer"
               >
                 <span>
                   {status === "submitting" ? "Uploading Application..." : "Submit Application"}

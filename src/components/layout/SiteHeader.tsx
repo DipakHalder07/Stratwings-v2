@@ -206,7 +206,7 @@ export function SiteHeader({
               href="/work"
               onMouseEnter={() => setActiveMenu(null)}
               className={cn(
-                "flex h-[68px] items-center px-5 text-[14px] font-medium tracking-[-0.01em] transition-opacity duration-200 xl:px-6",
+                "flex h-[68px] items-center px-5 text-[14px] font-medium tracking-[-0.01em] xl:px-6",
                 hasOpenMenu
                   ? "text-ink opacity-35 hover:opacity-100"
                   : pathname.startsWith("/work")
@@ -224,7 +224,7 @@ export function SiteHeader({
               onMouseEnter={() => handleHoverOpen("solutions")}
               onClick={() => handleTriggerClick("solutions")}
               className={cn(
-                "inline-flex h-[68px] items-center gap-1.5 px-5 text-[14px] font-medium tracking-[-0.01em] transition-opacity duration-200 cursor-pointer xl:px-6",
+                "inline-flex h-[68px] items-center gap-1.5 px-5 text-[14px] font-medium tracking-[-0.01em] cursor-pointer xl:px-6",
                 hasOpenMenu && activeMenu !== "solutions"
                   ? "text-ink opacity-35 hover:opacity-100"
                   : "text-ink"
@@ -247,7 +247,7 @@ export function SiteHeader({
               onMouseEnter={() => handleHoverOpen("about")}
               onClick={() => handleTriggerClick("about")}
               className={cn(
-                "inline-flex h-[68px] items-center gap-1.5 px-5 text-[14px] font-medium tracking-[-0.01em] transition-opacity duration-200 cursor-pointer xl:px-6",
+                "inline-flex h-[68px] items-center gap-1.5 px-5 text-[14px] font-medium tracking-[-0.01em] cursor-pointer xl:px-6",
                 hasOpenMenu && activeMenu !== "about"
                   ? "text-ink opacity-35 hover:opacity-100"
                   : "text-ink"
@@ -270,7 +270,7 @@ export function SiteHeader({
               onMouseEnter={() => handleHoverOpen("resources")}
               onClick={() => handleTriggerClick("resources")}
               className={cn(
-                "inline-flex h-[68px] items-center gap-1.5 px-5 text-[14px] font-medium tracking-[-0.01em] transition-opacity duration-200 cursor-pointer xl:px-6",
+                "inline-flex h-[68px] items-center gap-1.5 px-5 text-[14px] font-medium tracking-[-0.01em] cursor-pointer xl:px-6",
                 hasOpenMenu && activeMenu !== "resources"
                   ? "text-ink opacity-35 hover:opacity-100"
                   : "text-ink"
@@ -290,7 +290,7 @@ export function SiteHeader({
               href="/careers"
               onMouseEnter={() => setActiveMenu(null)}
               className={cn(
-                "flex h-[68px] items-center px-5 text-[14px] font-medium tracking-[-0.01em] transition-opacity duration-200 xl:px-6",
+                "flex h-[68px] items-center px-5 text-[14px] font-medium tracking-[-0.01em] xl:px-6",
                 hasOpenMenu
                   ? "text-ink opacity-35 hover:opacity-100"
                   : pathname.startsWith("/careers")
@@ -309,16 +309,10 @@ export function SiteHeader({
             onClick={() =>
               trackEvent("cta_click", { location: "header", target: "/contact" })
             }
-            className="group relative ml-5 inline-flex h-[47px] min-w-[176px] items-center justify-center gap-3 overflow-hidden rounded-full bg-[#000000] px-8 text-[14px] font-medium text-white transition-transform duration-200 active:scale-[0.98]"
+            className="ml-5 inline-flex h-[47px] min-w-[176px] items-center justify-center gap-3 rounded-full bg-[#000000] px-8 text-[14px] font-medium text-white hover:bg-accent hover:text-ink"
           >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 translate-y-full rounded-full bg-accent transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0"
-            />
-            <span className="relative z-10 transition-colors duration-200 group-hover:text-ink">
-              Contact Us
-            </span>
-            <SlenderArrow className="relative z-10 transition-all duration-300 group-hover:translate-x-1 group-hover:text-ink" />
+            <span>Contact Us</span>
+            <SlenderArrow />
           </Link>
         </div>
 
@@ -328,10 +322,10 @@ export function SiteHeader({
           onClick={() => setMobileOpen(true)}
           aria-label="Open navigation menu"
           aria-expanded={mobileOpen}
-          className="group inline-flex h-10 w-10 flex-col items-end justify-center gap-[6px] lg:hidden cursor-pointer"
+          className="inline-flex h-10 w-10 flex-col items-end justify-center gap-[6px] lg:hidden cursor-pointer"
         >
-          <span className="block h-[1.75px] w-7 bg-ink transition-transform duration-200 group-hover:translate-x-0.5" />
-          <span className="block h-[1.75px] w-7 bg-ink transition-transform duration-200 group-hover:-translate-x-0.5" />
+          <span className="block h-[1.75px] w-7 bg-ink" />
+          <span className="block h-[1.75px] w-7 bg-ink" />
         </button>
       </div>
 

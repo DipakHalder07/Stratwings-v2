@@ -22,7 +22,6 @@ export default async function ServicesOverviewPage() {
   return (
     <GsapPageReveal className="bg-canvas">
       <EditorialPageHero
-        eyebrow="Capabilities & Solutions"
         lines={["Eight specialized disciplines.", "Zero siloed hand-offs."]}
         subtitle="Creative works harder when your Reels director sits beside your performance media buyer and web engineer. Explore every capability we run in-house across Siliguri and Bangalore."
         actions={
@@ -51,7 +50,7 @@ export default async function ServicesOverviewPage() {
               <article
                 key={service.slug}
                 data-gsap-stagger-item
-                className="group flex flex-col justify-between rounded-[1.75rem] border border-line bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-ink/40 hover:shadow-[0_28px_60px_-32px_rgba(14,14,17,0.2)] sm:p-8"
+                className="group flex flex-col justify-between rounded-[1.75rem] border border-line bg-surface p-6 hover:border-ink/40 sm:p-8"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -63,7 +62,7 @@ export default async function ServicesOverviewPage() {
                     </span>
                   </div>
 
-                  <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-ink transition-colors group-hover:text-accent-ink">
+                  <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-ink group-hover:text-accent-ink">
                     <Link href={`/services/${service.slug}`}>{service.title}</Link>
                   </h2>
 
@@ -100,7 +99,7 @@ export default async function ServicesOverviewPage() {
                   </div>
                   <Link
                     href={`/services/${service.slug}`}
-                    className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-ink transition-colors group-hover:text-accent-ink"
+                    className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-ink group-hover:text-accent-ink"
                   >
                     <span>Explore</span>
                     <ElongatedArrow />
@@ -116,7 +115,6 @@ export default async function ServicesOverviewPage() {
       <section className="border-y border-line bg-dark py-18 text-on-dark md:py-24">
         <div className="container-editorial">
           <SectionHeading
-            eyebrow="Our Delivery Rhythm"
             title="How every Stratwings sprint compounds month over month."
             tone="dark"
             className="mb-10"
@@ -144,8 +142,7 @@ export default async function ServicesOverviewPage() {
                 data-gsap-stagger-item
                 className="rounded-2xl border border-line-dark bg-dark-elevated p-6"
               >
-                <span className="type-eyebrow text-accent">{item.step}</span>
-                <h3 className="mt-2 font-display text-xl font-bold text-on-dark">
+                <h3 className="font-display text-xl font-bold text-on-dark">
                   {item.title}
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-on-dark-muted">
@@ -158,7 +155,6 @@ export default async function ServicesOverviewPage() {
       </section>
 
       <CtaBand
-        eyebrow="Not Sure Which Mix Fits?"
         headline="Build a custom scope in 60 seconds with our Quote Calculator."
         primaryLabel="Open Quote Calculator"
         primaryHref="/pricing#calculator"

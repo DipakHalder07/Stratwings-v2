@@ -30,7 +30,6 @@ export default async function JournalPage() {
       </section>
 
       <CtaBand
-        eyebrow="Want a Teardown of Your Brand?"
         headline="Get a custom 15-point growth audit delivered in 48 hours."
         primaryLabel="Request Free Audit"
         primaryHref="/audit"

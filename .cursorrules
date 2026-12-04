@@ -1,0 +1,10 @@
+# Stratwings Website Rules (.cursorrules)
+
+Follow all Next.js 16, typography, layout, and strict UI interaction constraints in `AGENTS.md`:
+
+- NO hover transitions, scale animations, translate/lift effects, or expanding hover underlines/arrows (`hover:scale-*`, `group-hover:scale-*`, `hover:-translate-*`, `group-hover:translate-*`, `group-hover:w-*`, `active:scale-*`, hover `transition-*`). Nothing moves on hover.
+- NO preheading / eyebrow / kicker text above any heading anywhere on the site.
+- NO sample/TODO disclaimer pills (`Sample Metrics`, `Sample Data`) and NO category/case-number pills overlaid on top of photographs or thumbnails.
+- Keep `PhoneMockup` purely visual (realistic titanium iPhone chassis + full-bleed poster/video via `VideoPlayer cleanPhoneFrame`), with zero views counts, client badges, or captions.
+- Keep React 19 ESLint clean and TypeScript strict (`no any`).
+- Always verify with `npm run typecheck && npm run lint && npm run build`.

@@ -14,7 +14,6 @@ export default function TermsPage() {
   return (
     <GsapPageReveal className="bg-canvas pb-20">
       <EditorialPageHero
-        eyebrow="Legal · Last updated December 2026"
         lines={["Terms of Service"]}
         subtitle="By accessing stratwings.com, you agree to the terms below governing website use, estimates, and intellectual property."
       />

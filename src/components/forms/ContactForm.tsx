@@ -251,7 +251,7 @@ export function ContactForm() {
                   aria-checked={active}
                   onClick={() => setValue("service", svc.slug, { shouldValidate: true })}
                   className={cn(
-                    "rounded-full border px-4 py-2 text-sm transition-all duration-200 cursor-pointer",
+                    "rounded-full border px-4 py-2 text-sm cursor-pointer",
                     active
                       ? "border-ink bg-ink font-semibold text-on-dark"
                       : "border-ink/25 bg-transparent text-ink hover:border-ink"
@@ -339,7 +339,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="group inline-flex h-12 items-center gap-3 rounded-full bg-ink px-8 text-sm font-semibold text-on-dark transition-all duration-200 hover:bg-accent hover:text-ink disabled:opacity-60 cursor-pointer"
+          className="inline-flex h-12 items-center gap-3 rounded-full bg-ink px-8 text-sm font-semibold text-on-dark hover:bg-accent hover:text-ink disabled:opacity-60 cursor-pointer"
         >
           <span>{isSubmitting ? "Sending Brief..." : "Send Project Brief"}</span>
           <ElongatedArrow />

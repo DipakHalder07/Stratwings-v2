@@ -34,7 +34,7 @@ export function AnnouncementBar({ monthLabel, href }: AnnouncementBarProps) {
               target: href,
             })
           }
-          className="group flex min-w-0 flex-1 items-center justify-center gap-1.5"
+          className="flex min-w-0 flex-1 items-center justify-center gap-1.5"
         >
           <Sparkles
             className="h-3.5 w-3.5 shrink-0 text-accent"
@@ -43,10 +43,10 @@ export function AnnouncementBar({ monthLabel, href }: AnnouncementBarProps) {
           <span className="truncate font-normal text-white/95">
             The Best of What We&apos;ve Shipped in {shortMonth}.
           </span>
-          <span className="inline-flex shrink-0 items-center gap-1 font-medium text-accent transition-opacity group-hover:opacity-85">
+          <span className="inline-flex shrink-0 items-center gap-1 font-medium text-accent">
             <span>Check it out here.</span>
             <CircleArrowRight
-              className="h-3.5 w-3.5 stroke-[1.7] transition-transform duration-200 group-hover:translate-x-0.5"
+              className="h-3.5 w-3.5 stroke-[1.7]"
               aria-hidden="true"
             />
           </span>
@@ -55,7 +55,7 @@ export function AnnouncementBar({ monthLabel, href }: AnnouncementBarProps) {
           type="button"
           onClick={() => setDismissed(true)}
           aria-label="Dismiss announcement"
-          className="shrink-0 p-1 text-white/60 transition-colors hover:text-white cursor-pointer"
+          className="shrink-0 p-1 text-white/60 hover:text-white cursor-pointer"
         >
           <X className="h-3.5 w-3.5" aria-hidden="true" />
         </button>

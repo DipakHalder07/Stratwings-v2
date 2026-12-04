@@ -6,7 +6,6 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";
 import type { ClientCaseStudy } from "@/types/client";
-import { Badge } from "@/components/ui/badge";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { getGsap } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
@@ -119,9 +118,8 @@ export function CaseStudySliderSection({ clients }: CaseStudySliderSectionProps)
     >
       <div className="container-editorial">
         <SectionHeading
-          eyebrow="Selected Case Studies"
           title="Work measured in footfall, bookings & reach."
-          description="Scroll through featured partnerships (flagged sample benchmarks pending final client sign-off)."
+          description="Scroll through featured partnerships across hospitality, nightlife, bridal, and tech."
           action={
             <div className="flex items-center gap-3">
               <span className="font-display text-sm font-bold tabular-nums text-ink-secondary">
@@ -134,7 +132,7 @@ export function CaseStudySliderSection({ clients }: CaseStudySliderSectionProps)
                   onClick={() => navigateToSlide(activeIndex - 1)}
                   disabled={activeIndex === 0}
                   aria-label="Previous case study"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-ink hover:bg-ink hover:text-on-dark disabled:opacity-35 cursor-pointer"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-ink hover:border-ink hover:bg-ink hover:text-on-dark disabled:opacity-35 cursor-pointer"
                 >
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -143,7 +141,7 @@ export function CaseStudySliderSection({ clients }: CaseStudySliderSectionProps)
                   onClick={() => navigateToSlide(activeIndex + 1)}
                   disabled={activeIndex === clients.length - 1}
                   aria-label="Next case study"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-ink hover:bg-ink hover:text-on-dark disabled:opacity-35 cursor-pointer"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-ink hover:border-ink hover:bg-ink hover:text-on-dark disabled:opacity-35 cursor-pointer"
                 >
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -161,7 +159,7 @@ export function CaseStudySliderSection({ clients }: CaseStudySliderSectionProps)
         data-cursor="drag"
         className="flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-3 will-change-transform [scrollbar-width:none] sm:px-8 lg:overflow-visible lg:px-12 [&::-webkit-scrollbar]:hidden"
       >
-        {clients.map((client, idx) => (
+        {clients.map((client) => (
           <article
             key={client.slug}
             className="group relative w-[88vw] shrink-0 snap-start overflow-hidden rounded-[1.75rem] border border-line bg-dark text-on-dark sm:w-[82vw] lg:w-[74vw] xl:w-[1000px]"
@@ -175,39 +173,13 @@ export function CaseStudySliderSection({ clients }: CaseStudySliderSectionProps)
                   height={client.coverImage.height}
                   loading="eager"
                   sizes="(max-width: 768px) 90vw, 680px"
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="h-full w-full object-cover"
                 />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark/70 via-transparent to-dark/25 lg:bg-gradient-to-r lg:from-transparent lg:to-dark/45"
-                />
-
-                <div className="absolute top-4 left-4 flex flex-wrap items-center gap-2">
-                  <Badge variant="dark" className="bg-dark/80 backdrop-blur-md">
-                    {client.industryLabel}
-                  </Badge>
-                  {client.isSampleData ? (
-                    <Badge variant="sample" size="sm">
-                      Sample Metrics
-                    </Badge>
-                  ) : null}
-                </div>
-
-                <span className="absolute bottom-4 left-4 font-display text-xs font-bold tracking-[0.2em] uppercase text-on-dark/80 tabular-nums">
-                  Case {String(idx + 1).padStart(2, "0")} · {client.location}
-                </span>
               </div>
 
               <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5 lg:p-9">
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="type-eyebrow text-accent">{client.name}</span>
-                    <span className="font-display text-[11px] uppercase tracking-[0.14em] text-on-dark-muted">
-                      {client.logoSubtext}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-3.5 font-display text-2xl font-bold leading-[1.15] tracking-tight text-on-dark sm:text-[1.75rem]">
+                  <h3 className="font-display text-2xl font-bold leading-[1.15] tracking-tight text-on-dark sm:text-[1.75rem]">
                     {client.headlineResult}
                   </h3>
 
@@ -223,7 +195,7 @@ export function CaseStudySliderSection({ clients }: CaseStudySliderSectionProps)
                         {client.keyStat.value}
                       </p>
                       <p className="mt-1 text-xs text-on-dark-muted">
-                        {client.keyStat.label}
+                        {client.name} · {client.keyStat.label}
                       </p>
                     </div>
 
@@ -231,7 +203,7 @@ export function CaseStudySliderSection({ clients }: CaseStudySliderSectionProps)
                       href={`/work/${client.slug}`}
                       data-cursor="view"
                       aria-label={`Read ${client.name} case study`}
-                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-on-dark text-ink transition-all duration-200 hover:scale-105 hover:bg-accent"
+                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-on-dark text-ink hover:bg-accent"
                     >
                       <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
                     </Link>
@@ -271,7 +243,7 @@ export function CaseStudySliderSection({ clients }: CaseStudySliderSectionProps)
 
         <Link
           href="/work"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-accent-ink"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-accent-ink"
         >
           <span>View Full Portfolio</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

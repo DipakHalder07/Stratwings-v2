@@ -22,7 +22,6 @@ export default function FaqPage() {
       <JsonLd data={buildFaqPageJsonLd(allFaqs)} />
 
       <EditorialPageHero
-        eyebrow="Frequently Asked Questions"
         lines={["Straight answers before", "we start building together."]}
         subtitle="Everything founders ask about onboarding, on-site shoots, timelines, ad-account ownership, and pricing across our Siliguri and Bangalore studios."
       />
@@ -47,7 +46,6 @@ export default function FaqPage() {
       </section>
 
       <CtaBand
-        eyebrow="Still Have a Question?"
         headline="Message our team directly and get a straight answer today."
         primaryLabel="Contact Stratwings"
         primaryHref="/contact"

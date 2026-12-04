@@ -131,7 +131,7 @@ export function MegaMenu({
                           type="button"
                           onClick={() => setActivePillar(pillar.id)}
                           className={cn(
-                            "text-left font-display text-[20px] font-bold tracking-[-0.02em] transition-colors cursor-pointer",
+                            "text-left font-display text-[20px] font-bold tracking-[-0.02em] cursor-pointer",
                             isFocused ? "text-ink" : "text-ink/55 hover:text-ink"
                           )}
                         >
@@ -146,7 +146,7 @@ export function MegaMenu({
                                 key={slug}
                                 href={`/services/${slug}`}
                                 onClick={onClose}
-                                className="inline-flex items-center gap-1 text-[13px] font-medium text-ink-secondary transition-colors hover:text-accent-ink"
+                                className="inline-flex items-center gap-1 text-[13px] font-medium text-ink-secondary hover:text-accent-ink"
                               >
                                 <span>{service.shortTitle}</span>
                                 <ArrowUpRight className="h-3 w-3 opacity-60" aria-hidden="true" />
@@ -189,21 +189,12 @@ export function MegaMenu({
                           height={client.coverImage.height}
                           loading="eager"
                           sizes="480px"
-                          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                          className="h-full w-full object-cover"
                         />
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark/65 via-transparent to-transparent"
-                        />
-                        <span className="absolute bottom-3.5 left-4 font-display text-lg font-extrabold text-white">
-                          {client.keyStat.value}{" "}
-                          <span className="text-xs font-medium text-white/85">
-                            {client.name}
-                          </span>
-                        </span>
                       </div>
-                      <p className="mt-2.5 text-[13px] font-normal text-ink transition-colors group-hover:text-accent-ink">
-                        {client.headlineResult}
+                      <p className="mt-2.5 text-[13px] font-normal text-ink group-hover:text-accent-ink">
+                        <span className="font-semibold text-accent-ink">{client.keyStat.value}</span>{" "}
+                        · {client.headlineResult}
                       </p>
                     </Link>
                   ))}
@@ -220,7 +211,7 @@ export function MegaMenu({
                       <Link
                         href={item.href}
                         onClick={onClose}
-                        className="inline-block font-display text-[20px] font-bold tracking-[-0.02em] text-ink transition-all duration-200 hover:translate-x-1 hover:text-accent-ink"
+                        className="inline-block font-display text-[20px] font-bold tracking-[-0.02em] text-ink hover:text-accent-ink"
                       >
                         {item.label}
                       </Link>
@@ -244,10 +235,10 @@ export function MegaMenu({
                         height={900}
                         loading="eager"
                         sizes="480px"
-                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                        className="h-full w-full object-cover"
                       />
                     </div>
-                    <p className="mt-2.5 text-[13px] font-normal text-ink transition-colors group-hover:text-accent-ink">
+                    <p className="mt-2.5 text-[13px] font-normal text-ink group-hover:text-accent-ink">
                       Siliguri &amp; Bangalore Studios — How Stratwings Works
                     </p>
                   </Link>
@@ -267,10 +258,10 @@ export function MegaMenu({
                         height={900}
                         loading="eager"
                         sizes="480px"
-                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                        className="h-full w-full object-cover"
                       />
                     </div>
-                    <p className="mt-2.5 text-[13px] font-normal text-ink transition-colors group-hover:text-accent-ink">
+                    <p className="mt-2.5 text-[13px] font-normal text-ink group-hover:text-accent-ink">
                       Culture, Shoots &amp; Employee of the Month Archive
                     </p>
                   </Link>
@@ -287,7 +278,7 @@ export function MegaMenu({
                       <Link
                         href={item.href}
                         onClick={onClose}
-                        className="inline-flex items-center gap-2.5 font-display text-[20px] font-bold tracking-[-0.02em] text-ink transition-all duration-200 hover:translate-x-1 hover:text-accent-ink"
+                        className="inline-flex items-center gap-2.5 font-display text-[20px] font-bold tracking-[-0.02em] text-ink hover:text-accent-ink"
                       >
                         <span>{item.label}</span>
                         {item.liveDot ? (
@@ -309,7 +300,7 @@ export function MegaMenu({
                     data-cursor="open"
                     className="group block"
                   >
-                    <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-xl bg-accent p-6 text-ink transition-transform duration-300 group-hover:scale-[1.01]">
+                    <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-xl bg-accent p-6 text-ink">
                       <div
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-0 opacity-15"
@@ -332,7 +323,7 @@ export function MegaMenu({
                         IN A NUTSHELL
                       </p>
                     </div>
-                    <p className="mt-2.5 text-[13px] font-normal text-ink transition-colors group-hover:text-accent-ink">
+                    <p className="mt-2.5 text-[13px] font-normal text-ink group-hover:text-accent-ink">
                       Month In A Nutshell — {latestMonthly.displayMonth} Edition
                     </p>
                   </Link>
@@ -344,7 +335,7 @@ export function MegaMenu({
                     data-cursor="open"
                     className="group block"
                   >
-                    <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-xl bg-dark p-6 text-on-dark transition-transform duration-300 group-hover:scale-[1.01]">
+                    <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-xl bg-dark p-6 text-on-dark">
                       <div className="flex items-center justify-between">
                         <span className="rounded-full bg-accent/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-accent">
                           Free · 48h Turnaround
@@ -360,7 +351,7 @@ export function MegaMenu({
                         </p>
                       </div>
                     </div>
-                    <p className="mt-2.5 text-[13px] font-normal text-ink transition-colors group-hover:text-accent-ink">
+                    <p className="mt-2.5 text-[13px] font-normal text-ink group-hover:text-accent-ink">
                       Request a Free Digital Marketing Audit
                     </p>
                   </Link>

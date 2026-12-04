@@ -5,7 +5,6 @@ interface EditorialPageHeroProps {
   /** Headline lines rendered inside overflow-hidden split-line masks for GSAP entrance */
   lines: string[];
   subtitle?: React.ReactNode;
-  eyebrow?: string;
   align?: "left" | "center";
   actions?: React.ReactNode;
   aside?: React.ReactNode;
@@ -21,7 +20,6 @@ interface EditorialPageHeroProps {
 export function EditorialPageHero({
   lines,
   subtitle,
-  eyebrow,
   align = "left",
   actions,
   aside,
@@ -45,15 +43,6 @@ export function EditorialPageHero({
           )}
         >
           <div className={cn(aside ? "lg:col-span-8" : "max-w-[960px]", isCentered && !aside ? "mx-auto" : "")}>
-            {eyebrow ? (
-              <p
-                data-gsap-hero-fade
-                className="type-eyebrow mb-4 text-ink-muted"
-              >
-                {eyebrow}
-              </p>
-            ) : null}
-
             <h1 className="type-hero text-ink">
               {lines.map((line, index) => (
                 <span key={`${line}-${index}`} className="block overflow-hidden pb-[0.06em]">

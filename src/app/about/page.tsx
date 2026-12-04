@@ -103,7 +103,6 @@ export default function AboutPage() {
       <section className="border-y border-line bg-surface py-16 md:py-24">
         <div className="container-editorial">
           <SectionHeading
-            eyebrow="Our Principles"
             title="Four operating principles we never compromise."
             className="mb-10"
           />
@@ -112,7 +111,7 @@ export default function AboutPage() {
               <div
                 key={val.index}
                 data-gsap-stagger-item
-                className="rounded-2xl border border-line bg-canvas p-6 transition-colors duration-300 hover:border-ink/40 sm:p-8"
+                className="rounded-2xl border border-line bg-canvas p-6 hover:border-ink/40 sm:p-8"
               >
                 <span className="font-display text-sm font-bold text-accent-ink tabular-nums">
                   {val.index}
@@ -133,7 +132,6 @@ export default function AboutPage() {
       <section className="border-b border-line bg-dark py-18 text-on-dark md:py-24">
         <div className="container-editorial">
           <SectionHeading
-            eyebrow="Our Journey"
             title="From a four-person desk to a two-city creative & growth partner."
             tone="dark"
             className="mb-12"
@@ -166,7 +164,6 @@ export default function AboutPage() {
       <section className="border-b border-line bg-canvas py-16 md:py-22">
         <div className="container-editorial">
           <SectionHeading
-            eyebrow="Where We Work"
             title="Two cities. One connected studio."
             description="Drop by for a coffee and strategy teardown in Siliguri or Bengaluru."
             className="mb-10"
@@ -176,7 +173,7 @@ export default function AboutPage() {
               <div
                 key={office.id}
                 data-gsap-stagger-item
-                className="group rounded-3xl border border-line bg-surface p-7 transition-colors hover:border-ink/40"
+                className="rounded-3xl border border-line bg-surface p-7 hover:border-ink/40"
               >
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-accent-ink">
                   <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
@@ -196,7 +193,7 @@ export default function AboutPage() {
                   href={office.mapsQueryUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-ink transition-colors hover:text-accent-ink"
+                  className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-ink hover:text-accent-ink"
                 >
                   <span>Open in Google Maps</span>
                   <ElongatedArrow />
@@ -209,13 +206,11 @@ export default function AboutPage() {
 
       {/* Studio & BTS Gallery (reusing accessible Lightbox) */}
       <ClientGallerySection
-        eyebrow="Studio & Set Moments"
         title="Inside our desks, camera rigs & review walls."
         images={OFFICE_AND_EVENT_GALLERY}
       />
 
       <CtaBand
-        eyebrow="Work With Us"
         headline="Ready to build with a team that treats your growth like its own?"
         primaryLabel="Start a Project"
         primaryHref="/contact"

@@ -3,9 +3,8 @@
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Award, Flame, Heart, Trophy } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Flame } from "lucide-react";
 import type { MonthlyUpdate } from "@/types/monthly";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getGsap } from "@/lib/gsap";
 
@@ -53,26 +52,13 @@ export function MonthlySpotlightSection({ monthly }: MonthlySpotlightSectionProp
         {/* Top feature split echoing "Month In A Nutshell" editorial banner */}
         <div className="grid gap-8 border-b border-line pb-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="accentSoft">This Month at Stratwings</Badge>
-              {monthly.isSampleData ? (
-                <Badge variant="sample" size="sm">
-                  Sample Edition Data
-                </Badge>
-              ) : null}
-            </div>
-
-            <h2 className="type-display-1 mt-4 text-ink">
+            <h2 className="type-display-1 text-ink">
               Month In A Nutshell
               <span className="block text-ink/50">{monthly.displayMonth} Edition</span>
             </h2>
 
             <p className="type-lead mt-4 max-w-xl text-ink-secondary">
-              {monthly.announcementText}. Powered directly from{" "}
-              <code className="rounded bg-subtle px-1.5 py-0.5 font-mono text-xs text-ink">
-                /data/monthly/{monthly.month}.json
-              </code>
-              .
+              {monthly.announcementText}. Monthly highlights from our Siliguri and Bangalore studios.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -92,7 +78,7 @@ export function MonthlySpotlightSection({ monthly }: MonthlySpotlightSectionProp
             <Link
               href={`/journal/${monthly.journalSlug}`}
               data-cursor="open"
-              className="group relative block overflow-hidden rounded-[1.75rem] border border-ink/10 bg-accent p-7 text-ink shadow-[0_24px_60px_-24px_rgba(255,77,28,0.45)] transition-transform duration-300 hover:-translate-y-1 sm:p-9"
+              className="relative block overflow-hidden rounded-[1.75rem] border border-ink/10 bg-accent p-7 text-ink shadow-[0_24px_60px_-24px_rgba(255,77,28,0.45)] sm:p-9"
             >
               <div
                 aria-hidden="true"
@@ -110,7 +96,7 @@ export function MonthlySpotlightSection({ monthly }: MonthlySpotlightSectionProp
                     <Flame className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                     {monthly.displayMonth}
                   </span>
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-dark text-on-dark transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-dark text-on-dark">
                     <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
                   </span>
                 </div>
@@ -147,14 +133,10 @@ export function MonthlySpotlightSection({ monthly }: MonthlySpotlightSectionProp
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 className="h-full w-full object-cover"
               />
-              <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-dark/85 px-2.5 py-1 text-[11px] font-semibold text-on-dark backdrop-blur-sm">
-                <Trophy className="h-3 w-3 text-accent" aria-hidden="true" />
-                Employee of the Month
-              </span>
             </div>
             <div className="flex flex-1 flex-col p-5">
               <span className="text-xs font-semibold text-accent-ink">
-                {monthly.employeeOfTheMonth.office} Studio
+                Employee of the Month · {monthly.employeeOfTheMonth.office} Studio
               </span>
               <h3 className="mt-1 font-display text-base font-bold text-ink">
                 {monthly.employeeOfTheMonth.name}
@@ -181,15 +163,11 @@ export function MonthlySpotlightSection({ monthly }: MonthlySpotlightSectionProp
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 className="h-full w-full object-cover"
               />
-              <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-dark/85 px-2.5 py-1 text-[11px] font-semibold text-on-dark backdrop-blur-sm">
-                <Heart className="h-3 w-3 text-accent" aria-hidden="true" />
-                Best Post
-              </span>
             </div>
             <div className="flex flex-1 flex-col justify-between p-5">
               <div>
                 <span className="text-xs font-semibold text-accent-ink">
-                  {monthly.bestPostOfTheMonth.clientName}
+                  Best Post · {monthly.bestPostOfTheMonth.clientName}
                 </span>
                 <h3 className="mt-1 font-display text-base font-bold text-ink">
                   {monthly.bestPostOfTheMonth.title}
@@ -223,15 +201,11 @@ export function MonthlySpotlightSection({ monthly }: MonthlySpotlightSectionProp
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 className="h-full w-full object-cover"
               />
-              <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-1 text-[11px] font-bold text-ink">
-                <Flame className="h-3 w-3" aria-hidden="true" />
-                Top Reel
-              </span>
             </div>
             <div className="flex flex-1 flex-col justify-between p-5">
               <div>
                 <span className="text-xs font-semibold text-accent">
-                  {monthly.topReelOfTheMonth.clientName}
+                  Top Reel · {monthly.topReelOfTheMonth.clientName}
                 </span>
                 <h3 className="mt-1 font-display text-base font-bold text-on-dark">
                   {monthly.topReelOfTheMonth.video.title}
@@ -263,15 +237,11 @@ export function MonthlySpotlightSection({ monthly }: MonthlySpotlightSectionProp
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 className="h-full w-full object-cover"
               />
-              <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-dark/85 px-2.5 py-1 text-[11px] font-semibold text-on-dark backdrop-blur-sm">
-                <Award className="h-3 w-3 text-accent" aria-hidden="true" />
-                Client of the Month
-              </span>
             </div>
             <div className="flex flex-1 flex-col justify-between p-5">
               <div>
                 <span className="text-xs font-semibold text-accent-ink">
-                  Spotlight Partner
+                  Client of the Month
                 </span>
                 <h3 className="mt-1 font-display text-base font-bold text-ink">
                   {monthly.clientOfTheMonth.name}

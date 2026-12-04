@@ -102,8 +102,7 @@ export function BrandStatementSection() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           {/* Left column: bold title + GSAP scroll-gliding architectural arrow */}
           <div data-brand-reveal className="lg:col-span-5">
-            <p className="type-eyebrow text-accent-ink">The Stratwings Ethos</p>
-            <h2 className="type-display-1 mt-3 text-ink">What defines us</h2>
+            <h2 className="type-display-1 text-ink">What defines us</h2>
 
             <div
               ref={arrowRef}
@@ -138,7 +137,7 @@ export function BrandStatementSection() {
               </Button>
               <Link
                 href="/culture"
-                className="group inline-flex items-center gap-2 text-sm font-semibold text-ink underline-offset-4 transition-colors hover:text-accent-ink hover:underline"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-ink underline-offset-4 hover:text-accent-ink hover:underline"
               >
                 <span>Explore Stratwings Culture</span>
                 <ElongatedArrow />

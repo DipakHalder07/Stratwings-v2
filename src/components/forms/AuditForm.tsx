@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Sparkles } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { auditSchema, type AuditFormValues } from "@/lib/validation/forms";
 import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
 import { trackEvent } from "@/lib/analytics";
@@ -97,11 +97,7 @@ export function AuditForm() {
       noValidate
       className="rounded-[2rem] border border-line bg-surface p-6 sm:p-9"
     >
-      <span className="type-eyebrow inline-flex items-center gap-1.5 text-accent-ink">
-        <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-        100% Free · Zero Sales Pressure
-      </span>
-      <h2 className="type-display-3 mt-2 text-ink">Request your 48-hour brand teardown</h2>
+      <h2 className="type-display-3 text-ink">Request your 48-hour brand teardown</h2>
 
       {/* Hidden honeypot field */}
       <input
@@ -202,7 +198,7 @@ export function AuditForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="group mt-7 inline-flex h-12 w-full items-center justify-center gap-3 rounded-full bg-ink px-8 text-sm font-bold text-on-dark transition-colors hover:bg-accent hover:text-ink disabled:opacity-60 cursor-pointer sm:w-auto"
+        className="mt-7 inline-flex h-12 w-full items-center justify-center gap-3 rounded-full bg-ink px-8 text-sm font-bold text-on-dark hover:bg-accent hover:text-ink disabled:opacity-60 cursor-pointer sm:w-auto"
       >
         <span>{isSubmitting ? "Submitting..." : "Send My Free Brand Audit"}</span>
         <ElongatedArrow />

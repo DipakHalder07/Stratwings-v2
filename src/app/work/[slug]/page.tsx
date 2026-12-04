@@ -94,7 +94,7 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
               href="/work"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-secondary transition-colors hover:text-ink"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-secondary hover:text-ink"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>Back to All Work</span>
@@ -102,11 +102,6 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
 
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="accentSoft">{client.industryLabel}</Badge>
-              {client.isSampleData ? (
-                <Badge variant="sample" size="sm">
-                  Sample Case Study Data (TODO: verify)
-                </Badge>
-              ) : null}
             </div>
           </div>
 
@@ -138,7 +133,7 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
                     <Link
                       key={svcSlug}
                       href={`/services/${svcSlug}`}
-                      className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-on-dark"
+                      className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-medium text-ink hover:border-ink hover:bg-ink hover:text-on-dark"
                     >
                       {svc?.title ?? svcSlug}
                     </Link>
@@ -149,8 +144,7 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
 
             <div className="flex flex-col gap-3 lg:col-span-4 lg:items-end">
               <div className="w-full rounded-2xl border border-line bg-surface p-5 lg:max-w-xs">
-                <p className="type-eyebrow text-accent-ink">Headline Metric</p>
-                <p className="mt-1 font-display text-4xl font-extrabold text-ink">
+                <p className="font-display text-4xl font-extrabold text-ink">
                   {client.keyStat.value}
                 </p>
                 <p className="mt-1 text-xs text-ink-secondary">{client.keyStat.label}</p>
@@ -200,8 +194,7 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
         <div className="container-editorial">
           <div data-gsap-stagger-group className="grid gap-6 lg:grid-cols-3">
             <div data-gsap-stagger-item className="rounded-2xl border border-line bg-canvas p-6 sm:p-7">
-              <p className="type-eyebrow text-accent-ink">01 · The Brief</p>
-              <h2 className="mt-2 font-display text-xl font-bold text-ink">
+              <h2 className="font-display text-xl font-bold text-ink">
                 Where the brand started
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
@@ -210,8 +203,7 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
             </div>
 
             <div className="rounded-2xl border border-line bg-canvas p-6 sm:p-7">
-              <p className="type-eyebrow text-accent-ink">02 · The Challenge</p>
-              <h2 className="mt-2 font-display text-xl font-bold text-ink">
+              <h2 className="font-display text-xl font-bold text-ink">
                 What blocked growth
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
@@ -220,8 +212,7 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
             </div>
 
             <div className="rounded-2xl border border-line bg-dark p-6 text-on-dark sm:p-7">
-              <p className="type-eyebrow text-accent">03 · Stratwings Approach</p>
-              <h2 className="mt-2 font-display text-xl font-bold text-on-dark">
+              <h2 className="font-display text-xl font-bold text-on-dark">
                 How we solved it
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-on-dark-muted">
@@ -246,7 +237,6 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
         <section className="border-b border-line bg-canvas py-16 md:py-22">
           <div className="container-editorial">
             <SectionHeading
-              eyebrow="Branding & Visual Identity"
               title={`Identity craft for ${client.name}`}
               description={client.brandingWork.summary}
               className="mb-10"
@@ -254,7 +244,7 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
 
             <div className="grid gap-6 lg:grid-cols-12">
               <div className="rounded-2xl border border-line bg-surface p-6 lg:col-span-5">
-                <p className="type-eyebrow text-ink-secondary">Brand Palette</p>
+                <p className="font-display text-sm font-bold text-ink">Brand Palette</p>
                 <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2">
                   {client.brandingWork.palette.map((hex) => (
                     <div
@@ -274,7 +264,7 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
                 </div>
 
                 <div className="mt-6 border-t border-line pt-5">
-                  <p className="type-eyebrow text-ink-secondary">Typography Direction</p>
+                  <p className="font-display text-sm font-bold text-ink">Typography Direction</p>
                   <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
                     {client.brandingWork.typographyNote}
                   </p>
@@ -313,7 +303,6 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
         <section className="border-b border-line bg-surface py-16 md:py-22">
           <div className="container-editorial">
             <SectionHeading
-              eyebrow="Campaigns & Offers"
               title="Seasonal pushes & performance sprints"
               className="mb-10"
             />
@@ -384,7 +373,6 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
 
       {/* 9. "Get a Similar Result" CTA pre-selecting client's industry on /contact */}
       <CtaBand
-        eyebrow={`Built for ${client.industryLabel}`}
         headline={`Want a similar breakthrough for your ${client.industryLabel.toLowerCase()} brand?`}
         description="Start a brief with your industry pre-selected—we'll send tailored Reels hooks, campaign ideas, and timelines within 24 hours."
         primaryLabel="Get a Similar Result"
@@ -398,11 +386,10 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
       {nextClient && nextClient.slug !== client.slug ? (
         <section className="border-t border-line bg-canvas py-14 md:py-20">
           <div className="container-editorial">
-            <p className="type-eyebrow text-ink-secondary">Next Case Study</p>
             <Link
               href={`/work/${nextClient.slug}`}
               data-cursor="view"
-              className="group mt-4 grid items-center gap-6 rounded-[1.75rem] border border-line bg-surface p-5 transition-all duration-300 hover:border-ink/40 hover:shadow-[0_24px_56px_-28px_rgba(14,14,17,0.2)] sm:p-7 lg:grid-cols-12"
+              className="group grid items-center gap-6 rounded-[1.75rem] border border-line bg-surface p-5 hover:border-ink/40 sm:p-7 lg:grid-cols-12"
             >
               <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-dark lg:col-span-5">
                 <Image
@@ -411,13 +398,13 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
                   width={nextClient.coverImage.width}
                   height={nextClient.coverImage.height}
                   sizes="(max-width: 1024px) 100vw, 45vw"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-cover"
                 />
               </div>
               <div className="flex flex-col justify-between lg:col-span-7">
                 <div>
                   <Badge variant="outline">{nextClient.industryLabel}</Badge>
-                  <h2 className="type-display-2 mt-3 text-ink transition-colors group-hover:text-accent-ink">
+                  <h2 className="type-display-2 mt-3 text-ink group-hover:text-accent-ink">
                     {nextClient.headlineResult}
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-ink-secondary">

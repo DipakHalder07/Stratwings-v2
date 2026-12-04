@@ -38,14 +38,14 @@ export function SiteFooter({ services }: SiteFooterProps) {
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="inline-flex items-center gap-2 text-on-dark transition-colors hover:text-accent"
+                  className="inline-flex items-center gap-2 text-on-dark hover:text-accent"
                 >
                   <Mail className="h-4 w-4 text-accent" aria-hidden="true" />
                   {SITE_CONFIG.email}
                 </a>
                 <a
                   href={`tel:${SITE_CONFIG.phoneRaw}`}
-                  className="inline-flex items-center gap-2 text-on-dark transition-colors hover:text-accent"
+                  className="inline-flex items-center gap-2 text-on-dark hover:text-accent"
                 >
                   <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
                   {SITE_CONFIG.phoneDisplay}
@@ -63,13 +63,13 @@ export function SiteFooter({ services }: SiteFooterProps) {
         <div className="container-editorial py-12 md:py-16">
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
             <div className="lg:col-span-3">
-              <h3 className="type-eyebrow text-on-dark-muted">Solutions</h3>
+              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-on-dark-muted">Solutions</h3>
               <ul className="mt-4 space-y-2.5 text-sm">
                 {services.map((service) => (
                   <li key={service.slug}>
                     <Link
                       href={`/services/${service.slug}`}
-                      className="text-on-dark/85 transition-colors hover:text-accent"
+                      className="text-on-dark/85 hover:text-accent"
                     >
                       {service.title}
                     </Link>
@@ -79,13 +79,13 @@ export function SiteFooter({ services }: SiteFooterProps) {
             </div>
 
             <div className="lg:col-span-2">
-              <h3 className="type-eyebrow text-on-dark-muted">Agency</h3>
+              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-on-dark-muted">Agency</h3>
               <ul className="mt-4 space-y-2.5 text-sm">
                 {SITE_CONFIG.footerNav.agency.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="inline-flex items-center gap-2 text-on-dark/85 transition-colors hover:text-accent"
+                      className="inline-flex items-center gap-2 text-on-dark/85 hover:text-accent"
                     >
                       <span>{item.label}</span>
                       {item.badge ? (
@@ -100,13 +100,13 @@ export function SiteFooter({ services }: SiteFooterProps) {
             </div>
 
             <div className="lg:col-span-2">
-              <h3 className="type-eyebrow text-on-dark-muted">Resources</h3>
+              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-on-dark-muted">Resources</h3>
               <ul className="mt-4 space-y-2.5 text-sm">
                 {SITE_CONFIG.footerNav.resources.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="inline-flex items-center gap-2 text-on-dark/85 transition-colors hover:text-accent"
+                      className="inline-flex items-center gap-2 text-on-dark/85 hover:text-accent"
                     >
                       <span>{item.label}</span>
                       {item.badge ? (
@@ -121,7 +121,7 @@ export function SiteFooter({ services }: SiteFooterProps) {
             </div>
 
             <div className="sm:col-span-2 lg:col-span-5">
-              <h3 className="type-eyebrow text-on-dark-muted">Our Studios</h3>
+              <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-on-dark-muted">Our Studios</h3>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 {SITE_CONFIG.offices.map((office) => (
                   <div
@@ -138,7 +138,7 @@ export function SiteFooter({ services }: SiteFooterProps) {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Open ${office.city} office on Google Maps`}
-                        className="text-on-dark-muted transition-colors hover:text-accent"
+                        className="text-on-dark-muted hover:text-accent"
                       >
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </a>
@@ -155,14 +155,14 @@ export function SiteFooter({ services }: SiteFooterProps) {
               </div>
 
               <div className="mt-6">
-                <p className="type-eyebrow text-on-dark-muted">Follow &amp; Connect</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-on-dark-muted">Follow &amp; Connect</p>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   {/* Featured @stratwings Official Instagram Brand Pill */}
                   <a
                     href="https://www.instagram.com/stratwings/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-line-dark bg-dark-elevated py-1 pr-3.5 pl-1.5 text-xs font-semibold text-on-dark transition-colors hover:border-accent hover:bg-accent hover:text-ink"
+                    className="inline-flex items-center gap-2 rounded-full border border-line-dark bg-dark-elevated py-1 pr-3.5 pl-1.5 text-xs font-semibold text-on-dark hover:border-accent hover:bg-accent hover:text-ink"
                   >
                     <Image
                       src="/images/brand/stratwings-ig-logo.png"
@@ -181,7 +181,7 @@ export function SiteFooter({ services }: SiteFooterProps) {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-line-dark px-3.5 py-1.5 text-xs font-medium text-on-dark/90 transition-colors hover:border-accent hover:bg-accent hover:text-ink"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-line-dark px-3.5 py-1.5 text-xs font-medium text-on-dark/90 hover:border-accent hover:bg-accent hover:text-ink"
                     >
                       <SocialPlatformIcon platform={social.platform} className="h-3.5 w-3.5" />
                       <span>{social.label}</span>
@@ -202,12 +202,12 @@ export function SiteFooter({ services }: SiteFooterProps) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="transition-colors hover:text-on-dark"
+                  className="hover:text-on-dark"
                 >
                   {item.label}
                 </Link>
               ))}
-              <Link href="/faq" className="transition-colors hover:text-on-dark">
+              <Link href="/faq" className="hover:text-on-dark">
                 FAQs
               </Link>
             </div>

@@ -75,7 +75,7 @@ export function FilterTabs({
             aria-selected={isActive}
             onClick={() => handleSelect(option.value)}
             className={cn(
-              "relative inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-colors cursor-pointer",
+              "relative inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium cursor-pointer",
               tone === "dark"
                 ? isActive
                   ? "text-ink"

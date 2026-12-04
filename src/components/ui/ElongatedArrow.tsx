@@ -3,13 +3,10 @@ import { cn } from "@/lib/utils";
 
 interface ElongatedArrowProps {
   className?: string;
-  /** Default shaft width class (e.g. w-5); expands on parent `.group` hover */
-  expanded?: boolean;
 }
 
 /**
- * Signature editorial hairline elongated arrow matching the header Contact Us CTA.
- * Expands smoothly when nested inside any parent with `group`.
+ * Signature editorial hairline elongated arrow.
  */
 export function ElongatedArrow({ className }: ElongatedArrowProps) {
   return (
@@ -17,7 +14,7 @@ export function ElongatedArrow({ className }: ElongatedArrowProps) {
       aria-hidden="true"
       className={cn("relative inline-flex items-center shrink-0", className)}
     >
-      <span className="block h-[1.4px] w-5 bg-current transition-all duration-300 ease-out group-hover:w-8" />
+      <span className="block h-[1.4px] w-5 bg-current" />
       <svg
         viewBox="0 0 8 10"
         fill="none"

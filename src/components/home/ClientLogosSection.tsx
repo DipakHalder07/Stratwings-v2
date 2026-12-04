@@ -16,16 +16,16 @@ function LogoWordmark({ item }: { item: ClientLogoItem }) {
   }[item.styleVariant];
 
   const inner = (
-    <div className="group flex flex-col items-center justify-center px-4 py-6 text-center transition-all duration-200">
+    <div className="group flex flex-col items-center justify-center px-4 py-6 text-center">
       <span
         className={cn(
-          "text-ink/55 transition-colors duration-200 group-hover:text-ink",
+          "text-ink/55 group-hover:text-ink",
           typographyClass
         )}
       >
         {item.name}
       </span>
-      <span className="mt-1 text-[10px] font-medium tracking-[0.18em] uppercase text-ink-muted/80 transition-colors group-hover:text-accent-ink">
+      <span className="mt-1 text-[10px] font-medium tracking-[0.18em] uppercase text-ink-muted/80 group-hover:text-accent-ink">
         {item.subtitle}
       </span>
     </div>
@@ -36,7 +36,7 @@ function LogoWordmark({ item }: { item: ClientLogoItem }) {
       <Link
         href={`/work/${item.slug}`}
         aria-label={`View ${item.name} case study`}
-        className="block rounded-xl transition-colors hover:bg-canvas/70"
+        className="block rounded-xl hover:bg-canvas/70"
       >
         {inner}
       </Link>
@@ -55,14 +55,10 @@ export function ClientLogosSection({ logos }: ClientLogosSectionProps) {
       <div className="container-editorial">
         <div className="mb-10 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="type-eyebrow text-accent-ink">Client Roster</p>
-            <h2 className="type-display-3 mt-2 text-ink">
+            <h2 className="type-display-3 text-ink">
               Trusted by ambitious brands across hospitality, couture &amp; tech.
             </h2>
           </div>
-          <p className="text-xs text-ink-muted">
-            Selected active &amp; sample roster (TODO: swap with verified SVG logo pack)
-          </p>
         </div>
 
         {/* Clean monochrome 5-column desktop gallery (echoing Schbang's spacious logo showcase) */}

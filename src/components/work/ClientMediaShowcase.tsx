@@ -4,7 +4,6 @@ import * as React from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, Bookmark, Eye, Heart } from "lucide-react";
 import type { ClientCaseStudy } from "@/types/client";
-import { Badge } from "@/components/ui/badge";
 import { InstagramLogoIcon } from "@/components/ui/SocialIcons";
 import { PhoneMockup } from "@/components/shared/PhoneMockup";
 import { VideoPlayer } from "@/components/shared/VideoPlayer";
@@ -54,7 +53,7 @@ export function ClientMediaShowcase({ client }: ClientMediaShowcaseProps) {
       {/* Sticky-friendly Content-Type Filter Bar */}
       <section className="border-b border-line bg-surface py-6">
         <div className="container-editorial flex flex-wrap items-center justify-between gap-4">
-          <span className="type-eyebrow text-ink-secondary">
+          <span className="text-xs font-semibold text-ink-secondary">
             Filter Client Deliverables
           </span>
 
@@ -69,7 +68,7 @@ export function ClientMediaShowcase({ client }: ClientMediaShowcaseProps) {
                   aria-selected={active}
                   onClick={() => setFilter(tab.value)}
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-colors cursor-pointer",
+                    "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium cursor-pointer",
                     active
                       ? "bg-ink text-on-dark"
                       : "border border-line bg-canvas text-ink-secondary hover:border-ink hover:text-ink"
@@ -96,9 +95,8 @@ export function ClientMediaShowcase({ client }: ClientMediaShowcaseProps) {
         <section className="border-b border-line bg-canvas py-16 md:py-22">
           <div className="container-editorial">
             <SectionHeading
-              eyebrow="Best Performing Posts"
               title="Feed carousels & statics engineered for saves."
-              description="Each post links directly out to the original Instagram asset (sample engagement figures shown)."
+              description="Each post links directly out to the original Instagram asset."
               className="mb-10"
             />
 
@@ -106,7 +104,7 @@ export function ClientMediaShowcase({ client }: ClientMediaShowcaseProps) {
               {client.bestPosts.map((post) => (
                 <article
                   key={post.id}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface"
+                  className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden bg-subtle">
                     <Image
@@ -115,15 +113,8 @@ export function ClientMediaShowcase({ client }: ClientMediaShowcaseProps) {
                       width={post.image.width}
                       height={post.image.height}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover"
                     />
-                    <Badge
-                      variant="dark"
-                      size="sm"
-                      className="absolute top-3 left-3 bg-dark/80 capitalize backdrop-blur-sm"
-                    >
-                      {post.format}
-                    </Badge>
                   </div>
 
                   <div className="flex flex-1 flex-col justify-between p-5">
@@ -167,7 +158,7 @@ export function ClientMediaShowcase({ client }: ClientMediaShowcaseProps) {
                       href={post.instagramUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-4 inline-flex items-center justify-between border-t border-line pt-3.5 text-xs font-semibold text-ink transition-colors hover:text-accent-ink"
+                      className="mt-4 inline-flex items-center justify-between border-t border-line pt-3.5 text-xs font-semibold text-ink hover:text-accent-ink"
                     >
                       <span>View original Instagram post</span>
                       <InstagramLogoIcon className="h-4 w-4 text-accent-ink" />
@@ -182,12 +173,16 @@ export function ClientMediaShowcase({ client }: ClientMediaShowcaseProps) {
 
       {/* 2. Reels Slider (9:16 Phone Mockups on Dark Stage) */}
       {showReels ? (
-        <section className="bg-[#0E0E11] py-16 text-on-dark md:py-22">
-          <div className="container-editorial">
+        <section className="relative overflow-hidden bg-[#0E0E11] py-16 text-on-dark md:py-22">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-10 h-[480px] bg-[radial-gradient(ellipse_70%_55%_at_50%_45%,rgba(255,77,28,0.08),transparent_72%)]"
+          />
+
+          <div className="container-editorial relative z-10">
             <SectionHeading
-              eyebrow="Vertical Reels"
               title="9:16 Reels built for watch-time & shares."
-              description="Tap play to watch or jump straight to the live Instagram post."
+              description="Tap any iPhone to watch in full screen with sound."
               tone="dark"
               action={
                 client.reels.length > 1 ? (
@@ -217,19 +212,24 @@ export function ClientMediaShowcase({ client }: ClientMediaShowcaseProps) {
               }
               className="mb-10"
             />
+          </div>
 
+          <div className="relative">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 z-20 hidden w-4 bg-gradient-to-r from-[#0E0E11] via-[#0E0E11]/75 to-transparent backdrop-blur-[12px] [mask-image:linear-gradient(to_right,black_30%,transparent_100%)] sm:block sm:w-8 lg:w-[max(4.35rem,calc((100vw-1440px)/2+4.35rem))]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 z-20 hidden w-24 bg-gradient-to-l from-[#0E0E11] via-[#0E0E11]/75 to-transparent backdrop-blur-[12px] [mask-image:linear-gradient(to_left,black_40%,transparent_100%)] sm:block sm:w-32 lg:w-[max(12rem,calc((100vw-1440px)/2+11rem))]"
+            />
             <div
               ref={reelsRailRef}
-              className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 py-2 pb-4 [scrollbar-width:none] sm:px-9 lg:px-[max(4.5rem,calc((100vw-1440px)/2+4.5rem))] [&::-webkit-scrollbar]:hidden"
             >
               {client.reels.map((reel) => (
-                <div key={reel.id} className="w-[275px] shrink-0 snap-start sm:w-[295px]">
-                  <PhoneMockup
-                    video={reel}
-                    clientLabel={client.name}
-                    viewsLabel={reel.viewsLabel}
-                    instagramUrl={reel.instagramUrl}
-                  />
+                <div key={reel.id} className="w-[248px] shrink-0 snap-start sm:w-[272px]">
+                  <PhoneMockup video={reel} />
                 </div>
               ))}
             </div>
@@ -242,7 +242,6 @@ export function ClientMediaShowcase({ client }: ClientMediaShowcaseProps) {
         <section className="border-b border-line bg-surface py-16 md:py-22">
           <div className="container-editorial">
             <SectionHeading
-              eyebrow="Brand Film & Documentary"
               title={client.documentaryVideo.title}
               description="Long-form visual storytelling designed to build authority across YouTube, Meta campaigns, and website hero placements."
               className="mb-8"
@@ -258,7 +257,6 @@ export function ClientMediaShowcase({ client }: ClientMediaShowcaseProps) {
         <section className="border-b border-line bg-canvas py-16 md:py-22">
           <div className="container-editorial">
             <SectionHeading
-              eyebrow="Stories & Highlights"
               title="Daily touchpoints that convert warm followers."
               description="Interactive polls, countdown stickers, booking taps, and evergreen highlight covers."
               className="mb-10"
@@ -266,13 +264,8 @@ export function ClientMediaShowcase({ client }: ClientMediaShowcaseProps) {
 
             <div className="flex flex-wrap justify-center gap-6 sm:justify-start">
               {client.stories.map((story) => (
-                <div key={story.id} className="w-[250px] sm:w-[270px]">
-                  <PhoneMockup
-                    image={story.media}
-                    clientLabel={story.kind === "highlight" ? "Highlight" : "Story"}
-                    caption={story.label}
-                    instagramUrl={story.instagramUrl}
-                  />
+                <div key={story.id} className="w-[244px] sm:w-[264px]">
+                  <PhoneMockup image={story.media} />
                 </div>
               ))}
             </div>

@@ -120,14 +120,6 @@
   line-height: 1.6;
 }
 
-.type-eyebrow {
-  font-size: 0.72rem;
-  line-height: 1.2;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-weight: 600;
-}
-
 /* Schbang-inspired refined outlined display stroke for kinetic ticker */
 .type-outline-marquee {
   font-family: var(--font-display);

@@ -2,7 +2,6 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 interface SectionHeadingProps {
-  eyebrow?: string;
   title: string;
   description?: string;
   as?: "h1" | "h2" | "h3";
@@ -13,7 +12,6 @@ interface SectionHeadingProps {
 }
 
 export function SectionHeading({
-  eyebrow,
   title,
   description,
   as = "h2",
@@ -37,24 +35,9 @@ export function SectionHeading({
       )}
     >
       <div className={cn(align === "left" && "max-w-3xl")}>
-        {eyebrow ? (
-          <p
-            className={cn(
-              "type-eyebrow inline-flex items-center gap-2",
-              tone === "dark" ? "text-accent" : "text-accent-ink"
-            )}
-          >
-            <span
-              className="h-1.5 w-1.5 rounded-full bg-accent"
-              aria-hidden="true"
-            />
-            {eyebrow}
-          </p>
-        ) : null}
         <HeadingTag
           className={cn(
             headingSize,
-            eyebrow && "mt-3",
             tone === "dark" ? "text-on-dark" : "text-ink"
           )}
         >

@@ -90,7 +90,7 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
         <div className="container-editorial">
           <Link
             href="/services"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-secondary transition-colors hover:text-ink"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-secondary hover:text-ink"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>All Services</span>
@@ -115,8 +115,7 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
             </div>
 
             <div data-gsap-hero-fade className="rounded-2xl border border-line bg-surface p-6 lg:col-span-4">
-              <p className="type-eyebrow text-accent-ink">Indicative Starting Point</p>
-              <p className="mt-2 font-display text-2xl font-bold text-ink">
+              <p className="font-display text-2xl font-bold text-ink">
                 {service.startingPriceLabel}
               </p>
               <p className="mt-1.5 text-xs text-ink-secondary">
@@ -143,7 +142,6 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
         <div className="container-editorial grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionHeading
-              eyebrow="What's Included"
               title="Concrete deliverables every sprint."
               description="Clear weekly outputs with direct team visibility."
             />
@@ -165,7 +163,6 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
 
           <div className="lg:col-span-7">
             <SectionHeading
-              eyebrow="Our Process"
               title={`How we execute ${service.shortTitle}`}
             />
             <div className="mt-6 space-y-4">
@@ -195,7 +192,6 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
         <section className="border-b border-line bg-canvas py-16 md:py-22">
           <div className="container-editorial">
             <SectionHeading
-              eyebrow="Proof of Work"
               title={`Case studies featuring ${service.shortTitle}`}
               action={
                 <Button asChild variant="outline" size="md">
@@ -210,7 +206,7 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
                   key={client.slug}
                   href={`/work/${client.slug}`}
                   data-cursor="view"
-                  className="group overflow-hidden rounded-2xl border border-line bg-surface transition-transform duration-200 hover:-translate-y-1"
+                  className="group overflow-hidden rounded-2xl border border-line bg-surface"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden bg-dark">
                     <Image
@@ -219,16 +215,18 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
                       width={client.coverImage.width}
                       height={client.coverImage.height}
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover"
                     />
-                    <span className="absolute right-3 bottom-3 rounded-full bg-accent px-3 py-1 font-display text-xs font-extrabold text-ink">
-                      {client.keyStat.value}
-                    </span>
                   </div>
                   <div className="p-5">
-                    <span className="text-xs font-semibold text-accent-ink">
-                      {client.industryLabel}
-                    </span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-accent-ink">
+                        {client.industryLabel}
+                      </span>
+                      <span className="font-display text-xs font-bold text-ink">
+                        {client.keyStat.value}
+                      </span>
+                    </div>
                     <h3 className="mt-1 font-display text-lg font-bold text-ink group-hover:text-accent-ink">
                       {client.headlineResult}
                     </h3>
@@ -246,7 +244,6 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
           <div className="container-editorial grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <SectionHeading
-                eyebrow="Common Questions"
                 title={`${service.shortTitle} FAQs`}
                 description="Straight answers before we hop on a discovery call."
               />
@@ -261,13 +258,12 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
       {/* Other Services cross-links */}
       <section className="bg-canvas py-14">
         <div className="container-editorial">
-          <p className="type-eyebrow mb-4 text-ink-secondary">Pairs Well With</p>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {otherServices.map((other) => (
               <Link
                 key={other.slug}
                 href={`/services/${other.slug}`}
-                className="group flex items-center justify-between rounded-2xl border border-line bg-surface px-5 py-4 transition-colors hover:border-ink"
+                className="group flex items-center justify-between rounded-2xl border border-line bg-surface px-5 py-4 hover:border-ink"
               >
                 <span className="font-display text-sm font-bold text-ink group-hover:text-accent-ink">
                   {other.shortTitle}
@@ -280,7 +276,6 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
       </section>
 
       <CtaBand
-        eyebrow={`Scale ${service.shortTitle}`}
         headline={`Ready to turn ${service.title.toLowerCase()} into predictable pipeline?`}
         primaryLabel="Start a Project"
         primaryHref={`/contact?service=${service.slug}`}

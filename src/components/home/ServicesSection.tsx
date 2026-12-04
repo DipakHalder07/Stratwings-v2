@@ -49,7 +49,6 @@ export function ServicesSection({ services }: ServicesSectionProps) {
     <section ref={sectionRef} className="border-b border-line bg-surface py-18 md:py-24">
       <div className="container-editorial">
         <SectionHeading
-          eyebrow="Capabilities & Solutions"
           title="Eight growth disciplines. One integrated squad."
           description="Hover or select any capability below to inspect deliverables, outcomes, and how each service plugs into your funnel."
           action={
@@ -74,7 +73,7 @@ export function ServicesSection({ services }: ServicesSectionProps) {
                 data-service-row
                 onMouseEnter={() => setActiveSlug(service.slug)}
                 className={cn(
-                  "border-b border-line transition-colors duration-300",
+                  "border-b border-line",
                   isOpen ? "bg-canvas/80" : "bg-transparent hover:bg-canvas/40"
                 )}
               >
@@ -85,11 +84,11 @@ export function ServicesSection({ services }: ServicesSectionProps) {
                     onClick={() =>
                       setActiveSlug((prev) => (prev === service.slug ? "" : service.slug))
                     }
-                    className="group flex min-w-0 flex-1 items-baseline gap-4 text-left sm:gap-7 cursor-pointer"
+                    className="flex min-w-0 flex-1 items-baseline gap-4 text-left sm:gap-7 cursor-pointer"
                   >
                     <span
                       className={cn(
-                        "font-display text-xs font-bold tabular-nums transition-colors sm:text-sm",
+                        "font-display text-xs font-bold tabular-nums sm:text-sm",
                         isOpen ? "text-accent-ink" : "text-ink-muted"
                       )}
                     >
@@ -98,10 +97,10 @@ export function ServicesSection({ services }: ServicesSectionProps) {
 
                     <span
                       className={cn(
-                        "font-display text-xl font-bold tracking-tight transition-all duration-300 sm:text-2xl lg:text-[1.95rem]",
+                        "font-display text-xl font-bold tracking-tight sm:text-2xl lg:text-[1.95rem]",
                         isOpen
-                          ? "translate-x-1 text-ink"
-                          : "text-ink/50 group-hover:translate-x-1 group-hover:text-ink"
+                          ? "text-ink"
+                          : "text-ink/50 hover:text-ink"
                       )}
                     >
                       {service.title}
@@ -112,17 +111,14 @@ export function ServicesSection({ services }: ServicesSectionProps) {
                     href={`/services/${service.slug}`}
                     aria-label={`Explore ${service.title}`}
                     className={cn(
-                      "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300 sm:h-11 sm:w-11",
+                      "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border sm:h-11 sm:w-11",
                       isOpen
                         ? "border-ink bg-ink text-on-dark"
                         : "border-line bg-surface text-ink-secondary hover:border-ink hover:text-ink"
                     )}
                   >
                     <ArrowRight
-                      className={cn(
-                        "h-4 w-4 transition-transform duration-300",
-                        isOpen && "translate-x-0.5"
-                      )}
+                      className="h-4 w-4"
                       aria-hidden="true"
                     />
                   </Link>

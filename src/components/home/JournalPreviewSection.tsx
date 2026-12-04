@@ -47,7 +47,6 @@ export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
     <section ref={sectionRef} className="border-b border-line bg-canvas py-18 md:py-24">
       <div className="container-editorial">
         <SectionHeading
-          eyebrow="Trending Now"
           title="Fresh from the Stratwings Journal"
           description="Playbooks, teardown essays, and monthly agency dispatches written by the people running the campaigns."
           action={
@@ -77,7 +76,7 @@ export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
                   width={post.coverImage.width}
                   height={post.coverImage.height}
                   sizes="(max-width: 1024px) 100vw, 33vw"
-                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  className="h-full w-full object-cover"
                 />
               </div>
 
@@ -88,7 +87,7 @@ export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
                 </span>
               </div>
 
-              <h3 className="mt-2 font-display text-xl font-bold leading-snug tracking-tight text-ink transition-colors group-hover:text-accent-ink">
+              <h3 className="mt-2 font-display text-xl font-bold leading-snug tracking-tight text-ink group-hover:text-accent-ink">
                 {post.title}
               </h3>
 
@@ -96,7 +95,7 @@ export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
                 {post.excerpt}
               </p>
 
-              <div className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-ink transition-colors group-hover:text-accent-ink">
+              <div className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-ink group-hover:text-accent-ink">
                 <span>Read article</span>
                 <ElongatedArrow />
               </div>
