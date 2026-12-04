@@ -1,0 +1,241 @@
+"use client";
+
+import * as React from "react";
+import Image from "next/image";
+import { useReducedMotion } from "framer-motion";
+import { Play, Volume2, VolumeX, X } from "lucide-react";
+import type { VideoAsset } from "@/types/common";
+import { cn } from "@/lib/utils";
+import { trackEvent } from "@/lib/analytics";
+
+interface VideoPlayerProps {
+  video: VideoAsset;
+  aspectRatio?: "16/9" | "9/16" | "4/3" | "1/1";
+  playOnHover?: boolean;
+  /** Silently autoplays muted in a loop for ambient showreels (honors prefers-reduced-motion) */
+  autoPlayMutedLoop?: boolean;
+  priority?: boolean;
+  className?: string;
+  showCaption?: boolean;
+}
+
+
+function getYouTubeEmbedUrl(url: string): string | null {
+  try {
+    const parsed = new URL(url);
+    let videoId = parsed.searchParams.get("v");
+    if (!videoId && parsed.hostname.includes("youtu.be")) {
+      videoId = parsed.pathname.slice(1);
+    }
+    if (!videoId && parsed.pathname.includes("/shorts/")) {
+      videoId = parsed.pathname.split("/shorts/")[1]?.split("/")[0] ?? null;
+    }
+    if (!videoId && parsed.pathname.includes("/embed/")) {
+      videoId = parsed.pathname.split("/embed/")[1]?.split("/")[0] ?? null;
+    }
+    if (!videoId) return null;
+    return `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+  } catch {
+    return null;
+  }
+}
+
+function getVimeoEmbedUrl(url: string): string | null {
+  const match = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (!match?.[1]) return null;
+  return `https://player.vimeo.com/video/${match[1]}?autoplay=1&dnt=1&playsinline=1`;
+}
+
+export function VideoPlayer({
+  video,
+  aspectRatio = "16/9",
+  playOnHover = false,
+  autoPlayMutedLoop = false,
+  priority = false,
+  className,
+  showCaption = true,
+}: VideoPlayerProps) {
+  const [isPlaying, setIsPlaying] = React.useState(false);
+  const [isHoverPreview, setIsHoverPreview] = React.useState(false);
+  const [muted, setMuted] = React.useState(true);
+  const prefersReducedMotion = useReducedMotion();
+  const videoRef = React.useRef<HTMLVideoElement>(null);
+
+  const showAmbientLoop =
+    autoPlayMutedLoop && !isPlaying && prefersReducedMotion === false && video.provider === "mp4";
+
+  const aspectClass = {
+    "16/9": "aspect-video",
+    "9/16": "aspect-[9/16]",
+    "4/3": "aspect-[4/3]",
+    "1/1": "aspect-square",
+  }[aspectRatio];
+
+  const embedUrl = React.useMemo(() => {
+    if (video.provider === "youtube") return getYouTubeEmbedUrl(video.url);
+    if (video.provider === "vimeo") return getVimeoEmbedUrl(video.url);
+    return null;
+  }, [video.provider, video.url]);
+
+  const handleStartPlayback = () => {
+    setIsHoverPreview(false);
+    setMuted(false);
+    setIsPlaying(true);
+    trackEvent("video_play", {
+      video_id: video.id,
+      video_title: video.title,
+      provider: video.provider,
+    });
+  };
+
+  const handleMouseEnter = () => {
+    if (!playOnHover || video.provider !== "mp4" || isPlaying) return;
+    setMuted(true);
+    setIsHoverPreview(true);
+  };
+
+  const handleMouseLeave = () => {
+    if (!isHoverPreview) return;
+    setIsHoverPreview(false);
+    videoRef.current?.pause();
+  };
+
+  return (
+    <div
+      data-cursor={isPlaying ? undefined : "play"}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      className={cn(
+        "group relative w-full overflow-hidden rounded-2xl bg-dark-elevated border border-line-dark/80",
+        aspectClass,
+        className
+      )}
+    >
+      {/* Active interactive playback */}
+      {isPlaying ? (
+        video.provider === "mp4" ? (
+          <div className="relative h-full w-full">
+            <video
+              ref={videoRef}
+              src={video.url}
+              poster={video.poster.src}
+              controls
+              autoPlay
+              playsInline
+              muted={muted}
+              className="h-full w-full object-cover"
+            />
+            <button
+              type="button"
+              onClick={() => setIsPlaying(false)}
+              aria-label={`Close ${video.title}`}
+              className="absolute top-3 right-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full bg-dark/80 text-on-dark backdrop-blur-sm transition-colors hover:bg-accent hover:text-ink cursor-pointer"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        ) : embedUrl ? (
+          <div className="relative h-full w-full">
+            <iframe
+              src={embedUrl}
+              title={video.title}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="h-full w-full border-0"
+            />
+            <button
+              type="button"
+              onClick={() => setIsPlaying(false)}
+              aria-label={`Close ${video.title}`}
+              className="absolute top-3 right-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full bg-dark/85 text-on-dark backdrop-blur-sm transition-colors hover:bg-accent hover:text-ink cursor-pointer"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        ) : null
+      ) : (
+        <>
+          {/* Poster image (lazy-loaded unless priority) */}
+          <Image
+            src={video.poster.src}
+            alt={video.poster.alt}
+            width={video.poster.width}
+            height={video.poster.height}
+            priority={priority}
+            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 80vw, 1200px"
+            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          />
+
+          {/* Ambient muted loop OR hover preview for direct MP4 URLs */}
+          {(showAmbientLoop || (isHoverPreview && video.provider === "mp4")) ? (
+            <video
+              ref={videoRef}
+              src={video.url}
+              poster={video.poster.src}
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          ) : null}
+
+          {/* Subtle gradient vignette */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark/85 via-dark/20 to-dark/15"
+          />
+
+          {/* Top metadata pills */}
+          <div className="pointer-events-none absolute top-3.5 right-3.5 left-3.5 flex items-center justify-between gap-2">
+            {video.viewsLabel ? (
+              <span className="rounded-full bg-dark/75 px-3 py-1 text-xs font-semibold text-on-dark backdrop-blur-md">
+                {video.viewsLabel}
+              </span>
+            ) : (
+              <span />
+            )}
+            {video.duration ? (
+              <span className="rounded-full bg-dark/75 px-2.5 py-1 text-xs font-medium text-on-dark tabular-nums backdrop-blur-md">
+                {video.duration}
+              </span>
+            ) : null}
+          </div>
+
+          {/* Center play trigger */}
+          <button
+            type="button"
+            onClick={handleStartPlayback}
+            aria-label={`Play video: ${video.title}`}
+            className="absolute inset-0 z-10 flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-accent"
+          >
+            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-accent text-ink shadow-[0_12px_36px_-6px_rgba(255,77,28,0.65)] transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20">
+              <Play className="ml-1 h-6 w-6 fill-current sm:h-7 sm:w-7" aria-hidden="true" />
+            </span>
+          </button>
+
+          {/* Bottom title bar */}
+          {showCaption ? (
+            <div className="pointer-events-none absolute right-4 bottom-4 left-4 flex items-end justify-between gap-3">
+              <p className="font-display text-sm font-semibold text-on-dark sm:text-base">
+                {video.title}
+              </p>
+              {isHoverPreview || showAmbientLoop ? (
+                <span className="inline-flex items-center gap-1 rounded-full bg-dark/80 px-2.5 py-1 text-[11px] text-on-dark-muted backdrop-blur-sm">
+                  {muted ? (
+                    <VolumeX className="h-3 w-3" aria-hidden="true" />
+                  ) : (
+                    <Volume2 className="h-3 w-3" aria-hidden="true" />
+                  )}
+                  {showAmbientLoop ? "Muted reel · Click for sound" : "Muted preview"}
+                </span>
+              ) : null}
+            </div>
+          ) : null}
+        </>
+      )}
+    </div>
+  );
+}
+

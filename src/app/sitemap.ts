@@ -1,0 +1,64 @@
+import type { MetadataRoute } from "next";
+import { getAllClients } from "@/lib/cms/clients";
+import { getAllServices } from "@/lib/cms/services";
+import { getAllJournalPosts } from "@/lib/cms/journal";
+import { getSiteUrl } from "@/lib/utils";
+
+const STATIC_ROUTES = [
+  "",
+  "/work",
+  "/services",
+  "/about",
+  "/culture",
+  "/team",
+  "/journal",
+  "/pricing",
+  "/audit",
+  "/careers",
+  "/contact",
+  "/faq",
+  "/privacy-policy",
+  "/terms",
+];
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const siteUrl = getSiteUrl();
+  const [clients, services, posts] = await Promise.all([
+    getAllClients(),
+    getAllServices(),
+    getAllJournalPosts(),
+  ]);
+
+  const lastMod = "2026-12-01";
+
+  const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
+    url: `${siteUrl}${route}`,
+    lastModified: lastMod,
+    changeFrequency: route === "" || route === "/journal" ? "weekly" : "monthly",
+    priority: route === "" ? 1 : route === "/work" || route === "/services" ? 0.9 : 0.7,
+  }));
+
+  const clientEntries: MetadataRoute.Sitemap = clients.map((client) => ({
+    url: `${siteUrl}/work/${client.slug}`,
+    lastModified: lastMod,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
+  const serviceEntries: MetadataRoute.Sitemap = services.map((service) => ({
+    url: `${siteUrl}/services/${service.slug}`,
+    lastModified: lastMod,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
+  const journalEntries: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: `${siteUrl}/journal/${post.slug}`,
+    lastModified: post.publishedAt,
+    changeFrequency: "monthly",
+    priority: 0.75,
+  }));
+
+  return [...staticEntries, ...clientEntries, ...serviceEntries, ...journalEntries];
+}
+

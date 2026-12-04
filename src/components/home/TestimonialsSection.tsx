@@ -1,0 +1,144 @@
+"use client";
+
+import * as React from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowLeft, ArrowRight, PlayCircle, Quote } from "lucide-react";
+import type { TestimonialItem } from "@/types/home";
+import { Badge } from "@/components/ui/badge";
+import { SectionHeading } from "@/components/shared/SectionHeading";
+import { VideoPlayer } from "@/components/shared/VideoPlayer";
+import { cn } from "@/lib/utils";
+
+interface TestimonialsSectionProps {
+  testimonials: TestimonialItem[];
+}
+
+export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) {
+  const [index, setIndex] = React.useState(0);
+  const active = testimonials[index];
+
+  const handlePrev = () => {
+    setIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+  };
+
+  const handleNext = () => {
+    setIndex((prev) => (prev + 1) % testimonials.length);
+  };
+
+  if (!active) return null;
+
+  return (
+    <section className="border-b border-line bg-surface py-20 md:py-28">
+      <div className="container-editorial">
+        <SectionHeading
+          eyebrow="Client Voices"
+          title="Stories from founders & brand leaders."
+          description="Text and video testimonials from teams scaling with Stratwings (flagged sample quotes pending final client sign-off)."
+          action={
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous testimonial"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-ink hover:bg-ink hover:text-on-dark cursor-pointer"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next testimonial"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-ink hover:bg-ink hover:text-on-dark cursor-pointer"
+              >
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          }
+          className="mb-10"
+        />
+
+        <div className="overflow-hidden rounded-[2rem] border border-line bg-canvas p-6 sm:p-10 lg:p-12">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active.id}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className={cn(
+                "grid gap-8 lg:items-center",
+                active.kind === "video" && active.video ? "lg:grid-cols-12" : "lg:grid-cols-1"
+              )}
+            >
+              <div className={cn(active.kind === "video" && active.video ? "lg:col-span-6" : "max-w-4xl")}>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge variant="accentSoft">{active.metricBadge}</Badge>
+                  <Badge variant="outline">{active.industry}</Badge>
+                  {active.kind === "video" ? (
+                    <Badge variant="dark">
+                      <PlayCircle className="h-3 w-3 text-accent" aria-hidden="true" />
+                      Video Story
+                    </Badge>
+                  ) : null}
+                </div>
+
+                <Quote
+                  className="mt-6 h-8 w-8 text-accent/60"
+                  aria-hidden="true"
+                />
+
+                <blockquote className="mt-3 font-display text-2xl font-semibold leading-[1.3] tracking-tight text-ink sm:text-3xl">
+                  &ldquo;{active.quote}&rdquo;
+                </blockquote>
+
+                <div className="mt-6 border-t border-line pt-5">
+                  <p className="font-display text-base font-bold text-ink">
+                    {active.author}
+                  </p>
+                  <p className="text-sm text-ink-secondary">
+                    {active.role} · {active.company}
+                  </p>
+                </div>
+              </div>
+
+              {active.kind === "video" && active.video ? (
+                <div className="lg:col-span-6">
+                  <VideoPlayer video={active.video} aspectRatio="16/9" />
+                </div>
+              ) : null}
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Selector tabs */}
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+            <div className="flex flex-wrap items-center gap-2">
+              {testimonials.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setIndex(idx)}
+                  className={cn(
+                    "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
+                    idx === index
+                      ? "bg-ink text-on-dark"
+                      : "border border-line bg-surface text-ink-secondary hover:border-ink hover:text-ink"
+                  )}
+                >
+                  {item.kind === "video" ? (
+                    <PlayCircle className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                  ) : null}
+                  <span>{item.company.split(",")[0]}</span>
+                </button>
+              ))}
+            </div>
+
+            <span className="font-display text-xs font-bold tabular-nums text-ink-muted">
+              {String(index + 1).padStart(2, "0")} / {String(testimonials.length).padStart(2, "0")}
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+

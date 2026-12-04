@@ -1,0 +1,64 @@
+{
+  "month": "2026-11",
+  "displayMonth": "November 2026",
+  "announcementText": "November in a Nutshell: 4.8M+ combined reels views, Raag launch film & Employee of the Month",
+  "journalSlug": "2026-11-month-in-a-nutshell",
+  "isSampleData": true,
+  "employeeOfTheMonth": {
+    "name": "Riya Sen (TODO: verify)",
+    "role": "Lead Reels Director & Creative Strategist",
+    "office": "Siliguri",
+    "photo": {
+      "src": "/images/placeholders/studio-editorial.jpg",
+      "alt": "Creative director reviewing storyboards in the Stratwings studio",
+      "width": 1200,
+      "height": 900
+    },
+    "citation": "Spearheaded three back-to-back hospitality shoots and unlocked a 3.4x jump in average 3-second reel retention across Q4 retainers (TODO: sample metric)."
+  },
+  "bestPostOfTheMonth": {
+    "clientName": "Anuraaga",
+    "clientSlug": "anuraaga",
+    "title": "The Heritage Zari Bridal Carousel",
+    "image": {
+      "src": "/images/placeholders/case-anuraaga.jpg",
+      "alt": "Anuraaga bridal campaign editorial carousel showcase",
+      "width": 1600,
+      "height": 900
+    },
+    "metric": "148K reach · 6.2K saves (TODO: sample)",
+    "instagramUrl": "https://www.instagram.com/stratwings/"
+  },
+  "topReelOfTheMonth": {
+    "clientName": "Raag",
+    "clientSlug": "raag",
+    "video": {
+      "id": "nov-top-reel",
+      "title": "Saturday Night Drop — Raag After-Dark Cut",
+      "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      "provider": "youtube",
+      "poster": {
+        "src": "/images/placeholders/reel-hospitality.jpg",
+        "alt": "Vertical reel still from Raag nightlife campaign",
+        "width": 900,
+        "height": 1600
+      },
+      "duration": "0:28",
+      "viewsLabel": "820K views (sample)",
+      "instagramUrl": "https://www.instagram.com/stratwings/"
+    },
+    "views": "820K views (TODO: sample)"
+  },
+  "clientOfTheMonth": {
+    "name": "Grand Casa",
+    "slug": "grand-casa",
+    "industry": "hotels-resorts",
+    "cover": {
+      "src": "/images/placeholders/case-grand-casa.jpg",
+      "alt": "Grand Casa luxury hospitality suite campaign",
+      "width": 1600,
+      "height": 900
+    },
+    "highlight": "Full festive booking calendar achieved 18 days ahead of peak season via coordinated Reels + Meta retargeting (TODO: sample)."
+  }
+}

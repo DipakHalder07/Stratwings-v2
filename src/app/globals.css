@@ -1,26 +1,242 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core Surfaces — crisp high-contrast editorial off-white + stark pure-white cards */
+  --bg-canvas: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1efe9;
+  --bg-dark: #0a0a0d;
+  --bg-dark-elevated: #15151a;
+
+  /* Typography Ink */
+  --ink-primary: #0b0b0e;
+  --ink-secondary: #4a4952;
+  --ink-muted: #6e6d77;
+  --ink-on-dark: #faf9f6;
+  --ink-on-dark-muted: #a9a7b2;
+
+  /* Borders */
+  --border-subtle: #e4e2db;
+  --border-dark: #26262f;
+
+  /* Brand Accent
+   * TODO: Replace with exact hex from the official Stratwings SVG logo when supplied.
+   */
+  --accent: #ff4d1c;
+  --accent-hover: #e63d0f;
+  --accent-ink: #c2320a; /* WCAG AA >= 5.1:1 on #F7F5F0 */
+  --accent-soft: #ffeae3;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+  --color-dark: var(--bg-dark);
+  --color-dark-elevated: var(--bg-dark-elevated);
+
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-on-dark: var(--ink-on-dark);
+  --color-on-dark-muted: var(--ink-on-dark-muted);
+
+  --color-line: var(--border-subtle);
+  --color-line-dark: var(--border-dark);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--ink-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Editorial Fluid Type Scale (calibrated to crisp agency proportions; type-* avoids tailwind-merge conflicts) */
+.type-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.125rem, 3.85vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.type-display-1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 3.1vw, 2.85rem);
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+  font-weight: 700;
+}
+
+.type-display-2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2.35rem);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+.type-display-3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.75vw, 1.625rem);
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+.type-lead {
+  font-size: clamp(0.95rem, 1.15vw, 1.125rem);
+  line-height: 1.6;
+}
+
+.type-eyebrow {
+  font-size: 0.72rem;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Schbang-inspired refined outlined display stroke for kinetic ticker */
+.type-outline-marquee {
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 3.1vw, 2.85rem);
+  line-height: 1;
+  letter-spacing: 0.025em;
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1.1px var(--ink-primary);
+}
+
+@keyframes stratwings-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: stratwings-spin-slow 12s linear infinite;
+}
+
+.container-editorial {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container-editorial {
+    padding-inline: 2.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-editorial {
+    padding-inline: 4.5rem;
+  }
+}
+
+/* Pure CSS Infinite Marquee */
+@keyframes stratwings-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes stratwings-marquee-reverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: stratwings-marquee var(--marquee-duration, 32s) linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: stratwings-marquee-reverse var(--marquee-duration, 32s) linear infinite;
+}
+
+.marquee-pause:hover .animate-marquee,
+.marquee-pause:hover .animate-marquee-reverse,
+.marquee-pause:focus-within .animate-marquee,
+.marquee-pause:focus-within .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+/* Lenis smooth scrolling integration */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Respect prefers-reduced-motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-spin-slow {
+    animation: none !important;
+  }
 }

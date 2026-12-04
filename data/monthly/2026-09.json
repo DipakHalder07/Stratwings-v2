@@ -1,0 +1,65 @@
+{
+  "month": "2026-09",
+  "displayMonth": "September 2026",
+  "announcementText": "September in a Nutshell: Banyan Bistro Bangalore Launch & Local Maps Playbook",
+  "journalSlug": "local-seo-siliguri-bangalore-growth-guide",
+  "isSampleData": true,
+  "employeeOfTheMonth": {
+    "name": "Ananya Bose (TODO: verify)",
+    "role": "Brand & Editorial Design Lead",
+    "office": "Siliguri",
+    "photo": {
+      "src": "/images/placeholders/studio-editorial.jpg",
+      "alt": "Brand identity swatches and editorial lookbook desk",
+      "width": 1200,
+      "height": 900
+    },
+    "citation": "Delivered complete visual identity, menu design, and carousel systems for two flagship hospitality launches back-to-back (TODO: sample)."
+  },
+  "bestPostOfTheMonth": {
+    "clientName": "Banyan Bistro",
+    "clientSlug": "banyan-bistro",
+    "title": "Sunday Sourdough & Pour-Over Carousel",
+    "image": {
+      "src": "/images/placeholders/studio-editorial.jpg",
+      "alt": "Artisan cafe sunlit editorial post",
+      "width": 1200,
+      "height": 900
+    },
+    "metric": "89K reach · 2.9K saves (TODO: sample)",
+    "instagramUrl": "https://www.instagram.com/stratwings/"
+  },
+  "topReelOfTheMonth": {
+    "clientName": "Grand Casa",
+    "clientSlug": "grand-casa",
+    "video": {
+      "id": "sep-top-reel",
+      "title": "Check-In to Twilight — 20s Suite Experience",
+      "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      "provider": "youtube",
+      "poster": {
+        "src": "/images/placeholders/case-grand-casa.jpg",
+        "alt": "Grand Casa twilight pool reel frame",
+        "width": 1600,
+        "height": 900
+      },
+      "duration": "0:22",
+      "viewsLabel": "490K views (sample)",
+      "instagramUrl": "https://www.instagram.com/stratwings/"
+    },
+    "views": "490K views (TODO: sample)"
+  },
+  "clientOfTheMonth": {
+    "name": "Banyan Bistro",
+    "slug": "banyan-bistro",
+    "industry": "restaurants-cafes",
+    "cover": {
+      "src": "/images/placeholders/studio-editorial.jpg",
+      "alt": "Banyan Bistro Bangalore sample campaign",
+      "width": 1200,
+      "height": 900
+    },
+    "highlight": "3.1x lift in weekend covers within 45 days by pairing food Reels with Google Maps optimization (TODO: sample)."
+  }
+}
+
