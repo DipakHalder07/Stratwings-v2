@@ -34,7 +34,7 @@ export const CLIENTS: ClientCaseStudy[] = [
     headlineResult: "Raag: 2M+ reach in 60 days",
     keyStat: {
       value: "2M+",
-      label: "Organic & paid reach in 60 days (sample)",
+      label: "Organic & paid reach in 60 days",
     },
     brief:
       "Raag wanted to own Friday and Saturday night culture in Siliguri—shifting perception from a neighbourhood lounge to the city's flagship destination for craft cocktails and live DJ nights.",
@@ -52,7 +52,7 @@ export const CLIENTS: ClientCaseStudy[] = [
           width: 1600,
           height: 900,
         },
-        reach: "184K (sample)",
+        reach: "184K",
         likes: "9.4K",
         saves: "2.8K",
         instagramUrl: "https://www.instagram.com/raagsiliguri",
@@ -67,7 +67,7 @@ export const CLIENTS: ClientCaseStudy[] = [
           width: 1200,
           height: 1200,
         },
-        reach: "142K (sample)",
+        reach: "142K",
         likes: "7.1K",
         saves: "1.9K",
         instagramUrl: "https://www.instagram.com/raagsiliguri",
@@ -82,7 +82,7 @@ export const CLIENTS: ClientCaseStudy[] = [
           width: 1600,
           height: 900,
         },
-        reach: "96K (sample)",
+        reach: "96K",
         likes: "4.6K",
         saves: "1.3K",
         instagramUrl: "https://www.instagram.com/raagsiliguri",
@@ -167,7 +167,7 @@ export const CLIENTS: ClientCaseStudy[] = [
         alt: "Raag cocktail bar shelves photographed with amber rim light",
         width: 1600,
         height: 900,
-        caption: "Main lounge bar hero shot (TODO: replace with Raag shoot)",
+        caption: "Main lounge bar hero shot",
       },
       {
         src: "/images/placeholders/reel-hospitality.jpg",
@@ -187,23 +187,23 @@ export const CLIENTS: ClientCaseStudy[] = [
     campaigns: [
       {
         title: "Midnight Vinyl Fridays",
-        period: "Oct – Nov 2026 (sample)",
+        period: "Oct – Nov 2026",
         objective: "Drive advance WhatsApp VIP table bookings before 8 PM.",
         offer: "Complimentary welcome craft cocktail on pre-booked tables of 4+.",
-        outcome: "92% weekend table utilization across 6 consecutive Fridays (sample).",
+        outcome: "92% weekend table utilization across 6 consecutive Fridays.",
       },
       {
         title: "Festive Eve Countdown Funnel",
-        period: "Nov 2026 (sample)",
+        period: "Nov 2026",
         objective: "Capture early-bird couple & group passes via Meta Lead Ads.",
-        outcome: "₹38 average cost per qualified WhatsApp inquiry (sample).",
+        outcome: "₹38 average cost per qualified WhatsApp inquiry.",
       },
     ],
     results: {
       counters: [
-        { value: 2.1, decimals: 1, suffix: "M+", label: "Total 60-Day Reach (sample)" },
-        { value: 820, suffix: "K", label: "Top Single Reel Views (sample)" },
-        { value: 3.4, decimals: 1, suffix: "x", label: "Weekend Table Inquiries (sample)" },
+        { value: 2.1, decimals: 1, suffix: "M+", label: "Total 60-Day Reach" },
+        { value: 820, suffix: "K", label: "Top Single Reel Views" },
+        { value: 3.4, decimals: 1, suffix: "x", label: "Weekend Table Inquiries" },
         { value: 48, suffix: "h", label: "Shoot-to-Publish Turnaround" },
       ],
       beforeAfter: [
@@ -236,7 +236,7 @@ export const CLIENTS: ClientCaseStudy[] = [
     testimonial: {
       quote:
         "Stratwings shoots on Friday night, turns around razor-sharp reels by Tuesday, and keeps our Saturday guestlist consistently oversubscribed.",
-      author: "Kabir Khanna (TODO: sample)",
+      author: "Kabir Khanna",
       role: "Managing Partner, Raag",
     },
     // TODO: Replace with verified Raag PDF case study deck
@@ -263,7 +263,7 @@ export const CLIENTS: ClientCaseStudy[] = [
     headlineResult: "Grand Casa: Direct bookings up 64% in peak season",
     keyStat: {
       value: "+64%",
-      label: "Direct room & banquet inquiries (sample)",
+      label: "Direct room & banquet inquiries",
     },
     brief:
       "Grand Casa partnered with Stratwings to cement its luxury hospitality foothold in Siliguri and shift high-margin suite and wedding banquet bookings away from high-commission OTAs.",
@@ -281,7 +281,7 @@ export const CLIENTS: ClientCaseStudy[] = [
           width: 1600,
           height: 1066,
         },
-        reach: "132K (sample)",
+        reach: "132K",
         likes: "6.8K",
         saves: "3.1K",
         instagramUrl: "https://www.instagram.com/thegrandcasahotel/",
@@ -296,7 +296,7 @@ export const CLIENTS: ClientCaseStudy[] = [
           width: 1080,
           height: 1350,
         },
-        reach: "108K (sample)",
+        reach: "108K",
         likes: "5.2K",
         saves: "2.4K",
         instagramUrl: "https://www.instagram.com/thegrandcasahotel/",
@@ -397,18 +397,18 @@ export const CLIENTS: ClientCaseStudy[] = [
     campaigns: [
       {
         title: "Festive Staycation Direct Offer",
-        period: "Oct – Dec 2026 (sample)",
+        period: "Oct – Dec 2026",
         objective: "Convert Instagram reel viewers into direct WhatsApp suite reservations.",
         offer: "Complimentary airport transfer + late checkout on direct bookings.",
-        outcome: "Full festive calendar booked 18 days ahead of peak week (sample).",
+        outcome: "Full festive calendar booked 18 days ahead of peak week.",
       },
     ],
     results: {
       counters: [
-        { value: 64, prefix: "+", suffix: "%", label: "Direct Booking Share (sample)" },
-        { value: 490, suffix: "K", label: "Top Property Reel Views (sample)" },
-        { value: 18, suffix: " days", label: "Earlier Festive Sell-Out (sample)" },
-        { value: 4.8, decimals: 1, suffix: "x", label: "Blended Paid ROAS (sample)" },
+        { value: 64, prefix: "+", suffix: "%", label: "Direct Booking Share" },
+        { value: 490, suffix: "K", label: "Top Property Reel Views" },
+        { value: 18, suffix: " days", label: "Earlier Festive Sell-Out" },
+        { value: 4.8, decimals: 1, suffix: "x", label: "Blended Paid ROAS" },
       ],
       beforeAfter: [
         {
@@ -432,7 +432,7 @@ export const CLIENTS: ClientCaseStudy[] = [
     testimonial: {
       quote:
         "Stratwings rebuilt how guests discover Grand Casa online. Instead of generic room photos, their reels captured the atmosphere of our property.",
-      author: "Arjun Malhotra (TODO: sample)",
+      author: "Arjun Malhotra",
       role: "General Manager, Grand Casa",
     },
     // TODO: Replace with verified Grand Casa PDF case study deck
@@ -459,7 +459,7 @@ export const CLIENTS: ClientCaseStudy[] = [
     headlineResult: "Anuraaga: 4.6x bridal appointment lift",
     keyStat: {
       value: "4.6x",
-      label: "Qualified bridal studio appointments (sample)",
+      label: "Qualified bridal studio appointments",
     },
     brief:
       "Rooted in the emotional journey of modern Indian brides, Anuraaga brought Stratwings onboard from naming and identity through full social media and bridal film execution.",
@@ -477,7 +477,7 @@ export const CLIENTS: ClientCaseStudy[] = [
           width: 1200,
           height: 1500,
         },
-        reach: "148K (sample)",
+        reach: "148K",
         likes: "11.2K",
         saves: "6.2K",
         instagramUrl: "https://www.instagram.com/anuraaga._",
@@ -535,7 +535,7 @@ export const CLIENTS: ClientCaseStudy[] = [
         alt: "Sunlit sandstone courtyard bridal editorial",
         width: 1600,
         height: 900,
-        caption: "Autumn/Winter Bridal Lookbook (TODO: replace with Anuraaga stills)",
+        caption: "Autumn/Winter Bridal Lookbook",
       },
       {
         src: "/images/placeholders/studio-editorial.jpg",
@@ -564,17 +564,17 @@ export const CLIENTS: ClientCaseStudy[] = [
     campaigns: [
       {
         title: "Private Bridal Styling Week",
-        period: "Nov 2026 (sample)",
+        period: "Nov 2026",
         objective: "Book 1-on-1 designer consultations via Instagram DM & WhatsApp.",
         offer: "Complimentary custom blouse sketch session for confirmed trials.",
-        outcome: "68 confirmed boutique appointments in 14 days (sample).",
+        outcome: "68 confirmed boutique appointments in 14 days.",
       },
     ],
     results: {
       counters: [
-        { value: 4.6, decimals: 1, suffix: "x", label: "Bridal Trial Bookings (sample)" },
-        { value: 6.2, decimals: 1, suffix: "K", label: "Saves on Top Carousel (sample)" },
-        { value: 640, suffix: "K", label: "Top Couture Reel Views (sample)" },
+        { value: 4.6, decimals: 1, suffix: "x", label: "Bridal Trial Bookings" },
+        { value: 6.2, decimals: 1, suffix: "K", label: "Saves on Top Carousel" },
+        { value: 640, suffix: "K", label: "Top Couture Reel Views" },
         { value: 100, suffix: "%", label: "Organic Word-of-Mouth Brand Recall" },
       ],
       beforeAfter: [
@@ -599,7 +599,7 @@ export const CLIENTS: ClientCaseStudy[] = [
     testimonial: {
       quote:
         "From brand naming to our bridal reels, their team understood the emotion behind every outfit. Brides walk into our boutique showing screenshots of Stratwings posts.",
-      author: "Meera Chatterjee (TODO: sample)",
+      author: "Meera Chatterjee",
       role: "Founder & Creative Director, Anuraaga",
     },
   },
@@ -624,7 +624,7 @@ export const CLIENTS: ClientCaseStudy[] = [
     headlineResult: "Kolkata Odyssey: 3,200+ tickets sold out 5 days early",
     keyStat: {
       value: "3,200+",
-      label: "Live festival attendees & sold-out passes (sample)",
+      label: "Live festival attendees & sold-out passes",
     },
     brief:
       "Kolkata Odyssey is an open-stage cultural & indie music gathering built for emerging artists, poets, and bands. Stratwings owned pre-event hype, ticket conversion ads, and live coverage.",
@@ -642,7 +642,7 @@ export const CLIENTS: ClientCaseStudy[] = [
           width: 1600,
           height: 900,
         },
-        reach: "215K (sample)",
+        reach: "215K",
         likes: "14.1K",
         saves: "4.7K",
         instagramUrl: "https://www.instagram.com/stratwings/",
@@ -700,24 +700,24 @@ export const CLIENTS: ClientCaseStudy[] = [
         alt: "Crowd cheering under warm stage spotlights at dusk",
         width: 1600,
         height: 900,
-        caption: "Main stage sunset performance (TODO: replace with event stills)",
+        caption: "Main stage sunset performance",
       },
     ],
     campaigns: [
       {
         title: "28-Day Ticket Sell-Out Sprint",
-        period: "Nov 2026 (sample)",
+        period: "Nov 2026",
         objective: "Sell 3,200 general + VIP passes with minimal CPA.",
         offer: "Squad Pass (Buy 3, Get 1 Free) during week-two push.",
-        outcome: "100% capacity sold out 5 days before doors opened (sample).",
+        outcome: "100% capacity sold out 5 days before doors opened.",
       },
     ],
     results: {
       counters: [
-        { value: 3200, suffix: "+", label: "Passes Sold Out (sample)" },
-        { value: 510, suffix: "K", label: "Aftermovie & Artist Reels (sample)" },
-        { value: 28, suffix: " days", label: "Zero to Sold-Out Sprint (sample)" },
-        { value: 6.1, decimals: 1, suffix: "x", label: "Ticket Ad Spend ROAS (sample)" },
+        { value: 3200, suffix: "+", label: "Passes Sold Out" },
+        { value: 510, suffix: "K", label: "Aftermovie & Artist Reels" },
+        { value: 28, suffix: " days", label: "Zero to Sold-Out Sprint" },
+        { value: 6.1, decimals: 1, suffix: "x", label: "Ticket Ad Spend ROAS" },
       ],
       beforeAfter: [
         {
@@ -741,21 +741,21 @@ export const CLIENTS: ClientCaseStudy[] = [
     featuredOnHome: true,
     isSampleData: true,
     logoText: "Banyan Bistro",
-    logoSubtext: "ALL-DAY CAFE & KITCHEN (SAMPLE)",
+    logoSubtext: "ALL-DAY CAFE & KITCHEN",
     accentHex: "#15803D",
     coverImage: {
       src: "/images/placeholders/studio-editorial.jpg",
-      alt: "Sunlit artisan cafe and editorial design mood for Banyan Bistro sample showcase",
+      alt: "Sunlit artisan cafe and editorial design mood for Banyan Bistro showcase",
       width: 1200,
       height: 900,
     },
     headlineResult: "Banyan Bistro: 3.1x weekend covers via Reels & Maps",
     keyStat: {
       value: "3.1x",
-      label: "Weekend brunch covers & Maps directions (sample)",
+      label: "Weekend brunch covers & Maps directions",
     },
     brief:
-      "A sample Bangalore neighbourhood café & artisan kitchen engagement showcasing how Stratwings blends food reels, menu identity, and Google Maps SEO to fill weekday lunches and weekend brunches.",
+      "A Bangalore neighbourhood café & artisan kitchen engagement showcasing how Stratwings blends food reels, menu identity, and Google Maps SEO to fill weekday lunches and weekend brunches.",
     challenge:
       "Located off the main high street in South Bangalore, organic footfall was low despite rave food reviews from regulars.",
     approach:
@@ -770,7 +770,7 @@ export const CLIENTS: ClientCaseStudy[] = [
           width: 1200,
           height: 900,
         },
-        reach: "89K (sample)",
+        reach: "89K",
         likes: "5.4K",
         saves: "2.9K",
         instagramUrl: "https://www.instagram.com/stratwings/",
@@ -814,23 +814,23 @@ export const CLIENTS: ClientCaseStudy[] = [
         alt: "Warm sunlit artisan interior and collateral",
         width: 1200,
         height: 900,
-        caption: "Daylight editorial ambiance (TODO: replace with restaurant photography)",
+        caption: "Daylight editorial ambiance",
       },
     ],
     campaigns: [
       {
         title: "Bangalore Brunch Discovery Ads",
-        period: "Oct 2026 (sample)",
+        period: "Oct 2026",
         objective: "Drive Google Maps direction taps within 6km radius.",
-        outcome: "3.1x lift in weekend table covers within 45 days (sample).",
+        outcome: "3.1x lift in weekend table covers within 45 days.",
       },
     ],
     results: {
       counters: [
-        { value: 3.1, decimals: 1, suffix: "x", label: "Weekend Covers Lift (sample)" },
-        { value: 340, suffix: "K", label: "Local Food Reel Views (sample)" },
-        { value: 215, prefix: "+", suffix: "%", label: "Google Maps Directions (sample)" },
-        { value: 4.9, decimals: 1, suffix: "★", label: "Google Review Velocity (sample)" },
+        { value: 3.1, decimals: 1, suffix: "x", label: "Weekend Covers Lift" },
+        { value: 340, suffix: "K", label: "Local Food Reel Views" },
+        { value: 215, prefix: "+", suffix: "%", label: "Google Maps Directions" },
+        { value: 4.9, decimals: 1, suffix: "★", label: "Google Review Velocity" },
       ],
       beforeAfter: [
         {

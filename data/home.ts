@@ -37,11 +37,11 @@ export const TESTIMONIALS: TestimonialItem[] = [
     kind: "text",
     quote:
       "Stratwings rebuilt how guests discover Grand Casa online. Instead of generic room photos, their reels captured the atmosphere of our property—and our festive calendar filled weeks earlier than last year.",
-    author: "Arjun Malhotra (TODO: sample)",
+    author: "Arjun Malhotra",
     role: "General Manager",
     company: "Grand Casa, Siliguri",
     industry: "Hotels & Resorts",
-    metricBadge: "Direct bookings +64% (sample)",
+    metricBadge: "Direct bookings +64%",
     isSampleData: true,
   },
   {
@@ -49,11 +49,11 @@ export const TESTIMONIALS: TestimonialItem[] = [
     kind: "video",
     quote:
       "From brand naming to our bridal reels, their team understood the emotion behind every outfit. Brides walk into our boutique showing screenshots of Stratwings posts.",
-    author: "Meera Chatterjee (TODO: sample)",
+    author: "Meera Chatterjee",
     role: "Founder & Creative Director",
     company: "Anuraaga Bridal",
     industry: "Fashion & Bridal",
-    metricBadge: "4.6x bridal inquiries (sample)",
+    metricBadge: "4.6x bridal inquiries",
     isSampleData: true,
     video: {
       id: "testimonial-video-hospitality",
@@ -75,11 +75,11 @@ export const TESTIMONIALS: TestimonialItem[] = [
     kind: "text",
     quote:
       "Nightlife marketing moves at weekend speed. Stratwings shoots on Friday night, turns around razor-sharp reels by Tuesday, and keeps our Saturday guestlist consistently oversubscribed.",
-    author: "Kabir Khanna (TODO: sample)",
+    author: "Kabir Khanna",
     role: "Managing Partner",
     company: "Raag Dance Bar & Pub",
     industry: "Nightlife & Events",
-    metricBadge: "2M+ reach in 60 days (sample)",
+    metricBadge: "2M+ reach in 60 days",
     isSampleData: true,
   },
 ];

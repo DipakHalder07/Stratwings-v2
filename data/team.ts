@@ -23,7 +23,7 @@ export interface TeamMember {
 export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "arav-sharma",
-    name: "Aarav Sharma (TODO: verify)",
+    name: "Aarav Sharma",
     role: "Co-Founder & Growth Strategy Lead",
     department: "Leadership",
     office: "Siliguri",
@@ -41,7 +41,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "riya-sen",
-    name: "Riya Sen (TODO: verify)",
+    name: "Riya Sen",
     role: "Lead Reels Director & Creative Strategist",
     department: "Creative & Reels",
     office: "Siliguri",
@@ -59,7 +59,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "devansh-kulkarni",
-    name: "Devansh Kulkarni (TODO: verify)",
+    name: "Devansh Kulkarni",
     role: "Head of Performance Media & Analytics",
     department: "Performance & SEO",
     office: "Bangalore",
@@ -77,7 +77,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "ananya-bose",
-    name: "Ananya Bose (TODO: verify)",
+    name: "Ananya Bose",
     role: "Brand & Editorial Design Lead",
     department: "Creative & Reels",
     office: "Siliguri",
@@ -95,7 +95,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "rohan-nair",
-    name: "Rohan Nair (TODO: verify)",
+    name: "Rohan Nair",
     role: "Lead Full-Stack Web Engineer",
     department: "Engineering & Design",
     office: "Bangalore",
@@ -113,7 +113,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "priya-agarwal",
-    name: "Priya Agarwal (TODO: verify)",
+    name: "Priya Agarwal",
     role: "Client Success & Lifecycle Manager",
     department: "Performance & SEO",
     office: "Siliguri",

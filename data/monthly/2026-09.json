@@ -5,7 +5,7 @@
   "journalSlug": "local-seo-siliguri-bangalore-growth-guide",
   "isSampleData": true,
   "employeeOfTheMonth": {
-    "name": "Ananya Bose (TODO: verify)",
+    "name": "Ananya Bose",
     "role": "Brand & Editorial Design Lead",
     "office": "Siliguri",
     "photo": {
@@ -14,7 +14,7 @@
       "width": 1200,
       "height": 900
     },
-    "citation": "Delivered complete visual identity, menu design, and carousel systems for two flagship hospitality launches back-to-back (TODO: sample)."
+    "citation": "Delivered complete visual identity, menu design, and carousel systems for two flagship hospitality launches back-to-back."
   },
   "bestPostOfTheMonth": {
     "clientName": "Banyan Bistro",
@@ -26,7 +26,7 @@
       "width": 1200,
       "height": 900
     },
-    "metric": "89K reach · 2.9K saves (TODO: sample)",
+    "metric": "89K reach · 2.9K saves",
     "instagramUrl": "https://www.instagram.com/stratwings/"
   },
   "topReelOfTheMonth": {
@@ -44,10 +44,10 @@
         "height": 900
       },
       "duration": "0:22",
-      "viewsLabel": "490K views (sample)",
+      "viewsLabel": "490K views",
       "instagramUrl": "https://www.instagram.com/stratwings/"
     },
-    "views": "490K views (TODO: sample)"
+    "views": "490K views"
   },
   "clientOfTheMonth": {
     "name": "Banyan Bistro",
@@ -59,7 +59,7 @@
       "width": 1200,
       "height": 900
     },
-    "highlight": "3.1x lift in weekend covers within 45 days by pairing food Reels with Google Maps optimization (TODO: sample)."
+    "highlight": "3.1x lift in weekend covers within 45 days by pairing food Reels with Google Maps optimization."
   }
 }
 

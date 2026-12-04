@@ -56,7 +56,7 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
           className="mb-10"
         />
 
-        <div className="overflow-hidden rounded-[2rem] border border-line bg-canvas p-6 sm:p-10 lg:p-12">
+        <div className="overflow-hidden rounded-[2rem] border border-[#0E0E11]/10 bg-gradient-to-b from-white to-[#F6F3ED] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_28px_60px_-32px_rgba(14,14,17,0.12)] sm:p-10 lg:p-12">
           <AnimatePresence mode="wait">
             <motion.div
               key={active.id}
@@ -117,10 +117,10 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
                   type="button"
                   onClick={() => setIndex(idx)}
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold cursor-pointer",
+                    "inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 font-display text-xs font-semibold cursor-pointer",
                     idx === index
-                      ? "bg-ink text-on-dark"
-                      : "border border-line bg-surface text-ink-secondary hover:border-ink hover:text-ink"
+                      ? "border-[#2A2A33] bg-gradient-to-b from-[#202027] to-[#0B0B0E] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]"
+                      : "border-[#0E0E11]/12 bg-white/85 text-ink-secondary shadow-[inset_0_1px_0_rgba(255,255,255,1)] hover:border-[#0E0E11]/35 hover:text-ink"
                   )}
                 >
                   {item.kind === "video" ? (

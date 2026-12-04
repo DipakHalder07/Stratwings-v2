@@ -16,16 +16,16 @@ function LogoWordmark({ item }: { item: ClientLogoItem }) {
   }[item.styleVariant];
 
   const inner = (
-    <div className="group flex flex-col items-center justify-center px-4 py-6 text-center">
+    <div className="group flex flex-col items-center justify-center rounded-2xl border border-[#0E0E11]/8 bg-gradient-to-b from-canvas/80 to-subtle/35 px-4 py-7 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
       <span
         className={cn(
-          "text-ink/55 group-hover:text-ink",
+          "text-ink/70 group-hover:text-ink",
           typographyClass
         )}
       >
         {item.name}
       </span>
-      <span className="mt-1 text-[10px] font-medium tracking-[0.18em] uppercase text-ink-muted/80 group-hover:text-accent-ink">
+      <span className="mt-1.5 text-[10px] font-medium tracking-[0.18em] uppercase text-ink-muted group-hover:text-accent-ink">
         {item.subtitle}
       </span>
     </div>
@@ -36,7 +36,7 @@ function LogoWordmark({ item }: { item: ClientLogoItem }) {
       <Link
         href={`/work/${item.slug}`}
         aria-label={`View ${item.name} case study`}
-        className="block rounded-xl hover:bg-canvas/70"
+        className="block rounded-2xl hover:ring-1 hover:ring-[#0E0E11]/20"
       >
         {inner}
       </Link>
@@ -61,8 +61,8 @@ export function ClientLogosSection({ logos }: ClientLogosSectionProps) {
           </div>
         </div>
 
-        {/* Clean monochrome 5-column desktop gallery (echoing Schbang's spacious logo showcase) */}
-        <div className="hidden grid-cols-5 items-center gap-x-6 gap-y-4 lg:grid">
+        {/* Clean monochrome 5-column desktop luxury gallery */}
+        <div className="hidden grid-cols-5 items-stretch gap-4 lg:grid">
           {logos.map((logo) => (
             <LogoWordmark key={logo.id} item={logo} />
           ))}

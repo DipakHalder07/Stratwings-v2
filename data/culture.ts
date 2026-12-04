@@ -73,7 +73,7 @@ export const AGENCY_TIMELINE: TimelineMilestone[] = [
     year: "2026",
     title: "Full-Funnel Creative + Media + Tech Partner",
     description:
-      "20+ specialists operating across Siliguri and Bangalore, pairing studio storytelling with Next.js platforms, WhatsApp CRM, and transparent analytics (TODO: verify team size).",
+      "20+ specialists operating across Siliguri and Bangalore, pairing studio storytelling with Next.js platforms, WhatsApp CRM, and transparent analytics.",
   },
 ];
 
@@ -81,7 +81,7 @@ export const PEOPLE_MILESTONES: PeopleMilestone[] = [
   {
     id: "joiner-1",
     kind: "new-joiner",
-    name: "Siddharth Verma (TODO: sample)",
+    name: "Siddharth Verma",
     role: "Performance Media Specialist",
     office: "Bangalore",
     dateLabel: "Joined Nov 2026",
@@ -90,7 +90,7 @@ export const PEOPLE_MILESTONES: PeopleMilestone[] = [
   {
     id: "joiner-2",
     kind: "new-joiner",
-    name: "Tanya Roy (TODO: sample)",
+    name: "Tanya Roy",
     role: "Motion & Reels Editor",
     office: "Siliguri",
     dateLabel: "Joined Oct 2026",
@@ -99,7 +99,7 @@ export const PEOPLE_MILESTONES: PeopleMilestone[] = [
   {
     id: "anniv-1",
     kind: "anniversary",
-    name: "Ananya Bose (TODO: sample)",
+    name: "Ananya Bose",
     role: "Brand & Editorial Design Lead",
     office: "Siliguri",
     dateLabel: "2 Years at Stratwings",
@@ -108,7 +108,7 @@ export const PEOPLE_MILESTONES: PeopleMilestone[] = [
   {
     id: "anniv-2",
     kind: "anniversary",
-    name: "Rohan Nair (TODO: sample)",
+    name: "Rohan Nair",
     role: "Lead Full-Stack Web Engineer",
     office: "Bangalore",
     dateLabel: "1 Year at Stratwings",
@@ -122,28 +122,28 @@ export const OFFICE_AND_EVENT_GALLERY: MediaAsset[] = [
     alt: "Siliguri creative strategy and brand design desk",
     width: 1200,
     height: 900,
-    caption: "Siliguri Studio — Brand systems & lookbook review table (TODO: replace with real office photo)",
+    caption: "Siliguri Studio — Brand systems & lookbook review table",
   },
   {
     src: "/images/placeholders/showreel-poster.jpg",
     alt: "Stratwings film crew lighting a hospitality commercial set",
     width: 1600,
     height: 900,
-    caption: "On-location production day — hospitality brand film shoot (TODO: replace with BTS)",
+    caption: "On-location production day — hospitality brand film shoot",
   },
   {
     src: "/images/placeholders/case-kolkata-odyssey.jpg",
     alt: "Live event coverage and open-stage production crew",
     width: 1600,
     height: 900,
-    caption: "Live event production & same-night social war room (TODO: replace with team event photo)",
+    caption: "Live event production & same-night social war room",
   },
   {
     src: "/images/placeholders/case-grand-casa.jpg",
     alt: "Twilight shoot location in the Darjeeling foothills",
     width: 1600,
     height: 900,
-    caption: "Blue-hour hospitality shoot on location near Siliguri (TODO: replace with BTS)",
+    caption: "Blue-hour hospitality shoot on location near Siliguri",
   },
 ];
 

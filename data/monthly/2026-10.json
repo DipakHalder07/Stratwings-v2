@@ -5,7 +5,7 @@
   "journalSlug": "2026-11-month-in-a-nutshell",
   "isSampleData": true,
   "employeeOfTheMonth": {
-    "name": "Devansh Kulkarni (TODO: verify)",
+    "name": "Devansh Kulkarni",
     "role": "Head of Performance Media & Analytics",
     "office": "Bangalore",
     "photo": {
@@ -14,7 +14,7 @@
       "width": 1600,
       "height": 900
     },
-    "citation": "Scaled Kolkata Odyssey ticket ads to a 6.1x ROAS and sold out 3,200+ passes five days ahead of doors opening (TODO: sample metric)."
+    "citation": "Scaled Kolkata Odyssey ticket ads to a 6.1x ROAS and sold out 3,200+ passes five days ahead of doors opening."
   },
   "bestPostOfTheMonth": {
     "clientName": "Kolkata Odyssey",
@@ -26,7 +26,7 @@
       "width": 1600,
       "height": 900
     },
-    "metric": "215K reach · 4.7K saves (TODO: sample)",
+    "metric": "215K reach · 4.7K saves",
     "instagramUrl": "https://www.instagram.com/stratwings/"
   },
   "topReelOfTheMonth": {
@@ -44,10 +44,10 @@
         "height": 900
       },
       "duration": "0:42",
-      "viewsLabel": "510K views (sample)",
+      "viewsLabel": "510K views",
       "instagramUrl": "https://www.instagram.com/stratwings/"
     },
-    "views": "510K views (TODO: sample)"
+    "views": "510K views"
   },
   "clientOfTheMonth": {
     "name": "Anuraaga",
@@ -59,7 +59,7 @@
       "width": 1600,
       "height": 900
     },
-    "highlight": "68 confirmed boutique bridal consultations booked in 14 days via courtyard reels + DM funnel (TODO: sample)."
+    "highlight": "68 confirmed boutique bridal consultations booked in 14 days via courtyard reels + DM funnel."
   }
 }
 

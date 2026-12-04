@@ -78,7 +78,7 @@ export function MonthlySpotlightSection({ monthly }: MonthlySpotlightSectionProp
             <Link
               href={`/journal/${monthly.journalSlug}`}
               data-cursor="open"
-              className="relative block overflow-hidden rounded-[1.75rem] border border-ink/10 bg-accent p-7 text-ink shadow-[0_24px_60px_-24px_rgba(255,77,28,0.45)] sm:p-9"
+              className="relative block overflow-hidden rounded-[2rem] border border-[#FF7E5B]/50 bg-gradient-to-br from-[#FF6338] via-[#FF4D1C] to-[#E6390A] p-7 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_28px_64px_-24px_rgba(255,77,28,0.45)] sm:p-9"
             >
               <div
                 aria-hidden="true"
@@ -122,7 +122,7 @@ export function MonthlySpotlightSection({ monthly }: MonthlySpotlightSectionProp
         <div data-monthly-grid className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <article
             data-monthly-card
-            className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface"
+            className="flex flex-col overflow-hidden rounded-3xl border border-[#0E0E11]/10 bg-white shadow-[inset_0_1px_0_rgba(255,255,255,1),0_18px_40px_-28px_rgba(14,14,17,0.12)]"
           >
             <div className="relative aspect-[4/3] overflow-hidden bg-subtle">
               <Image
@@ -152,7 +152,7 @@ export function MonthlySpotlightSection({ monthly }: MonthlySpotlightSectionProp
 
           <article
             data-monthly-card
-            className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface"
+            className="flex flex-col overflow-hidden rounded-3xl border border-[#0E0E11]/10 bg-white shadow-[inset_0_1px_0_rgba(255,255,255,1),0_18px_40px_-28px_rgba(14,14,17,0.12)]"
           >
             <div className="relative aspect-[4/3] overflow-hidden bg-subtle">
               <Image
@@ -190,7 +190,7 @@ export function MonthlySpotlightSection({ monthly }: MonthlySpotlightSectionProp
 
           <article
             data-monthly-card
-            className="flex flex-col overflow-hidden rounded-2xl border border-line bg-dark text-on-dark"
+            className="flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-[#17171D] to-[#0D0D11] text-on-dark shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_24px_48px_-24px_rgba(0,0,0,0.65)]"
           >
             <div className="relative aspect-[4/3] overflow-hidden bg-dark-elevated">
               <Image
@@ -226,7 +226,7 @@ export function MonthlySpotlightSection({ monthly }: MonthlySpotlightSectionProp
 
           <article
             data-monthly-card
-            className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface"
+            className="flex flex-col overflow-hidden rounded-3xl border border-[#0E0E11]/10 bg-white shadow-[inset_0_1px_0_rgba(255,255,255,1),0_18px_40px_-28px_rgba(14,14,17,0.12)]"
           >
             <div className="relative aspect-[4/3] overflow-hidden bg-subtle">
               <Image

@@ -50,7 +50,7 @@ export default async function ServicesOverviewPage() {
               <article
                 key={service.slug}
                 data-gsap-stagger-item
-                className="group flex flex-col justify-between rounded-[1.75rem] border border-line bg-surface p-6 hover:border-ink/40 sm:p-8"
+                className="group flex flex-col justify-between rounded-[2rem] border border-[#0E0E11]/10 bg-gradient-to-b from-white to-[#F9F7F2] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_20px_44px_-28px_rgba(14,14,17,0.1)] hover:border-[#0E0E11]/30 sm:p-8"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -140,7 +140,7 @@ export default async function ServicesOverviewPage() {
               <div
                 key={item.step}
                 data-gsap-stagger-item
-                className="rounded-2xl border border-line-dark bg-dark-elevated p-6"
+                className="rounded-3xl border border-white/10 bg-gradient-to-b from-[#17171D] to-[#111116] p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
               >
                 <h3 className="font-display text-xl font-bold text-on-dark">
                   {item.title}

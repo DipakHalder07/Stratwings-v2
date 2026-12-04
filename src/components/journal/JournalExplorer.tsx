@@ -129,7 +129,7 @@ export function JournalExplorer({ posts }: JournalExplorerProps) {
             data-gsap-stagger-item
             href={`/journal/${post.slug}`}
             data-cursor="open"
-            className="group flex flex-col"
+            className="group flex flex-col rounded-3xl border border-[#0E0E11]/10 bg-white/85 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_18px_40px_-28px_rgba(14,14,17,0.1)] hover:border-[#0E0E11]/25 hover:bg-white"
           >
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-subtle">
               <Image

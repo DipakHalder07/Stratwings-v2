@@ -60,14 +60,14 @@ export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
           className="mb-10"
         />
 
-        <div data-journal-grid className="grid gap-x-7 gap-y-10 border-t border-line pt-10 lg:grid-cols-3">
+        <div data-journal-grid className="grid gap-6 border-t border-line pt-10 lg:grid-cols-3">
           {posts.map((post) => (
             <Link
               key={post.slug}
               data-journal-card
               href={`/journal/${post.slug}`}
               data-cursor="open"
-              className="group flex flex-col"
+              className="group flex flex-col rounded-3xl border border-[#0E0E11]/10 bg-white/85 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_18px_40px_-28px_rgba(14,14,17,0.1)] hover:border-[#0E0E11]/25 hover:bg-white"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-subtle">
                 <Image
@@ -80,24 +80,28 @@ export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
                 />
               </div>
 
-              <div className="mt-4 flex items-center justify-between gap-2 text-xs">
-                <span className="font-semibold text-accent-ink">{post.category}</span>
-                <span className="text-ink-muted">
-                  {post.displayDate} · {post.readingTime}
-                </span>
-              </div>
+              <div className="flex flex-1 flex-col justify-between px-1.5 pt-4 pb-1">
+                <div>
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-semibold text-accent-ink">{post.category}</span>
+                    <span className="text-ink-muted">
+                      {post.displayDate} · {post.readingTime}
+                    </span>
+                  </div>
 
-              <h3 className="mt-2 font-display text-xl font-bold leading-snug tracking-tight text-ink group-hover:text-accent-ink">
-                {post.title}
-              </h3>
+                  <h3 className="mt-2 font-display text-xl font-bold leading-snug tracking-tight text-ink group-hover:text-accent-ink">
+                    {post.title}
+                  </h3>
 
-              <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-secondary">
-                {post.excerpt}
-              </p>
+                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-secondary">
+                    {post.excerpt}
+                  </p>
+                </div>
 
-              <div className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-ink group-hover:text-accent-ink">
-                <span>Read article</span>
-                <ElongatedArrow />
+                <div className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-ink group-hover:text-accent-ink">
+                  <span>Read article</span>
+                  <ElongatedArrow />
+                </div>
               </div>
             </Link>
           ))}

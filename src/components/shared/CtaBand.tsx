@@ -37,8 +37,8 @@ export function CtaBand({
           className={cn(
             "relative overflow-hidden rounded-[2rem] px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20",
             isAccent
-              ? "bg-accent text-ink"
-              : "bg-dark text-on-dark border border-line-dark"
+              ? "border border-[#FF7E5B]/50 bg-gradient-to-br from-[#FF6338] via-[#FF4D1C] to-[#E6390A] text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.34),0_28px_64px_-24px_rgba(255,77,28,0.45)]"
+              : "border border-white/10 bg-gradient-to-b from-[#15151B] to-[#0B0B0F] text-on-dark shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_32px_72px_-30px_rgba(14,14,17,0.65)]"
           )}
         >
           {/* Decorative editorial corner flare */}

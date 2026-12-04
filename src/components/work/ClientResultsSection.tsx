@@ -55,7 +55,7 @@ export function ClientResultsSection({ client }: ClientResultsSectionProps) {
           {client.results.counters.map((counter) => (
             <div
               key={counter.label}
-              className="rounded-2xl border border-line-dark bg-dark-elevated p-6"
+              className="rounded-3xl border border-white/10 bg-gradient-to-b from-[#17171D] to-[#111116] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
             >
               <p className="font-display text-3xl font-extrabold text-accent sm:text-4xl">
                 <Counter

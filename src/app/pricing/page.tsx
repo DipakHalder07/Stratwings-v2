@@ -37,8 +37,8 @@ export default function PricingPage() {
                 className={cn(
                   "flex flex-col justify-between rounded-[1.75rem] border p-7 sm:p-8",
                   pkg.highlighted
-                    ? "border-dark bg-dark text-on-dark shadow-[0_30px_70px_-28px_rgba(14,14,17,0.45)]"
-                    : "border-line bg-surface text-ink"
+                    ? "border-white/12 bg-gradient-to-b from-[#17171D] to-[#0C0C10] text-on-dark shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_32px_72px_-28px_rgba(14,14,17,0.55)]"
+                    : "border-[#0E0E11]/10 bg-gradient-to-b from-white to-[#F9F7F2] text-ink shadow-[inset_0_1px_0_rgba(255,255,255,1),0_20px_44px_-28px_rgba(14,14,17,0.1)]"
                 )}
               >
                 <div>

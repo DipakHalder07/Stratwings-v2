@@ -111,7 +111,7 @@ export default function AboutPage() {
               <div
                 key={val.index}
                 data-gsap-stagger-item
-                className="rounded-2xl border border-line bg-canvas p-6 hover:border-ink/40 sm:p-8"
+                className="rounded-3xl border border-[#0E0E11]/10 bg-gradient-to-b from-white to-[#F7F4EE] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_18px_40px_-28px_rgba(14,14,17,0.08)] hover:border-[#0E0E11]/30 sm:p-8"
               >
                 <span className="font-display text-sm font-bold text-accent-ink tabular-nums">
                   {val.index}
@@ -141,7 +141,7 @@ export default function AboutPage() {
               <div
                 key={milestone.year}
                 data-gsap-stagger-item
-                className="flex flex-col justify-between rounded-2xl border border-line-dark bg-dark-elevated p-6"
+                className="flex flex-col justify-between rounded-3xl border border-white/10 bg-gradient-to-b from-[#17171D] to-[#111116] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
               >
                 <div>
                   <span className="font-display text-3xl font-extrabold text-accent">
@@ -173,7 +173,7 @@ export default function AboutPage() {
               <div
                 key={office.id}
                 data-gsap-stagger-item
-                className="rounded-3xl border border-line bg-surface p-7 hover:border-ink/40"
+                className="rounded-3xl border border-[#0E0E11]/10 bg-white/90 p-7 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_18px_40px_-28px_rgba(14,14,17,0.09)] hover:border-[#0E0E11]/30"
               >
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-accent-ink">
                   <MapPin className="h-3.5 w-3.5" aria-hidden="true" />

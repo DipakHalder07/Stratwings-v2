@@ -41,10 +41,10 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
                 type="button"
                 onClick={() => setActiveIdx(partnerIdx)}
                 className={cn(
-                  "rounded-2xl p-6 text-center cursor-pointer",
+                  "rounded-3xl border p-7 text-center cursor-pointer",
                   isCenter
-                    ? "border border-line bg-canvas shadow-[0_18px_40px_-24px_rgba(14,14,17,0.2)]"
-                    : "hidden opacity-45 hover:opacity-80 md:block"
+                    ? "border-[#0E0E11]/12 bg-gradient-to-b from-white to-[#F5F2EC] shadow-[inset_0_1px_0_rgba(255,255,255,1),0_24px_54px_-26px_rgba(14,14,17,0.16)]"
+                    : "hidden border-line/60 bg-canvas/55 opacity-55 hover:opacity-85 md:block"
                 )}
               >
                 <span className="inline-flex rounded-full bg-subtle px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-accent-ink">
@@ -104,7 +104,7 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
           {partners.map((partner) => (
             <span
               key={`badge-${partner.id}`}
-              className="inline-flex items-center gap-4 rounded-full border border-line bg-canvas px-4 py-2 text-xs font-semibold tracking-tight text-ink-secondary"
+              className="inline-flex items-center gap-3 rounded-full border border-[#0E0E11]/10 bg-white/85 px-4 py-2 font-display text-xs font-semibold tracking-tight text-ink-secondary shadow-[inset_0_1px_0_rgba(255,255,255,1)]"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
               {partner.name}

@@ -12,7 +12,7 @@ export const SERVICES: ServiceDetail[] = [
     heroHeadline: "Social channels that move audiences from scroll to booking.",
     overview:
       "We turn Instagram, Facebook, LinkedIn, and YouTube Shorts into compounding brand engines—pairing on-ground production shoots in Siliguri and Bangalore with sharp retention editing and monthly performance loops.",
-    startingPriceLabel: "From ₹25,000 / mo (TODO: sample)",
+    startingPriceLabel: "From ₹25,000 / mo",
     deliverables: [
       "Monthly content calendar & creative direction",
       "Short-form Reels scripting, shoots, and retention editing",
@@ -66,7 +66,7 @@ export const SERVICES: ServiceDetail[] = [
     heroHeadline: "Websites designed like flagships and engineered for speed.",
     overview:
       "Your website is your highest-leverage salesperson. We design bespoke digital experiences and build them on modern stacks (Next.js, Shopify, Headless CMS) with Core Web Vitals, accessibility, and lead conversion baked in.",
-    startingPriceLabel: "From ₹45,000 / project (TODO: sample)",
+    startingPriceLabel: "From ₹45,000 / project",
     deliverables: [
       "UX architecture, wireframes, and interactive Figma prototypes",
       "Bespoke mobile-first UI design system",
@@ -119,7 +119,7 @@ export const SERVICES: ServiceDetail[] = [
     heroHeadline: "Own high-intent search from Siliguri to nationwide.",
     overview:
       "Paid clicks stop the day budgets pause; organic search compounds every quarter. We combine technical health fixes, Google Business Profile dominance, and editorial content hubs to drive predictable organic pipeline.",
-    startingPriceLabel: "From ₹20,000 / mo (TODO: sample)",
+    startingPriceLabel: "From ₹20,000 / mo",
     deliverables: [
       "Full technical crawl, Core Web Vitals, and indexation repair",
       "Keyword intent mapping & local SEO (Siliguri, Bangalore, pan-India)",
@@ -167,7 +167,7 @@ export const SERVICES: ServiceDetail[] = [
     heroHeadline: "Performance media where every rupee answers to pipeline.",
     overview:
       "Creative is the new targeting. Our media buyers work directly beside our video editors and copywriters to ship high-velocity creative tests on Meta, Google Search, YouTube, and Performance Max.",
-    startingPriceLabel: "From ₹22,000 / mo + ad spend (TODO: sample)",
+    startingPriceLabel: "From ₹22,000 / mo + ad spend",
     deliverables: [
       "Account restructure across Meta Ads, Google Search & YouTube",
       "Weekly ad-creative testing sprints (UGC, reels, statics)",
@@ -215,7 +215,7 @@ export const SERVICES: ServiceDetail[] = [
     heroHeadline: "Identities built to command attention—and premium pricing.",
     overview:
       "Great marketing can't rescue a forgettable brand. We craft cohesive verbal and visual identities—from brand naming and logos to menus, packaging, signage, and digital guidelines.",
-    startingPriceLabel: "From ₹40,000 / sprint (TODO: sample)",
+    startingPriceLabel: "From ₹40,000 / sprint",
     deliverables: [
       "Brand positioning, naming, and messaging architecture",
       "Primary & secondary logo marks, colour & typography systems",
@@ -263,7 +263,7 @@ export const SERVICES: ServiceDetail[] = [
     heroHeadline: "Original photography, films, and editorial copy worth sharing.",
     overview:
       "We pair commercial art direction with strategic storytelling—producing hospitality films, bridal lookbooks, founder stories, and search-ready editorial journals that elevate perception across every touchpoint.",
-    startingPriceLabel: "From ₹30,000 / campaign (TODO: sample)",
+    startingPriceLabel: "From ₹30,000 / campaign",
     deliverables: [
       "Art-directed commercial photoshoots (food, rooms, fashion, events)",
       "Story-based brand documentaries & event aftermovies",
@@ -310,7 +310,7 @@ export const SERVICES: ServiceDetail[] = [
     heroHeadline: "Automated journeys that nurture leads while your team sleeps.",
     overview:
       "Acquiring a customer once is expensive; bringing them back systematically is where real margin lives. We design welcome flows, cart recovery, event reminders, and WhatsApp CRM automations that feel personal—not spammy.",
-    startingPriceLabel: "From ₹18,000 / mo (TODO: sample)",
+    startingPriceLabel: "From ₹18,000 / mo",
     deliverables: [
       "Lifecycle flow mapping (welcome, post-stay, win-back, VIP)",
       "Custom responsive email design & copywriting",
@@ -357,7 +357,7 @@ export const SERVICES: ServiceDetail[] = [
     heroHeadline: "Crystal-clear attribution—zero vanity metrics, zero guesswork.",
     overview:
       "Every Stratwings engagement starts with measurement hygiene. We implement GA4, Google Tag Manager, Meta CAPI, and live Looker Studio dashboards tailored to the KPIs founders and marketing heads actually care about.",
-    startingPriceLabel: "From ₹15,000 / setup (TODO: sample)",
+    startingPriceLabel: "From ₹15,000 / setup",
     deliverables: [
       "GA4 & Google Tag Manager event architecture",
       "Form, WhatsApp, phone call, and e-commerce conversion tracking",

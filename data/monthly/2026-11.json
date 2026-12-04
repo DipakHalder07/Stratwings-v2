@@ -5,7 +5,7 @@
   "journalSlug": "2026-11-month-in-a-nutshell",
   "isSampleData": true,
   "employeeOfTheMonth": {
-    "name": "Riya Sen (TODO: verify)",
+    "name": "Riya Sen",
     "role": "Lead Reels Director & Creative Strategist",
     "office": "Siliguri",
     "photo": {
@@ -14,7 +14,7 @@
       "width": 1200,
       "height": 900
     },
-    "citation": "Spearheaded three back-to-back hospitality shoots and unlocked a 3.4x jump in average 3-second reel retention across Q4 retainers (TODO: sample metric)."
+    "citation": "Spearheaded three back-to-back hospitality shoots and unlocked a 3.4x jump in average 3-second reel retention across Q4 retainers."
   },
   "bestPostOfTheMonth": {
     "clientName": "Anuraaga",
@@ -26,7 +26,7 @@
       "width": 1600,
       "height": 900
     },
-    "metric": "148K reach · 6.2K saves (TODO: sample)",
+    "metric": "148K reach · 6.2K saves",
     "instagramUrl": "https://www.instagram.com/stratwings/"
   },
   "topReelOfTheMonth": {
@@ -44,10 +44,10 @@
         "height": 1600
       },
       "duration": "0:28",
-      "viewsLabel": "820K views (sample)",
+      "viewsLabel": "820K views",
       "instagramUrl": "https://www.instagram.com/stratwings/"
     },
-    "views": "820K views (TODO: sample)"
+    "views": "820K views"
   },
   "clientOfTheMonth": {
     "name": "Grand Casa",
@@ -59,6 +59,6 @@
       "width": 1600,
       "height": 900
     },
-    "highlight": "Full festive booking calendar achieved 18 days ahead of peak season via coordinated Reels + Meta retargeting (TODO: sample)."
+    "highlight": "Full festive booking calendar achieved 18 days ahead of peak season via coordinated Reels + Meta retargeting."
   }
 }

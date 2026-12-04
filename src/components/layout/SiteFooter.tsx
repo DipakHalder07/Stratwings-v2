@@ -126,7 +126,7 @@ export function SiteFooter({ services }: SiteFooterProps) {
                 {SITE_CONFIG.offices.map((office) => (
                   <div
                     key={office.id}
-                    className="rounded-2xl border border-line-dark bg-dark-elevated p-4"
+                    className="rounded-2xl border border-white/10 bg-gradient-to-b from-[#17171D] to-[#111116] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 font-display text-sm font-semibold text-on-dark">
@@ -162,7 +162,7 @@ export function SiteFooter({ services }: SiteFooterProps) {
                     href="https://www.instagram.com/stratwings/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-line-dark bg-dark-elevated py-1 pr-3.5 pl-1.5 text-xs font-semibold text-on-dark hover:border-accent hover:bg-accent hover:text-ink"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] py-1 pr-3.5 pl-1.5 font-display text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-md hover:border-accent hover:bg-accent hover:text-ink"
                   >
                     <Image
                       src="/images/brand/stratwings-ig-logo.png"
@@ -181,7 +181,7 @@ export function SiteFooter({ services }: SiteFooterProps) {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-line-dark px-3.5 py-1.5 text-xs font-medium text-on-dark/90 hover:border-accent hover:bg-accent hover:text-ink"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-display text-xs font-medium text-white/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-accent hover:bg-accent hover:text-ink"
                     >
                       <SocialPlatformIcon platform={social.platform} className="h-3.5 w-3.5" />
                       <span>{social.label}</span>

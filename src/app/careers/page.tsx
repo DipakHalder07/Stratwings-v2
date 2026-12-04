@@ -114,7 +114,7 @@ export default function CareersPage() {
               <div
                 key={perk.title}
                 data-gsap-stagger-item
-                className="rounded-3xl border border-line bg-surface p-7 hover:border-ink/40"
+                className="rounded-3xl border border-[#0E0E11]/10 bg-gradient-to-b from-white to-[#F8F6F0] p-7 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_18px_40px_-28px_rgba(14,14,17,0.09)] hover:border-[#0E0E11]/30"
               >
                 <span className="font-display text-sm font-bold text-accent-ink tabular-nums">
                   {perk.index}
