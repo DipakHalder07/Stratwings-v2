@@ -27,30 +27,25 @@ export function useHasFinePointer(): boolean {
 }
 
 /**
- * Minimal scrolling/glass pill cursor shown strictly over video targets ([data-cursor-text]).
- * Shows "Play Reel" on the homepage Showreel and frosted-glass "Close" over the open cinema modal,
- * while keeping the native system pointer everywhere else with zero cursor dot.
+ * Zero-overhead video-only cursor pill ("Play Reel" over homepage Showreel and
+ * frosted-glass "Close" over open ShowreelModal). Only runs rAF when hovering
+ * [data-cursor-text] targets; native OS pointer everywhere else.
  */
 export function CustomCursor() {
   const hasFinePointer = useHasFinePointer();
 
   const [cursorText, setCursorText] = React.useState<string | null>(null);
   const [glassPill, setGlassPill] = React.useState(false);
-  const pillRef = React.useRef<HTMLDivElement>(null);
 
+  const pillRef = React.useRef<HTMLDivElement>(null);
+  const pointerPosRef = React.useRef({ x: 0, y: 0, initialized: false });
+
+  // Global lightweight hover target tracking without keeping idle rAF alive
   React.useEffect(() => {
     if (!hasFinePointer) return;
 
     const html = document.documentElement;
     html.dataset.customCursor = "";
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let targetX = 0;
-    let targetY = 0;
-    let pillX = 0;
-    let pillY = 0;
-    let initialized = false;
-    let rafId = 0;
     let syncRafId = 0;
 
     const syncFromTarget = (target: Element | null) => {
@@ -65,13 +60,9 @@ export function CustomCursor() {
     };
 
     const handlePointerMove = (e: PointerEvent) => {
-      targetX = e.clientX;
-      targetY = e.clientY;
-      if (!initialized) {
-        pillX = targetX;
-        pillY = targetY;
-        initialized = true;
-      }
+      pointerPosRef.current.x = e.clientX;
+      pointerPosRef.current.y = e.clientY;
+      pointerPosRef.current.initialized = true;
     };
 
     const handleMouseOver = (e: MouseEvent) => {
@@ -81,8 +72,9 @@ export function CustomCursor() {
     const handleClick = () => {
       cancelAnimationFrame(syncRafId);
       syncRafId = requestAnimationFrame(() => {
-        if (!initialized) return;
-        syncFromTarget(document.elementFromPoint(targetX, targetY));
+        const pos = pointerPosRef.current;
+        if (!pos.initialized) return;
+        syncFromTarget(document.elementFromPoint(pos.x, pos.y));
       });
     };
 
@@ -91,10 +83,34 @@ export function CustomCursor() {
       setGlassPill(false);
     };
 
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    window.addEventListener("click", handleClick, { passive: true });
+    document.addEventListener("mouseover", handleMouseOver, { passive: true });
+    document.documentElement.addEventListener("mouseleave", handleMouseLeave);
+
+    return () => {
+      delete html.dataset.customCursor;
+      cancelAnimationFrame(syncRafId);
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("click", handleClick);
+      document.removeEventListener("mouseover", handleMouseOver);
+      document.documentElement.removeEventListener("mouseleave", handleMouseLeave);
+    };
+  }, [hasFinePointer]);
+
+  // Animate pill transform strictly while a video cursor pill is active
+  React.useEffect(() => {
+    if (!hasFinePointer || !cursorText) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let pillX = pointerPosRef.current.x;
+    let pillY = pointerPosRef.current.y;
+    let rafId = 0;
+
     const tick = () => {
-      const pillLerp = reducedMotion ? 1 : 0.18;
-      pillX += (targetX - pillX) * pillLerp;
-      pillY += (targetY - pillY) * pillLerp;
+      const lerp = reducedMotion ? 1 : 0.22;
+      pillX += (pointerPosRef.current.x - pillX) * lerp;
+      pillY += (pointerPosRef.current.y - pillY) * lerp;
 
       if (pillRef.current) {
         pillRef.current.style.transform = `translate3d(${pillX}px, ${pillY}px, 0) translate(-50%, -50%)`;
@@ -103,22 +119,9 @@ export function CustomCursor() {
       rafId = requestAnimationFrame(tick);
     };
 
-    window.addEventListener("pointermove", handlePointerMove, { passive: true });
-    window.addEventListener("click", handleClick, { passive: true });
-    document.addEventListener("mouseover", handleMouseOver, { passive: true });
-    document.documentElement.addEventListener("mouseleave", handleMouseLeave);
     rafId = requestAnimationFrame(tick);
-
-    return () => {
-      delete html.dataset.customCursor;
-      cancelAnimationFrame(rafId);
-      cancelAnimationFrame(syncRafId);
-      window.removeEventListener("pointermove", handlePointerMove);
-      window.removeEventListener("click", handleClick);
-      document.removeEventListener("mouseover", handleMouseOver);
-      document.documentElement.removeEventListener("mouseleave", handleMouseLeave);
-    };
-  }, [hasFinePointer]);
+    return () => cancelAnimationFrame(rafId);
+  }, [hasFinePointer, cursorText]);
 
   if (!hasFinePointer) return null;
 

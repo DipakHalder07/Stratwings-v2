@@ -24,13 +24,16 @@ export default async function HomePage() {
 
   return (
     <div className="bg-canvas">
-      {/* 1. Clean Hero + Outlined Kinetic Ticker */}
-      <HeroSection summaryLine={homeData.heroStatsSummary} />
+      {/* 1 & 2. Sticky Hero + Cinema Showreel scoped to upper stage so Hero releases cleanly before lower sections */}
+      <div className="relative">
+        <HeroSection summaryLine={homeData.heroStatsSummary} />
+        <div className="relative z-10">
+          <ShowreelBand showreel={homeData.showreel} />
+        </div>
+      </div>
 
-      {/* 2. Widescreen Cinema Showreel Band + Foreground Editorial Stack sliding over sticky Hero */}
-      <div className="relative z-10">
-        <ShowreelBand showreel={homeData.showreel} />
-
+      {/* 3..9. Foreground Editorial Stack */}
+      <div className="relative z-10 bg-white">
         {/* 3. Bold Brand Statement ("What defines us") */}
         <BrandStatementSection />
 

@@ -88,10 +88,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             latestMonthly={latestMonthly}
             monthlyUpdates={monthlyUpdates}
           />
-          <main
-            id="main-content"
-            className="relative z-[1] -mb-8 flex-1 overflow-clip rounded-b-[2rem] bg-white pb-8 md:-mb-12 md:rounded-b-[3rem] md:pb-12"
-          >
+          <main id="main-content" className="flex-1 bg-white">
             {children}
           </main>
           <SiteFooter services={services} />

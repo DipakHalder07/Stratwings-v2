@@ -441,7 +441,7 @@ export function ShowreelBand({ showreel }: ShowreelBandProps) {
               loop
               muted
               playsInline
-              preload="auto"
+              preload="metadata"
               className="pointer-events-none absolute inset-0 size-full object-cover scale-[1.36]"
             />
           ) : null}

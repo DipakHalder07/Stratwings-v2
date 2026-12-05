@@ -41,7 +41,7 @@ export function CaseStudySliderSection({ clients }: CaseStudySliderSectionProps)
           scrollTrigger: {
             trigger: section,
             pin: true,
-            scrub: 0.85,
+            scrub: 0.25,
             start: "top top",
             end: () => `+=${getScrollDistance()}`,
             invalidateOnRefresh: true,
@@ -152,11 +152,11 @@ export function CaseStudySliderSection({ clients }: CaseStudySliderSectionProps)
         />
       </div>
 
-      {/* Horizontal Track with subtle outer-container frosted light feather */}
+      {/* Horizontal Track with lightweight gradient edge feather */}
       <div className="relative">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-20 hidden w-24 bg-gradient-to-l from-canvas via-canvas/75 to-transparent backdrop-blur-[8px] [mask-image:linear-gradient(to_left,black_40%,transparent_100%)] sm:block lg:w-[max(9rem,calc((100vw-1440px)/2+9rem))]"
+          className="pointer-events-none absolute inset-y-0 right-0 z-20 hidden w-20 bg-gradient-to-l from-white via-white/80 to-transparent sm:block lg:w-[max(8rem,calc((100vw-1440px)/2+8rem))]"
         />
 
         <div

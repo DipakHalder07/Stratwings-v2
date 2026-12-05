@@ -24,15 +24,14 @@ export function ReelsShowcaseSection({ reels }: ReelsShowcaseSectionProps) {
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const ctx = gsap.context(() => {
         gsap.from("[data-reel-card]", {
-          y: 44,
-          opacity: 0,
-          duration: 0.72,
-          stagger: 0.08,
+          y: 24,
+          duration: 0.65,
+          stagger: 0.06,
           ease: "power3.out",
-          clearProps: "transform,opacity",
+          clearProps: "transform",
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "top 82%",
+            start: "top 86%",
             once: true,
           },
         });
@@ -87,18 +86,18 @@ export function ReelsShowcaseSection({ reels }: ReelsShowcaseSectionProps) {
         />
       </div>
 
-      {/* Full-bleed horizontal iPhone rail with frosted blur fade outside container bounds */}
+      {/* Full-bleed horizontal iPhone rail with lightweight gradient fades */}
       <div className="relative">
-        {/* Left outer-container blur & dark feather */}
+        {/* Left edge dark feather */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-20 hidden w-4 bg-gradient-to-r from-[#0E0E11] via-[#0E0E11]/75 to-transparent backdrop-blur-[12px] [mask-image:linear-gradient(to_right,black_30%,transparent_100%)] sm:block sm:w-8 lg:w-[max(4.35rem,calc((100vw-1440px)/2+4.35rem))]"
+          className="pointer-events-none absolute inset-y-0 left-0 z-20 hidden w-6 bg-gradient-to-r from-[#0E0E11] to-transparent sm:block sm:w-10 lg:w-[max(4.5rem,calc((100vw-1440px)/2+4.5rem))]"
         />
 
-        {/* Right outer-container blur & dark feather */}
+        {/* Right edge dark feather */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-20 hidden w-24 bg-gradient-to-l from-[#0E0E11] via-[#0E0E11]/75 to-transparent backdrop-blur-[12px] [mask-image:linear-gradient(to_left,black_40%,transparent_100%)] sm:block sm:w-32 lg:w-[max(12rem,calc((100vw-1440px)/2+11rem))]"
+          className="pointer-events-none absolute inset-y-0 right-0 z-20 hidden w-20 bg-gradient-to-l from-[#0E0E11] via-[#0E0E11]/80 to-transparent sm:block sm:w-28 lg:w-[max(11rem,calc((100vw-1440px)/2+10rem))]"
         />
 
         <div

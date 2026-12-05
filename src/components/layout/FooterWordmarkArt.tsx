@@ -157,6 +157,7 @@ export function FooterWordmarkArt() {
 
   const simRef = React.useRef<{ grid: GridMetrics; field: ParticleField } | null>(null);
   const lastPointerRef = React.useRef<{ x: number; y: number; at: number } | null>(null);
+  const burstUntilRef = React.useRef<number>(0);
   const navTimerRef = React.useRef<number>(0);
 
   const [canvasReady, setCanvasReady] = React.useState(false);
@@ -169,8 +170,9 @@ export function FooterWordmarkArt() {
 
     let cancelled = false;
     let rafId = 0;
-    let scrollCheckRaf = 0;
+    let isVisible = false;
     let lastTs = 0;
+    let lastIdleDraw = 0;
     let elapsed = 0;
     let maskImg: HTMLImageElement | null = null;
     let maskBounds: { x: number; y: number; w: number; h: number } | null = null;
@@ -189,7 +191,7 @@ export function FooterWordmarkArt() {
       const targetRect = measureEl.getBoundingClientRect();
       if (!canvasRect.width || !targetRect.width || !maskImg || !maskBounds) return;
 
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const dpr = Math.min(1.5, window.devicePixelRatio || 1);
       const targetBox = {
         x: targetRect.left - canvasRect.left,
         y: targetRect.top - canvasRect.top,
@@ -289,40 +291,41 @@ export function FooterWordmarkArt() {
     };
 
     const tick = (now: number) => {
-      const sim = simRef.current;
+      if (!isVisible || prefersReducedMotion || document.hidden) {
+        rafId = 0;
+        return;
+      }
+
+      const inActiveBurst = now < burstUntilRef.current;
       const dt = Math.min(0.033, (now - lastTs) / 1000);
       lastTs = now;
-      elapsed += dt;
-      if (sim) {
-        stepField(sim.field, dt, elapsed);
+
+      if (inActiveBurst) {
+        elapsed += dt;
+        if (simRef.current) {
+          stepField(simRef.current.field, dt, elapsed);
+        }
+        render();
+        lastIdleDraw = now;
+      } else if (now - lastIdleDraw >= 180) {
+        elapsed += (now - lastIdleDraw) / 1000;
+        render();
+        lastIdleDraw = now;
       }
-      render();
+
       rafId = requestAnimationFrame(tick);
     };
 
-    const updateVisibility = () => {
-      cancelAnimationFrame(scrollCheckRaf);
-      scrollCheckRaf = requestAnimationFrame(() => {
-        const rect = measureEl.getBoundingClientRect();
-        const midX = rect.left + rect.width / 2;
-        const uncovered =
-          !prefersReducedMotion &&
-          !document.hidden &&
-          [0.3, 0.5, 0.7].some((ratio) => {
-            const py = rect.top + rect.height * ratio;
-            if (py <= 0 || py >= window.innerHeight) return false;
-            const hit = document.elementFromPoint(midX, py);
-            return Boolean(linkRef.current?.contains(hit));
-          });
-
-        if (uncovered && !rafId) {
-          lastTs = performance.now();
-          rafId = requestAnimationFrame(tick);
-        } else if (!uncovered && rafId) {
-          cancelAnimationFrame(rafId);
-          rafId = 0;
-        }
-      });
+    const startOrStopLoop = () => {
+      const shouldRun = isVisible && !prefersReducedMotion && !document.hidden;
+      if (shouldRun && !rafId) {
+        lastTs = performance.now();
+        lastIdleDraw = lastTs;
+        rafId = requestAnimationFrame(tick);
+      } else if (!shouldRun && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
     };
 
     // Build crisp geometric Sora wordmark mask after webfont loads
@@ -384,27 +387,34 @@ export function FooterWordmarkArt() {
 
         rebuild();
         setCanvasReady(true);
-        updateVisibility();
+        startOrStopLoop();
       };
       img.src = off.toDataURL("image/png");
     });
 
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        isVisible = Boolean(entries[0]?.isIntersecting);
+        startOrStopLoop();
+      },
+      { threshold: 0.02 }
+    );
+    visibilityObserver.observe(canvas);
+
     const resizeObserver = new ResizeObserver(() => {
       rebuild();
-      updateVisibility();
+      startOrStopLoop();
     });
     resizeObserver.observe(measureEl);
     resizeObserver.observe(canvas);
-    window.addEventListener("scroll", updateVisibility, { passive: true });
-    document.addEventListener("visibilitychange", updateVisibility);
+    document.addEventListener("visibilitychange", startOrStopLoop);
 
     return () => {
       cancelled = true;
       cancelAnimationFrame(rafId);
-      cancelAnimationFrame(scrollCheckRaf);
+      visibilityObserver.disconnect();
       resizeObserver.disconnect();
-      window.removeEventListener("scroll", updateVisibility);
-      document.removeEventListener("visibilitychange", updateVisibility);
+      document.removeEventListener("visibilitychange", startOrStopLoop);
     };
   }, [prefersReducedMotion]);
 
@@ -446,6 +456,7 @@ export function FooterWordmarkArt() {
           const sim = simRef.current;
           const pt = toGridCoords(e);
           if (sim && pt) {
+            burstUntilRef.current = performance.now() + 1800;
             applyRadialImpulse(sim.field, pt.x, pt.y, 24, 200);
           }
           if (!navTimerRef.current) {
@@ -465,6 +476,7 @@ export function FooterWordmarkArt() {
           const speed =
             Math.hypot(pt.x - prev.x, pt.y - prev.y) /
             Math.max(0.008, (e.timeStamp - prev.at) / 1000);
+          burstUntilRef.current = performance.now() + 1400;
           applyRadialImpulse(sim.field, pt.x, pt.y, 6, 0.4 * Math.min(speed, 300));
         }}
         onPointerLeave={() => {
