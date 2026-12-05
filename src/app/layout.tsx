@@ -12,7 +12,6 @@ import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { AnalyticsScripts } from "@/components/shared/AnalyticsScripts";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { buildLocalBusinessJsonLd, buildOrganizationJsonLd } from "@/lib/seo/jsonld";
@@ -95,7 +94,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <SiteFooter services={services} />
-          <FloatingWhatsApp />
         </SmoothScrollProvider>
         <JsonLd data={buildOrganizationJsonLd()} />
         <JsonLd data={buildLocalBusinessJsonLd()} />

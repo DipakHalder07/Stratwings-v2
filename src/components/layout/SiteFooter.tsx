@@ -20,7 +20,7 @@ export function SiteFooter({ services: _services }: SiteFooterProps) {
 
       {/* Bottom social, links & India attribution bar matching Schbang */}
       <div className="container-editorial mt-12 md:mt-16">
-        <div className="relative z-[1] flex flex-col items-center gap-6 border-t border-white/30 py-8 pb-24 lg:flex-row lg:justify-between lg:pb-8 lg:pr-36">
+        <div className="relative z-[1] flex flex-col items-center gap-6 border-t border-white/30 py-8 lg:flex-row lg:justify-between">
           <ul className="flex items-center gap-5">
             {SITE_CONFIG.socials.map((social) => (
               <li key={social.platform}>
