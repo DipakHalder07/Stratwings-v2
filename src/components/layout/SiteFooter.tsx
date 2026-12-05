@@ -10,54 +10,86 @@ interface SiteFooterProps {
 
 export function SiteFooter({ services: _services }: SiteFooterProps) {
   void _services;
+
   return (
-    <div className="mt-auto bg-[#0A0A0D]">
-      {/* Signature curved editorial transition into obsidian dark footer */}
-      <div
-        aria-hidden="true"
-        className="h-8 w-full rounded-b-[2rem] bg-surface sm:h-12 sm:rounded-b-[3rem]"
-      />
+    <footer className="sticky bottom-0 z-0 bg-black text-white">
+      {/* Full-width monochrome ASCII wordmark canvas + pointer/click particle field */}
+      <div className="container-editorial pt-16 md:pt-24">
+        <FooterWordmarkArt />
+      </div>
 
-      <footer className="bg-[#0A0A0D] text-on-dark">
-        {/* Iconic kinetic wordmark centerpiece */}
-        <div className="container-editorial pt-6 pb-8 md:pt-10 md:pb-12">
-          <FooterWordmarkArt />
-        </div>
-
-        {/* Clean single-row footer navigation & copyright bar */}
-        <div className="container-editorial border-t border-white/15 py-6 pb-20 sm:pb-8">
-          <div className="flex flex-col gap-5 text-xs text-on-dark-muted md:flex-row md:items-center md:justify-between sm:pr-36">
-            <div className="flex items-center gap-4">
-              {SITE_CONFIG.socials.map((social) => (
+      {/* Bottom social, links & India attribution bar matching Schbang */}
+      <div className="container-editorial mt-12 md:mt-16">
+        <div className="relative z-[1] flex flex-col items-center gap-6 border-t border-white/30 py-8 pb-24 lg:flex-row lg:justify-between lg:pb-8 lg:pr-36">
+          <ul className="flex items-center gap-5">
+            {SITE_CONFIG.socials.map((social) => (
+              <li key={social.platform}>
                 <a
-                  key={social.platform}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/15 text-on-dark/80 hover:border-white/40 hover:text-white"
+                  className="block text-white/90 hover:text-white"
                 >
-                  <SocialPlatformIcon platform={social.platform} className="h-3.5 w-3.5" />
+                  <SocialPlatformIcon
+                    platform={social.platform}
+                    variant="solid"
+                    className="size-6"
+                  />
                 </a>
-              ))}
-            </div>
+              </li>
+            ))}
+          </ul>
 
-            <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-on-dark/90">
-              <Link href="/about" className="hover:text-white">About</Link>
-              <Link href="/contact" className="hover:text-white">Contact</Link>
-              <Link href="/work" className="hover:text-white">Work</Link>
-              <Link href="/services" className="hover:text-white">Services</Link>
-              <Link href="/journal" className="hover:text-white">Journal</Link>
-              <Link href="/careers" className="hover:text-white">Careers</Link>
-              <Link href="/privacy-policy" className="hover:text-white">Privacy</Link>
-            </nav>
+          <nav aria-label="Footer">
+            <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-white">
+              <li>
+                <Link href="/about" className="hover:text-accent">
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-accent">
+                  Contact
+                </Link>
+              </li>
+              <li>
+                <Link href="/work" className="hover:text-accent">
+                  Case Studies
+                </Link>
+              </li>
+              <li>
+                <Link href="/services" className="hover:text-accent">
+                  Services
+                </Link>
+              </li>
+              <li>
+                <Link href="/journal" className="hover:text-accent">
+                  Journal
+                </Link>
+              </li>
+              <li>
+                <Link href="/careers" className="hover:text-accent">
+                  Careers
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy-policy" className="hover:text-accent">
+                  Privacy
+                </Link>
+              </li>
+            </ul>
+          </nav>
 
-            <p className="md:text-right">
-              Proudly crafted in India. © {SITE_CONFIG.copyrightYear} {SITE_CONFIG.name}.
+          <div className="text-center text-[0.6875rem] leading-relaxed text-white lg:text-right">
+            <p>Proudly crafted in India.</p>
+            <p>
+              © {SITE_CONFIG.copyrightYear} {SITE_CONFIG.name}. All Rights
+              Reserved.
             </p>
           </div>
         </div>
-      </footer>
-    </div>
+      </div>
+    </footer>
   );
 }
