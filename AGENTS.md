@@ -45,9 +45,9 @@ This repository powers the official website for **Stratwings** (`stratwings-webs
 - **NEVER expose developer `Sample ...` or `TODO:` yellow badges anywhere in the UI.**
 
 ### iPhone / Reels Mockups (`PhoneMockup` & `VideoPlayer`)
-- `PhoneMockup` ([`src/components/shared/PhoneMockup.tsx`](src/components/shared/PhoneMockup.tsx)) renders a realistic titanium iPhone frame (outer metallic chassis, left Action + Volume Up/Down buttons, right Power button, top Dynamic Island with camera lens dot, `aspect-[9/18.2]` OLED screen, bottom iOS Home Indicator).
+- `PhoneMockup` ([`src/components/shared/PhoneMockup.tsx`](src/components/shared/PhoneMockup.tsx)) renders a realistic titanium iPhone frame (outer metallic chassis, left Action + Volume Up/Down buttons, right Power button, `aspect-[9/18.2]` OLED screen without a camera/Dynamic Island cutout, bottom iOS Home Indicator).
 - **NEVER render views counts, client name pills, titles, descriptions/captions, or external links inside or directly below Home/Case-study Reels/Stories phone mockups.**
-- Inside `PhoneMockup`, use `VideoPlayer` with `cleanPhoneFrame`: poster + minimal frosted center Play trigger when idle, clean full-bleed `<video autoPlay loop playsInline>` with zero bottom browser `<video controls>` chrome when playing, and subtle top-right frosted Mute/Close controls positioned cleanly below the Dynamic Island (`top-12 right-3`).
+- Inside `PhoneMockup`, use `VideoPlayer` with `cleanPhoneFrame`: poster + minimal frosted center Play trigger when idle, clean full-bleed `<video autoPlay loop playsInline>` with zero bottom browser `<video controls>` chrome when playing, and Close (`X`) + Mute controls stacked vertically centered on the right edge (`top-1/2 -translate-y-1/2 right-3`). Only one video may play unmuted at a time (`claimVideoAudio`).
 
 ---
 

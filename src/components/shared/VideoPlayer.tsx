@@ -7,6 +7,7 @@ import { Play, Volume2, VolumeX, X } from "lucide-react";
 import type { VideoAsset } from "@/types/common";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
+import { claimVideoAudio, VIDEO_AUDIO_CLAIM_EVENT } from "@/lib/video-audio";
 
 interface VideoPlayerProps {
   video: VideoAsset;
@@ -69,6 +70,37 @@ export function VideoPlayer({
   const [muted, setMuted] = React.useState(true);
   const prefersReducedMotion = useReducedMotion();
   const videoRef = React.useRef<HTMLVideoElement>(null);
+  const playerId = React.useId();
+
+  // Auto-mute this video immediately whenever another video claims sound
+  React.useEffect(() => {
+    const onAudioClaim = (event: Event) => {
+      const detail = (event as CustomEvent<{ id: string }>).detail;
+      if (!detail || detail.id === playerId) return;
+      if (videoRef.current) {
+        videoRef.current.muted = true;
+      }
+      setMuted(true);
+    };
+
+    window.addEventListener(VIDEO_AUDIO_CLAIM_EVENT, onAudioClaim);
+    return () => {
+      window.removeEventListener(VIDEO_AUDIO_CLAIM_EVENT, onAudioClaim);
+    };
+  }, [playerId]);
+
+  const toggleMute = React.useCallback(() => {
+    setMuted((prev) => {
+      const next = !prev;
+      if (!next) {
+        claimVideoAudio(playerId);
+      }
+      if (videoRef.current) {
+        videoRef.current.muted = next;
+      }
+      return next;
+    });
+  }, [playerId]);
 
   const showAmbientLoop =
     autoPlayMutedLoop && !isPlaying && prefersReducedMotion !== true && video.provider === "mp4";
@@ -87,6 +119,7 @@ export function VideoPlayer({
   }, [video.provider, video.url]);
 
   const handleStartPlayback = () => {
+    claimVideoAudio(playerId);
     setIsHoverPreview(false);
     setMuted(false);
     setIsPlaying(true);
@@ -132,37 +165,33 @@ export function VideoPlayer({
               loop={cleanPhoneFrame}
               playsInline
               muted={muted}
-              onClick={
-                cleanPhoneFrame
-                  ? () => setMuted((prev) => !prev)
-                  : undefined
-              }
+              onClick={cleanPhoneFrame ? toggleMute : undefined}
               className={cn(
                 "h-full w-full object-cover",
                 cleanPhoneFrame && "cursor-pointer"
               )}
             />
             {cleanPhoneFrame ? (
-              <div className="absolute top-12 right-3 z-20 flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setMuted((prev) => !prev)}
-                  aria-label={muted ? "Unmute video" : "Mute video"}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-md hover:bg-white/25 cursor-pointer"
-                >
-                  {muted ? (
-                    <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
-                  ) : (
-                    <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  )}
-                </button>
+              <div className="absolute top-1/2 right-3 z-20 flex -translate-y-1/2 flex-col items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => setIsPlaying(false)}
                   aria-label={`Close ${video.title}`}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-md hover:bg-white/25 cursor-pointer"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/65 text-white ring-1 ring-white/20 hover:bg-black/85 cursor-pointer"
                 >
-                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={toggleMute}
+                  aria-label={muted ? "Unmute video" : "Mute video"}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/65 text-white ring-1 ring-white/20 hover:bg-black/85 cursor-pointer"
+                >
+                  {muted ? (
+                    <VolumeX className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Volume2 className="h-4 w-4" aria-hidden="true" />
+                  )}
                 </button>
               </div>
             ) : (

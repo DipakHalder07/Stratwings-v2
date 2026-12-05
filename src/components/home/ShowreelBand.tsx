@@ -9,6 +9,7 @@ import type { VideoAsset } from "@/types/common";
 import { useHasFinePointer } from "@/components/layout/CustomCursor";
 import { useSmoothScroll } from "@/components/layout/SmoothScrollProvider";
 import { trackEvent } from "@/lib/analytics";
+import { claimVideoAudio, VIDEO_AUDIO_CLAIM_EVENT } from "@/lib/video-audio";
 import { getGsap } from "@/lib/gsap";
 
 interface ShowreelBandProps {
@@ -142,6 +143,7 @@ interface ShowreelModalProps {
 function ShowreelModal({ video, hasFinePointer, onClose }: ShowreelModalProps) {
   const modalVideoRef = React.useRef<HTMLVideoElement>(null);
   const idleTimerRef = React.useRef<number>(0);
+  const modalPlayerId = React.useId();
   const { stopScroll, startScroll } = useSmoothScroll();
 
   const [isPlaying, setIsPlaying] = React.useState(true);
@@ -174,14 +176,34 @@ function ShowreelModal({ video, hasFinePointer, onClose }: ShowreelModalProps) {
     const vid = modalVideoRef.current;
     if (!vid) return;
     vid.muted = !vid.muted;
+    if (!vid.muted) {
+      claimVideoAudio(modalPlayerId);
+    }
     setMuted(vid.muted);
     bumpHud();
-  }, [bumpHud]);
+  }, [bumpHud, modalPlayerId]);
+
+  React.useEffect(() => {
+    const onAudioClaim = (event: Event) => {
+      const detail = (event as CustomEvent<{ id: string }>).detail;
+      if (!detail || detail.id === modalPlayerId) return;
+      if (modalVideoRef.current) {
+        modalVideoRef.current.muted = true;
+      }
+      setMuted(true);
+    };
+
+    window.addEventListener(VIDEO_AUDIO_CLAIM_EVENT, onAudioClaim);
+    return () => {
+      window.removeEventListener(VIDEO_AUDIO_CLAIM_EVENT, onAudioClaim);
+    };
+  }, [modalPlayerId]);
 
   React.useEffect(() => {
     stopScroll();
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    claimVideoAudio(modalPlayerId);
 
     const vid = modalVideoRef.current;
     if (vid) {
@@ -217,7 +239,7 @@ function ShowreelModal({ video, hasFinePointer, onClose }: ShowreelModalProps) {
       document.body.style.overflow = prevOverflow;
       startScroll();
     };
-  }, [onClose, startScroll, stopScroll, toggleMute, togglePlay]);
+  }, [modalPlayerId, onClose, startScroll, stopScroll, toggleMute, togglePlay]);
 
   return createPortal(
     <div

@@ -15,8 +15,8 @@ interface PhoneMockupProps {
 }
 
 /**
- * Realistic iPhone hardware frame (titanium bezel, side hardware buttons, Dynamic Island
- * with sapphire lens dot, and bottom iOS home bar) displaying clutter-free full-bleed media.
+ * Realistic iPhone hardware frame (titanium bezel, side hardware buttons, clean edge-to-edge
+ * OLED display with bottom iOS home bar) showing clutter-free vertical reels without camera overlay.
  */
 export function PhoneMockup({
   video,
@@ -56,14 +56,6 @@ export function PhoneMockup({
         <div className="relative rounded-[2.82rem] bg-[#050507] p-[7px] ring-1 ring-white/10">
           {/* Active Edge-to-Edge OLED Screen */}
           <div className="relative aspect-[9/18.2] w-full overflow-hidden rounded-[2.4rem] bg-black">
-            {/* Realistic iPhone Dynamic Island with Camera Lens */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-2.5 left-1/2 z-30 flex h-[18px] w-[76px] -translate-x-1/2 items-center justify-end rounded-full bg-black pr-[6px] shadow-[0_1px_2px_rgba(0,0,0,0.6)] ring-1 ring-white/[0.08]"
-            >
-              <span className="h-[7px] w-[7px] rounded-full bg-[#131b2e] ring-1 ring-[#2a3b63]/70" />
-            </div>
-
             {video ? (
               <VideoPlayer
                 video={{ ...video, viewsLabel: undefined, duration: undefined }}
