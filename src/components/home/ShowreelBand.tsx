@@ -428,6 +428,7 @@ export function ShowreelBand({ showreel }: ShowreelBandProps) {
           <button
             type="button"
             onClick={handleOpenModal}
+            data-cursor-text="Play Reel"
             aria-label="Play showreel"
             className="absolute inset-0 z-[2] size-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-accent"
           >

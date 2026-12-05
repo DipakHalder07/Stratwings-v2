@@ -19,7 +19,7 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
   return (
     <section
       aria-label="Technology and media partners"
-      className="bg-white py-14 md:py-20"
+      className="-mb-8 bg-white pt-14 pb-22 md:-mb-12 md:pt-20 md:pb-32"
     >
       <div className="container-editorial">
         {/* Clean unboxed 3-column partner spotlight matching Schbang minimalist rhythm */}

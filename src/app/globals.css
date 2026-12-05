@@ -145,6 +145,46 @@
   animation: stratwings-spin-slow 12s linear infinite;
 }
 
+@keyframes scroll-text {
+  0% {
+    transform: translate(100%);
+  }
+  100% {
+    transform: translate(-150%);
+  }
+}
+
+.animate-scroll-text {
+  animation: scroll-text 5s linear infinite;
+}
+
+html[data-custom-cursor] body {
+  cursor: none;
+}
+
+html[data-custom-cursor] button {
+  cursor: pointer;
+}
+
+html[data-custom-cursor] [data-cursor-icon],
+html[data-custom-cursor] [data-native-cursor="none"] {
+  cursor: none;
+}
+
+html[data-custom-cursor] [data-cursor="native"],
+html[data-custom-cursor] [data-cursor="native"] [data-native-cursor="none"] {
+  cursor: pointer;
+}
+
+html[data-custom-cursor] dialog[open] {
+  cursor: auto;
+}
+
+html[data-custom-cursor] dialog[open] a,
+html[data-custom-cursor] dialog[open] button {
+  cursor: pointer;
+}
+
 .container-editorial {
   width: 100%;
   max-width: 1440px;

@@ -27,7 +27,7 @@ export default async function HomePage() {
       {/* 1. Clean Hero + Outlined Kinetic Ticker */}
       <HeroSection summaryLine={homeData.heroStatsSummary} />
 
-      {/* 2. Widescreen Dark Cinema Showreel Band + Foreground Editorial Stack sliding over sticky Hero */}
+      {/* 2. Widescreen Cinema Showreel Band + Foreground Editorial Stack sliding over sticky Hero */}
       <div className="relative z-10">
         <ShowreelBand showreel={homeData.showreel} />
 

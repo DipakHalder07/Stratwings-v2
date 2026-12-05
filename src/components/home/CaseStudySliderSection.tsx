@@ -206,6 +206,7 @@ export function CaseStudySliderSection({ clients }: CaseStudySliderSectionProps)
 
                       <Link
                         href={`/work/${client.slug}`}
+                        data-cursor-text="View Case Study"
                         aria-label={`Read ${client.name} case study`}
                         className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-ink hover:bg-accent"
                       >

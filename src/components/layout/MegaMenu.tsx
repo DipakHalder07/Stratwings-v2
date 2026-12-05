@@ -119,6 +119,7 @@ export function MegaMenu({
                       data-mega-item
                       href={`/work/${client.slug}`}
                       onClick={onClose}
+                      data-cursor-text="View Case Study"
                       className="block"
                     >
                       <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-dark">
@@ -165,6 +166,7 @@ export function MegaMenu({
                       data-mega-item
                       href={`/work/${client.slug}`}
                       onClick={onClose}
+                      data-cursor-text="View Case Study"
                       className="block"
                     >
                       <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-dark">

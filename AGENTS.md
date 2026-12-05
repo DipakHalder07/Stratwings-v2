@@ -72,7 +72,7 @@ src/
 ├── app/                  # App Router pages & /api/* routes (Next.js 16 Cache Components enabled)
 ├── components/
 │   ├── home/             # Homepage sections (HeroSection, ShowreelBand, BrandStatementSection, CaseStudySliderSection, ReelsShowcaseSection, ServicesSection, IndustriesSection, TestimonialsSection, ClientLogosSection, JournalPreviewSection, PartnersSection, MonthlySpotlightSection)
-│   ├── layout/           # SiteHeader, MegaMenu, MobileMenu, AnnouncementBar, SiteFooter
+│   ├── layout/           # SiteHeader, MegaMenu, MobileMenu, AnnouncementBar, SiteFooter, CustomCursor
 │   ├── shared/           # SectionHeading, EditorialPageHero, CtaBand, PhoneMockup, VideoPlayer, BrandLogo, InstagramLogoIcon, Lightbox, Marquee, Counter
 │   ├── work/             # PortfolioExplorer, ClientMediaShowcase, ClientResultsSection, ClientGallerySection
 │   ├── forms/            # AuditForm, ContactForm
