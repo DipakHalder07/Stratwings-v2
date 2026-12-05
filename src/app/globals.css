@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  /* Core Surfaces — crisp high-contrast editorial off-white + stark pure-white cards */
-  --bg-canvas: #faf9f6;
+  /* Core Surfaces — crisp stark white editorial canvas matching high-contrast agency minimalism */
+  --bg-canvas: #ffffff;
   --bg-surface: #ffffff;
-  --bg-subtle: #f1efe9;
+  --bg-subtle: #f4f4f6;
   --bg-dark: #0a0a0d;
   --bg-dark-elevated: #15151a;
 
@@ -12,11 +12,11 @@
   --ink-primary: #0b0b0e;
   --ink-secondary: #4a4952;
   --ink-muted: #6e6d77;
-  --ink-on-dark: #faf9f6;
-  --ink-on-dark-muted: #a9a7b2;
+  --ink-on-dark: #ffffff;
+  --ink-on-dark-muted: #a1a1aa;
 
   /* Borders */
-  --border-subtle: #e4e2db;
+  --border-subtle: #e5e5e8;
   --border-dark: #26262f;
 
   /* Brand Accent
@@ -52,8 +52,9 @@
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
 
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-division: var(--font-montserrat), var(--font-sora), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -82,50 +83,50 @@
   }
 }
 
-/* Editorial Fluid Type Scale (calibrated to crisp agency proportions; type-* avoids tailwind-merge conflicts) */
+/* Schbang-calibrated fluid Sora typography & spacing scale */
 .type-hero {
   font-family: var(--font-display);
-  font-size: clamp(2.125rem, 3.85vw, 3.5rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.15rem, 3.755vw, 3.38rem);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
   font-weight: 700;
 }
 
 .type-display-1 {
   font-family: var(--font-display);
-  font-size: clamp(1.875rem, 3.1vw, 2.85rem);
+  font-size: clamp(2.05rem, 3.66vw, 3.29375rem);
   line-height: 1.1;
-  letter-spacing: -0.028em;
+  letter-spacing: -0.015em;
   font-weight: 700;
 }
 
 .type-display-2 {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.5vw, 2.35rem);
+  font-size: clamp(1.75rem, 3.23vw, 2.91rem);
   line-height: 1.14;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
   font-weight: 700;
 }
 
 .type-display-3 {
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, 1.75vw, 1.625rem);
-  line-height: 1.24;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.2rem, 1.71vw, 1.54rem);
+  line-height: 1.5;
+  letter-spacing: 0;
   font-weight: 600;
 }
 
 .type-lead {
-  font-size: clamp(0.95rem, 1.15vw, 1.125rem);
-  line-height: 1.6;
+  font-size: clamp(1rem, 1.3vw, 1.17rem);
+  line-height: 1.5;
 }
 
-/* Schbang-inspired refined outlined display stroke for kinetic ticker */
+/* Outlined display stroke for kinetic ticker matching Schbang hero marquee */
 .type-outline-marquee {
   font-family: var(--font-display);
-  font-size: clamp(1.625rem, 3.1vw, 2.85rem);
+  font-size: clamp(1.75rem, 3.1vw, 2.85rem);
   line-height: 1;
-  letter-spacing: 0.025em;
+  letter-spacing: 0.02em;
   font-weight: 700;
   color: transparent;
   -webkit-text-stroke: 1.1px var(--ink-primary);

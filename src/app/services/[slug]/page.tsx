@@ -205,7 +205,6 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
                 <Link
                   key={client.slug}
                   href={`/work/${client.slug}`}
-                  data-cursor="view"
                   className="group overflow-hidden rounded-2xl border border-line bg-surface"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden bg-dark">

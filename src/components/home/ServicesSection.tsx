@@ -46,7 +46,7 @@ export function ServicesSection({ services }: ServicesSectionProps) {
   }, []);
 
   return (
-    <section ref={sectionRef} className="border-b border-line bg-surface py-18 md:py-24">
+    <section ref={sectionRef} className="bg-white py-16 md:py-24">
       <div className="container-editorial">
         <SectionHeading
           title="Eight growth disciplines. One integrated squad."
@@ -73,12 +73,10 @@ export function ServicesSection({ services }: ServicesSectionProps) {
                 data-service-row
                 onMouseEnter={() => setActiveSlug(service.slug)}
                 className={cn(
-                  isOpen
-                    ? "bg-gradient-to-b from-canvas to-[#F3EFE8] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]"
-                    : "bg-transparent hover:bg-canvas/45"
+                  isOpen ? "bg-canvas/70" : "bg-transparent hover:bg-canvas/35"
                 )}
               >
-                <div className="flex items-center justify-between gap-4 py-5 sm:py-6 md:px-6">
+                <div className="flex items-center justify-between gap-4 py-5 sm:py-6 md:px-4">
                   <button
                     type="button"
                     aria-expanded={isOpen}
@@ -101,7 +99,7 @@ export function ServicesSection({ services }: ServicesSectionProps) {
                         "font-display text-xl font-bold tracking-tight sm:text-2xl lg:text-[1.95rem]",
                         isOpen
                           ? "text-ink"
-                          : "text-ink/50 hover:text-ink"
+                          : "text-ink/45 hover:text-ink"
                       )}
                     >
                       {service.title}
@@ -114,8 +112,8 @@ export function ServicesSection({ services }: ServicesSectionProps) {
                     className={cn(
                       "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border sm:h-11 sm:w-11",
                       isOpen
-                        ? "border-[#2A2A33] bg-gradient-to-b from-[#202027] to-[#0B0B0E] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_8px_18px_-8px_rgba(14,14,17,0.5)]"
-                        : "border-[#0E0E11]/15 bg-white/85 text-ink-secondary shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] hover:border-[#0E0E11]/35 hover:text-ink"
+                        ? "border-ink bg-ink text-white"
+                        : "border-line bg-transparent text-ink-secondary hover:border-ink hover:text-ink"
                     )}
                   >
                     <ArrowRight
@@ -134,35 +132,17 @@ export function ServicesSection({ services }: ServicesSectionProps) {
                       transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="grid gap-5 pb-7 md:grid-cols-12 md:px-6 md:pl-16">
-                        <div className="md:col-span-7">
-                          <p className="text-[15px] leading-relaxed text-ink-secondary">
-                            {service.shortSummary}
-                          </p>
-                          <div className="mt-4 flex flex-wrap gap-2">
-                            {service.tags.map((tag) => (
-                              <span
-                                key={tag}
-                                className="rounded-full border border-[#0E0E11]/10 bg-white/90 px-3.5 py-1 text-xs font-medium text-ink shadow-[inset_0_1px_0_rgba(255,255,255,1)]"
-                              >
-                                {tag}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-
-                        <div className="flex flex-col justify-between gap-3 md:col-span-5 md:items-end md:text-right">
-                          <p className="font-display text-xs font-semibold text-ink-muted">
-                            {service.startingPriceLabel}
-                          </p>
-                          <Link
-                            href={`/services/${service.slug}`}
-                            className="inline-flex items-center gap-1.5 font-display text-sm font-semibold text-accent-ink hover:underline"
-                          >
-                            <span>View deliverables, process &amp; FAQs</span>
-                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                          </Link>
-                        </div>
+                      <div className="flex flex-col justify-between gap-4 pb-6 md:flex-row md:items-end md:px-4 md:pl-14">
+                        <p className="max-w-2xl text-[15px] leading-relaxed text-ink-secondary">
+                          {service.shortSummary}
+                        </p>
+                        <Link
+                          href={`/services/${service.slug}`}
+                          className="inline-flex shrink-0 items-center gap-1.5 font-display text-sm font-semibold text-accent-ink hover:underline"
+                        >
+                          <span>Explore service</span>
+                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </Link>
                       </div>
                     </motion.div>
                   ) : null}

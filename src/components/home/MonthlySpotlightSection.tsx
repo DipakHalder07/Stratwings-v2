@@ -77,7 +77,6 @@ export function MonthlySpotlightSection({ monthly }: MonthlySpotlightSectionProp
           <div className="lg:col-span-6">
             <Link
               href={`/journal/${monthly.journalSlug}`}
-              data-cursor="open"
               className="relative block overflow-hidden rounded-[2rem] border border-[#FF7E5B]/50 bg-gradient-to-br from-[#FF6338] via-[#FF4D1C] to-[#E6390A] p-7 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_28px_64px_-24px_rgba(255,77,28,0.45)] sm:p-9"
             >
               <div

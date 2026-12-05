@@ -1,33 +1,35 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
+import { Montserrat, Sora } from "next/font/google";
 import { SITE_CONFIG } from "@data/site";
 import { getAllServices } from "@/lib/cms/services";
 import { getFeaturedClients } from "@/lib/cms/clients";
-import { getLatestMonthlyUpdate } from "@/lib/cms/monthly";
+import {
+  getAllMonthlyUpdates,
+  getLatestMonthlyUpdate,
+} from "@/lib/cms/monthly";
 import { getSiteUrl } from "@/lib/utils";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
-import { CustomCursor } from "@/components/layout/CustomCursor";
 import { AnalyticsScripts } from "@/components/shared/AnalyticsScripts";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { buildLocalBusinessJsonLd, buildOrganizationJsonLd } from "@/lib/seo/jsonld";
 import "./globals.css";
 
-const bricolageGrotesque = Bricolage_Grotesque({
+const sora = Sora({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-bricolage",
+  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-sora",
   display: "swap",
   preload: true,
 });
 
-const dmSans = DM_Sans({
+const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-dm-sans",
+  weight: ["700"],
+  variable: "--font-montserrat",
   display: "swap",
   preload: true,
 });
@@ -54,16 +56,18 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const [services, featuredClients, latestMonthly] = await Promise.all([
-    getAllServices(),
-    getFeaturedClients(),
-    getLatestMonthlyUpdate(),
-  ]);
+  const [services, featuredClients, latestMonthly, monthlyUpdates] =
+    await Promise.all([
+      getAllServices(),
+      getFeaturedClients(),
+      getLatestMonthlyUpdate(),
+      getAllMonthlyUpdates(),
+    ]);
 
   return (
     <html
       lang="en"
-      className={`${bricolageGrotesque.variable} ${dmSans.variable} antialiased`}
+      className={`${sora.variable} ${montserrat.variable} antialiased`}
     >
       <body className="flex min-h-screen flex-col bg-canvas text-ink">
         <a
@@ -82,13 +86,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             services={services}
             featuredClients={featuredClients}
             latestMonthly={latestMonthly}
+            monthlyUpdates={monthlyUpdates}
           />
           <main id="main-content" className="flex-1">
             {children}
           </main>
           <SiteFooter services={services} />
           <FloatingWhatsApp />
-          <CustomCursor />
         </SmoothScrollProvider>
         <JsonLd data={buildOrganizationJsonLd()} />
         <JsonLd data={buildLocalBusinessJsonLd()} />

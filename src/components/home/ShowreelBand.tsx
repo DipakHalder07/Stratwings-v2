@@ -47,18 +47,16 @@ export function ShowreelBand({ showreel }: ShowreelBandProps) {
     <section
       ref={sectionRef}
       aria-label="Agency Showreel"
-      className="relative z-10 rounded-t-[1.75rem] bg-[#0A0A0D] py-8 text-on-dark sm:py-12 md:rounded-t-[2.5rem] lg:py-14"
+      className="relative z-10 bg-black text-on-dark"
     >
-      <div className="container-editorial">
-        <div ref={frameRef} className="overflow-hidden will-change-transform">
-          <VideoPlayer
-            video={showreel}
-            aspectRatio="16/9"
-            autoPlayMutedLoop
-            priority
-            className="rounded-[inherit] border-line-dark shadow-[0_30px_90px_-30px_rgba(0,0,0,0.8)]"
-          />
-        </div>
+      <div ref={frameRef} className="w-full overflow-hidden will-change-transform">
+        <VideoPlayer
+          video={showreel}
+          aspectRatio="16/9"
+          autoPlayMutedLoop
+          priority
+          className="rounded-none border-0"
+        />
       </div>
     </section>
   );

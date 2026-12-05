@@ -4,7 +4,7 @@ import * as React from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-const DIVISIONS = ["Growth", "Reels", "Studio", "Web"];
+const DIVISIONS = ["Brands", "Studio", "Reels", "Tech"];
 
 export function HeaderDivisionCycle({ className }: { className?: string }) {
   const prefersReducedMotion = useReducedMotion();
@@ -22,12 +22,12 @@ export function HeaderDivisionCycle({ className }: { className?: string }) {
     <span
       aria-hidden="true"
       className={cn(
-        "inline-flex items-center font-display text-[13px] font-bold leading-none tracking-[-0.01em] text-ink",
+        "inline-flex items-center text-[14.5px] font-bold leading-none tracking-[-0.01em] text-black [font-family:var(--font-division)]",
         className
       )}
     >
-      <span className="mr-0.5 text-[15px] leading-none text-accent">.</span>
-      <span className="relative inline-flex h-4 w-[52px] items-center overflow-hidden">
+      <span className="mr-0.5 text-[15px] leading-none text-black">.</span>
+      <span className="relative inline-flex h-4 w-[54px] items-center overflow-hidden">
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={DIVISIONS[index]}
@@ -35,7 +35,7 @@ export function HeaderDivisionCycle({ className }: { className?: string }) {
             animate={{ y: 0, opacity: 1 }}
             exit={prefersReducedMotion ? undefined : { y: -12, opacity: 0 }}
             transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-0 flex items-center leading-none text-ink"
+            className="absolute inset-0 flex items-center leading-none text-black"
           >
             {DIVISIONS[index]}
           </motion.span>

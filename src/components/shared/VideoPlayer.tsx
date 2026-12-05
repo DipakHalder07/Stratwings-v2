@@ -105,7 +105,6 @@ export function VideoPlayer({
 
   return (
     <div
-      data-cursor={isPlaying ? undefined : "play"}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       className={cn(

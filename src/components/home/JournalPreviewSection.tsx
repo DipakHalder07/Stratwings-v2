@@ -4,16 +4,17 @@ import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { JournalPostSummary } from "@/types/home";
-import { SectionHeading } from "@/components/shared/SectionHeading";
+import type { MonthlyUpdate } from "@/types/monthly";
 import { Button } from "@/components/ui/button";
 import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
 import { getGsap } from "@/lib/gsap";
 
 interface JournalPreviewSectionProps {
   posts: JournalPostSummary[];
+  monthly?: MonthlyUpdate;
 }
 
-export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
+export function JournalPreviewSection({ posts, monthly }: JournalPreviewSectionProps) {
   const sectionRef = React.useRef<HTMLElement>(null);
 
   React.useEffect(() => {
@@ -23,10 +24,10 @@ export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const ctx = gsap.context(() => {
         gsap.from("[data-journal-card]", {
-          y: 30,
+          y: 24,
           opacity: 0,
-          duration: 0.7,
-          stagger: 0.09,
+          duration: 0.65,
+          stagger: 0.08,
           ease: "power3.out",
           clearProps: "transform,opacity",
           scrollTrigger: {
@@ -43,66 +44,88 @@ export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
     return () => mm.revert();
   }, []);
 
-  return (
-    <section ref={sectionRef} className="border-b border-line bg-canvas py-18 md:py-24">
-      <div className="container-editorial">
-        <SectionHeading
-          title="Fresh from the Stratwings Journal"
-          description="Playbooks, teardown essays, and monthly agency dispatches written by the people running the campaigns."
-          action={
-            <Button asChild variant="outline" size="md">
-              <Link href="/journal">
-                <span>All Articles</span>
-                <ElongatedArrow />
-              </Link>
-            </Button>
-          }
-          className="mb-10"
-        />
+  const rowPosts = posts.slice(0, 2);
 
-        <div data-journal-grid className="grid gap-6 border-t border-line pt-10 lg:grid-cols-3">
-          {posts.map((post) => (
+  return (
+    <section ref={sectionRef} className="bg-white py-16 md:py-24">
+      <div className="container-editorial">
+        <h2 className="font-display text-[36px] font-bold leading-[1.1] text-black sm:text-[42px] lg:text-[46.56px]">
+          Trending now
+        </h2>
+
+        {/* Featured Monthly Spotlight row echoing Schbang's editorial split */}
+        {monthly ? (
+          <div className="mt-10 grid items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <h3 className="type-display-1 text-ink">
+                Month In A Nutshell
+                <span className="block">{monthly.displayMonth} Edition</span>
+              </h3>
+              <div className="mt-7">
+                <Button asChild variant="primary" size="lg">
+                  <Link href={`/journal/${monthly.journalSlug}`}>
+                    <span>Read the edition</span>
+                    <ElongatedArrow />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <Link
+                href={`/journal/${monthly.journalSlug}`}
+                className="relative flex aspect-[16/9] w-full flex-col justify-between overflow-hidden rounded-2xl bg-accent p-7 text-ink sm:p-10"
+              >
+                <span className="font-display text-xs font-bold uppercase tracking-[0.14em] text-ink/80">
+                  {monthly.displayMonth}
+                </span>
+                <p className="font-display text-3xl font-extrabold uppercase leading-[0.94] tracking-[-0.04em] text-ink sm:text-5xl">
+                  OUR MONTH
+                  <br />
+                  IN A NUTSHELL
+                </p>
+                <span className="font-display text-xs font-bold uppercase tracking-[0.12em] text-ink/80">
+                  Siliguri &amp; Bangalore Dispatch →
+                </span>
+              </Link>
+            </div>
+          </div>
+        ) : null}
+
+        {/* Minimal 2-column hairline article rows */}
+        <div
+          data-journal-grid
+          className="mt-14 grid gap-x-12 gap-y-6 border-t border-line pt-10 md:grid-cols-2"
+        >
+          {rowPosts.map((post) => (
             <Link
               key={post.slug}
               data-journal-card
               href={`/journal/${post.slug}`}
-              data-cursor="open"
-              className="group flex flex-col rounded-3xl border border-[#0E0E11]/10 bg-white/85 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_18px_40px_-28px_rgba(14,14,17,0.1)] hover:border-[#0E0E11]/25 hover:bg-white"
+              className="group flex items-center justify-between gap-4 border-b border-line pb-6"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-subtle">
-                <Image
-                  src={post.coverImage.src}
-                  alt={post.coverImage.alt}
-                  width={post.coverImage.width}
-                  height={post.coverImage.height}
-                  sizes="(max-width: 1024px) 100vw, 33vw"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-
-              <div className="flex flex-1 flex-col justify-between px-1.5 pt-4 pb-1">
-                <div>
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-semibold text-accent-ink">{post.category}</span>
-                    <span className="text-ink-muted">
-                      {post.displayDate} · {post.readingTime}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-2 font-display text-xl font-bold leading-snug tracking-tight text-ink group-hover:text-accent-ink">
+              <div className="flex min-w-0 items-center gap-4 sm:gap-5">
+                <div className="relative h-20 w-32 shrink-0 overflow-hidden rounded-xl bg-subtle sm:h-24 sm:w-40">
+                  <Image
+                    src={post.coverImage.src}
+                    alt={post.coverImage.alt}
+                    width={post.coverImage.width}
+                    height={post.coverImage.height}
+                    sizes="160px"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <span className="text-xs font-medium text-ink-muted">
+                    {post.category}
+                  </span>
+                  <h3 className="mt-1 line-clamp-2 font-display text-base font-bold leading-snug text-ink group-hover:text-accent-ink sm:text-lg">
                     {post.title}
                   </h3>
-
-                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-secondary">
-                    {post.excerpt}
-                  </p>
-                </div>
-
-                <div className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-ink group-hover:text-accent-ink">
-                  <span>Read article</span>
-                  <ElongatedArrow />
                 </div>
               </div>
+
+              <ElongatedArrow className="shrink-0 text-ink group-hover:text-accent-ink" />
             </Link>
           ))}
         </div>

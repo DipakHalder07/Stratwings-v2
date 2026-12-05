@@ -76,7 +76,7 @@ export function BrandStatementSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden border-b border-line bg-surface py-18 md:py-24 lg:py-28"
+      className="relative isolate overflow-hidden bg-white py-16 md:py-24 lg:py-[144px]"
     >
       {/* GSAP ScrollTrigger scrubbed geometric line-art watermark */}
       <svg
@@ -101,47 +101,36 @@ export function BrandStatementSection() {
       <div className="container-editorial relative z-10">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           {/* Left column: bold title + GSAP scroll-gliding architectural arrow */}
-          <div data-brand-reveal className="lg:col-span-5">
-            <h2 className="type-display-1 text-ink">What defines us</h2>
+          <div data-brand-reveal className="lg:col-span-4">
+            <h2 className="font-display text-[36px] font-bold leading-[1.35] text-black sm:text-[42px] lg:text-[46.56px]">
+              What defines us
+            </h2>
 
             <div
               ref={arrowRef}
               aria-hidden="true"
               className="mt-7 hidden items-center gap-4 will-change-transform lg:flex"
             >
-              <span className="h-[2.5px] w-28 bg-ink" />
-              <ArrowRight className="h-11 w-11 -ml-5 stroke-[2] text-ink" />
+              <span className="h-[2.5px] w-28 bg-black" />
+              <ArrowRight className="h-11 w-11 -ml-5 stroke-[2] text-black" />
             </div>
           </div>
 
           {/* Right column: crisp agency manifesto & About CTA */}
-          <div data-brand-reveal className="lg:col-span-7">
-            <p className="font-display text-xl font-semibold leading-[1.32] tracking-tight text-ink sm:text-2xl lg:text-[1.8rem]">
-              We don&apos;t chase vanity impressions. We pair cinema-grade storytelling with
-              sharp performance marketing so hospitality, bridal, nightlife, and ambitious
-              consumer brands turn scrolls into real revenue.
+          <div data-brand-reveal className="lg:col-span-8">
+            <p className="font-display text-[20px] font-semibold leading-[1.5] text-black sm:text-[22px] lg:text-[24.64px]">
+              We unite Reels directors, brand designers, Next.js engineers, and performance
+              media buyers under one roof across Siliguri and Bangalore—so ambitious
+              hospitality, bridal, and consumer brands turn attention into real revenue.
             </p>
 
-            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-secondary">
-              Born from a tight-knit creative collective in Siliguri and scaling out of
-              Bangalore, Stratwings runs lean, senior-led squads—uniting Reels directors,
-              brand designers, Next.js engineers, and media buyers under one roof.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-5">
+            <div className="mt-9">
               <Button asChild variant="primary" size="lg">
                 <Link href="/about">
                   <span>Dive Into Our Story</span>
                   <ElongatedArrow />
                 </Link>
               </Button>
-              <Link
-                href="/culture"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-ink underline-offset-4 hover:text-accent-ink hover:underline"
-              >
-                <span>Explore Stratwings Culture</span>
-                <ElongatedArrow />
-              </Link>
             </div>
           </div>
         </div>

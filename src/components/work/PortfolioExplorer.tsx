@@ -196,7 +196,6 @@ export function PortfolioExplorer({
               >
                 <Link
                   href={`/work/${client.slug}`}
-                  data-cursor="view"
                   className="relative block aspect-[16/10] w-full overflow-hidden rounded-2xl bg-dark"
                 >
                   <Image

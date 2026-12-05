@@ -51,7 +51,6 @@ export function ClientGallerySection({
                 key={`${image.src}-${idx}`}
                 type="button"
                 data-gsap-stagger-item
-                data-cursor="view"
                 onClick={() => setActiveIndex(idx)}
                 className={cn(
                   "relative block w-full overflow-hidden rounded-2xl border border-line bg-subtle text-left cursor-pointer",

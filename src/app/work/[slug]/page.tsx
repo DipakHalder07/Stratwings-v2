@@ -388,7 +388,6 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
           <div className="container-editorial">
             <Link
               href={`/work/${nextClient.slug}`}
-              data-cursor="view"
               className="group grid items-center gap-6 rounded-[1.75rem] border border-line bg-surface p-5 hover:border-ink/40 sm:p-7 lg:grid-cols-12"
             >
               <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-dark lg:col-span-5">

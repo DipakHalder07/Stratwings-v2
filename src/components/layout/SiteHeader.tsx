@@ -3,7 +3,6 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown } from "lucide-react";
 import type { ClientCaseStudy } from "@/types/client";
 import type { MonthlyUpdate } from "@/types/monthly";
 import type { ServiceDetail } from "@/types/service";
@@ -18,9 +17,31 @@ interface SiteHeaderProps {
   services: ServiceDetail[];
   featuredClients: ClientCaseStudy[];
   latestMonthly: MonthlyUpdate;
+  monthlyUpdates?: MonthlyUpdate[];
 }
 
-/** Slender elongated editorial arrow matching the live reference button */
+/** Exact slender chevron matching Schbang live header SVG (viewBox 0 0 12 8) */
+function NavChevron({ rotated }: { rotated: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 12 8"
+      aria-hidden="true"
+      className={cn(
+        "w-3 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        rotated && "rotate-180"
+      )}
+    >
+      <path
+        d="M1 1.5l5 5 5-5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      />
+    </svg>
+  );
+}
+
+/** Slender elongated editorial arrow matching the Contact Us pill */
 function SlenderArrow({ className }: { className?: string }) {
   return (
     <svg
@@ -44,6 +65,7 @@ export function SiteHeader({
   services,
   featuredClients,
   latestMonthly,
+  monthlyUpdates = [],
 }: SiteHeaderProps) {
   const pathname = usePathname();
   const [hidden, setHidden] = React.useState(false);
@@ -178,40 +200,39 @@ export function SiteHeader({
       onMouseLeave={scheduleClose}
       onMouseEnter={cancelClose}
       className={cn(
-        "sticky top-0 z-40 w-full transition-transform duration-300 ease-out",
-        hidden ? "-translate-y-full" : "translate-y-0",
-        // Seamless single-sheet surface when mega-menu is open (no mid-seam hairline)
+        "sticky top-0 z-50 w-full bg-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        hidden ? "-translate-y-[105px]" : "translate-y-0",
         hasOpenMenu
-          ? "bg-canvas border-b border-transparent"
+          ? "border-b border-transparent"
           : scrolled
-            ? "border-b border-line/70 bg-canvas/96 backdrop-blur-md"
-            : "border-b border-transparent bg-canvas"
+            ? "border-b border-line/70"
+            : "border-b border-transparent"
       )}
     >
-      <div className="mx-auto flex h-[68px] w-full items-center justify-between px-5 sm:px-9 lg:px-[72px]">
-        {/* Left Wordmark + Baseline-aligned cycling division (visible on all breakpoints) */}
+      <div className="mx-auto flex h-16 w-full items-center justify-between px-5 sm:px-9 lg:h-[67.6px] lg:px-[72px]">
+        {/* Left Wordmark + Division Label */}
         <Link
           href="/"
           aria-label="Stratwings Home"
-          className="inline-flex shrink-0 items-center gap-1 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="inline-flex h-[30px] shrink-0 items-center gap-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           <StratwingsLogo tone="dark" size="md" showDot={false} compact={compactLogo} />
           <HeaderDivisionCycle className="mt-0.5" />
         </Link>
 
-        {/* Desktop Nav — exact live-site horizontal distribution (starts ~42% across, right-aligned CTA) */}
+        {/* Desktop Nav — pixel-exact Schbang spacing: px-6, h-[67.6px], 14px font-medium */}
         <div className="hidden items-center lg:flex">
-          <nav aria-label="Primary navigation" className="flex items-center">
+          <nav aria-label="Primary navigation" className="flex h-[67.6px] items-center">
             <Link
               href="/work"
               onMouseEnter={() => setActiveMenu(null)}
               className={cn(
-                "flex h-[68px] items-center px-5 text-[14px] font-medium tracking-[-0.01em] xl:px-6",
+                "flex h-full items-center px-6 text-[14px] font-medium",
                 hasOpenMenu
-                  ? "text-ink opacity-35 hover:opacity-100"
+                  ? "text-black/35 hover:text-black"
                   : pathname.startsWith("/work")
-                    ? "text-accent-ink"
-                    : "text-ink hover:opacity-65"
+                    ? "text-black"
+                    : "text-black hover:text-black/65"
               )}
             >
               Work
@@ -224,20 +245,14 @@ export function SiteHeader({
               onMouseEnter={() => handleHoverOpen("solutions")}
               onClick={() => handleTriggerClick("solutions")}
               className={cn(
-                "inline-flex h-[68px] items-center gap-1.5 px-5 text-[14px] font-medium tracking-[-0.01em] cursor-pointer xl:px-6",
+                "inline-flex h-full items-center gap-2 px-6 text-[14px] font-medium cursor-pointer",
                 hasOpenMenu && activeMenu !== "solutions"
-                  ? "text-ink opacity-35 hover:opacity-100"
-                  : "text-ink"
+                  ? "text-black/35 hover:text-black"
+                  : "text-black"
               )}
             >
               <span>Solutions</span>
-              <ChevronDown
-                className={cn(
-                  "h-3.5 w-3.5 stroke-[1.9] transition-transform duration-200",
-                  activeMenu === "solutions" && "rotate-180"
-                )}
-                aria-hidden="true"
-              />
+              <NavChevron rotated={activeMenu === "solutions"} />
             </button>
 
             <button
@@ -247,20 +262,14 @@ export function SiteHeader({
               onMouseEnter={() => handleHoverOpen("about")}
               onClick={() => handleTriggerClick("about")}
               className={cn(
-                "inline-flex h-[68px] items-center gap-1.5 px-5 text-[14px] font-medium tracking-[-0.01em] cursor-pointer xl:px-6",
+                "inline-flex h-full items-center gap-2 px-6 text-[14px] font-medium cursor-pointer",
                 hasOpenMenu && activeMenu !== "about"
-                  ? "text-ink opacity-35 hover:opacity-100"
-                  : "text-ink"
+                  ? "text-black/35 hover:text-black"
+                  : "text-black"
               )}
             >
               <span>About</span>
-              <ChevronDown
-                className={cn(
-                  "h-3.5 w-3.5 stroke-[1.9] transition-transform duration-200",
-                  activeMenu === "about" && "rotate-180"
-                )}
-                aria-hidden="true"
-              />
+              <NavChevron rotated={activeMenu === "about"} />
             </button>
 
             <button
@@ -270,62 +279,56 @@ export function SiteHeader({
               onMouseEnter={() => handleHoverOpen("resources")}
               onClick={() => handleTriggerClick("resources")}
               className={cn(
-                "inline-flex h-[68px] items-center gap-1.5 px-5 text-[14px] font-medium tracking-[-0.01em] cursor-pointer xl:px-6",
+                "inline-flex h-full items-center gap-2 px-6 text-[14px] font-medium cursor-pointer",
                 hasOpenMenu && activeMenu !== "resources"
-                  ? "text-ink opacity-35 hover:opacity-100"
-                  : "text-ink"
+                  ? "text-black/35 hover:text-black"
+                  : "text-black"
               )}
             >
               <span>Resources</span>
-              <ChevronDown
-                className={cn(
-                  "h-3.5 w-3.5 stroke-[1.9] transition-transform duration-200",
-                  activeMenu === "resources" && "rotate-180"
-                )}
-                aria-hidden="true"
-              />
+              <NavChevron rotated={activeMenu === "resources"} />
             </button>
 
             <Link
               href="/careers"
               onMouseEnter={() => setActiveMenu(null)}
               className={cn(
-                "flex h-[68px] items-center px-5 text-[14px] font-medium tracking-[-0.01em] xl:px-6",
+                "flex h-full items-center px-6 text-[14px] font-medium",
                 hasOpenMenu
-                  ? "text-ink opacity-35 hover:opacity-100"
+                  ? "text-black/35 hover:text-black"
                   : pathname.startsWith("/careers")
-                    ? "text-accent-ink"
-                    : "text-ink hover:opacity-65"
+                    ? "text-black"
+                    : "text-black hover:text-black/65"
               )}
             >
               Careers
             </Link>
           </nav>
 
-          {/* Exact live-site proportions: 47px height, 32px horiz padding, slender elongated arrow */}
+          {/* Exact live-site proportions: ml-4 (16px), px-8 py-3 -> 47.2px x ~176px flat black pill */}
           <Link
             href="/contact"
             onMouseEnter={() => setActiveMenu(null)}
             onClick={() =>
               trackEvent("cta_click", { location: "header", target: "/contact" })
             }
-            className="ml-5 inline-flex h-[46px] min-w-[172px] items-center justify-center gap-3 rounded-full border border-[#2A2A33] bg-gradient-to-b from-[#202027] to-[#0B0B0E] px-7 font-display text-[13.5px] font-semibold tracking-[-0.012em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_10px_24px_-12px_rgba(14,14,17,0.55)] hover:from-[#282832] hover:to-[#131319] hover:border-white/25"
+            className="ml-4 inline-flex h-[47px] items-center justify-center gap-2.5 rounded-full bg-[#000000] px-8 py-3 font-display text-[14px] font-medium text-white hover:bg-[#1a1a1f]"
           >
             <span>Contact Us</span>
             <SlenderArrow />
           </Link>
         </div>
 
-        {/* Minimalist 2-line editorial menu toggle on Tablet & Mobile (matches live reference) */}
+        {/* Minimalist 2-line hamburger toggle on Tablet & Mobile matching Schbang live header */}
         <button
           type="button"
           onClick={() => setMobileOpen(true)}
           aria-label="Open navigation menu"
           aria-expanded={mobileOpen}
-          className="inline-flex h-10 w-10 flex-col items-end justify-center gap-[6px] lg:hidden cursor-pointer"
+          className="relative inline-flex h-10 w-[30px] flex-col items-center justify-center gap-[6px] lg:hidden cursor-pointer"
         >
-          <span className="block h-[1.75px] w-7 bg-ink" />
-          <span className="block h-[1.75px] w-7 bg-ink" />
+          <span className="block h-[2px] w-[30px] bg-black" />
+          <span className="block h-[2px] w-[30px] bg-black" />
         </button>
       </div>
 
@@ -335,6 +338,7 @@ export function SiteHeader({
         services={services}
         featuredClients={featuredClients}
         latestMonthly={latestMonthly}
+        monthlyUpdates={monthlyUpdates}
         onClose={() => setActiveMenu(null)}
       />
 

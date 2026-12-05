@@ -58,9 +58,8 @@ This repository powers the official website for **Stratwings** (`stratwings-webs
   - Dark bands: `--dark-surface` (`#0E0E11`), `--dark-elevated` (`#16161B`), `--on-dark` (`#FFFFFF`), `--on-dark-muted` (`#A1A1AA`)
   - Accent: `--accent` (`#FF4D1C`), `--accent-ink` (`#C9330A`)
 - **Typography** ([`src/app/layout.tsx`](src/app/layout.tsx) + [`src/app/globals.css`](src/app/globals.css)):
-  - Display: `Plus Jakarta Sans` (`--font-display`)
-  - Body: `Inter` (`--font-sans`)
-  - Fluid scales: `.type-hero`, `.type-display-1`, `.type-display-2`, `.type-display-3`, `.type-lead`, `.type-outline-marquee`
+  - Unified display & body geometric font: `Sora` (`--font-sora`)
+  - Fluid scales calibrated to `schbang.com`: `.type-hero` (`54.08px` @ desktop), `.type-display-1` (`52.7px`), `.type-display-2` (`46.56px`), `.type-display-3` (`24.64px`), `.type-lead` (`18.72px`), `.type-outline-marquee`
   - **Do NOT rename or conflict `.type-*` classes with Tailwind utilities** (`tailwind-merge` safe).
 
 ---
@@ -73,7 +72,7 @@ src/
 ├── app/                  # App Router pages & /api/* routes (Next.js 16 Cache Components enabled)
 ├── components/
 │   ├── home/             # Homepage sections (HeroSection, ShowreelBand, BrandStatementSection, CaseStudySliderSection, ReelsShowcaseSection, ServicesSection, IndustriesSection, TestimonialsSection, ClientLogosSection, JournalPreviewSection, PartnersSection, MonthlySpotlightSection)
-│   ├── layout/           # SiteHeader, MegaMenu, MobileMenu, AnnouncementBar, SiteFooter, CustomCursor, FloatingWhatsApp
+│   ├── layout/           # SiteHeader, MegaMenu, MobileMenu, AnnouncementBar, SiteFooter, FloatingWhatsApp
 │   ├── shared/           # SectionHeading, EditorialPageHero, CtaBand, PhoneMockup, VideoPlayer, BrandLogo, InstagramLogoIcon, Lightbox, Marquee, Counter
 │   ├── work/             # PortfolioExplorer, ClientMediaShowcase, ClientResultsSection, ClientGallerySection
 │   ├── forms/            # AuditForm, ContactForm

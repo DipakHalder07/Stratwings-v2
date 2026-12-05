@@ -114,7 +114,7 @@ export function CaseStudySliderSection({ clients }: CaseStudySliderSectionProps)
   return (
     <section
       ref={sectionRef}
-      className="overflow-hidden border-b border-line bg-canvas py-16 md:py-20 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:py-12"
+      className="overflow-hidden bg-white py-16 md:py-24 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:py-16"
     >
       <div className="container-editorial">
         <SectionHeading
@@ -162,13 +162,12 @@ export function CaseStudySliderSection({ clients }: CaseStudySliderSectionProps)
         <div
           ref={trackRef}
           onScroll={handleMobileScroll}
-          data-cursor="drag"
           className="flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-4 will-change-transform [scrollbar-width:none] sm:px-9 lg:overflow-visible lg:px-[max(4.5rem,calc((100vw-1440px)/2+4.5rem))] [&::-webkit-scrollbar]:hidden"
         >
           {clients.map((client) => (
             <article
               key={client.slug}
-              className="group relative w-[88vw] shrink-0 snap-start overflow-hidden rounded-[2rem] border border-white/10 bg-[#0E0E11] text-on-dark shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_32px_72px_-32px_rgba(14,14,17,0.48)] sm:w-[82vw] lg:w-[74vw] xl:w-[1000px]"
+              className="group relative w-[88vw] shrink-0 snap-start overflow-hidden rounded-2xl border border-line-dark bg-[#0E0E11] text-on-dark sm:w-[82vw] lg:w-[74vw] xl:w-[1000px]"
             >
               <div className="grid min-h-[430px] lg:grid-cols-12">
                 <div className="relative min-h-[240px] overflow-hidden sm:min-h-[300px] lg:col-span-7 lg:min-h-[460px]">
@@ -183,7 +182,7 @@ export function CaseStudySliderSection({ clients }: CaseStudySliderSectionProps)
                   />
                 </div>
 
-                <div className="relative flex flex-col justify-between bg-[radial-gradient(circle_at_90%_12%,rgba(255,77,28,0.12),transparent_55%)] p-6 sm:p-8 lg:col-span-5 lg:p-9">
+                <div className="relative flex flex-col justify-between p-6 sm:p-8 lg:col-span-5 lg:p-9">
                   <div>
                     <h3 className="font-display text-2xl font-bold leading-[1.15] tracking-tight text-white sm:text-[1.75rem]">
                       {client.headlineResult}
@@ -197,7 +196,7 @@ export function CaseStudySliderSection({ clients }: CaseStudySliderSectionProps)
                   <div className="mt-6 border-t border-white/10 pt-5">
                     <div className="flex items-end justify-between gap-4">
                       <div>
-                        <p className="bg-gradient-to-br from-[#FF6E45] to-[#FF4D1C] bg-clip-text font-display text-3xl font-extrabold text-transparent sm:text-4xl">
+                        <p className="font-display text-3xl font-extrabold text-accent sm:text-4xl">
                           {client.keyStat.value}
                         </p>
                         <p className="mt-1 text-xs text-on-dark-muted">
@@ -207,9 +206,8 @@ export function CaseStudySliderSection({ clients }: CaseStudySliderSectionProps)
 
                       <Link
                         href={`/work/${client.slug}`}
-                        data-cursor="view"
                         aria-label={`Read ${client.name} case study`}
-                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white text-ink shadow-[inset_0_1px_0_rgba(255,255,255,1),0_10px_24px_-8px_rgba(0,0,0,0.65)] hover:bg-accent hover:border-accent"
+                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-ink hover:bg-accent"
                       >
                         <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
                       </Link>

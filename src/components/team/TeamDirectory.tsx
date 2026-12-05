@@ -79,7 +79,6 @@ export function TeamDirectory({ members }: TeamDirectoryProps) {
             key={member.id}
             type="button"
             data-gsap-stagger-item
-            data-cursor="open"
             onClick={() => setSelected(member)}
             className="group flex flex-col text-left cursor-pointer"
           >
