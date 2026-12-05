@@ -181,6 +181,7 @@ export function JournalPreviewSection({ posts, monthly }: JournalPreviewSectionP
           <article className="mt-10 grid items-center gap-8 md:mt-14 lg:grid-cols-2 lg:gap-10 xl:gap-14">
             <Link
               href={`/journal/${monthly.journalSlug}`}
+              data-cursor-text="View Trending Story"
               aria-label={`Read Month In A Nutshell ${monthly.displayMonth} Edition`}
               className="relative block aspect-video overflow-hidden rounded-2xl bg-[#F4A63B] lg:order-last lg:rounded-[20px]"
             >
@@ -189,8 +190,13 @@ export function JournalPreviewSection({ posts, monthly }: JournalPreviewSectionP
 
             <div className="flex flex-col items-start">
               <h3 className="font-display text-[32px] font-bold leading-[1.1] text-ink sm:text-[42px] xl:text-[52px]">
-                Month In A Nutshell
-                <span className="block">{monthly.displayMonth} Edition</span>
+                <Link
+                  href={`/journal/${monthly.journalSlug}`}
+                  data-cursor-text="View Trending Story"
+                >
+                  Month In A Nutshell
+                  <span className="block">{monthly.displayMonth} Edition</span>
+                </Link>
               </h3>
 
               <div className="mt-8">
@@ -220,6 +226,7 @@ export function JournalPreviewSection({ posts, monthly }: JournalPreviewSectionP
               >
                 <Link
                   href={`/journal/${post.slug}`}
+                  data-cursor-text="View Trending Story"
                   className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:gap-7 sm:py-10"
                 >
                   <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-xl bg-subtle sm:w-40 xl:w-52">
