@@ -12,10 +12,7 @@ export function SiteFooter({ services: _services }: SiteFooterProps) {
   void _services;
 
   return (
-    <footer
-      data-cursor="exclusion"
-      className="sticky bottom-0 z-0 bg-black text-white"
-    >
+    <footer className="sticky bottom-0 z-0 bg-black text-white">
       {/* Full-width monochrome ASCII wordmark canvas + pointer/click particle field */}
       <div className="container-editorial pt-16 md:pt-24">
         <FooterWordmarkArt />

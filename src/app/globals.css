@@ -158,31 +158,8 @@
   animation: scroll-text 5s linear infinite;
 }
 
-html[data-custom-cursor] body {
+html[data-custom-cursor] [data-cursor-text] {
   cursor: none;
-}
-
-html[data-custom-cursor] button {
-  cursor: pointer;
-}
-
-html[data-custom-cursor] [data-cursor-icon],
-html[data-custom-cursor] [data-native-cursor="none"] {
-  cursor: none;
-}
-
-html[data-custom-cursor] [data-cursor="native"],
-html[data-custom-cursor] [data-cursor="native"] [data-native-cursor="none"] {
-  cursor: pointer;
-}
-
-html[data-custom-cursor] dialog[open] {
-  cursor: auto;
-}
-
-html[data-custom-cursor] dialog[open] a,
-html[data-custom-cursor] dialog[open] button {
-  cursor: pointer;
 }
 
 .container-editorial {

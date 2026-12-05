@@ -69,7 +69,6 @@ export function HeroSection({ summaryLine }: HeroSectionProps) {
   return (
     <section
       ref={sectionRef}
-      data-cursor="exclusion"
       className="relative z-0 rounded-b-[1.25rem] bg-white md:rounded-b-[3rem] lg:sticky lg:top-10"
     >
       <div className="container-editorial flex flex-col items-start gap-3 pt-12 pb-12 md:pt-16 md:pb-10 lg:pt-[8%] lg:pb-[3%]">

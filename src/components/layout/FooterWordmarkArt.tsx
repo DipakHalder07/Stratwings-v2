@@ -430,7 +430,6 @@ export function FooterWordmarkArt() {
         ref={linkRef}
         href="/contact"
         aria-label="Contact Us"
-        data-cursor-text="Contact Us"
         onClick={(e) => {
           if (
             prefersReducedMotion ||
