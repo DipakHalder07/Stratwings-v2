@@ -3,7 +3,7 @@
 import * as React from "react";
 
 const FINE_POINTER_QUERY = "(hover: hover) and (pointer: fine)";
-const EXIT_DURATION_MS = 320;
+const EXIT_DURATION_MS = 450;
 
 type ArrowDirection = "prev" | "next";
 
@@ -222,7 +222,7 @@ export function CustomCursor() {
 
   return (
     <>
-      {/* Layer 1: Velocity-squish Left/Right Arrow Circle with soft fade-out */}
+      {/* Layer 1: Velocity-squish Left/Right Arrow Circle with gradual fade & scale */}
       <div
         ref={arrowWrapRef}
         aria-hidden="true"
@@ -230,31 +230,31 @@ export function CustomCursor() {
       >
         <div ref={arrowSquishRef} className="absolute -top-6 -left-6 size-12">
           <div
-            className={`size-full rounded-full bg-current transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${
-              arrowDir ? "scale-[1.7] opacity-85" : "scale-[0.82] opacity-0"
+            className={`size-full rounded-full bg-current transition-[opacity,scale] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+              arrowDir ? "scale-[1.7] opacity-85" : "scale-[0.4] opacity-0"
             }`}
           />
         </div>
         <span
-          className={`absolute -top-[18px] -left-[18px] flex size-9 items-center justify-center text-base text-white transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${
+          className={`absolute -top-[18px] -left-[18px] flex size-9 items-center justify-center text-base text-white transition-[opacity,scale,rotate] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
             arrowDir
               ? "rotate-0 scale-100 opacity-100"
-              : "rotate-[10deg] scale-75 opacity-0"
+              : "rotate-[10deg] scale-[0.4] opacity-0"
           }`}
         >
           {arrowDisplayDir === "prev" ? "←" : "→"}
         </span>
       </div>
 
-      {/* Layer 2: Floating Marquee Pill & Glass Close Pill with soft fade-out */}
+      {/* Layer 2: Floating Marquee Pill & Glass Close Pill with gradual fade & scale */}
       <div
         ref={pillRef}
         aria-hidden="true"
         className="pointer-events-none fixed top-0 left-0 z-[1010] will-change-transform"
       >
         <div
-          className={`transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${
-            isPillActive ? "scale-100 opacity-100" : "scale-[0.82] opacity-0"
+          className={`transition-[opacity,scale] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+            isPillActive ? "scale-100 opacity-100" : "scale-[0.65] opacity-0"
           }`}
         >
           {displayGlass ? (

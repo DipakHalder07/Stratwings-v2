@@ -46,6 +46,8 @@ export interface ClientLogoItem {
   name: string;
   subtitle: string;
   slug?: string;
+  logoSrc: string;
+  logoTone: "light-png" | "gold-png" | "white-png" | "paper-jpg" | "dark-badge";
   styleVariant: "editorial" | "serif" | "mono" | "bold";
 }
 
