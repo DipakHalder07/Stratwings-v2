@@ -144,14 +144,36 @@ interface ShowreelModalProps {
 function ShowreelModal({ video, hasFinePointer, onClose }: ShowreelModalProps) {
   const modalVideoRef = React.useRef<HTMLVideoElement>(null);
   const idleTimerRef = React.useRef<number>(0);
+  const userPausedRef = React.useRef(false);
+  const onCloseRef = React.useRef(onClose);
   const modalPlayerId = React.useId();
   const { stopScroll, startScroll } = useSmoothScroll();
+
+  React.useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   const [isPlaying, setIsPlaying] = React.useState(true);
   const [muted, setMuted] = React.useState(false);
   const [duration, setDuration] = React.useState(0);
   const [hudVisible, setHudVisible] = React.useState(true);
   const [videoReady, setVideoReady] = React.useState(false);
+
+  const attemptModalPlay = React.useCallback((el: HTMLVideoElement | null) => {
+    if (!el || userPausedRef.current) return;
+    const playPromise = el.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch((err: unknown) => {
+        const name = err instanceof DOMException ? err.name : "";
+        if (name === "AbortError") return;
+        if (!el.muted) {
+          el.muted = true;
+          setMuted(true);
+          el.play().catch(() => {});
+        }
+      });
+    }
+  }, []);
 
   const bumpHud = React.useCallback(() => {
     setHudVisible(true);
@@ -167,12 +189,14 @@ function ShowreelModal({ video, hasFinePointer, onClose }: ShowreelModalProps) {
     const vid = modalVideoRef.current;
     if (!vid) return;
     if (vid.paused) {
-      vid.play().catch(() => {});
+      userPausedRef.current = false;
+      attemptModalPlay(vid);
     } else {
+      userPausedRef.current = true;
       vid.pause();
     }
     bumpHud();
-  }, [bumpHud]);
+  }, [attemptModalPlay, bumpHud]);
 
   const toggleMute = React.useCallback(() => {
     const vid = modalVideoRef.current;
@@ -206,16 +230,13 @@ function ShowreelModal({ video, hasFinePointer, onClose }: ShowreelModalProps) {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     claimVideoAudio(modalPlayerId);
+    userPausedRef.current = false;
 
     const vid = modalVideoRef.current;
     if (vid) {
       vid.currentTime = 0;
       vid.muted = false;
-      vid.play().catch(() => {
-        vid.muted = true;
-        setMuted(true);
-        vid.play().catch(() => {});
-      });
+      attemptModalPlay(vid);
     }
     idleTimerRef.current = window.setTimeout(() => {
       if (modalVideoRef.current && !modalVideoRef.current.paused) {
@@ -225,7 +246,7 @@ function ShowreelModal({ video, hasFinePointer, onClose }: ShowreelModalProps) {
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        onClose();
+        onCloseRef.current();
       } else if (e.key === " ") {
         e.preventDefault();
         togglePlay();
@@ -241,7 +262,7 @@ function ShowreelModal({ video, hasFinePointer, onClose }: ShowreelModalProps) {
       document.body.style.overflow = prevOverflow;
       startScroll();
     };
-  }, [modalPlayerId, onClose, startScroll, stopScroll, toggleMute, togglePlay]);
+  }, [attemptModalPlay, modalPlayerId, startScroll, stopScroll, toggleMute, togglePlay]);
 
   return createPortal(
     <div
@@ -255,14 +276,25 @@ function ShowreelModal({ video, hasFinePointer, onClose }: ShowreelModalProps) {
         ref={modalVideoRef}
         src={video.url}
         poster={video.poster.src}
+        autoPlay
         playsInline
+        preload="auto"
         onPlay={() => {
+          userPausedRef.current = false;
           setIsPlaying(true);
           setVideoReady(true);
         }}
-        onPause={() => {
+        onPlaying={() => {
+          userPausedRef.current = false;
+          setIsPlaying(true);
+          setVideoReady(true);
+        }}
+        onPause={(e) => {
           setIsPlaying(false);
           setHudVisible(true);
+          if (e.currentTarget.readyState >= 2) {
+            setVideoReady(true);
+          }
         }}
         onEnded={() => {
           setIsPlaying(false);
@@ -270,13 +302,31 @@ function ShowreelModal({ video, hasFinePointer, onClose }: ShowreelModalProps) {
         }}
         onLoadedMetadata={(e) => {
           setDuration(e.currentTarget.duration || 0);
-          if (e.currentTarget.readyState >= 3) {
+          if (e.currentTarget.readyState >= 2) {
             setVideoReady(true);
+            if (e.currentTarget.paused) attemptModalPlay(e.currentTarget);
           }
         }}
-        onLoadedData={() => setVideoReady(true)}
-        onCanPlay={() => setVideoReady(true)}
-        onWaiting={() => setVideoReady(false)}
+        onLoadedData={(e) => {
+          setVideoReady(true);
+          if (e.currentTarget.paused) attemptModalPlay(e.currentTarget);
+        }}
+        onCanPlay={(e) => {
+          setVideoReady(true);
+          if (e.currentTarget.paused) attemptModalPlay(e.currentTarget);
+        }}
+        onCanPlayThrough={(e) => {
+          setVideoReady(true);
+          if (e.currentTarget.paused) attemptModalPlay(e.currentTarget);
+        }}
+        onTimeUpdate={() => {
+          if (!videoReady) setVideoReady(true);
+        }}
+        onWaiting={(e) => {
+          if (!e.currentTarget.paused && e.currentTarget.readyState < 3) {
+            setVideoReady(false);
+          }
+        }}
         onError={() => setVideoReady(true)}
         onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
         className="size-full object-contain"
@@ -461,6 +511,10 @@ export function ShowreelBand({ showreel }: ShowreelBandProps) {
     });
   };
 
+  const handleCloseModal = React.useCallback(() => {
+    setModalOpen(false);
+  }, []);
+
   return (
     <section ref={sectionRef} aria-label="Showreel" className="relative z-[1]">
       <div
@@ -492,10 +546,17 @@ export function ShowreelBand({ showreel }: ShowreelBandProps) {
               ref={inlineVideoRef}
               src={showreel.url}
               poster={showreel.poster.src}
+              autoPlay
               loop
               muted
               playsInline
-              preload="metadata"
+              preload="auto"
+              onCanPlay={(e) => {
+                if (inView && !modalOpen && e.currentTarget.paused) {
+                  e.currentTarget.muted = true;
+                  e.currentTarget.play().catch(() => {});
+                }
+              }}
               className="pointer-events-none absolute inset-0 size-full object-cover scale-[1.36]"
             />
           ) : null}
@@ -521,7 +582,7 @@ export function ShowreelBand({ showreel }: ShowreelBandProps) {
         <ShowreelModal
           video={showreel}
           hasFinePointer={hasFinePointer}
-          onClose={() => setModalOpen(false)}
+          onClose={handleCloseModal}
         />
       ) : null}
     </section>

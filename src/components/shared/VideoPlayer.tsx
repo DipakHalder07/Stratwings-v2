@@ -73,7 +73,33 @@ export function VideoPlayer({
   const [mediaReady, setMediaReady] = React.useState(false);
   const prefersReducedMotion = useReducedMotion();
   const videoRef = React.useRef<HTMLVideoElement>(null);
+  const userPausedRef = React.useRef(false);
   const playerId = React.useId();
+
+  const attemptPlay = React.useCallback((el: HTMLVideoElement | null) => {
+    if (!el || userPausedRef.current) return;
+    const playPromise = el.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch((err: unknown) => {
+        const name = err instanceof DOMException ? err.name : "";
+        if (name === "AbortError") return;
+        // Fallback to muted playback if browser gesture activation expired while buffering
+        if (!el.muted) {
+          el.muted = true;
+          setMuted(true);
+          el.play().catch(() => {});
+        }
+      });
+    }
+  }, []);
+
+  React.useEffect(() => {
+    if (!isPlaying || video.provider !== "mp4") return;
+    const el = videoRef.current;
+    if (!el) return;
+    el.muted = muted;
+    attemptPlay(el);
+  }, [attemptPlay, isPlaying, muted, video.provider]);
 
   // Auto-mute this video immediately whenever another video claims sound
   React.useEffect(() => {
@@ -123,6 +149,7 @@ export function VideoPlayer({
 
   const handleStartPlayback = () => {
     claimVideoAudio(playerId);
+    userPausedRef.current = false;
     setIsHoverPreview(false);
     setMediaReady(false);
     setMuted(false);
@@ -135,6 +162,7 @@ export function VideoPlayer({
   };
 
   const handleStopPlayback = () => {
+    userPausedRef.current = false;
     setIsPlaying(false);
     setMediaReady(false);
   };
@@ -173,15 +201,50 @@ export function VideoPlayer({
               autoPlay
               loop={cleanPhoneFrame}
               playsInline
+              preload="auto"
               muted={muted}
               onClick={cleanPhoneFrame ? toggleMute : undefined}
               onLoadedMetadata={(e) => {
-                if (e.currentTarget.readyState >= 3) setMediaReady(true);
+                if (e.currentTarget.readyState >= 2) {
+                  setMediaReady(true);
+                  if (e.currentTarget.paused) attemptPlay(e.currentTarget);
+                }
               }}
-              onLoadedData={() => setMediaReady(true)}
-              onCanPlay={() => setMediaReady(true)}
-              onPlaying={() => setMediaReady(true)}
-              onWaiting={() => setMediaReady(false)}
+              onLoadedData={(e) => {
+                setMediaReady(true);
+                if (e.currentTarget.paused) attemptPlay(e.currentTarget);
+              }}
+              onCanPlay={(e) => {
+                setMediaReady(true);
+                if (e.currentTarget.paused) attemptPlay(e.currentTarget);
+              }}
+              onCanPlayThrough={(e) => {
+                setMediaReady(true);
+                if (e.currentTarget.paused) attemptPlay(e.currentTarget);
+              }}
+              onPlay={() => {
+                userPausedRef.current = false;
+              }}
+              onPlaying={() => {
+                userPausedRef.current = false;
+                setMediaReady(true);
+              }}
+              onTimeUpdate={() => {
+                if (!mediaReady) setMediaReady(true);
+              }}
+              onPause={(e) => {
+                if (!cleanPhoneFrame && !e.currentTarget.seeking && e.currentTarget.readyState >= 2) {
+                  userPausedRef.current = true;
+                }
+                if (e.currentTarget.readyState >= 2) {
+                  setMediaReady(true);
+                }
+              }}
+              onWaiting={(e) => {
+                if (!e.currentTarget.paused && e.currentTarget.readyState < 3) {
+                  setMediaReady(false);
+                }
+              }}
               onError={() => setMediaReady(true)}
               className={cn(
                 "h-full w-full object-cover",
@@ -295,6 +358,12 @@ export function VideoPlayer({
               muted
               loop
               playsInline
+              onCanPlay={(e) => {
+                if (e.currentTarget.paused) {
+                  e.currentTarget.muted = true;
+                  e.currentTarget.play().catch(() => {});
+                }
+              }}
               className={cn(
                 "absolute inset-0 z-[2] h-full w-full object-cover",
                 cleanCinemaHero && "scale-[1.36]"
