@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useReducedMotion } from "framer-motion";
 import { Pause, Play, Volume2, VolumeX, X } from "lucide-react";
 import type { VideoAsset } from "@/types/common";
+import { useHasFinePointer } from "@/components/layout/CustomCursor";
 import { useSmoothScroll } from "@/components/layout/SmoothScrollProvider";
 import { trackEvent } from "@/lib/analytics";
 import { getGsap } from "@/lib/gsap";
@@ -134,10 +135,11 @@ function CinemaSeekBar({
 
 interface ShowreelModalProps {
   video: VideoAsset;
+  hasFinePointer: boolean;
   onClose: () => void;
 }
 
-function ShowreelModal({ video, onClose }: ShowreelModalProps) {
+function ShowreelModal({ video, hasFinePointer, onClose }: ShowreelModalProps) {
   const modalVideoRef = React.useRef<HTMLVideoElement>(null);
   const idleTimerRef = React.useRef<number>(0);
   const { stopScroll, startScroll } = useSmoothScroll();
@@ -230,7 +232,6 @@ function ShowreelModal({ video, onClose }: ShowreelModalProps) {
         src={video.url}
         poster={video.poster.src}
         playsInline
-        onClick={togglePlay}
         onPlay={() => setIsPlaying(true)}
         onPause={() => {
           setIsPlaying(false);
@@ -242,18 +243,36 @@ function ShowreelModal({ video, onClose }: ShowreelModalProps) {
         }}
         onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
         onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
-        className="size-full object-contain cursor-pointer"
+        className="size-full object-contain"
       />
+
+      {hasFinePointer ? (
+        <button
+          type="button"
+          onClick={onClose}
+          data-cursor-text="Close"
+          data-cursor-style="glass"
+          aria-label="Close video"
+          className="absolute inset-0 z-10 size-full focus-visible:outline-offset-[-4px]"
+        />
+      ) : (
+        <div
+          aria-hidden="true"
+          onClick={togglePlay}
+          className="absolute inset-0 z-10 size-full"
+        />
+      )}
 
       {/* Frosted HUD overlay matching Schbang's minimal cinema controls */}
       <div
-        className={`pointer-events-none absolute inset-0 ${
+        className={`pointer-events-none absolute inset-0 z-20 ${
           hudVisible ? "opacity-100" : "opacity-0"
         }`}
       >
         <button
           type="button"
           onClick={onClose}
+          data-cursor="native"
           aria-label="Close showreel"
           className={`inline-flex items-center justify-center rounded-full border border-white/15 bg-white/15 text-white backdrop-blur-md hover:bg-white/25 cursor-pointer absolute top-[max(1rem,env(safe-area-inset-top))] right-[max(1rem,env(safe-area-inset-right))] size-11 ${
             hudVisible ? "pointer-events-auto" : "pointer-events-none"
@@ -263,6 +282,7 @@ function ShowreelModal({ video, onClose }: ShowreelModalProps) {
         </button>
 
         <div
+          data-cursor="native"
           className={`absolute inset-x-0 bottom-0 flex items-center gap-4 bg-gradient-to-t from-black/60 to-transparent px-[max(1rem,3%)] pt-16 pb-[max(1.25rem,env(safe-area-inset-bottom),4vh)] lg:gap-8 ${
             hudVisible ? "pointer-events-auto" : "pointer-events-none"
           }`}
@@ -316,6 +336,7 @@ export function ShowreelBand({ showreel }: ShowreelBandProps) {
   const frameRef = React.useRef<HTMLDivElement>(null);
   const inlineVideoRef = React.useRef<HTMLVideoElement>(null);
   const prefersReducedMotion = Boolean(useReducedMotion());
+  const hasFinePointer = useHasFinePointer();
 
   const [inView, setInView] = React.useState(true);
   const [modalOpen, setModalOpen] = React.useState(false);
@@ -443,7 +464,11 @@ export function ShowreelBand({ showreel }: ShowreelBandProps) {
       </div>
 
       {modalOpen ? (
-        <ShowreelModal video={showreel} onClose={() => setModalOpen(false)} />
+        <ShowreelModal
+          video={showreel}
+          hasFinePointer={hasFinePointer}
+          onClose={() => setModalOpen(false)}
+        />
       ) : null}
     </section>
   );

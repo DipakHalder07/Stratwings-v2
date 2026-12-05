@@ -18,18 +18,24 @@ function getFinePointerServerSnapshot() {
   return false;
 }
 
-/**
- * Minimal scrolling-pill cursor shown strictly over video trigger targets ([data-cursor-text]).
- * Leaves the native system cursor untouched everywhere else with zero floating dots.
- */
-export function CustomCursor() {
-  const hasFinePointer = React.useSyncExternalStore(
+export function useHasFinePointer(): boolean {
+  return React.useSyncExternalStore(
     subscribeFinePointer,
     getFinePointerSnapshot,
     getFinePointerServerSnapshot
   );
+}
+
+/**
+ * Minimal scrolling/glass pill cursor shown strictly over video targets ([data-cursor-text]).
+ * Shows "Play Reel" on the homepage Showreel and frosted-glass "Close" over the open cinema modal,
+ * while keeping the native system pointer everywhere else with zero cursor dot.
+ */
+export function CustomCursor() {
+  const hasFinePointer = useHasFinePointer();
 
   const [cursorText, setCursorText] = React.useState<string | null>(null);
+  const [glassPill, setGlassPill] = React.useState(false);
   const pillRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
@@ -45,6 +51,18 @@ export function CustomCursor() {
     let pillY = 0;
     let initialized = false;
     let rafId = 0;
+    let syncRafId = 0;
+
+    const syncFromTarget = (target: Element | null) => {
+      if (!target || target.closest('dialog[open], [data-cursor="native"]')) {
+        setCursorText(null);
+        setGlassPill(false);
+        return;
+      }
+      const textEl = target.closest<HTMLElement>("[data-cursor-text]");
+      setCursorText(textEl?.dataset.cursorText ?? null);
+      setGlassPill(Boolean(textEl && textEl.dataset.cursorStyle === "glass"));
+    };
 
     const handlePointerMove = (e: PointerEvent) => {
       targetX = e.clientX;
@@ -57,21 +75,20 @@ export function CustomCursor() {
     };
 
     const handleMouseOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target?.closest('dialog[open], [data-cursor="native"]')) {
-        setCursorText(null);
-        return;
-      }
-      const textEl = target?.closest<HTMLElement>("[data-cursor-text]");
-      setCursorText(textEl?.dataset.cursorText ?? null);
+      syncFromTarget(e.target instanceof Element ? e.target : null);
+    };
+
+    const handleClick = () => {
+      cancelAnimationFrame(syncRafId);
+      syncRafId = requestAnimationFrame(() => {
+        if (!initialized) return;
+        syncFromTarget(document.elementFromPoint(targetX, targetY));
+      });
     };
 
     const handleMouseLeave = () => {
       setCursorText(null);
-    };
-
-    const handleClick = () => {
-      setCursorText(null);
+      setGlassPill(false);
     };
 
     const tick = () => {
@@ -95,6 +112,7 @@ export function CustomCursor() {
     return () => {
       delete html.dataset.customCursor;
       cancelAnimationFrame(rafId);
+      cancelAnimationFrame(syncRafId);
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("click", handleClick);
       document.removeEventListener("mouseover", handleMouseOver);
@@ -112,18 +130,24 @@ export function CustomCursor() {
         cursorText ? "opacity-100" : "opacity-0"
       }`}
     >
-      <div className="flex w-[9vw] min-w-28 items-center overflow-hidden rounded-full border border-white/20 bg-black py-1">
-        <div className="flex shrink-0">
-          {Array.from({ length: 4 }, (_, idx) => (
-            <span
-              key={idx}
-              className="mr-5 shrink-0 animate-scroll-text whitespace-nowrap py-2 text-base capitalize leading-[1.4] tracking-[1px] text-white min-[1440px]:text-sm"
-            >
-              {cursorText}
-            </span>
-          ))}
+      {glassPill ? (
+        <div className="flex h-10 items-center whitespace-nowrap rounded-full border border-white/15 bg-white/20 px-5 text-sm font-medium text-white backdrop-blur-md">
+          {cursorText}
         </div>
-      </div>
+      ) : (
+        <div className="flex w-[9vw] min-w-28 items-center overflow-hidden rounded-full border border-white/20 bg-black py-1">
+          <div className="flex shrink-0">
+            {Array.from({ length: 4 }, (_, idx) => (
+              <span
+                key={idx}
+                className="mr-5 shrink-0 animate-scroll-text whitespace-nowrap py-2 text-base capitalize leading-[1.4] tracking-[1px] text-white min-[1440px]:text-sm"
+              >
+                {cursorText}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
