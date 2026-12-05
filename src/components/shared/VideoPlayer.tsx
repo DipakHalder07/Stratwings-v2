@@ -16,6 +16,10 @@ interface VideoPlayerProps {
   autoPlayMutedLoop?: boolean;
   /** Clean edge-to-edge phone frame mode: no browser control bar, frosted minimal play button, zero badges/vignette */
   cleanPhoneFrame?: boolean;
+  /** Clean Schbang hero showreel mode: borderless edge-to-edge film without badges, gradient vignette, or captions */
+  cleanCinemaHero?: boolean;
+  /** Responsive aspect override when cleanCinemaHero is enabled */
+  customAspectClass?: string;
   priority?: boolean;
   className?: string;
   showCaption?: boolean;
@@ -54,6 +58,8 @@ export function VideoPlayer({
   playOnHover = false,
   autoPlayMutedLoop = false,
   cleanPhoneFrame = false,
+  cleanCinemaHero = false,
+  customAspectClass,
   priority = false,
   className,
   showCaption = true,
@@ -109,7 +115,7 @@ export function VideoPlayer({
       onMouseLeave={handleMouseLeave}
       className={cn(
         "relative w-full overflow-hidden rounded-2xl bg-dark-elevated border border-line-dark/80",
-        aspectClass,
+        customAspectClass ?? aspectClass,
         className
       )}
     >
@@ -201,7 +207,10 @@ export function VideoPlayer({
             priority={priority}
             loading="eager"
             sizes="(max-width: 768px) 100vw, (max-width: 1280px) 80vw, 1200px"
-            className="h-full w-full object-cover"
+            className={cn(
+              "h-full w-full object-cover",
+              cleanCinemaHero && "scale-[1.36]"
+            )}
           />
 
           {/* Ambient muted loop OR hover preview for direct MP4 URLs */}
@@ -214,11 +223,14 @@ export function VideoPlayer({
               muted
               loop
               playsInline
-              className="absolute inset-0 h-full w-full object-cover"
+              className={cn(
+                "absolute inset-0 h-full w-full object-cover",
+                cleanCinemaHero && "scale-[1.36]"
+              )}
             />
           ) : null}
 
-          {!cleanPhoneFrame ? (
+          {!cleanPhoneFrame && !cleanCinemaHero ? (
             <>
               {/* Subtle gradient vignette */}
               <div
@@ -255,6 +267,10 @@ export function VideoPlayer({
               <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/35 bg-black/35 text-white backdrop-blur-md hover:bg-black/55">
                 <Play className="ml-0.5 h-5 w-5 fill-current" aria-hidden="true" />
               </span>
+            ) : cleanCinemaHero ? (
+              <span className="flex size-16 items-center justify-center rounded-full border border-white/15 bg-white/15 text-white backdrop-blur-md md:hidden">
+                <Play className="ml-0.5 size-6 fill-current" aria-hidden="true" />
+              </span>
             ) : (
               <span className="flex h-16 w-16 items-center justify-center rounded-full bg-accent text-ink shadow-[0_12px_36px_-6px_rgba(255,77,28,0.65)] sm:h-20 sm:w-20">
                 <Play className="ml-1 h-6 w-6 fill-current sm:h-7 sm:w-7" aria-hidden="true" />
@@ -263,7 +279,7 @@ export function VideoPlayer({
           </button>
 
           {/* Bottom title bar */}
-          {showCaption ? (
+          {showCaption && !cleanCinemaHero ? (
             <div className="pointer-events-none absolute right-4 bottom-4 left-4 flex items-end justify-between gap-3">
               <p className="font-display text-sm font-semibold text-on-dark sm:text-base">
                 {video.title}

@@ -17,28 +17,29 @@ export function ShowreelBand({ showreel }: ShowreelBandProps) {
     const { gsap } = getGsap();
     const mm = gsap.matchMedia();
 
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const ctx = gsap.context(() => {
-        if (!frameRef.current) return;
-        gsap.fromTo(
-          frameRef.current,
-          { scale: 0.91, borderRadius: "28px" },
-          {
-            scale: 1,
-            borderRadius: "18px",
-            ease: "none",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top 92%",
-              end: "top 20%",
-              scrub: 0.7,
-            },
-          }
-        );
-      }, sectionRef);
+    mm.add(
+      "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+      () => {
+        const ctx = gsap.context(() => {
+          if (!frameRef.current) return;
+          gsap.fromTo(
+            frameRef.current,
+            { scale: 0.9 },
+            {
+              scale: 1,
+              ease: "none",
+              scrollTrigger: {
+                start: 0,
+                end: 440,
+                scrub: 0.65,
+              },
+            }
+          );
+        }, sectionRef);
 
-      return () => ctx.revert();
-    });
+        return () => ctx.revert();
+      }
+    );
 
     return () => mm.revert();
   }, []);
@@ -46,16 +47,20 @@ export function ShowreelBand({ showreel }: ShowreelBandProps) {
   return (
     <section
       ref={sectionRef}
-      aria-label="Agency Showreel"
-      className="relative z-10 bg-black text-on-dark"
+      aria-label="Showreel"
+      className="relative z-[1]"
     >
-      <div ref={frameRef} className="w-full overflow-hidden will-change-transform">
+      <div
+        ref={frameRef}
+        className="w-full origin-bottom lg:scale-90 will-change-transform"
+      >
         <VideoPlayer
           video={showreel}
-          aspectRatio="16/9"
           autoPlayMutedLoop
+          cleanCinemaHero
+          customAspectClass="aspect-[4/5] md:aspect-video"
           priority
-          className="rounded-none border-0"
+          className="rounded-none border-0 bg-black"
         />
       </div>
     </section>

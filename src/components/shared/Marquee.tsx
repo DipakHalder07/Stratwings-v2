@@ -38,8 +38,13 @@ export function Marquee({
           trackClassName
         )}
       >
-        <div className="flex shrink-0 items-center gap-6 pr-6">{children}</div>
-        <div aria-hidden="true" className="flex shrink-0 items-center gap-6 pr-6">
+        <div className="flex shrink-0 items-center gap-[30px] pr-[30px]">
+          {children}
+        </div>
+        <div
+          aria-hidden="true"
+          className="flex shrink-0 items-center gap-[30px] pr-[30px]"
+        >
           {children}
         </div>
       </div>

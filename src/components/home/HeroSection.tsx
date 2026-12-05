@@ -9,10 +9,9 @@ interface HeroSectionProps {
 }
 
 const TICKER_PHRASES = [
-  "READY TO SOAR WITH STRATWINGS",
+  "IT'S TIME TO SOAR WITH STRATWINGS",
   "CREATIVE · MEDIA · TECHNOLOGY",
   "SILIGURI · BANGALORE · INDIA",
-  "RESULTS THAT COMPOUND",
 ];
 
 function StarburstIcon() {
@@ -20,20 +19,14 @@ function StarburstIcon() {
     <svg
       aria-hidden="true"
       viewBox="0 0 40 40"
-      fill="none"
-      className="h-7 w-7 shrink-0 text-ink animate-spin-slow sm:h-9 sm:w-9"
+      fill="currentColor"
+      className="size-8 shrink-0 text-black animate-spin-slow md:size-10"
     >
-      {Array.from({ length: 12 }).map((_, i) => (
-        <line
+      {Array.from({ length: 16 }).map((_, i) => (
+        <polygon
           key={i}
-          x1="20"
-          y1="3"
-          x2="20"
-          y2="13"
-          stroke="currentColor"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-          transform={`rotate(${i * 30} 20 20)`}
+          points="19.1,2 20.9,2 20.35,16.5 19.65,16.5"
+          transform={`rotate(${i * 22.5} 20 20)`}
         />
       ))}
     </svg>
@@ -76,54 +69,46 @@ export function HeroSection({ summaryLine }: HeroSectionProps) {
   return (
     <section
       ref={sectionRef}
-      className="relative z-0 rounded-b-[1.25rem] bg-white pt-14 pb-6 md:rounded-b-[2rem] md:pt-20 md:pb-8 lg:sticky lg:top-[68px] lg:pt-[115px]"
+      className="relative z-0 rounded-b-[1.25rem] bg-white md:rounded-b-[3rem] lg:sticky lg:top-10"
     >
-      <div className="container-editorial">
-        <div className="max-w-[1160px]">
-          <h1 className="type-hero text-black">
-            <span className="block overflow-hidden">
-              <span data-hero-line className="block">
-                Results-oriented digital marketing
-              </span>
+      <div className="container-editorial flex flex-col items-start gap-3 pt-12 pb-12 md:pt-16 md:pb-10 lg:pt-[8%] lg:pb-[3%]">
+        <h1 className="type-hero font-bold tracking-[0.01em] text-black">
+          <span className="block overflow-hidden">
+            <span data-hero-line className="block">
+              Results-oriented digital marketing
             </span>
-            <span className="block overflow-hidden">
-              <span data-hero-line className="block">
-                for brands that want to{" "}
-                <span className="relative inline-block">
-                  <span className="relative z-10 text-black">soar</span>
-                  <span
-                    aria-hidden="true"
-                    className="absolute right-0 bottom-0.5 left-0 z-0 h-2.5 bg-accent/35 sm:bottom-1 sm:h-3"
-                  />
-                </span>
-                <span className="text-accent">.</span>
-              </span>
+          </span>
+          <span className="block overflow-hidden">
+            <span data-hero-line className="block">
+              for brands that want to soar.
             </span>
-          </h1>
+          </span>
+        </h1>
 
-          <p
-            data-hero-fade
-            className="type-lead mt-3 max-w-[1090px] text-[#333333]"
-          >
-            {summaryLine}
-          </p>
-        </div>
+        <p
+          data-hero-fade
+          className="type-lead max-w-[1090px] text-black"
+        >
+          {summaryLine}
+        </p>
       </div>
 
-      {/* Signature outlined kinetic marquee immediately above the cinema Showreel */}
-      <div className="mt-14 py-4 md:mt-16 md:py-5">
+      {/* Outlined kinetic ticker tucked directly above the 0.9-scaled Showreel edge */}
+      <div className="flex overflow-clip py-4 md:py-6 lg:translate-y-[5.625vw]">
         <Marquee
           ariaLabel="Stratwings brand manifesto ticker"
-          durationSeconds={34}
+          reverse
+          pauseOnHover={false}
+          durationSeconds={40}
           trackClassName="items-center"
         >
           {TICKER_PHRASES.map((phrase) => (
-            <div key={phrase} className="inline-flex items-center gap-6 sm:gap-9">
+            <span key={phrase} className="flex items-center gap-[30px]">
+              <StarburstIcon />
               <span className="type-outline-marquee uppercase whitespace-nowrap">
                 {phrase}
               </span>
-              <StarburstIcon />
-            </div>
+            </span>
           ))}
         </Marquee>
       </div>
