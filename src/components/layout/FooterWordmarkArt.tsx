@@ -439,6 +439,7 @@ export function FooterWordmarkArt() {
       <Link
         ref={linkRef}
         href="/contact"
+        data-cursor-text="Contact Us"
         aria-label="Contact Us"
         onClick={(e) => {
           if (
