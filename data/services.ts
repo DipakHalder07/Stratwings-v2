@@ -54,6 +54,12 @@ export const SERVICES: ServiceDetail[] = [
       },
     ],
     relatedClientSlugs: ["grand-casa", "raag", "anuraaga"],
+    coverImage: {
+      src: "/images/placeholders/case-grand-casa.jpg",
+      alt: "Editorial hospitality campaign photography and short-form social production set",
+      width: 1376,
+      height: 768,
+    },
     tags: ["Instagram Reels", "Grid Art Direction", "Community Growth"],
   },
   {
@@ -107,6 +113,12 @@ export const SERVICES: ServiceDetail[] = [
       },
     ],
     relatedClientSlugs: ["grand-casa", "banyan-bistro"],
+    coverImage: {
+      src: "/images/placeholders/studio-editorial.jpg",
+      alt: "Modern digital design studio desk showing clean web architecture and layout direction",
+      width: 1200,
+      height: 896,
+    },
     tags: ["Next.js", "Shopify", "UI/UX Systems", "CRO"],
   },
   {
@@ -155,6 +167,12 @@ export const SERVICES: ServiceDetail[] = [
       },
     ],
     relatedClientSlugs: ["grand-casa", "banyan-bistro"],
+    coverImage: {
+      src: "/images/real/grand-casa-lobby.jpg",
+      alt: "Hospitality interior optimized for local destination search and Maps discovery",
+      width: 1400,
+      height: 934,
+    },
     tags: ["Local SEO", "Technical Audits", "Content Hubs"],
   },
   {
@@ -203,6 +221,12 @@ export const SERVICES: ServiceDetail[] = [
       },
     ],
     relatedClientSlugs: ["raag", "kolkata-odyssey", "anuraaga"],
+    coverImage: {
+      src: "/images/placeholders/case-raag.jpg",
+      alt: "Live nightlife entertainment lighting captured for high-ROAS Meta and Search ad creative",
+      width: 1376,
+      height: 768,
+    },
     tags: ["Meta Ads", "Google Search", "ROAS Optimization"],
   },
   {
@@ -251,6 +275,12 @@ export const SERVICES: ServiceDetail[] = [
       },
     ],
     relatedClientSlugs: ["anuraaga", "banyan-bistro"],
+    coverImage: {
+      src: "/images/placeholders/case-anuraaga.jpg",
+      alt: "Bespoke bridal identity, fabric tones, and tactile packaging showcase",
+      width: 1376,
+      height: 768,
+    },
     tags: ["Visual Identity", "Brand Naming", "Packaging & Print"],
   },
   {
@@ -298,6 +328,12 @@ export const SERVICES: ServiceDetail[] = [
       },
     ],
     relatedClientSlugs: ["anuraaga", "kolkata-odyssey", "grand-casa"],
+    coverImage: {
+      src: "/images/placeholders/case-kolkata-odyssey.jpg",
+      alt: "Cultural stage performance filmed for documentary storytelling and content campaigns",
+      width: 1376,
+      height: 768,
+    },
     tags: ["Brand Films", "Editorial Shoots", "Copywriting"],
   },
   {
@@ -345,6 +381,12 @@ export const SERVICES: ServiceDetail[] = [
       },
     ],
     relatedClientSlugs: ["grand-casa", "anuraaga"],
+    coverImage: {
+      src: "/images/real/grand-casa-rooftop.jpg",
+      alt: "Evening hospitality lounge experience paired with automated guest lifecycle follow-ups",
+      width: 1400,
+      height: 934,
+    },
     tags: ["Lifecycle Flows", "WhatsApp CRM", "Retention"],
   },
   {
@@ -393,6 +435,12 @@ export const SERVICES: ServiceDetail[] = [
       },
     ],
     relatedClientSlugs: ["raag", "grand-casa"],
+    coverImage: {
+      src: "/images/real/summit-enigma-poster.jpg",
+      alt: "Panoramic hospitality landscape campaign backed by full-funnel conversion attribution",
+      width: 1600,
+      height: 900,
+    },
     tags: ["GA4 & GTM", "Attribution", "Looker Dashboards"],
   },
 ];

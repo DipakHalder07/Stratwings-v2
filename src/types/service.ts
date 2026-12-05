@@ -1,4 +1,4 @@
-import type { ServiceSlug } from "./common";
+import type { MediaAsset, ServiceSlug } from "./common";
 
 export interface ServiceProcessStep {
   step: string;
@@ -19,6 +19,7 @@ export interface ServiceDetail {
   shortSummary: string;
   heroHeadline: string;
   overview: string;
+  coverImage: MediaAsset;
   startingPriceLabel: string;
   deliverables: string[];
   processSteps: ServiceProcessStep[];
