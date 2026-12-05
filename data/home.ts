@@ -23,11 +23,16 @@ export const CLIENT_LOGOS: ClientLogoItem[] = [
   { id: "raag", name: "RAAG", subtitle: "DANCE BAR & PUB", slug: "raag", styleVariant: "bold" },
   { id: "kolkata-odyssey", name: "KOLKATA ODYSSEY", subtitle: "LIVE CULTURE", slug: "kolkata-odyssey", styleVariant: "mono" },
   { id: "banyan-bistro", name: "Banyan Bistro", subtitle: "ARTISAN KITCHEN", slug: "banyan-bistro", styleVariant: "serif" },
+  { id: "trinity", name: "TRINITY", subtitle: "HOTEL & BANQUET", styleVariant: "serif" },
+  { id: "summit-enigma", name: "SUMMIT ENIGMA", subtitle: "MOUNTAIN RESORT", styleVariant: "bold" },
+  { id: "chalsa-resort", name: "CHALSA", subtitle: "TEA & RESORT", slug: "grand-casa", styleVariant: "editorial" },
+  { id: "sagar-group", name: "SAGAR GROUP", subtitle: "HOSPITALITY", styleVariant: "bold" },
   { id: "zoctor", name: "ZOCTOR", subtitle: "HEALTH TECH", styleVariant: "bold" },
   { id: "engineerdekho", name: "EngineerDekho", subtitle: "EDTECH PLATFORM", styleVariant: "editorial" },
   { id: "vedas", name: "VEDA'S EVENTS", subtitle: "ENTERTAINMENT", styleVariant: "serif" },
   { id: "wikilifepedia", name: "Wikilifepedia", subtitle: "DIGITAL MEDIA", styleVariant: "editorial" },
   { id: "alphabots", name: "ALPHABOTS", subtitle: "AUTOMATION TECH", styleVariant: "mono" },
+  { id: "grand-summit", name: "GRAND SUMMIT", subtitle: "HILLS HOSPITALITY", styleVariant: "bold" },
 ];
 
 // TODO: Replace sample testimonials with approved client quotes & recorded video links
