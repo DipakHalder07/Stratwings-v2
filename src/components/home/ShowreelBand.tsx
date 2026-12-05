@@ -1,18 +1,326 @@
 "use client";
 
 import * as React from "react";
+import { createPortal } from "react-dom";
+import Image from "next/image";
+import { useReducedMotion } from "framer-motion";
+import { Pause, Play, Volume2, VolumeX, X } from "lucide-react";
 import type { VideoAsset } from "@/types/common";
-import { VideoPlayer } from "@/components/shared/VideoPlayer";
+import { useSmoothScroll } from "@/components/layout/SmoothScrollProvider";
+import { trackEvent } from "@/lib/analytics";
 import { getGsap } from "@/lib/gsap";
 
 interface ShowreelBandProps {
   showreel: VideoAsset;
 }
 
+function formatClock(seconds: number): string {
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+  return `${mins}:${secs.toString().padStart(2, "0")}`;
+}
+
+interface CinemaSeekBarProps {
+  videoRef: React.RefObject<HTMLVideoElement | null>;
+  isPlaying: boolean;
+  duration: number;
+  onSeek: (time: number) => void;
+}
+
+function CinemaSeekBar({
+  videoRef,
+  isPlaying,
+  duration,
+  onSeek,
+}: CinemaSeekBarProps) {
+  const trackRef = React.useRef<HTMLDivElement>(null);
+  const [currentTime, setCurrentTime] = React.useState(0);
+  const [dragging, setDragging] = React.useState(false);
+
+  const pct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
+
+  React.useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid) return;
+
+    const sync = () => setCurrentTime(vid.currentTime);
+    vid.addEventListener("timeupdate", sync);
+    vid.addEventListener("seeked", sync);
+
+    let rafId = 0;
+    if (isPlaying) {
+      const loop = () => {
+        sync();
+        rafId = requestAnimationFrame(loop);
+      };
+      rafId = requestAnimationFrame(loop);
+    }
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      vid.removeEventListener("timeupdate", sync);
+      vid.removeEventListener("seeked", sync);
+    };
+  }, [videoRef, isPlaying]);
+
+  const timeFromClientX = (clientX: number) => {
+    const rect = trackRef.current?.getBoundingClientRect();
+    if (!rect || !rect.width || duration <= 0) return 0;
+    const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+    return ratio * duration;
+  };
+
+  const commitSeek = (nextTime: number) => {
+    if (duration <= 0) return;
+    const clamped = Math.min(duration, Math.max(0, nextTime));
+    onSeek(clamped);
+    setCurrentTime(clamped);
+  };
+
+  return (
+    <div
+      ref={trackRef}
+      role="slider"
+      tabIndex={0}
+      aria-label="Seek showreel timeline"
+      aria-valuemin={0}
+      aria-valuemax={Math.round(duration)}
+      aria-valuenow={Math.round(currentTime)}
+      aria-valuetext={`${formatClock(currentTime)} of ${formatClock(duration)}`}
+      onPointerDown={(e) => {
+        e.currentTarget.setPointerCapture(e.pointerId);
+        setDragging(true);
+        commitSeek(timeFromClientX(e.clientX));
+      }}
+      onPointerMove={(e) => {
+        if (dragging) commitSeek(timeFromClientX(e.clientX));
+      }}
+      onPointerUp={() => setDragging(false)}
+      onPointerCancel={() => setDragging(false)}
+      onKeyDown={(e) => {
+        const deltaMap: Record<string, number> = {
+          ArrowRight: 5,
+          ArrowUp: 5,
+          ArrowLeft: -5,
+          ArrowDown: -5,
+        };
+        if (e.key in deltaMap) {
+          e.preventDefault();
+          commitSeek(currentTime + deltaMap[e.key]);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          commitSeek(0);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          commitSeek(duration);
+        }
+      }}
+      className="group relative flex h-8 min-w-0 flex-1 touch-none items-center cursor-pointer"
+    >
+      <span className="h-0.5 w-full rounded-full bg-white/25" />
+      <span
+        className="absolute left-0 h-0.5 rounded-full bg-white"
+        style={{ width: `${pct}%` }}
+      />
+      <span
+        className={`absolute size-2.5 -translate-x-1/2 rounded-full bg-white ${
+          dragging ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
+        }`}
+        style={{ left: `${pct}%` }}
+      />
+    </div>
+  );
+}
+
+interface ShowreelModalProps {
+  video: VideoAsset;
+  onClose: () => void;
+}
+
+function ShowreelModal({ video, onClose }: ShowreelModalProps) {
+  const modalVideoRef = React.useRef<HTMLVideoElement>(null);
+  const idleTimerRef = React.useRef<number>(0);
+  const { stopScroll, startScroll } = useSmoothScroll();
+
+  const [isPlaying, setIsPlaying] = React.useState(true);
+  const [muted, setMuted] = React.useState(false);
+  const [duration, setDuration] = React.useState(0);
+  const [hudVisible, setHudVisible] = React.useState(true);
+
+  const bumpHud = React.useCallback(() => {
+    setHudVisible(true);
+    window.clearTimeout(idleTimerRef.current);
+    idleTimerRef.current = window.setTimeout(() => {
+      if (modalVideoRef.current && !modalVideoRef.current.paused) {
+        setHudVisible(false);
+      }
+    }, 2600);
+  }, []);
+
+  const togglePlay = React.useCallback(() => {
+    const vid = modalVideoRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      vid.play().catch(() => {});
+    } else {
+      vid.pause();
+    }
+    bumpHud();
+  }, [bumpHud]);
+
+  const toggleMute = React.useCallback(() => {
+    const vid = modalVideoRef.current;
+    if (!vid) return;
+    vid.muted = !vid.muted;
+    setMuted(vid.muted);
+    bumpHud();
+  }, [bumpHud]);
+
+  React.useEffect(() => {
+    stopScroll();
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const vid = modalVideoRef.current;
+    if (vid) {
+      vid.currentTime = 0;
+      vid.muted = false;
+      vid.play().catch(() => {
+        vid.muted = true;
+        setMuted(true);
+        vid.play().catch(() => {});
+      });
+    }
+    idleTimerRef.current = window.setTimeout(() => {
+      if (modalVideoRef.current && !modalVideoRef.current.paused) {
+        setHudVisible(false);
+      }
+    }, 2600);
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+      } else if (e.key === " ") {
+        e.preventDefault();
+        togglePlay();
+      } else if (e.key === "m" || e.key === "M") {
+        toggleMute();
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.clearTimeout(idleTimerRef.current);
+      document.body.style.overflow = prevOverflow;
+      startScroll();
+    };
+  }, [onClose, startScroll, stopScroll, toggleMute, togglePlay]);
+
+  return createPortal(
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={video.title}
+      onPointerMove={bumpHud}
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black text-white select-none"
+    >
+      <video
+        ref={modalVideoRef}
+        src={video.url}
+        poster={video.poster.src}
+        playsInline
+        onClick={togglePlay}
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => {
+          setIsPlaying(false);
+          setHudVisible(true);
+        }}
+        onEnded={() => {
+          setIsPlaying(false);
+          setHudVisible(true);
+        }}
+        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
+        onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
+        className="size-full object-contain cursor-pointer"
+      />
+
+      {/* Frosted HUD overlay matching Schbang's minimal cinema controls */}
+      <div
+        className={`pointer-events-none absolute inset-0 ${
+          hudVisible ? "opacity-100" : "opacity-0"
+        }`}
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close showreel"
+          className={`inline-flex items-center justify-center rounded-full border border-white/15 bg-white/15 text-white backdrop-blur-md hover:bg-white/25 cursor-pointer absolute top-[max(1rem,env(safe-area-inset-top))] right-[max(1rem,env(safe-area-inset-right))] size-11 ${
+            hudVisible ? "pointer-events-auto" : "pointer-events-none"
+          }`}
+        >
+          <X className="size-4" aria-hidden="true" />
+        </button>
+
+        <div
+          className={`absolute inset-x-0 bottom-0 flex items-center gap-4 bg-gradient-to-t from-black/60 to-transparent px-[max(1rem,3%)] pt-16 pb-[max(1.25rem,env(safe-area-inset-bottom),4vh)] lg:gap-8 ${
+            hudVisible ? "pointer-events-auto" : "pointer-events-none"
+          }`}
+        >
+          <button
+            type="button"
+            onClick={togglePlay}
+            aria-label={isPlaying ? "Pause showreel" : "Play showreel"}
+            className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/15 text-white backdrop-blur-md hover:bg-white/25 cursor-pointer lg:size-14"
+          >
+            {isPlaying ? (
+              <Pause className="size-5 fill-current" aria-hidden="true" />
+            ) : (
+              <Play className="ml-0.5 size-5 fill-current" aria-hidden="true" />
+            )}
+          </button>
+
+          <CinemaSeekBar
+            videoRef={modalVideoRef}
+            isPlaying={isPlaying}
+            duration={duration}
+            onSeek={(nextTime) => {
+              if (modalVideoRef.current) {
+                modalVideoRef.current.currentTime = nextTime;
+              }
+            }}
+          />
+
+          <button
+            type="button"
+            onClick={toggleMute}
+            aria-label={muted ? "Unmute showreel" : "Mute showreel"}
+            aria-pressed={muted}
+            className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/15 text-white backdrop-blur-md hover:bg-white/25 cursor-pointer lg:size-14"
+          >
+            {muted ? (
+              <VolumeX className="size-5" aria-hidden="true" />
+            ) : (
+              <Volume2 className="size-5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
+      </div>
+    </div>,
+    document.body
+  );
+}
+
 export function ShowreelBand({ showreel }: ShowreelBandProps) {
   const sectionRef = React.useRef<HTMLElement>(null);
   const frameRef = React.useRef<HTMLDivElement>(null);
+  const inlineVideoRef = React.useRef<HTMLVideoElement>(null);
+  const prefersReducedMotion = Boolean(useReducedMotion());
 
+  const [inView, setInView] = React.useState(true);
+  const [modalOpen, setModalOpen] = React.useState(false);
+
+  // Scroll-scrubbed 0.9 -> 1.0 cinema scale on desktop
   React.useEffect(() => {
     const { gsap } = getGsap();
     const mm = gsap.matchMedia();
@@ -44,25 +352,98 @@ export function ShowreelBand({ showreel }: ShowreelBandProps) {
     return () => mm.revert();
   }, []);
 
+  // Viewport visibility check for battery-friendly ambient reel loop
+  React.useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setInView(Boolean(entries[0]?.isIntersecting));
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Control muted inline reel playback cleanly
+  React.useEffect(() => {
+    const vid = inlineVideoRef.current;
+    if (!vid) return;
+
+    vid.muted = true;
+    const shouldPlay = inView && !modalOpen && !prefersReducedMotion;
+    if (shouldPlay) {
+      vid.play().catch(() => {});
+    } else {
+      vid.pause();
+    }
+
+    return () => {
+      vid.pause();
+    };
+  }, [inView, modalOpen, prefersReducedMotion]);
+
+  const handleOpenModal = () => {
+    inlineVideoRef.current?.pause();
+    setModalOpen(true);
+    trackEvent("video_play", {
+      video_id: showreel.id,
+      video_title: showreel.title,
+      provider: showreel.provider,
+    });
+  };
+
   return (
-    <section
-      ref={sectionRef}
-      aria-label="Showreel"
-      className="relative z-[1]"
-    >
+    <section ref={sectionRef} aria-label="Showreel" className="relative z-[1]">
       <div
         ref={frameRef}
         className="w-full origin-bottom lg:scale-90 will-change-transform"
       >
-        <VideoPlayer
-          video={showreel}
-          autoPlayMutedLoop
-          cleanCinemaHero
-          customAspectClass="aspect-[4/5] md:aspect-video"
-          priority
-          className="rounded-none border-0 bg-black"
-        />
+        <div className="relative aspect-[4/5] w-full overflow-hidden bg-black md:aspect-video">
+          <Image
+            src={showreel.poster.src}
+            alt={showreel.poster.alt}
+            fill
+            priority
+            loading="eager"
+            sizes="100vw"
+            className="object-cover scale-[1.36]"
+          />
+
+          {!prefersReducedMotion && showreel.provider === "mp4" ? (
+            <video
+              ref={inlineVideoRef}
+              src={showreel.url}
+              poster={showreel.poster.src}
+              loop
+              muted
+              playsInline
+              preload="auto"
+              className="pointer-events-none absolute inset-0 size-full object-cover scale-[1.36]"
+            />
+          ) : null}
+
+          <button
+            type="button"
+            onClick={handleOpenModal}
+            aria-label="Play showreel"
+            className="absolute inset-0 z-[2] size-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-accent"
+          >
+            <span
+              aria-hidden="true"
+              className="flex size-16 items-center justify-center rounded-full border border-white/15 bg-white/15 text-white backdrop-blur-md absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 md:hidden"
+            >
+              <Play className="ml-0.5 size-6 fill-current" />
+            </span>
+          </button>
+        </div>
       </div>
+
+      {modalOpen ? (
+        <ShowreelModal video={showreel} onClose={() => setModalOpen(false)} />
+      ) : null}
     </section>
   );
 }
