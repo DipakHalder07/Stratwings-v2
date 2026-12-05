@@ -246,12 +246,12 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
           }}
         >
           {repeatedPartners.map((partner, idx) => {
-            const realIdx = idx % count;
             const isActive = idx === virtualIndex;
 
             return (
               <li
                 key={`${partner.id}-${idx}`}
+                aria-hidden={!isActive || undefined}
                 style={{ width: `${itemWidth}px` }}
                 className={cn(
                   "flex shrink-0 flex-col items-center gap-4 text-center",
@@ -259,30 +259,39 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
                   isActive ? "opacity-100" : "opacity-30"
                 )}
               >
-                <button
-                  type="button"
-                  onClick={() => setActiveIdx(realIdx)}
-                  aria-label={`Highlight ${partner.name}`}
-                  className="flex flex-col items-center gap-4 text-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-                >
-                  <span className="flex h-16 items-center justify-center">
-                    <PartnerBadgeSvg id={partner.id} />
-                  </span>
-                  <h3 className="font-display text-lg font-bold text-ink xl:text-xl">
-                    {partner.name}
-                  </h3>
-                  <p className="max-w-xs text-sm leading-relaxed text-ink">
-                    {partner.description}
-                  </p>
-                </button>
+                <span className="flex h-16 items-center justify-center">
+                  <PartnerBadgeSvg id={partner.id} />
+                </span>
+                <h3 className="font-display text-lg font-bold text-ink xl:text-xl">
+                  {partner.name}
+                </h3>
+                <p className="max-w-xs text-sm leading-relaxed text-ink">
+                  {partner.description}
+                </p>
               </li>
             );
           })}
         </ul>
+
+        {/* Left/Right half stage controls triggering Schbang's velocity arrow cursor */}
+        <button
+          type="button"
+          onClick={() => setActiveIdx((prev) => (prev - 1 + count) % count)}
+          data-cursor-arrow="prev"
+          aria-label="Previous partner"
+          className="absolute inset-y-0 left-0 z-10 w-1/2 cursor-pointer focus-visible:outline-none"
+        />
+        <button
+          type="button"
+          onClick={() => setActiveIdx((prev) => (prev + 1) % count)}
+          data-cursor-arrow="next"
+          aria-label="Next partner"
+          className="absolute inset-y-0 right-0 z-10 w-1/2 cursor-pointer focus-visible:outline-none"
+        />
       </div>
 
       {/* Crisp minimal pill dots matching Schbang's partner pagination */}
-      <div className="mt-8 flex items-center justify-center gap-2">
+      <div data-cursor="native" className="mt-8 flex items-center justify-center gap-2">
         {partners.map((partner, idx) => (
           <button
             key={partner.id}

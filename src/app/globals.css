@@ -158,7 +158,8 @@
   animation: scroll-text 5s linear infinite;
 }
 
-html[data-custom-cursor] [data-cursor-text] {
+html[data-custom-cursor] [data-cursor-text],
+html[data-custom-cursor] [data-cursor-arrow] {
   cursor: none;
 }
 
