@@ -262,7 +262,7 @@ export function CustomCursor() {
               {displayText}
             </div>
           ) : (
-            <div className="flex w-[10vw] min-w-32 items-center overflow-hidden rounded-full border border-white/20 bg-black py-1">
+            <div className="flex w-[10vw] min-w-32 items-center overflow-hidden rounded-full bg-black py-1">
               <div className="flex shrink-0">
                 {Array.from({ length: 4 }, (_, idx) => (
                   <span
