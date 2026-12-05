@@ -7,14 +7,15 @@ import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";
 import type { MediaAsset } from "@/types/common";
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
 import { getGsap } from "@/lib/gsap";
-import { cn } from "@/lib/utils";
 
 export interface SliderCardItem {
   id: string;
   image: MediaAsset;
   heading: string;
   description: string;
+  highlights?: string[];
   metricValue: string;
   metricLabel: string;
   href: string;
@@ -29,13 +30,11 @@ interface HorizontalCardSliderProps {
   footerLinkHref: string;
   prevAriaLabel: string;
   nextAriaLabel: string;
-  dotsAriaLabel: string;
-  dotItemPrefix?: string;
 }
 
 /**
- * Shared desktop sticky GSAP horizontal slider + mobile touch-snap rail
- * used by featured Case Studies ("Work measured in footfall...") and Services.
+ * Minimal architectural horizontal showcase: desktop GSAP ScrollTrigger pinned
+ * scroll with hairline progress indicator, mobile/tablet native touch snap.
  */
 export function HorizontalCardSlider({
   title,
@@ -45,14 +44,14 @@ export function HorizontalCardSlider({
   footerLinkHref,
   prevAriaLabel,
   nextAriaLabel,
-  dotsAriaLabel,
-  dotItemPrefix = "Go to slide",
 }: HorizontalCardSliderProps) {
   const sectionRef = React.useRef<HTMLElement>(null);
   const trackRef = React.useRef<HTMLDivElement>(null);
   const progressBarRef = React.useRef<HTMLDivElement>(null);
   const scrollTriggerRef = React.useRef<ScrollTriggerType | null>(null);
   const [activeIndex, setActiveIndex] = React.useState(0);
+
+  const initialScale = items.length > 0 ? 1 / items.length : 1;
 
   // Desktop (>=1024px) GSAP ScrollTrigger pinned horizontal scroll; mobile/tablet stays native touch snap
   React.useEffect(() => {
@@ -83,7 +82,9 @@ export function HorizontalCardSlider({
               const idx = Math.round(self.progress * Math.max(0, items.length - 1));
               setActiveIndex(idx);
               if (progressBarRef.current) {
-                progressBarRef.current.style.transform = `scaleX(${Math.max(0.06, self.progress)})`;
+                const floor = items.length > 0 ? 1 / items.length : 0.1;
+                const scale = floor + self.progress * (1 - floor);
+                progressBarRef.current.style.transform = `scaleX(${Math.min(1, scale)})`;
               }
             },
           },
@@ -129,6 +130,14 @@ export function HorizontalCardSlider({
     if (scrollTriggerRef.current) return;
     const track = trackRef.current;
     if (!track || items.length === 0) return;
+
+    const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth);
+    const ratio = Math.min(1, Math.max(0, track.scrollLeft / maxScroll));
+    if (progressBarRef.current) {
+      const floor = 1 / items.length;
+      progressBarRef.current.style.transform = `scaleX(${floor + ratio * (1 - floor)})`;
+    }
+
     const scrollCenter = track.scrollLeft + track.clientWidth * 0.35;
     let closest = 0;
     let minDiff = Number.POSITIVE_INFINITY;
@@ -156,8 +165,8 @@ export function HorizontalCardSlider({
           title={title}
           description={description}
           action={
-            <div className="flex items-center gap-3">
-              <span className="font-display text-sm font-bold tabular-nums text-ink-secondary">
+            <div className="flex items-center gap-3.5">
+              <span className="font-display text-xs font-semibold tracking-wider tabular-nums text-ink-muted">
                 {String(activeIndex + 1).padStart(2, "0")} /{" "}
                 {String(items.length).padStart(2, "0")}
               </span>
@@ -167,7 +176,7 @@ export function HorizontalCardSlider({
                   onClick={() => navigateToSlide(activeIndex - 1)}
                   disabled={activeIndex === 0}
                   aria-label={prevAriaLabel}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0E0E11]/15 bg-white/85 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_10px_-2px_rgba(14,14,17,0.08)] hover:border-[#0E0E11]/35 hover:bg-white disabled:opacity-35 cursor-pointer"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0E0E11]/15 bg-white text-ink hover:border-ink disabled:opacity-30 cursor-pointer"
                 >
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -176,7 +185,7 @@ export function HorizontalCardSlider({
                   onClick={() => navigateToSlide(activeIndex + 1)}
                   disabled={activeIndex === items.length - 1}
                   aria-label={nextAriaLabel}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0E0E11]/15 bg-white/85 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_10px_-2px_rgba(14,14,17,0.08)] hover:border-[#0E0E11]/35 hover:bg-white disabled:opacity-35 cursor-pointer"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0E0E11]/15 bg-white text-ink hover:border-ink disabled:opacity-30 cursor-pointer"
                 >
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -187,7 +196,7 @@ export function HorizontalCardSlider({
         />
       </div>
 
-      {/* Horizontal Track with lightweight gradient edge feather */}
+      {/* Horizontal Editorial Card Rail */}
       <div className="relative">
         <div
           aria-hidden="true"
@@ -202,53 +211,68 @@ export function HorizontalCardSlider({
           {items.map((item) => (
             <article
               key={item.id}
-              className="group relative w-[88vw] shrink-0 snap-start overflow-hidden rounded-2xl border border-line-dark bg-[#0E0E11] text-on-dark sm:w-[82vw] lg:w-[74vw] xl:w-[1000px]"
+              className="w-[88vw] shrink-0 snap-start overflow-hidden rounded-2xl border border-[#0E0E11]/10 bg-[#FAF9F6] text-ink sm:w-[82vw] lg:w-[74vw] xl:w-[1000px]"
             >
-              <div className="grid min-h-[430px] lg:grid-cols-12">
-                <div className="relative min-h-[240px] overflow-hidden sm:min-h-[300px] lg:col-span-7 lg:min-h-[460px]">
+              <div className="grid lg:min-h-[450px] lg:grid-cols-12">
+                <div className="relative aspect-[16/10] overflow-hidden bg-subtle sm:aspect-[16/9] lg:col-span-7 lg:aspect-auto lg:h-full">
                   <SkeletonImage
                     src={item.image.src}
                     alt={item.image.alt}
                     width={item.image.width}
                     height={item.image.height}
                     loading="eager"
-                    skeletonTone="dark"
+                    skeletonTone="light"
                     skeletonSize="lg"
                     sizes="(max-width: 768px) 90vw, 680px"
                     className="h-full w-full object-cover"
                   />
                 </div>
 
-                <div className="relative flex flex-col justify-between p-6 sm:p-8 lg:col-span-5 lg:p-9">
+                <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5 lg:p-10">
                   <div>
-                    <h3 className="font-display text-2xl font-bold leading-[1.15] tracking-tight text-white sm:text-[1.75rem]">
+                    <h3 className="font-display text-2xl font-bold leading-[1.15] tracking-[-0.02em] text-ink sm:text-[1.75rem]">
                       {item.heading}
                     </h3>
 
-                    <p className="mt-3.5 text-sm leading-relaxed text-on-dark-muted">
+                    <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary">
                       {item.description}
                     </p>
+
+                    {item.highlights && item.highlights.length > 0 ? (
+                      <ul className="mt-6 space-y-2.5 border-t border-[#0E0E11]/10 pt-5">
+                        {item.highlights.map((highlight) => (
+                          <li
+                            key={highlight}
+                            className="flex items-start gap-2.5 text-[13px] leading-snug text-ink-secondary"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="mt-[6px] h-1 w-1 shrink-0 rounded-full bg-ink/40"
+                            />
+                            <span>{highlight}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
                   </div>
 
-                  <div className="mt-6 border-t border-white/10 pt-5">
-                    <div className="flex items-end justify-between gap-4">
-                      <div>
-                        <p className="font-display text-3xl font-extrabold text-accent sm:text-4xl">
-                          {item.metricValue}
-                        </p>
-                        <p className="mt-1 text-xs text-on-dark-muted">
-                          {item.metricLabel}
-                        </p>
-                      </div>
-
-                      <Link
-                        href={item.href}
-                        aria-label={item.ctaAriaLabel}
-                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-ink hover:bg-accent"
-                      >
-                        <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
-                      </Link>
+                  <div className="mt-7 flex items-center justify-between gap-4 border-t border-[#0E0E11]/10 pt-5">
+                    <div className="min-w-0 truncate">
+                      <span className="font-display text-sm font-semibold tabular-nums text-accent-ink">
+                        {item.metricValue}
+                      </span>
+                      <span className="ml-2.5 text-xs text-ink-muted">
+                        {item.metricLabel}
+                      </span>
                     </div>
+
+                    <Link
+                      href={item.href}
+                      aria-label={item.ctaAriaLabel}
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#0E0E11]/15 bg-white text-ink hover:border-ink hover:bg-ink hover:text-white"
+                    >
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -257,41 +281,24 @@ export function HorizontalCardSlider({
         </div>
       </div>
 
-      {/* Scrubbed GSAP Progress Track + Dots + Section Index Link */}
-      <div className="container-editorial mt-6 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <div className="hidden h-1 w-40 overflow-hidden rounded-full bg-ink/12 lg:block">
-            <div
-              ref={progressBarRef}
-              className="h-full w-full origin-left bg-accent"
-              style={{ transform: "scaleX(0.08)" }}
-            />
-          </div>
-          <div className="flex items-center gap-2" aria-label={dotsAriaLabel}>
-            {items.map((item, idx) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => navigateToSlide(idx)}
-                aria-label={`${dotItemPrefix} ${idx + 1}: ${item.heading}`}
-                className={cn(
-                  "h-2 rounded-full cursor-pointer",
-                  idx === activeIndex ? "w-7 bg-ink" : "w-2 bg-ink/20 hover:bg-ink/40"
-                )}
-              />
-            ))}
-          </div>
+      {/* Minimal Hairline Progress Track + Index Link */}
+      <div className="container-editorial mt-6 flex items-center justify-between gap-4">
+        <div className="h-[2px] w-32 overflow-hidden bg-[#0E0E11]/10 sm:w-44">
+          <div
+            ref={progressBarRef}
+            className="h-full w-full origin-left bg-ink"
+            style={{ transform: `scaleX(${initialScale})` }}
+          />
         </div>
 
         <Link
           href={footerLinkHref}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-accent-ink"
+          className="inline-flex items-center gap-2.5 font-display text-sm font-semibold text-ink hover:text-accent-ink"
         >
           <span>{footerLinkLabel}</span>
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <ElongatedArrow />
         </Link>
       </div>
     </section>
   );
 }
-

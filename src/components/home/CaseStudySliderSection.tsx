@@ -31,8 +31,6 @@ export function CaseStudySliderSection({ clients }: CaseStudySliderSectionProps)
       footerLinkHref="/work"
       prevAriaLabel="Previous case study"
       nextAriaLabel="Next case study"
-      dotsAriaLabel="Case study slide indicators"
-      dotItemPrefix="Go to case study"
     />
   );
 }
