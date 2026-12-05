@@ -71,10 +71,56 @@ export function VideoPlayer({
   const [muted, setMuted] = React.useState(true);
   const [posterReady, setPosterReady] = React.useState(false);
   const [mediaReady, setMediaReady] = React.useState(false);
+  const [inView, setInView] = React.useState(true);
   const prefersReducedMotion = useReducedMotion();
+  const containerRef = React.useRef<HTMLDivElement>(null);
   const videoRef = React.useRef<HTMLVideoElement>(null);
   const userPausedRef = React.useRef(false);
   const playerId = React.useId();
+
+  const handleStopPlayback = React.useCallback(() => {
+    videoRef.current?.pause();
+    userPausedRef.current = false;
+    setIsHoverPreview(false);
+    setIsPlaying(false);
+    setMediaReady(false);
+  }, []);
+
+  // Only run video while visible inside the screen/carousel viewport; stop when scrolled away
+  React.useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = Boolean(entries[0]?.isIntersecting);
+        setInView(visible);
+        if (!visible) {
+          videoRef.current?.pause();
+          setIsHoverPreview(false);
+          setIsPlaying(false);
+          setMediaReady(false);
+        }
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(el);
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        videoRef.current?.pause();
+        setIsHoverPreview(false);
+        setIsPlaying(false);
+        setMediaReady(false);
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
+  }, []);
 
   const attemptPlay = React.useCallback((el: HTMLVideoElement | null) => {
     if (!el || userPausedRef.current) return;
@@ -132,7 +178,11 @@ export function VideoPlayer({
   }, [playerId]);
 
   const showAmbientLoop =
-    autoPlayMutedLoop && !isPlaying && prefersReducedMotion !== true && video.provider === "mp4";
+    autoPlayMutedLoop &&
+    inView &&
+    !isPlaying &&
+    prefersReducedMotion !== true &&
+    video.provider === "mp4";
 
   const aspectClass = {
     "16/9": "aspect-video",
@@ -161,12 +211,6 @@ export function VideoPlayer({
     });
   };
 
-  const handleStopPlayback = () => {
-    userPausedRef.current = false;
-    setIsPlaying(false);
-    setMediaReady(false);
-  };
-
   const handleMouseEnter = () => {
     if (!playOnHover || video.provider !== "mp4" || isPlaying) return;
     setMuted(true);
@@ -181,6 +225,7 @@ export function VideoPlayer({
 
   return (
     <div
+      ref={containerRef}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       className={cn(
