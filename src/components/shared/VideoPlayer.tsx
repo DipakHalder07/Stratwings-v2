@@ -8,6 +8,7 @@ import type { VideoAsset } from "@/types/common";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
 import { claimVideoAudio, VIDEO_AUDIO_CLAIM_EVENT } from "@/lib/video-audio";
+import { LogoSkeleton } from "@/components/shared/LogoSkeleton";
 
 interface VideoPlayerProps {
   video: VideoAsset;
@@ -68,6 +69,8 @@ export function VideoPlayer({
   const [isPlaying, setIsPlaying] = React.useState(false);
   const [isHoverPreview, setIsHoverPreview] = React.useState(false);
   const [muted, setMuted] = React.useState(true);
+  const [posterReady, setPosterReady] = React.useState(false);
+  const [mediaReady, setMediaReady] = React.useState(false);
   const prefersReducedMotion = useReducedMotion();
   const videoRef = React.useRef<HTMLVideoElement>(null);
   const playerId = React.useId();
@@ -121,6 +124,7 @@ export function VideoPlayer({
   const handleStartPlayback = () => {
     claimVideoAudio(playerId);
     setIsHoverPreview(false);
+    setMediaReady(false);
     setMuted(false);
     setIsPlaying(true);
     trackEvent("video_play", {
@@ -128,6 +132,11 @@ export function VideoPlayer({
       video_title: video.title,
       provider: video.provider,
     });
+  };
+
+  const handleStopPlayback = () => {
+    setIsPlaying(false);
+    setMediaReady(false);
   };
 
   const handleMouseEnter = () => {
@@ -166,16 +175,32 @@ export function VideoPlayer({
               playsInline
               muted={muted}
               onClick={cleanPhoneFrame ? toggleMute : undefined}
+              onLoadedMetadata={(e) => {
+                if (e.currentTarget.readyState >= 3) setMediaReady(true);
+              }}
+              onLoadedData={() => setMediaReady(true)}
+              onCanPlay={() => setMediaReady(true)}
+              onPlaying={() => setMediaReady(true)}
+              onWaiting={() => setMediaReady(false)}
+              onError={() => setMediaReady(true)}
               className={cn(
                 "h-full w-full object-cover",
                 cleanPhoneFrame && "cursor-pointer"
               )}
             />
+            {!mediaReady ? (
+              <LogoSkeleton
+                tone="dark"
+                size={cleanPhoneFrame ? "md" : "lg"}
+                label={`Loading ${video.title}`}
+                className="z-10"
+              />
+            ) : null}
             {cleanPhoneFrame ? (
               <div className="absolute top-1/2 right-3 z-20 flex -translate-y-1/2 flex-col items-center gap-2.5">
                 <button
                   type="button"
-                  onClick={() => setIsPlaying(false)}
+                  onClick={handleStopPlayback}
                   aria-label={`Close ${video.title}`}
                   className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/65 text-white ring-1 ring-white/20 hover:bg-black/85 cursor-pointer"
                 >
@@ -197,7 +222,7 @@ export function VideoPlayer({
             ) : (
               <button
                 type="button"
-                onClick={() => setIsPlaying(false)}
+                onClick={handleStopPlayback}
                 aria-label={`Close ${video.title}`}
                 className="absolute top-3 right-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full bg-dark/80 text-on-dark backdrop-blur-sm hover:bg-accent hover:text-ink cursor-pointer"
               >
@@ -207,17 +232,26 @@ export function VideoPlayer({
           </div>
         ) : embedUrl ? (
           <div className="relative h-full w-full">
+            {!mediaReady ? (
+              <LogoSkeleton
+                tone="dark"
+                size={cleanPhoneFrame ? "md" : "lg"}
+                label={`Loading ${video.title}`}
+                className="z-10"
+              />
+            ) : null}
             <iframe
               src={embedUrl}
               title={video.title}
               loading="lazy"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
+              onLoad={() => setMediaReady(true)}
               className="h-full w-full border-0"
             />
             <button
               type="button"
-              onClick={() => setIsPlaying(false)}
+              onClick={handleStopPlayback}
               aria-label={`Close ${video.title}`}
               className="absolute top-3 right-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full bg-dark/85 text-on-dark backdrop-blur-sm hover:bg-accent hover:text-ink cursor-pointer"
             >
@@ -227,6 +261,13 @@ export function VideoPlayer({
         ) : null
       ) : (
         <>
+          {!posterReady ? (
+            <LogoSkeleton
+              tone="dark"
+              size={cleanPhoneFrame ? "sm" : "md"}
+              label={`Loading ${video.title} preview`}
+            />
+          ) : null}
           {/* Poster image */}
           <Image
             src={video.poster.src}
@@ -235,9 +276,11 @@ export function VideoPlayer({
             height={video.poster.height}
             priority={priority}
             loading="eager"
+            onLoad={() => setPosterReady(true)}
+            onError={() => setPosterReady(true)}
             sizes="(max-width: 768px) 100vw, (max-width: 1280px) 80vw, 1200px"
             className={cn(
-              "h-full w-full object-cover",
+              "relative z-[1] h-full w-full object-cover",
               cleanCinemaHero && "scale-[1.36]"
             )}
           />
@@ -253,7 +296,7 @@ export function VideoPlayer({
               loop
               playsInline
               className={cn(
-                "absolute inset-0 h-full w-full object-cover",
+                "absolute inset-0 z-[2] h-full w-full object-cover",
                 cleanCinemaHero && "scale-[1.36]"
               )}
             />
@@ -264,11 +307,11 @@ export function VideoPlayer({
               {/* Subtle gradient vignette */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark/85 via-dark/20 to-dark/15"
+                className="pointer-events-none absolute inset-0 z-[3] bg-gradient-to-t from-dark/85 via-dark/20 to-dark/15"
               />
 
               {/* Top metadata pills */}
-              <div className="pointer-events-none absolute top-3.5 right-3.5 left-3.5 flex items-center justify-between gap-2">
+              <div className="pointer-events-none absolute top-3.5 right-3.5 left-3.5 z-[4] flex items-center justify-between gap-2">
                 {video.viewsLabel ? (
                   <span className="rounded-full bg-dark/75 px-3 py-1 text-xs font-semibold text-on-dark backdrop-blur-md">
                     {video.viewsLabel}
@@ -309,7 +352,7 @@ export function VideoPlayer({
 
           {/* Bottom title bar */}
           {showCaption && !cleanCinemaHero ? (
-            <div className="pointer-events-none absolute right-4 bottom-4 left-4 flex items-end justify-between gap-3">
+            <div className="pointer-events-none absolute right-4 bottom-4 left-4 z-[4] flex items-end justify-between gap-3">
               <p className="font-display text-sm font-semibold text-on-dark sm:text-base">
                 {video.title}
               </p>

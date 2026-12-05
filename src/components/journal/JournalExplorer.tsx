@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
+import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import Link from "next/link";
 import { Flame } from "lucide-react";
 import type { JournalPostSummary } from "@/types/home";
@@ -130,12 +130,14 @@ export function JournalExplorer({ posts }: JournalExplorerProps) {
             className="group flex flex-col rounded-3xl border border-[#0E0E11]/10 bg-white/85 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_18px_40px_-28px_rgba(14,14,17,0.1)] hover:border-[#0E0E11]/25 hover:bg-white"
           >
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-subtle">
-              <Image
+              <SkeletonImage
                 src={post.coverImage.src}
                 alt={post.coverImage.alt}
                 width={post.coverImage.width}
                 height={post.coverImage.height}
                 loading={idx < 3 ? "eager" : "lazy"}
+                skeletonTone="light"
+                skeletonSize="md"
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className="h-full w-full object-cover"
               />

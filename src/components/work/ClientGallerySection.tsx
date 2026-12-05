@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
+import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { Maximize2 } from "lucide-react";
 import type { MediaAsset } from "@/types/common";
 import { Lightbox } from "@/components/shared/Lightbox";
@@ -61,10 +61,12 @@ export function ClientGallerySection({
                       : "aspect-[4/3] lg:aspect-auto lg:min-h-[260px]"
                 )}
               >
-                <Image
+                <SkeletonImage
                   src={image.src}
                   alt={image.alt}
                   fill
+                  skeletonTone="light"
+                  skeletonSize="md"
                   sizes={
                     useTwoColGrid
                       ? "(max-width: 640px) 100vw, 50vw"

@@ -11,6 +11,7 @@ import { useSmoothScroll } from "@/components/layout/SmoothScrollProvider";
 import { trackEvent } from "@/lib/analytics";
 import { claimVideoAudio, VIDEO_AUDIO_CLAIM_EVENT } from "@/lib/video-audio";
 import { getGsap } from "@/lib/gsap";
+import { LogoSkeleton } from "@/components/shared/LogoSkeleton";
 
 interface ShowreelBandProps {
   showreel: VideoAsset;
@@ -150,6 +151,7 @@ function ShowreelModal({ video, hasFinePointer, onClose }: ShowreelModalProps) {
   const [muted, setMuted] = React.useState(false);
   const [duration, setDuration] = React.useState(0);
   const [hudVisible, setHudVisible] = React.useState(true);
+  const [videoReady, setVideoReady] = React.useState(false);
 
   const bumpHud = React.useCallback(() => {
     setHudVisible(true);
@@ -254,7 +256,10 @@ function ShowreelModal({ video, hasFinePointer, onClose }: ShowreelModalProps) {
         src={video.url}
         poster={video.poster.src}
         playsInline
-        onPlay={() => setIsPlaying(true)}
+        onPlay={() => {
+          setIsPlaying(true);
+          setVideoReady(true);
+        }}
         onPause={() => {
           setIsPlaying(false);
           setHudVisible(true);
@@ -263,10 +268,27 @@ function ShowreelModal({ video, hasFinePointer, onClose }: ShowreelModalProps) {
           setIsPlaying(false);
           setHudVisible(true);
         }}
-        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
+        onLoadedMetadata={(e) => {
+          setDuration(e.currentTarget.duration || 0);
+          if (e.currentTarget.readyState >= 3) {
+            setVideoReady(true);
+          }
+        }}
+        onLoadedData={() => setVideoReady(true)}
+        onCanPlay={() => setVideoReady(true)}
+        onWaiting={() => setVideoReady(false)}
+        onError={() => setVideoReady(true)}
         onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
         className="size-full object-contain"
       />
+      {!videoReady ? (
+        <LogoSkeleton
+          tone="dark"
+          size="lg"
+          label={`Loading ${video.title}`}
+          className="z-[5]"
+        />
+      ) : null}
 
       {hasFinePointer ? (
         <button
@@ -362,6 +384,7 @@ export function ShowreelBand({ showreel }: ShowreelBandProps) {
 
   const [inView, setInView] = React.useState(true);
   const [modalOpen, setModalOpen] = React.useState(false);
+  const [posterReady, setPosterReady] = React.useState(false);
 
   // Scroll-scrubbed 0.9 -> 1.0 cinema scale on desktop
   React.useEffect(() => {
@@ -445,6 +468,13 @@ export function ShowreelBand({ showreel }: ShowreelBandProps) {
         className="w-full origin-bottom lg:scale-90 will-change-transform"
       >
         <div className="relative aspect-[4/5] w-full overflow-hidden bg-black md:aspect-video">
+          {!posterReady ? (
+            <LogoSkeleton
+              tone="dark"
+              size="lg"
+              label="Loading showreel preview"
+            />
+          ) : null}
           <Image
             src={showreel.poster.src}
             alt={showreel.poster.alt}
@@ -452,6 +482,8 @@ export function ShowreelBand({ showreel }: ShowreelBandProps) {
             priority
             loading="eager"
             sizes="100vw"
+            onLoad={() => setPosterReady(true)}
+            onError={() => setPosterReady(true)}
             className="object-cover scale-[1.36]"
           />
 

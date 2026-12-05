@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
+import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import Link from "next/link";
 import type { JournalPostSummary } from "@/types/home";
 import type { MonthlyUpdate } from "@/types/monthly";
@@ -106,11 +106,13 @@ export function JournalPreviewSection({ posts, monthly }: JournalPreviewSectionP
             >
               <div className="flex min-w-0 items-center gap-4 sm:gap-5">
                 <div className="relative h-20 w-32 shrink-0 overflow-hidden rounded-xl bg-subtle sm:h-24 sm:w-40">
-                  <Image
+                  <SkeletonImage
                     src={post.coverImage.src}
                     alt={post.coverImage.alt}
                     width={post.coverImage.width}
                     height={post.coverImage.height}
+                    skeletonTone="light"
+                    skeletonSize="sm"
                     sizes="160px"
                     className="h-full w-full object-cover"
                   />

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
+import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
@@ -198,12 +198,14 @@ export function PortfolioExplorer({
                   href={`/work/${client.slug}`}
                   className="relative block aspect-[16/10] w-full overflow-hidden rounded-2xl bg-dark"
                 >
-                  <Image
+                  <SkeletonImage
                     src={client.coverImage.src}
                     alt={client.coverImage.alt}
                     width={client.coverImage.width}
                     height={client.coverImage.height}
                     loading={idx < 3 ? "eager" : "lazy"}
+                    skeletonTone="dark"
+                    skeletonSize="md"
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="h-full w-full object-cover"
                   />

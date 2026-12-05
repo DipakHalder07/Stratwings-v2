@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
+import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";
@@ -171,12 +171,14 @@ export function CaseStudySliderSection({ clients }: CaseStudySliderSectionProps)
             >
               <div className="grid min-h-[430px] lg:grid-cols-12">
                 <div className="relative min-h-[240px] overflow-hidden sm:min-h-[300px] lg:col-span-7 lg:min-h-[460px]">
-                  <Image
+                  <SkeletonImage
                     src={client.coverImage.src}
                     alt={client.coverImage.alt}
                     width={client.coverImage.width}
                     height={client.coverImage.height}
                     loading="eager"
+                    skeletonTone="dark"
+                    skeletonSize="lg"
                     sizes="(max-width: 768px) 90vw, 680px"
                     className="h-full w-full object-cover"
                   />
