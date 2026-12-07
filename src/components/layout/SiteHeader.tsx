@@ -7,7 +7,6 @@ import type { ClientCaseStudy } from "@/types/client";
 import type { MonthlyUpdate } from "@/types/monthly";
 import type { ServiceDetail } from "@/types/service";
 import { StratwingsLogo } from "@/components/brand/StratwingsLogo";
-import { HeaderDivisionCycle } from "@/components/brand/HeaderDivisionCycle";
 import { MegaMenu, type DesktopMenuKey } from "@/components/layout/MegaMenu";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { cn } from "@/lib/utils";
@@ -210,14 +209,13 @@ export function SiteHeader({
       )}
     >
       <div className="mx-auto flex h-16 w-full items-center justify-between px-5 sm:px-9 lg:h-[67.6px] lg:px-[72px]">
-        {/* Left Wordmark + Division Label */}
+        {/* Left Wordmark */}
         <Link
           href="/"
           aria-label="Stratwings Home"
-          className="inline-flex h-[30px] shrink-0 items-center gap-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="inline-flex h-[30px] shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           <StratwingsLogo tone="dark" size="md" showDot={false} compact={compactLogo} />
-          <HeaderDivisionCycle className="mt-0.5" />
         </Link>
 
         {/* Desktop Nav — pixel-exact Schbang spacing: px-6, h-[67.6px], 14px font-medium */}
