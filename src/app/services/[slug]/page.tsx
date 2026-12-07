@@ -3,22 +3,196 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
-import { getAllServices, getServiceBySlug, getServiceSlugs } from "@/lib/cms/services";
+import { CLIENT_LOGOS } from "@data/home";
 import { getAllClients } from "@/lib/cms/clients";
+import { getServiceBySlug, getServiceSlugs } from "@/lib/cms/services";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd, buildFaqPageJsonLd } from "@/lib/seo/jsonld";
 import { JsonLd } from "@/components/shared/JsonLd";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
+import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
-import { FaqAccordion } from "@/components/shared/FaqAccordion";
-import { CtaBand } from "@/components/shared/CtaBand";
-import { SectionHeading } from "@/components/shared/SectionHeading";
+import {
+  SolutionsAccordion,
+  type SolutionAccordionItem,
+} from "@/components/services/SolutionsAccordion";
+import type { ClientLogoItem } from "@/types/home";
+import type { ServiceDetail } from "@/types/service";
+import { cn } from "@/lib/utils";
 
 interface ServicePageProps {
   params: Promise<{ slug: string }>;
+}
+
+const SOLUTION_DISPLAY_META: Record<
+  string,
+  {
+    headline: string;
+    intro: string;
+    capabilities: SolutionAccordionItem[];
+  }
+> = {
+  "social-media-marketing": {
+    headline: "Brand Solutions",
+    intro:
+      "Our Strategists, Designers, Video Editors and Producers provide you with holistic solutions to grow your digital presence and achieve your business goals through both day-to-day content and integrated flagship campaigns.",
+    capabilities: [
+      {
+        id: "smm",
+        title: "Social Media Management",
+        description:
+          "We go beyond likes and vanity impressions to build insight-driven, sustainable content engines that spark real community conversation and recurring bookings across Instagram, YouTube Shorts, and LinkedIn.",
+      },
+      {
+        id: "copy",
+        title: "Original Content and Copywriting",
+        description:
+          "Campaign hooks, carousel storytelling, reel scripts, and multi-platform voice systems crafted to sound distinctly human, own category culture, and drive saves and shares.",
+      },
+      {
+        id: "design",
+        title: "Graphic Design, Iconography and Illustrations",
+        description:
+          "Custom visual identities, editorial grid systems, packaging assets, and modular social kits tailored to make your brand unmistakable across mobile feeds and hospitality properties.",
+      },
+      {
+        id: "reels",
+        title: "Video Editing and Animation",
+        description:
+          "High-retention vertical Reels, kinetic motion typography, sound-synced cuts, and 48-hour post-production turnarounds engineered for watch-through completion.",
+      },
+      {
+        id: "film",
+        title: "Film Production, AVs and Product Photography",
+        description:
+          "End-to-end on-location cinematography, hotel property tours, tabletop food & nightlife shoots, and fashion lookbooks produced in-house across Siliguri, Kolkata, and Bangalore.",
+      },
+      {
+        id: "planning",
+        title: "Campaign Planning",
+        description:
+          "Seasonal property calendars, festive staycation pushes, VIP table drops, and full-funnel launch roadmaps aligned directly with revenue targets and peak booking windows.",
+      },
+      {
+        id: "creators",
+        title: "Creator Partnerships & ORM",
+        description:
+          "Hyperlocal creator seeding, niche hospitality reviewers, Google review velocity playbooks, and real-time community response workflows that strengthen brand trust.",
+      },
+      {
+        id: "ooh",
+        title: "Print, OOH, Event Collateral",
+        description:
+          "Menu suites, bridal packaging, table tents, launch backdrops, and offline event branding that mirror your digital aesthetic seamlessly at every physical touchpoint.",
+      },
+      {
+        id: "rebrand",
+        title: "New Brand Launch and Rebranding",
+        description:
+          "From naming, tone-of-voice, and logo craft to go-to-market content sprints—launching memorable modern brands from zero to market leadership.",
+      },
+    ],
+  },
+  "website-design-development": {
+    headline: "Tech Solutions",
+    intro:
+      "Our UI/UX Architects, Full-Stack Engineers, and CRO Specialists build high-speed digital flagships, custom Next.js experiences, and seamless commerce stacks built to convert traffic effortlessly.",
+    capabilities: [
+      {
+        id: "ux",
+        title: "UX Architecture & Interactive Prototyping",
+        description:
+          "User-flow mapping, responsive Figma component systems, and booking/checkout friction removal before engineering begins.",
+      },
+      {
+        id: "nextjs",
+        title: "Next.js & React Web Engineering",
+        description:
+          "Strict TypeScript, App Router, sub-second page transitions, and 90+ Lighthouse Core Web Vitals engineered for organic visibility and reliability.",
+      },
+      {
+        id: "shopify",
+        title: "Shopify & Headless Storefronts",
+        description:
+          "High-converting D2C product pages, bundle flows, WhatsApp cart recovery, and regional payment integrations built to scale order volume.",
+      },
+      {
+        id: "crm",
+        title: "Direct Booking, CRM & WhatsApp Integrations",
+        description:
+          "Frictionless inquiry forms, automated table reservation triggers, and zero-commission direct hotel booking handoffs.",
+      },
+      {
+        id: "schema",
+        title: "Technical SEO & Structured Data",
+        description:
+          "Semantic markup, JSON-LD breadcrumbs, automated OpenGraph cards, and clean URL governance baked directly into the build.",
+      },
+    ],
+  },
+  "paid-ads-ppc": {
+    headline: "Media Solutions",
+    intro:
+      "Drive predictable bookings, footfall, and qualified pipeline through strategic, audience-aligned ad placement across Meta, Google Search, YouTube, and local discovery surfaces.",
+    capabilities: [
+      {
+        id: "meta",
+        title: "Meta Ads & High-Velocity Creative Testing",
+        description:
+          "Systematic 3-second hook testing across Reels, Stories, and carousels paired with local geofencing around high-intent neighbourhoods.",
+      },
+      {
+        id: "google",
+        title: "Google Search & Performance Max",
+        description:
+          "Capture active high-intent queries across Siliguri, Bangalore, and pan-India while defending branded search from OTA aggregators.",
+      },
+      {
+        id: "capi",
+        title: "Server-Side CAPI & Conversion Tracking",
+        description:
+          "Clean GTM, GA4, and Meta Conversions API event pipelines tying ad spend directly to verified phone calls, WhatsApp leads, and bookings.",
+      },
+      {
+        id: "cro",
+        title: "Landing Page & Offer Optimization",
+        description:
+          "Dedicated offer funnels, seasonal festive hooks, and continuous split testing so every media rupee compounds.",
+      },
+    ],
+  },
+};
+
+const LOGO_TONE_CLASSES: Record<ClientLogoItem["logoTone"], string> = {
+  "light-png": "object-contain brightness-0 opacity-65",
+  "gold-png": "object-contain brightness-0 opacity-65",
+  "white-png": "object-contain brightness-0 opacity-70",
+  "paper-jpg": "object-contain mix-blend-multiply grayscale contrast-150 opacity-75",
+  "dark-badge": "object-contain grayscale opacity-80 rounded-md",
+};
+
+function buildFallbackCapabilities(service: ServiceDetail): SolutionAccordionItem[] {
+  const fromDeliverables: SolutionAccordionItem[] = service.deliverables.map((item, idx) => ({
+    id: `deliv-${idx}`,
+    title: item,
+    description:
+      service.processSteps[idx]?.description ??
+      `${service.shortSummary} Delivered inside every ${service.title.toLowerCase()} sprint with transparent weekly attribution.`,
+  }));
+
+  const fromFaqs: SolutionAccordionItem[] = service.faqs.map((faq, idx) => ({
+    id: `faq-${idx}`,
+    title: faq.question,
+    description: faq.answer,
+  }));
+
+  return [...fromDeliverables, ...fromFaqs];
+}
+
+function formatHeadline(headline: string, clientName: string): string {
+  const escaped = clientName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const stripped = headline.replace(new RegExp(`^${escaped}\\s*:\\s*`, "i"), "").trim();
+  if (!stripped) return headline;
+  return stripped.charAt(0).toUpperCase() + stripped.slice(1);
 }
 
 export async function generateStaticParams() {
@@ -38,20 +212,27 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     });
   }
 
+  const display = SOLUTION_DISPLAY_META[service.slug];
   return createPageMetadata({
-    title: `${service.title} Agency in Siliguri & Bangalore`,
-    description: service.shortSummary,
+    title: display ? `${display.headline} Agency — Stratwings` : `${service.title} Agency in Siliguri & Bangalore`,
+    description: display ? display.intro : service.shortSummary,
     path: `/services/${service.slug}`,
   });
 }
 
 function ServiceSkeleton() {
   return (
-    <div className="bg-canvas py-16">
-      <div className="container-editorial space-y-6">
-        <div className="h-6 w-32 rounded-full bg-subtle" />
-        <div className="h-24 max-w-3xl rounded-2xl bg-subtle" />
-        <div className="h-64 rounded-3xl bg-subtle" />
+    <div className="bg-white px-[5%] py-12">
+      <div className="grid gap-10 sm:grid-cols-2">
+        <div className="space-y-5">
+          <div className="h-12 w-72 rounded bg-[#e6e5e5]" />
+          <div className="h-24 w-full rounded bg-[#e6e5e5]" />
+        </div>
+        <div className="space-y-4">
+          <div className="h-12 w-full rounded bg-[#e6e5e5]" />
+          <div className="h-12 w-full rounded bg-[#e6e5e5]" />
+          <div className="h-12 w-full rounded bg-[#e6e5e5]" />
+        </div>
       </div>
     </div>
   );
@@ -59,236 +240,143 @@ function ServiceSkeleton() {
 
 async function ServiceDetailContent({ params }: ServicePageProps) {
   const { slug } = await params;
-  const [service, allClients, allServices] = await Promise.all([
+  const [service, allClients] = await Promise.all([
     getServiceBySlug(slug),
     getAllClients(),
-    getAllServices(),
   ]);
 
   if (!service) {
     notFound();
   }
 
-  const relatedClients = allClients.filter(
-    (c) =>
-      service.relatedClientSlugs.includes(c.slug) || c.services.includes(service.slug)
-  );
-  const otherServices = allServices.filter((s) => s.slug !== service.slug).slice(0, 4);
+  const solutionMeta = SOLUTION_DISPLAY_META[service.slug];
+  const displayHeadline = solutionMeta?.headline ?? service.title;
+  const displayIntro = solutionMeta?.intro ?? service.overview;
+  const accordionItems = solutionMeta?.capabilities ?? buildFallbackCapabilities(service);
+
+  const showcaseLogos = CLIENT_LOGOS.filter((l) => l.id !== "istana").slice(0, 9);
+
+  // Order matching/related clients first, keeping complete 3-column rows matching live reference
+  const related = [
+    ...allClients.filter(
+      (c) => service.relatedClientSlugs.includes(c.slug) || c.services.includes(service.slug)
+    ),
+    ...allClients.filter(
+      (c) => !service.relatedClientSlugs.includes(c.slug) && !c.services.includes(service.slug)
+    ),
+  ].slice(0, 3);
 
   return (
-    <GsapPageReveal className="bg-canvas">
+    <GsapPageReveal className="bg-white text-black">
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: "Home", path: "/" },
           { name: "Services", path: "/services" },
-          { name: service.title, path: `/services/${service.slug}` },
+          { name: displayHeadline, path: `/services/${service.slug}` },
         ])}
       />
       {service.faqs.length > 0 ? <JsonLd data={buildFaqPageJsonLd(service.faqs)} /> : null}
-      {/* Service Hero */}
-      <section className="border-b border-line pt-10 pb-14 md:pt-14 md:pb-18">
-        <div className="container-editorial">
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-secondary hover:text-ink"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>All Services</span>
-          </Link>
 
-          <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-8">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="accentSoft">Service {service.index}</Badge>
-                <Badge variant="outline">{service.title}</Badge>
-              </div>
-              <h1 className="type-hero mt-4 text-ink">
-                <span className="block overflow-hidden pb-[0.06em]">
-                  <span data-gsap-line className="block">
-                    {service.heroHeadline}
-                  </span>
-                </span>
-              </h1>
-              <p data-gsap-hero-fade className="type-lead mt-4 max-w-2xl text-ink-secondary">
-                {service.overview}
-              </p>
-            </div>
+      {/* 1. Split Hero: Sticky Left Title + 3x3 Monochrome Logos | Right Hairline Capability Accordion */}
+      <section className="relative z-[1] flex flex-col bg-white px-[5%] pt-[6%] pb-[5%] sm:flex-row sm:pt-[5%]">
+        {/* Left Sticky Intro & Client Logo Grid */}
+        <div className="w-full sm:w-1/2">
+          <div className="sm:sticky sm:top-20">
+            <h1 className="text-[24px] font-bold capitalize leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]">
+              {displayHeadline}
+            </h1>
 
-            <div data-gsap-hero-fade className="rounded-2xl border border-line bg-surface p-6 lg:col-span-4">
-              <p className="font-display text-2xl font-bold text-ink">
-                {service.startingPriceLabel}
-              </p>
-              <p className="mt-1.5 text-xs text-ink-secondary">
-                Tailored to shoot cadence, markets, and ad volume.
-              </p>
-              <div className="mt-5 flex flex-col gap-2.5">
-                <Button asChild variant="primary" size="md" className="w-full justify-between">
-                  <Link href={`/contact?service=${service.slug}`}>
-                    <span>Get a Custom Proposal</span>
-                    <ElongatedArrow />
-                  </Link>
-                </Button>
-                <Button asChild variant="outline" size="md" className="w-full">
-                  <Link href="/pricing#calculator">Estimate in Quote Calculator</Link>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+            <p className="mt-5 whitespace-pre-line text-base leading-[1.2] text-black sm:leading-[1.6] xl:mr-[60px] xl:text-[18px]">
+              {displayIntro}
+            </p>
 
-      {/* Deliverables & Process */}
-      <section className="border-b border-line bg-surface py-16 md:py-22">
-        <div className="container-editorial grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <SectionHeading
-              title="Concrete deliverables every sprint."
-              description="Clear weekly outputs with direct team visibility."
-            />
-            <ul className="mt-6 space-y-3">
-              {service.deliverables.map((item) => (
+            <div aria-hidden="true" className="mt-5 h-0.5 w-[24%] bg-black" />
+
+            <p className="mt-5 text-[18px] font-semibold leading-[1.2] text-black sm:leading-[1.4]">
+              Proud to work with leading brands across India
+            </p>
+
+            <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3">
+              {showcaseLogos.map((logo) => (
                 <li
-                  key={item}
-                  className="flex items-start gap-3 rounded-xl border border-line bg-canvas p-4 text-sm font-medium text-ink"
+                  key={logo.id}
+                  className="flex min-h-[82px] items-center justify-center sm:min-h-[103px]"
                 >
-                  <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-accent-ink"
-                    aria-hidden="true"
-                  />
-                  <span>{item}</span>
+                  <span className="relative flex h-12 w-3/4 items-center justify-center sm:h-14 sm:w-4/5">
+                    {logo.logoSrc ? (
+                      <Image
+                        src={logo.logoSrc}
+                        alt={logo.name}
+                        fill
+                        loading="eager"
+                        sizes="(min-width: 640px) 10vw, 30vw"
+                        className={cn("p-1", LOGO_TONE_CLASSES[logo.logoTone])}
+                      />
+                    ) : (
+                      <span className="text-sm font-bold tracking-tight text-black/65">
+                        {logo.name}
+                      </span>
+                    )}
+                  </span>
                 </li>
               ))}
             </ul>
           </div>
+        </div>
 
-          <div className="lg:col-span-7">
-            <SectionHeading
-              title={`How we execute ${service.shortTitle}`}
-            />
-            <div className="mt-6 space-y-4">
-              {service.processSteps.map((step) => (
-                <div
-                  key={step.step}
-                  className="rounded-2xl border border-line bg-canvas p-6"
-                >
-                  <span className="font-display text-xs font-bold uppercase tracking-[0.14em] text-accent-ink">
-                    Step {step.step}
-                  </span>
-                  <h3 className="mt-1.5 font-display text-xl font-bold text-ink">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                    {step.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
+        {/* Right Interactive Hairline Accordion */}
+        <div className="w-full sm:w-1/2">
+          <SolutionsAccordion items={accordionItems} />
         </div>
       </section>
 
-      {/* Related Case Studies */}
-      {relatedClients.length > 0 ? (
-        <section className="border-b border-line bg-canvas py-16 md:py-22">
-          <div className="container-editorial">
-            <SectionHeading
-              title={`Case studies featuring ${service.shortTitle}`}
-              action={
-                <Button asChild variant="outline" size="md">
-                  <Link href={`/work?service=${service.slug}`}>View All Related Work</Link>
-                </Button>
-              }
-              className="mb-10"
-            />
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {relatedClients.slice(0, 3).map((client) => (
+      {/* 2. Related Case Studies Grid Flowing Into Curved Footer */}
+      {related.length > 0 ? (
+        <section aria-labelledby="related-work" className="relative z-[1] bg-white p-[5%]">
+          <h2 id="related-work" className="sr-only">
+            Related case studies
+          </h2>
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {related.map((client, idx) => (
+              <li key={client.slug} className="sm:px-[5px] sm:py-2.5">
                 <Link
-                  key={client.slug}
                   href={`/work/${client.slug}`}
-                  className="group overflow-hidden rounded-2xl border border-line bg-surface"
+                  data-cursor-text="View Case Study"
+                  className="block text-black"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden bg-dark">
-                    <Image
+                  <span className="relative block overflow-hidden rounded-[10px] bg-[#e6e5e5]">
+                    <SkeletonImage
                       src={client.coverImage.src}
                       alt={client.coverImage.alt}
                       width={client.coverImage.width}
                       height={client.coverImage.height}
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="h-full w-full object-cover"
+                      loading={idx < 3 ? "eager" : "lazy"}
+                      skeletonTone="light"
+                      skeletonSize="md"
+                      sizes="(min-width: 640px) 30vw, 90vw"
+                      className="aspect-video h-auto w-full rounded-[10px] object-cover"
                     />
-                  </div>
-                  <div className="p-5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-accent-ink">
-                        {client.industryLabel}
-                      </span>
-                      <span className="font-display text-xs font-bold text-ink">
-                        {client.keyStat.value}
-                      </span>
-                    </div>
-                    <h3 className="mt-1 font-display text-lg font-bold text-ink group-hover:text-accent-ink">
-                      {client.headlineResult}
-                    </h3>
-                  </div>
+                  </span>
+                  <p className="mt-2.5 text-sm font-bold leading-[1.2] text-black sm:text-base sm:leading-[1.6]">
+                    {client.name}
+                  </p>
+                  <h3 className="py-2.5 text-base font-normal leading-[1.2] text-black sm:leading-[1.4] min-[1440px]:pb-0">
+                    {formatHeadline(client.headlineResult, client.name)}
+                  </h3>
                 </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      ) : null}
-
-      {/* Service FAQs */}
-      {service.faqs.length > 0 ? (
-        <section className="border-b border-line bg-surface py-16 md:py-22">
-          <div className="container-editorial grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <SectionHeading
-                title={`${service.shortTitle} FAQs`}
-                description="Straight answers before we hop on a discovery call."
-              />
-            </div>
-            <div className="lg:col-span-8">
-              <FaqAccordion items={service.faqs} />
-            </div>
-          </div>
-        </section>
-      ) : null}
-
-      {/* Other Services cross-links */}
-      <section className="bg-canvas py-14">
-        <div className="container-editorial">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {otherServices.map((other) => (
-              <Link
-                key={other.slug}
-                href={`/services/${other.slug}`}
-                className="group flex items-center justify-between rounded-2xl border border-line bg-surface px-5 py-4 hover:border-ink"
-              >
-                <span className="font-display text-sm font-bold text-ink group-hover:text-accent-ink">
-                  {other.shortTitle}
-                </span>
-                <ArrowUpRight className="h-4 w-4 text-ink-muted group-hover:text-accent-ink" aria-hidden="true" />
-              </Link>
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <CtaBand
-        headline={`Ready to turn ${service.title.toLowerCase()} into predictable pipeline?`}
-        primaryLabel="Start a Project"
-        primaryHref={`/contact?service=${service.slug}`}
-        secondaryLabel="Get a Free Audit"
-        secondaryHref="/audit"
-      />
+          </ul>
+        </section>
+      ) : null}
     </GsapPageReveal>
   );
 }
 
-export default function ServiceDetailPage({ params }: ServicePageProps) {
+export default function ServiceDetailPage(props: ServicePageProps) {
   return (
     <Suspense fallback={<ServiceSkeleton />}>
-      <ServiceDetailContent params={params} />
+      <ServiceDetailContent {...props} />
     </Suspense>
   );
 }
