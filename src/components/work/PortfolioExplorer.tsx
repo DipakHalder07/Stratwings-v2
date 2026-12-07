@@ -1,25 +1,41 @@
 "use client";
 
 import * as React from "react";
-import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
-import { RotateCcw, SlidersHorizontal } from "lucide-react";
+import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import type { ClientCaseStudy } from "@/types/client";
 import type { IndustryItem } from "@/types/home";
 import type { ServiceDetail } from "@/types/service";
 import type { IndustrySlug, ServiceSlug } from "@/types/common";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
-import { FilterTabs } from "@/components/shared/FilterTabs";
-import { cn } from "@/lib/utils";
+
+type WorkTab = "casestudy" | "daily-creativity";
 
 interface PortfolioExplorerProps {
   clients: ClientCaseStudy[];
   industries: IndustryItem[];
   services: ServiceDetail[];
+}
+
+interface DailyCreativeItem {
+  id: string;
+  clientSlug: string;
+  clientName: string;
+  title: string;
+  image: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+}
+
+/** Strips redundant leading `"Brand Name: "` prefix so the bold brand line isn't repeated. */
+function formatHeadline(headline: string, clientName: string): string {
+  const escaped = clientName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const stripped = headline.replace(new RegExp(`^${escaped}\\s*:\\s*`, "i"), "").trim();
+  if (!stripped) return headline;
+  return stripped.charAt(0).toUpperCase() + stripped.slice(1);
 }
 
 export function PortfolioExplorer({
@@ -31,6 +47,8 @@ export function PortfolioExplorer({
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
+  const activeTab: WorkTab =
+    searchParams.get("type") === "daily-creativity" ? "daily-creativity" : "casestudy";
   const activeIndustry = (searchParams.get("industry") || "all") as IndustrySlug | "all";
   const activeService = (searchParams.get("service") || "all") as ServiceSlug | "all";
 
@@ -38,21 +56,6 @@ export function PortfolioExplorer({
     () => new Map(services.map((s) => [s.slug, s.shortTitle])),
     [services]
   );
-
-  const industryOptions = React.useMemo(() => {
-    const counts = new Map<string, number>();
-    clients.forEach((c) => {
-      counts.set(c.industry, (counts.get(c.industry) ?? 0) + 1);
-    });
-    return [
-      { value: "all", label: "All Industries", count: clients.length },
-      ...industries.map((ind) => ({
-        value: ind.slug,
-        label: ind.name,
-        count: counts.get(ind.slug) ?? 0,
-      })),
-    ];
-  }, [clients, industries]);
 
   const filteredClients = React.useMemo(() => {
     return clients.filter((client) => {
@@ -63,226 +66,227 @@ export function PortfolioExplorer({
     });
   }, [clients, activeIndustry, activeService]);
 
-  const updateServiceFilter = (nextService: ServiceSlug | "all") => {
+  const dailyCreatives = React.useMemo<DailyCreativeItem[]>(() => {
+    const seenImages = new Set<string>();
+    const items: DailyCreativeItem[] = [];
+
+    for (const client of filteredClients) {
+      for (const post of client.bestPosts) {
+        if (seenImages.has(post.image.src)) continue;
+        seenImages.add(post.image.src);
+        items.push({
+          id: post.id,
+          clientSlug: client.slug,
+          clientName: client.name,
+          title: post.title,
+          image: post.image,
+        });
+      }
+    }
+
+    return items;
+  }, [filteredClients]);
+
+  const updateWorkTab = (nextTab: WorkTab) => {
     const params = new URLSearchParams(searchParams.toString());
-    if (nextService === "all") {
-      params.delete("service");
+    if (nextTab === "casestudy") {
+      params.delete("type");
     } else {
-      params.set("service", nextService);
+      params.set("type", "daily-creativity");
     }
     const query = params.toString();
     router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
   };
 
   const resetAllFilters = () => {
-    router.replace(pathname, { scroll: false });
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete("industry");
+    params.delete("service");
+    const query = params.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
   };
 
-  const hasActiveFilter = activeIndustry !== "all" || activeService !== "all";
+  const hasActiveFacet = activeIndustry !== "all" || activeService !== "all";
   const activeIndustryName =
-    industries.find((i) => i.slug === activeIndustry)?.name ?? "this category";
+    industries.find((i) => i.slug === activeIndustry)?.name ?? activeIndustry;
+  const isDaily = activeTab === "daily-creativity";
 
   return (
-    <div className="space-y-10">
-      {/* Unboxed Editorial Filter Bar */}
-      <div data-gsap-hero-fade className="space-y-5">
-        <div>
-          <div className="mb-3 flex items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold text-ink-muted">
-              <SlidersHorizontal className="h-3.5 w-3.5 text-accent-ink" aria-hidden="true" />
-              Industry
-            </span>
-            {hasActiveFilter ? (
+    <div className="bg-white text-black">
+      {/* Minimal Editorial Title Matching Live Reference */}
+      <section className="relative z-[1] flex flex-col items-start bg-white p-[5%]">
+        <div className="overflow-hidden">
+          <h1
+            data-gsap-line
+            className="text-[24px] font-bold capitalize leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]"
+          >
+            {isDaily ? "Our Work Is Bringing Ideas To Life" : "Explore Our Latest Work"}
+          </h1>
+        </div>
+      </section>
+
+      {/* Top Hairline Divider + Right-Aligned Work Type Pills */}
+      <div className="relative z-[1] bg-white px-[5%]">
+        <nav
+          aria-label="Work type"
+          className="flex flex-col gap-3 border-t border-[#bdbdbd] py-2.5 sm:flex-row sm:items-center sm:justify-between sm:py-5"
+        >
+          {hasActiveFacet ? (
+            <div className="flex flex-wrap items-center gap-3 text-sm text-[#3F3F46]">
+              <span>
+                Showing{" "}
+                <strong className="font-semibold text-black tabular-nums">
+                  {isDaily ? dailyCreatives.length : filteredClients.length}
+                </strong>{" "}
+                {isDaily ? "creatives" : filteredClients.length === 1 ? "casestudy" : "casestudies"}
+                {activeIndustry !== "all" ? ` in ${activeIndustryName}` : ""}
+                {activeService !== "all"
+                  ? ` · ${serviceTitleMap.get(activeService) ?? activeService}`
+                  : ""}
+              </span>
               <button
                 type="button"
                 onClick={resetAllFilters}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-ink hover:underline cursor-pointer"
+                className="font-medium text-black underline underline-offset-4 cursor-pointer"
               >
-                <RotateCcw className="h-3 w-3" aria-hidden="true" />
-                Reset filters
+                Show all
               </button>
-            ) : null}
-          </div>
+            </div>
+          ) : null}
 
-          <FilterTabs
-            options={industryOptions}
-            queryParam="industry"
-            defaultValue="all"
-            layoutId="work-industry-tabs"
-            ariaLabel="Filter portfolio by industry"
-          />
-        </div>
+          <ul className="grid w-full grid-cols-2 sm:ml-auto sm:flex sm:w-auto sm:gap-2.5">
+            <li className="mr-2.5 sm:mr-0">
+              <button
+                type="button"
+                aria-pressed={!isDaily}
+                onClick={() => updateWorkTab("casestudy")}
+                className="relative inline-flex w-full items-center justify-center overflow-hidden rounded-[8rem] border border-black bg-black p-4 text-[10px] font-normal capitalize leading-[1.4] text-white cursor-pointer sm:w-auto sm:px-8 sm:text-sm"
+              >
+                Casestudy
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                aria-pressed={isDaily}
+                onClick={() => updateWorkTab("daily-creativity")}
+                className="relative inline-flex w-full items-center justify-center overflow-hidden rounded-[8rem] border border-black bg-black p-4 text-[10px] font-normal capitalize leading-[1.4] text-white cursor-pointer sm:w-auto sm:px-8 sm:text-sm"
+              >
+                Daily Creativity
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
 
-        {/* Service secondary filter chips */}
-        <div className="flex flex-wrap items-center gap-2 pt-1">
-          <span className="mr-1 text-xs font-semibold text-ink-muted">Capability:</span>
-          <div
-            role="group"
-            aria-label="Filter portfolio by service"
-            className="flex w-full items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar sm:w-auto sm:flex-wrap sm:overflow-visible sm:pb-0"
-          >
-            <button
-              type="button"
-              aria-pressed={activeService === "all"}
-              onClick={() => updateServiceFilter("all")}
-              className={cn(
-                "shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold cursor-pointer",
-                activeService === "all"
-                  ? "bg-ink text-on-dark"
-                  : "border border-line bg-surface text-ink-secondary hover:border-ink hover:text-ink"
-              )}
+      {/* Borderless 3-Column Portfolio Grid */}
+      <section
+        aria-label={isDaily ? "Daily creativity" : "Case studies"}
+        className="relative z-[1] bg-white px-[5%] pb-[5%]"
+      >
+        {isDaily ? (
+          dailyCreatives.length > 0 ? (
+            <ul
+              data-gsap-stagger-group
+              className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
             >
-              All Services
-            </button>
-
-            {services.map((service) => {
-              const isSelected = activeService === service.slug;
-              return (
-                <button
-                  key={service.slug}
-                  type="button"
-                  aria-pressed={isSelected}
-                  onClick={() =>
-                    updateServiceFilter(isSelected ? "all" : service.slug)
-                  }
-                  className={cn(
-                    "shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium cursor-pointer",
-                    isSelected
-                      ? "bg-ink text-on-dark font-semibold"
-                      : "border border-line bg-surface text-ink-secondary hover:border-ink hover:text-ink"
-                  )}
+              {dailyCreatives.map((item, idx) => (
+                <li
+                  key={item.id}
+                  data-gsap-stagger-item
+                  className="sm:px-[5px] sm:py-2.5"
                 >
-                  {service.shortTitle}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      {/* Results count strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-6 text-sm text-ink-secondary">
-        <p>
-          Showing{" "}
-          <strong className="font-semibold text-ink tabular-nums">
-            {filteredClients.length}
-          </strong>{" "}
-          {filteredClients.length === 1 ? "case study" : "case studies"}
-          {activeIndustry !== "all" ? ` in ${activeIndustryName}` : ""}
-          {activeService !== "all"
-            ? ` · ${serviceTitleMap.get(activeService) ?? activeService}`
-            : ""}
-        </p>
-      </div>
-
-      {/* Borderless Editorial 3-Column Showcase Grid */}
-      {filteredClients.length > 0 ? (
-        <motion.div
-          layout
-          data-gsap-stagger-group
-          className="grid gap-x-7 gap-y-12 md:grid-cols-2 lg:grid-cols-3"
-        >
-          <AnimatePresence mode="popLayout">
+                  <Link
+                    href={`/work/${item.clientSlug}`}
+                    data-cursor-text="View Now"
+                    className="block text-black"
+                  >
+                    <span className="relative block overflow-hidden rounded-[10px] bg-[#e6e5e5]">
+                      <SkeletonImage
+                        src={item.image.src}
+                        alt={item.image.alt}
+                        width={item.image.width}
+                        height={item.image.height}
+                        loading={idx < 3 ? "eager" : "lazy"}
+                        skeletonTone="light"
+                        skeletonSize="md"
+                        sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+                        className="aspect-square h-auto w-full rounded-[10px] object-cover"
+                      />
+                    </span>
+                    <h2 className="mt-2.5 text-sm font-normal leading-[1.2] text-black sm:leading-[1.4] min-[1440px]:text-base min-[1800px]:text-[22px]">
+                      {item.clientName} — {item.title}
+                    </h2>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <EmptyWorkState onReset={resetAllFilters} />
+          )
+        ) : filteredClients.length > 0 ? (
+          <ul
+            data-gsap-stagger-group
+            className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          >
             {filteredClients.map((client, idx) => (
-              <motion.article
+              <li
                 key={client.slug}
                 data-gsap-stagger-item
-                layout
-                initial={{ opacity: 0, y: 20, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="group flex flex-col rounded-3xl border border-[#0E0E11]/10 bg-white/85 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_18px_40px_-28px_rgba(14,14,17,0.1)] hover:border-[#0E0E11]/25 hover:bg-white"
+                className="px-0 py-0 sm:px-[5px] sm:py-2.5"
               >
                 <Link
                   href={`/work/${client.slug}`}
-                  className="relative block aspect-[16/10] w-full overflow-hidden rounded-2xl bg-dark"
+                  data-cursor-text="View Casestudy"
+                  className="block text-black"
                 >
-                  <SkeletonImage
-                    src={client.coverImage.src}
-                    alt={client.coverImage.alt}
-                    width={client.coverImage.width}
-                    height={client.coverImage.height}
-                    loading={idx < 3 ? "eager" : "lazy"}
-                    skeletonTone="dark"
-                    skeletonSize="md"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="h-full w-full object-cover"
-                  />
+                  <span className="relative block overflow-hidden rounded-[10px] bg-[#e6e5e5]">
+                    <SkeletonImage
+                      src={client.coverImage.src}
+                      alt={client.coverImage.alt}
+                      width={client.coverImage.width}
+                      height={client.coverImage.height}
+                      loading={idx < 3 ? "eager" : "lazy"}
+                      skeletonTone="light"
+                      skeletonSize="md"
+                      sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+                      className="aspect-video h-auto w-full rounded-[10px] object-cover"
+                    />
+                  </span>
+                  <p className="mt-2.5 text-sm font-bold leading-[1.2] text-black sm:text-base sm:leading-[1.6]">
+                    {client.name}
+                  </p>
+                  <h2 className="mt-2.5 text-sm font-normal leading-[1.2] text-black sm:leading-[1.4] min-[1440px]:text-base min-[1800px]:text-[22px]">
+                    {formatHeadline(client.headlineResult, client.name)}
+                  </h2>
                 </Link>
-
-                <div className="mt-4 flex flex-1 flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <Link
-                        href={`/work/${client.slug}`}
-                        className="font-display text-base font-bold tracking-tight text-ink group-hover:text-accent-ink"
-                      >
-                        {client.logoText}
-                      </Link>
-                      <span className="font-display text-xs font-bold text-accent-ink">
-                        {client.keyStat.value}
-                      </span>
-                    </div>
-
-                    <Link href={`/work/${client.slug}`} className="mt-1.5 block">
-                      <h2 className="text-[15px] font-medium leading-snug text-ink-secondary group-hover:text-ink">
-                        {client.headlineResult}
-                      </h2>
-                    </Link>
-                  </div>
-
-                  <div className="mt-3.5 flex items-center justify-between gap-2 pt-1">
-                    <span className="text-[11px] font-medium text-ink-muted">
-                      {client.industryLabel} · {client.location}
-                    </span>
-                    <Link
-                      href={`/work/${client.slug}`}
-                      aria-label={`View ${client.name} case study`}
-                      className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-ink group-hover:text-accent-ink"
-                    >
-                      <span>View</span>
-                      <ElongatedArrow />
-                    </Link>
-                  </div>
-                </div>
-              </motion.article>
+              </li>
             ))}
-          </AnimatePresence>
-        </motion.div>
-      ) : (
-        /* Helpful editorial empty state for industries without a public seeded case study yet */
-        <div className="rounded-3xl border border-line bg-surface p-8 text-center sm:p-14">
-          <Badge variant="accentSoft">Private Portfolio Available</Badge>
-          <h2 className="type-display-3 mt-4 text-ink">
-            No public case studies published for {activeIndustryName} yet.
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-ink-secondary">
-            Several of our client campaigns across Real Estate, Healthcare, Education, and
-            E-commerce are shared privately under NDA—or we can walk you through relevant
-            benchmarks on a quick call.
-          </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <Button type="button" variant="outline" size="md" onClick={resetAllFilters}>
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              <span>Show All Case Studies</span>
-            </Button>
-            <Button asChild variant="primary" size="md">
-              <Link
-                href={
-                  activeIndustry !== "all"
-                    ? `/contact?industry=${activeIndustry}`
-                    : "/contact"
-                }
-              >
-                <span>Request Private Deck</span>
-                <ElongatedArrow />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      )}
+          </ul>
+        ) : (
+          <EmptyWorkState onReset={resetAllFilters} />
+        )}
+      </section>
     </div>
   );
 }
 
+function EmptyWorkState({ onReset }: { onReset: () => void }) {
+  return (
+    <div className="border-t border-[#bdbdbd] py-16 text-center">
+      <h2 className="text-lg font-bold text-black">
+        No case studies match this filter yet
+      </h2>
+      <p className="mx-auto mt-2 max-w-md text-sm text-[#3F3F46]">
+        Reset the active filter to browse all StratWings case studies and creative campaigns.
+      </p>
+      <button
+        type="button"
+        onClick={onReset}
+        className="mt-6 inline-flex items-center justify-center rounded-[8rem] border border-black bg-black px-8 py-4 text-sm font-normal text-white cursor-pointer"
+      >
+        Show All Work
+      </button>
+    </div>
+  );
+}

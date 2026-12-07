@@ -4,8 +4,6 @@ import { getAllClients } from "@/lib/cms/clients";
 import { getAllServices } from "@/lib/cms/services";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { PortfolioExplorer } from "@/components/work/PortfolioExplorer";
-import { CtaBand } from "@/components/shared/CtaBand";
-import { EditorialPageHero } from "@/components/shared/EditorialPageHero";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 
 export const metadata = createPageMetadata({
@@ -22,49 +20,32 @@ export default async function WorkPage() {
   ]);
 
   return (
-    <div className="bg-canvas">
+    <div className="bg-white">
       <GsapPageReveal>
-        <EditorialPageHero
-          lines={["Explore Our Latest Work"]}
-          subtitle="Filter by industry or capability to inspect Reels, editorial posts, brand films, photography, and before-and-after growth stories."
-        />
-      </GsapPageReveal>
-
-      {/* Filterable Portfolio Grid */}
-      <section className="pt-4 pb-16 md:pb-24">
-        <div className="container-editorial">
-          <Suspense
-            fallback={
-              <div className="space-y-8">
-                <div className="h-24 rounded-2xl bg-subtle" />
-                <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-                  <div className="h-[340px] rounded-2xl bg-subtle" />
-                  <div className="h-[340px] rounded-2xl bg-subtle" />
-                  <div className="h-[340px] rounded-2xl bg-subtle" />
-                </div>
+        <Suspense
+          fallback={
+            <div className="bg-white px-[5%] pb-[5%]">
+              <div className="py-[5%]">
+                <div className="h-12 w-72 rounded bg-[#e6e5e5]" />
               </div>
-            }
-          >
-            <PortfolioExplorer
-              clients={clients}
-              industries={INDUSTRIES}
-              services={services}
-            />
-          </Suspense>
-        </div>
-      </section>
-
-      <GsapPageReveal>
-        <CtaBand
-          headline="Let's map your next 90 days of growth."
-          description="Share your goals and category—we'll reply with relevant benchmarks and a tailored execution roadmap."
-          primaryLabel="Start a Project"
-          primaryHref="/contact"
-          secondaryLabel="Request Free Audit"
-          secondaryHref="/audit"
-        />
+              <div className="border-t border-[#bdbdbd] py-5">
+                <div className="ml-auto h-12 w-64 rounded-full bg-[#e6e5e5]" />
+              </div>
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="aspect-video rounded-[10px] bg-[#e6e5e5]" />
+                <div className="aspect-video rounded-[10px] bg-[#e6e5e5]" />
+                <div className="aspect-video rounded-[10px] bg-[#e6e5e5]" />
+              </div>
+            </div>
+          }
+        >
+          <PortfolioExplorer
+            clients={clients}
+            industries={INDUSTRIES}
+            services={services}
+          />
+        </Suspense>
       </GsapPageReveal>
     </div>
   );
 }
-
