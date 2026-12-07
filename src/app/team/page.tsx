@@ -1,9 +1,7 @@
 import { TEAM_MEMBERS } from "@data/team";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { TeamDirectory } from "@/components/team/TeamDirectory";
-import { EditorialPageHero } from "@/components/shared/EditorialPageHero";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
-import { CtaBand } from "@/components/shared/CtaBand";
 
 export const metadata = createPageMetadata({
   title: "Our Team — Meet The Stratwings Squad",
@@ -14,25 +12,15 @@ export const metadata = createPageMetadata({
 
 export default function TeamPage() {
   return (
-    <GsapPageReveal className="bg-canvas">
-      <EditorialPageHero
-        lines={["Small senior squads.", "Big creative & growth output."]}
-        subtitle="Meet the strategists, Reels producers, designers, and full-stack engineers driving results out of our Siliguri and Bangalore studios. Click any profile to explore specialties."
-      />
-
-      <section className="pt-4 pb-16 md:pb-24">
-        <div className="container-editorial">
-          <TeamDirectory members={TEAM_MEMBERS} />
-        </div>
+    <GsapPageReveal className="bg-white text-black">
+      {/* Centered Editorial Title Matching Live Reference */}
+      <section className="relative z-[1] flex flex-col items-center bg-white p-[5%] max-[479px]:py-[10%]">
+        <h1 className="text-[24px] font-bold capitalize leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]">
+          Our Team
+        </h1>
       </section>
 
-      <CtaBand
-        headline="Think you'd make our Siliguri or Bangalore studio sharper?"
-        primaryLabel="View Open Roles"
-        primaryHref="/careers"
-        secondaryLabel="Contact Us"
-        secondaryHref="/contact"
-      />
+      <TeamDirectory members={TEAM_MEMBERS} />
     </GsapPageReveal>
   );
 }

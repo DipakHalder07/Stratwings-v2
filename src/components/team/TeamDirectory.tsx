@@ -1,29 +1,17 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowUpRight, Sparkles, X } from "lucide-react";
+import { X } from "lucide-react";
 import type { TeamMember } from "@data/team";
-import { Badge } from "@/components/ui/badge";
-import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
+import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { useSmoothScroll } from "@/components/layout/SmoothScrollProvider";
-import { cn } from "@/lib/utils";
 
 interface TeamDirectoryProps {
   members: TeamMember[];
 }
 
-const DEPARTMENTS = [
-  "All",
-  "Leadership",
-  "Creative & Reels",
-  "Performance & SEO",
-  "Engineering & Design",
-] as const;
-
 export function TeamDirectory({ members }: TeamDirectoryProps) {
-  const [department, setDepartment] = React.useState<(typeof DEPARTMENTS)[number]>("All");
   const [selected, setSelected] = React.useState<TeamMember | null>(null);
   const { stopScroll, startScroll } = useSmoothScroll();
 
@@ -33,88 +21,47 @@ export function TeamDirectory({ members }: TeamDirectoryProps) {
     return () => startScroll();
   }, [selected, stopScroll, startScroll]);
 
-  const filtered = React.useMemo(
-    () =>
-      department === "All"
-        ? members
-        : members.filter((m) => m.department === department),
-    [department, members]
-  );
-
   return (
-    <div>
-      {/* Department filter strip */}
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-        <div role="tablist" aria-label="Filter team by department" className="flex flex-wrap gap-2">
-          {DEPARTMENTS.map((dept) => {
-            const active = department === dept;
-            return (
+    <section aria-label="Team" className="relative z-[1] bg-white py-16 sm:py-20 md:py-32">
+      <div className="mx-auto w-[86%] max-w-[90rem] px-[5%] pb-[5%] sm:w-[90%]">
+        <ul className="grid grid-cols-2 gap-x-[14px] gap-y-[35px] md:grid-cols-3 lg:gap-x-[1vw] lg:gap-y-[2.5vw]">
+          {members.map((member, index) => (
+            <li key={member.id}>
               <button
-                key={dept}
                 type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setDepartment(dept)}
-                className={cn(
-                  "rounded-full px-4 py-2 text-sm font-medium cursor-pointer",
-                  active
-                    ? "bg-ink text-on-dark"
-                    : "border border-line bg-surface text-ink-secondary hover:border-ink hover:text-ink"
-                )}
+                aria-haspopup="dialog"
+                data-cursor-text={member.name}
+                onClick={() => setSelected(member)}
+                className="flex w-full flex-col items-start text-left text-black cursor-pointer"
               >
-                {dept}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+                <div className="relative w-full overflow-hidden rounded-[14px] bg-[#e6e5e5] pt-[100%] sm:pt-[120%] lg:rounded-[1vw]">
+                  <div className="absolute inset-0 rounded-[14px] lg:rounded-[1vw]">
+                    <SkeletonImage
+                      src={member.photo.src}
+                      alt={member.name}
+                      fill
+                      loading={index < 3 ? "eager" : "lazy"}
+                      skeletonTone="light"
+                      skeletonSize="md"
+                      sizes="(min-width: 768px) 30vw, 45vw"
+                      className="rounded-[14px] object-cover object-top grayscale lg:rounded-[1vw]"
+                    />
+                  </div>
+                </div>
 
-      {/* Borderless Editorial Team Cards Grid */}
-      <div
-        data-gsap-stagger-group
-        className="grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3"
-      >
-        {filtered.map((member, index) => (
-          <button
-            key={member.id}
-            type="button"
-            data-gsap-stagger-item
-            onClick={() => setSelected(member)}
-            className="group flex flex-col text-left cursor-pointer"
-          >
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-subtle">
-              <Image
-                src={member.photo.src}
-                alt={member.photo.alt}
-                width={member.photo.width}
-                height={member.photo.height}
-                loading={index < 3 ? "eager" : "lazy"}
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="h-full w-full object-cover"
-              />
-            </div>
-
-            <div className="mt-4 flex flex-1 flex-col justify-between">
-              <div>
-                <span className="text-xs font-semibold text-accent-ink">
-                  {member.department} · {member.office}
-                </span>
-                <h2 className="mt-1 font-display text-xl font-bold text-ink group-hover:text-accent-ink">
+                <p className="mt-[14px] text-[14px] font-semibold leading-[1.2] text-black sm:text-[18px] lg:mt-[1vw] xl:text-[24px] xl:leading-[1.54]">
                   {member.name}
-                </h2>
-                <p className="mt-0.5 text-sm text-ink-secondary">{member.role}</p>
-              </div>
-
-              <div className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-ink group-hover:text-accent-ink">
-                <span>View profile</span>
-                <ElongatedArrow />
-              </div>
-            </div>
-          </button>
-        ))}
+                </p>
+                <p className="pt-[5px] text-xs capitalize leading-[1.2] text-black sm:text-sm sm:leading-[1.4]">
+                  {member.role}
+                </p>
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      {/* Accessible Team Member Detail Modal */}
+      {/* Schbang-Matched Accessible Team Member Bio Dialog */}
       <Dialog.Root
         open={Boolean(selected)}
         onOpenChange={(open) => {
@@ -122,107 +69,57 @@ export function TeamDirectory({ members }: TeamDirectoryProps) {
         }}
       >
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-[85] bg-dark/70 backdrop-blur-sm" />
-          <Dialog.Content
-            aria-describedby={undefined}
-            className="fixed top-1/2 left-1/2 z-[90] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-3xl border border-line bg-surface shadow-2xl focus:outline-none"
-          >
-            {selected ? (
-              <div className="max-h-[88vh] overflow-y-auto" data-lenis-prevent>
-                <div className="relative aspect-[16/9] w-full bg-dark">
-                  <Image
-                    src={selected.photo.src}
-                    alt={selected.photo.alt}
-                    width={selected.photo.width}
-                    height={selected.photo.height}
-                    sizes="680px"
-                    className="h-full w-full object-cover"
-                  />
-                  <Dialog.Close asChild>
-                    <button
-                      type="button"
-                      aria-label="Close member profile"
-                      className="absolute top-4 right-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-dark/80 text-on-dark backdrop-blur-sm hover:bg-accent hover:text-ink cursor-pointer"
-                    >
-                      <X className="h-5 w-5" aria-hidden="true" />
-                    </button>
-                  </Dialog.Close>
-                </div>
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px]" />
+          {selected ? (
+            <Dialog.Content
+              data-cursor="native"
+              className="fixed left-1/2 top-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-5xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[14px] bg-white text-black shadow-2xl focus:outline-none sm:w-[calc(100%-4rem)] md:h-[min(600px,calc(100dvh-4rem))] md:flex-row lg:rounded-[1vw]"
+            >
+              {/* Left Portrait Column (42%) */}
+              <div className="relative h-[38dvh] shrink-0 bg-black/5 md:h-full md:w-[42%]">
+                <SkeletonImage
+                  src={selected.photo.src}
+                  alt={selected.name}
+                  fill
+                  skeletonTone="light"
+                  skeletonSize="md"
+                  sizes="(min-width: 768px) 45vw, 100vw"
+                  className="object-cover object-top grayscale"
+                />
+              </div>
 
-                <div className="p-6 sm:p-8">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Badge variant="accentSoft">{selected.department}</Badge>
-                    <Badge variant="outline">{selected.office} Studio</Badge>
-                  </div>
-
-                  <Dialog.Title className="mt-3 font-display text-2xl font-bold text-ink sm:text-3xl">
+              {/* Right Narrative Column (58%) */}
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-6 sm:p-8 md:flex md:flex-col lg:p-12">
+                <div className="md:my-auto">
+                  <Dialog.Title className="pr-10 text-[26px] font-bold leading-[1.15] text-black sm:text-[36px] lg:text-[44px]">
                     {selected.name}
                   </Dialog.Title>
-                  <p className="mt-1 text-sm font-medium text-accent-ink">
+                  <Dialog.Description className="mt-2 text-sm uppercase leading-[1.4] tracking-[0.05em] text-black/70 sm:mt-3 sm:text-base">
                     {selected.role}
-                  </p>
-
-                  <p className="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
-                    {selected.bio}
-                  </p>
-
-                  <div className="mt-5">
-                    <p className="font-display text-xs font-bold text-ink-muted">Core Specialties</p>
-                    <div className="mt-2.5 flex flex-wrap gap-2">
-                      {selected.specialties.map((spec) => (
-                        <span
-                          key={spec}
-                          className="rounded-full border border-line bg-canvas px-3 py-1 text-xs font-medium text-ink"
-                        >
-                          {spec}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="mt-5 rounded-2xl bg-canvas p-4">
-                    <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent-ink">
-                      <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                      Favorite Campaign
-                    </p>
-                    <p className="mt-1 text-sm font-semibold text-ink">
-                      {selected.favoriteCampaign}
+                  </Dialog.Description>
+                  <div className="mt-5 space-y-4 text-[15px] leading-[1.6] text-black sm:mt-6 sm:text-base">
+                    <p>{selected.bio}</p>
+                    <p className="text-black/70">
+                      Studio: {selected.office} · {selected.specialties.join(" · ")}
                     </p>
                   </div>
-
-                  {selected.linkedinUrl || selected.instagramUrl ? (
-                    <div className="mt-6 flex flex-wrap gap-3 border-t border-line pt-5">
-                      {selected.linkedinUrl ? (
-                        <a
-                          href={selected.linkedinUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-xs font-semibold text-ink hover:border-ink hover:bg-ink hover:text-on-dark"
-                        >
-                          <span>LinkedIn</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </a>
-                      ) : null}
-                      {selected.instagramUrl ? (
-                        <a
-                          href={selected.instagramUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-xs font-semibold text-ink hover:border-ink hover:bg-ink hover:text-on-dark"
-                        >
-                          <span>Instagram</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </a>
-                      ) : null}
-                    </div>
-                  ) : null}
                 </div>
               </div>
-            ) : null}
-          </Dialog.Content>
+
+              {/* Clean Static Close Button */}
+              <Dialog.Close asChild>
+                <button
+                  type="button"
+                  aria-label="Close"
+                  className="absolute right-3 top-3 z-10 flex size-10 items-center justify-center rounded-full bg-white/90 text-black shadow-md hover:bg-black hover:text-white cursor-pointer sm:right-4 sm:top-4"
+                >
+                  <X className="size-5" aria-hidden="true" />
+                </button>
+              </Dialog.Close>
+            </Dialog.Content>
+          ) : null}
         </Dialog.Portal>
       </Dialog.Root>
-    </div>
+    </section>
   );
 }
-
