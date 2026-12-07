@@ -1,9 +1,7 @@
 import { getAllJournalPosts } from "@/lib/cms/journal";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { JournalExplorer } from "@/components/journal/JournalExplorer";
-import { EditorialPageHero } from "@/components/shared/EditorialPageHero";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
-import { CtaBand } from "@/components/shared/CtaBand";
 
 export const metadata = createPageMetadata({
   title: "Journal & Month In A Nutshell",
@@ -16,27 +14,15 @@ export default async function JournalPage() {
   const posts = await getAllJournalPosts();
 
   return (
-    <GsapPageReveal className="bg-canvas">
-      <EditorialPageHero
-        align="center"
-        lines={["Journal"]}
-        subtitle="Playbooks, teardown essays, and our monthly Month In A Nutshell agency recap written by the strategists, editors, and engineers running campaigns across Siliguri and Bangalore."
-      />
-
-      <section className="pt-4 pb-16 md:pb-24">
-        <div className="container-editorial">
-          <JournalExplorer posts={posts} />
-        </div>
+    <GsapPageReveal className="bg-white text-black">
+      {/* Centered Editorial Title Matching Live Blogs Reference */}
+      <section className="relative z-[1] flex flex-col items-center bg-white p-[5%] max-[479px]:py-[10%]">
+        <h1 className="text-[24px] font-bold capitalize leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]">
+          Journal
+        </h1>
       </section>
 
-      <CtaBand
-        headline="Get a custom 15-point growth audit delivered in 48 hours."
-        primaryLabel="Request Free Audit"
-        primaryHref="/audit"
-        secondaryLabel="Start a Project"
-        secondaryHref="/contact"
-      />
+      <JournalExplorer posts={posts} />
     </GsapPageReveal>
   );
 }
-
