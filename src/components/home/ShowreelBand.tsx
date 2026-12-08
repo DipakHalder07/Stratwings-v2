@@ -8,7 +8,6 @@ import { Pause, Play, Volume2, VolumeX, X } from "lucide-react";
 import type { VideoAsset } from "@/types/common";
 import { useHasFinePointer } from "@/components/layout/CustomCursor";
 import { useSmoothScroll } from "@/components/layout/SmoothScrollProvider";
-import { trackEvent } from "@/lib/analytics";
 import { claimVideoAudio, VIDEO_AUDIO_CLAIM_EVENT } from "@/lib/video-audio";
 import { getGsap } from "@/lib/gsap";
 import { LogoSkeleton } from "@/components/shared/LogoSkeleton";
@@ -504,11 +503,6 @@ export function ShowreelBand({ showreel }: ShowreelBandProps) {
   const handleOpenModal = () => {
     inlineVideoRef.current?.pause();
     setModalOpen(true);
-    trackEvent("video_play", {
-      video_id: showreel.id,
-      video_title: showreel.title,
-      provider: showreel.provider,
-    });
   };
 
   const handleCloseModal = React.useCallback(() => {

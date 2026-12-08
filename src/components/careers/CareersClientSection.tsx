@@ -5,7 +5,6 @@ import { CheckCircle2, Upload } from "lucide-react";
 import type { CareerRole } from "@data/careers";
 import { SITE_CONFIG } from "@data/site";
 import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
-import { trackEvent } from "@/lib/analytics";
 
 interface CareersClientSectionProps {
   roles: CareerRole[];
@@ -106,7 +105,6 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
           data?.message ||
             "Application received! Our hiring leads review portfolios every Friday."
         );
-        trackEvent("form_submit", { form: "careers", role: selectedRole });
         return;
       }
 

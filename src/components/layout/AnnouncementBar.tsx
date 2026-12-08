@@ -4,7 +4,6 @@ import * as React from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { trackEvent } from "@/lib/analytics";
 
 interface AnnouncementBarProps {
   monthLabel: string;
@@ -28,12 +27,6 @@ export function AnnouncementBar({ monthLabel, href }: AnnouncementBarProps) {
         <div className="relative flex min-h-9 items-center px-10 lg:px-12">
           <Link
             href={href}
-            onClick={() =>
-              trackEvent("cta_click", {
-                location: "announcement_bar",
-                target: href,
-              })
-            }
             className="flex min-w-0 flex-1 items-center justify-center gap-1.5 text-[12px] sm:text-[13px]"
           >
             <span className="truncate font-normal text-white">

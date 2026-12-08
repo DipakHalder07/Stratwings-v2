@@ -49,12 +49,11 @@ export default function PrivacyPolicyPage() {
 
           <section>
             <h2 className="font-display text-xl font-bold text-ink">
-              3. Analytics &amp; Cookies
+              3. Cookies &amp; Tracking
             </h2>
             <p className="mt-2">
-              When analytics env keys are enabled, we use privacy-respecting Google Analytics
-              4 / Google Tag Manager event tracking (with IP anonymization) to understand
-              aggregate page performance and conversion flows.
+              This website does not load third-party analytics tracking tags, behavioral ad
+              pixels, or cross-site tracking cookies.
             </p>
           </section>
 

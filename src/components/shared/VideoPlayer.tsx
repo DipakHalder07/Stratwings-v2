@@ -6,7 +6,6 @@ import { useReducedMotion } from "framer-motion";
 import { Play, Volume2, VolumeX, X } from "lucide-react";
 import type { VideoAsset } from "@/types/common";
 import { cn } from "@/lib/utils";
-import { trackEvent } from "@/lib/analytics";
 import { claimVideoAudio, VIDEO_AUDIO_CLAIM_EVENT } from "@/lib/video-audio";
 import { LogoSkeleton } from "@/components/shared/LogoSkeleton";
 
@@ -204,11 +203,6 @@ export function VideoPlayer({
     setMediaReady(false);
     setMuted(false);
     setIsPlaying(true);
-    trackEvent("video_play", {
-      video_id: video.id,
-      video_title: video.title,
-      provider: video.provider,
-    });
   };
 
   const handleMouseEnter = () => {

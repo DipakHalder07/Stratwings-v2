@@ -13,7 +13,6 @@ import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { CustomCursor } from "@/components/layout/CustomCursor";
-import { AnalyticsScripts } from "@/components/shared/AnalyticsScripts";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { buildLocalBusinessJsonLd, buildOrganizationJsonLd } from "@/lib/seo/jsonld";
 import "./globals.css";
@@ -96,7 +95,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         </SmoothScrollProvider>
         <JsonLd data={buildOrganizationJsonLd()} />
         <JsonLd data={buildLocalBusinessJsonLd()} />
-        <AnalyticsScripts />
       </body>
     </html>
   );

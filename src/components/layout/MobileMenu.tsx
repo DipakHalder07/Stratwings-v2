@@ -10,7 +10,6 @@ import { StratwingsLogo } from "@/components/brand/StratwingsLogo";
 import { Button } from "@/components/ui/button";
 import { useSmoothScroll } from "@/components/layout/SmoothScrollProvider";
 import { buildWhatsAppUrl, cn } from "@/lib/utils";
-import { trackEvent } from "@/lib/analytics";
 
 interface MobileMenuProps {
   open: boolean;
@@ -169,9 +168,6 @@ export function MobileMenu({ open, onOpenChange, services }: MobileMenuProps) {
                   href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() =>
-                    trackEvent("whatsapp_click", { location: "mobile_menu" })
-                  }
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   WhatsApp Us

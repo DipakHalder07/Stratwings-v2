@@ -5,7 +5,6 @@ import { ArrowRight, Check, CheckCircle2 } from "lucide-react";
 import type { CalculatorServiceOption } from "@data/pricing";
 import type { ServiceSlug } from "@/types/common";
 import { Button } from "@/components/ui/button";
-import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 interface QuoteCalculatorProps {
@@ -125,10 +124,6 @@ export function QuoteCalculator({ options }: QuoteCalculatorProps) {
         setFeedback(
           "Estimate sent! Our strategy team will email a refined scope & shoot schedule within 24 hours."
         );
-        trackEvent("quote_estimate_submit", {
-          service_count: selectedSlugs.length,
-          scope: scopeId,
-        });
         return;
       }
 

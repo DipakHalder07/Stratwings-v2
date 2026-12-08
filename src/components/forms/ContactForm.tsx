@@ -11,7 +11,6 @@ import { contactSchema, type ContactFormValues } from "@/lib/validation/forms";
 import { Button } from "@/components/ui/button";
 import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
 import { buildWhatsAppUrl, cn } from "@/lib/utils";
-import { trackEvent } from "@/lib/analytics";
 
 const BUDGET_OPTIONS = [
   "Under ₹35,000 / mo",
@@ -84,11 +83,6 @@ export function ContactForm() {
           data?.message ||
           "Thanks for reaching out! Our team will respond within one business day."
         );
-        trackEvent("form_submit", {
-          form: "contact",
-          industry: values.industry,
-          service: values.service,
-        });
         reset();
         return;
       }

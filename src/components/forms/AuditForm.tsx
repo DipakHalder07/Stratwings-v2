@@ -8,7 +8,6 @@ import { CheckCircle2 } from "lucide-react";
 import { auditSchema, type AuditFormValues } from "@/lib/validation/forms";
 import { Button } from "@/components/ui/button";
 import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
-import { trackEvent } from "@/lib/analytics";
 
 const GOALS = [
   "Grow Instagram Reels reach & local followers",
@@ -57,7 +56,6 @@ export function AuditForm() {
           data?.message ||
             "Audit request locked in! Look out for our 15-point teardown within 48 hours."
         );
-        trackEvent("form_submit", { form: "free_audit", goal: values.goal });
         reset();
         return;
       }

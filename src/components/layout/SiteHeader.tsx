@@ -10,7 +10,6 @@ import { StratwingsLogo } from "@/components/brand/StratwingsLogo";
 import { MegaMenu, type DesktopMenuKey } from "@/components/layout/MegaMenu";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { cn } from "@/lib/utils";
-import { trackEvent } from "@/lib/analytics";
 
 interface SiteHeaderProps {
   services: ServiceDetail[];
@@ -307,9 +306,6 @@ export function SiteHeader({
           <Link
             href="/contact"
             onMouseEnter={() => setActiveMenu(null)}
-            onClick={() =>
-              trackEvent("cta_click", { location: "header", target: "/contact" })
-            }
             className="ml-4 inline-flex h-[47px] items-center justify-center gap-2.5 rounded-full bg-[#000000] px-8 py-3 font-display text-[14px] font-medium text-white hover:bg-[#1a1a1f]"
           >
             <span>Contact Us</span>

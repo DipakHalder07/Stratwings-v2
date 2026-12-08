@@ -3,7 +3,6 @@
 import * as React from "react";
 import { z } from "zod";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { trackEvent } from "@/lib/analytics";
 
 const newsletterSchema = z.object({
   email: z.string().trim().email("Please enter a valid work or personal email."),
@@ -37,7 +36,6 @@ export function FooterNewsletter() {
         setStatus("success");
         setMessage("You're on the list! Expect one sharp monthly dispatch with zero fluff.");
         setEmail("");
-        trackEvent("newsletter_subscribe", { location: "footer" });
         return;
       }
 
