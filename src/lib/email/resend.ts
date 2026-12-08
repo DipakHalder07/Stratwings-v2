@@ -44,7 +44,7 @@ export function buildKeyValueEmailHtml(
   return `
     <div style="font-family:Arial,Helvetica,sans-serif;max-width:640px;margin:0 auto;background:#f7f5f0;padding:24px;border-radius:16px;">
       <div style="background:#0e0e11;color:#f7f5f0;padding:20px 24px;border-radius:12px;">
-        <p style="margin:0;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#ff4d1c;font-weight:700;">Stratwings Website</p>
+        <p style="margin:0;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#5b87ff;font-weight:700;">Stratwings Website</p>
         <h1 style="margin:8px 0 0;font-size:22px;line-height:1.2;">${escapeHtml(heading)}</h1>
       </div>
       <table style="width:100%;border-collapse:collapse;background:#ffffff;margin-top:16px;border-radius:12px;overflow:hidden;">

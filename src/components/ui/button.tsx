@@ -11,7 +11,9 @@ const buttonVariants = cva(
         primary:
           "bg-[#0E0E11] text-white hover:bg-[#222229]",
         accent:
-          "bg-[#FF4D1C] text-white hover:bg-[#E03D10]",
+          "bg-white text-[#0E0E11] hover:bg-white/90",
+        dark:
+          "bg-[#0E0E11] text-white hover:bg-[#222229]",
         outline:
           "border border-[#0E0E11]/20 bg-transparent text-ink hover:border-[#0E0E11]",
         outlineDark:

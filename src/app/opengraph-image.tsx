@@ -77,7 +77,7 @@ export default function RootOpenGraphImage() {
           }}
         >
           <span>Social Media · Reels · Websites · SEO · Paid Ads · Branding</span>
-          <span style={{ color: "#FF4D1C", fontWeight: 700 }}>stratwings.com</span>
+          <span style={{ color: "#5B87FF", fontWeight: 700 }}>stratwings.com</span>
         </div>
       </div>
     ),

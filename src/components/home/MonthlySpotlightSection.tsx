@@ -77,14 +77,14 @@ export function MonthlySpotlightSection({ monthly }: MonthlySpotlightSectionProp
           <div className="lg:col-span-6">
             <Link
               href={`/journal/${monthly.journalSlug}`}
-              className="relative block overflow-hidden rounded-[2rem] border border-[#FF7E5B]/50 bg-gradient-to-br from-[#FF6338] via-[#FF4D1C] to-[#E6390A] p-7 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_28px_64px_-24px_rgba(255,77,28,0.45)] sm:p-9"
+              className="relative block overflow-hidden rounded-[2rem] border border-[#5B87FF]/45 bg-gradient-to-br from-[#3566F2] via-[#2257EB] to-[#1741BD] p-7 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_28px_64px_-24px_rgba(34,87,235,0.45)] sm:p-9"
             >
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 opacity-15"
                 style={{
                   backgroundImage:
-                    "radial-gradient(circle at 1px 1px, #0E0E11 1px, transparent 0)",
+                    "radial-gradient(circle at 1px 1px, #FFFFFF 1px, transparent 0)",
                   backgroundSize: "18px 18px",
                 }}
               />
@@ -92,7 +92,7 @@ export function MonthlySpotlightSection({ monthly }: MonthlySpotlightSectionProp
               <div className="relative z-10 flex min-h-[195px] flex-col justify-between sm:min-h-[230px]">
                 <div className="flex items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-dark px-3.5 py-1 text-xs font-bold uppercase tracking-[0.12em] text-on-dark">
-                    <Flame className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                    <Flame className="h-3.5 w-3.5 text-accent-on-dark" aria-hidden="true" />
                     {monthly.displayMonth}
                   </span>
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-dark text-on-dark">
@@ -101,14 +101,14 @@ export function MonthlySpotlightSection({ monthly }: MonthlySpotlightSectionProp
                 </div>
 
                 <div className="my-5">
-                  <p className="font-display text-3xl font-extrabold uppercase leading-[0.94] tracking-[-0.04em] text-ink sm:text-4xl">
+                  <p className="font-display text-3xl font-extrabold uppercase leading-[0.94] tracking-[-0.04em] text-white sm:text-4xl">
                     OUR MONTH
                     <br />
                     IN A NUTSHELL
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-ink/20 pt-3.5 text-xs font-bold uppercase tracking-[0.12em]">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/25 pt-3.5 text-xs font-bold uppercase tracking-[0.12em] text-white/95">
                   <span>Siliguri &amp; Bangalore Dispatch</span>
                   <span>4 Highlights Inside →</span>
                 </div>
@@ -203,7 +203,7 @@ export function MonthlySpotlightSection({ monthly }: MonthlySpotlightSectionProp
             </div>
             <div className="flex flex-1 flex-col justify-between p-5">
               <div>
-                <span className="text-xs font-semibold text-accent">
+                <span className="text-xs font-semibold text-accent-on-dark">
                   Top Reel · {monthly.topReelOfTheMonth.clientName}
                 </span>
                 <h3 className="mt-1 font-display text-base font-bold text-on-dark">
@@ -215,7 +215,7 @@ export function MonthlySpotlightSection({ monthly }: MonthlySpotlightSectionProp
               </div>
               <Link
                 href={`/work/${monthly.topReelOfTheMonth.clientSlug}`}
-                className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-accent hover:underline"
+                className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-accent-on-dark hover:underline"
               >
                 <span>Watch in case study</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

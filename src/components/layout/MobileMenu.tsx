@@ -51,7 +51,7 @@ export function MobileMenu({ open, onOpenChange, services }: MobileMenuProps) {
               <button
                 type="button"
                 aria-label="Close navigation menu"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line-dark text-on-dark hover:border-accent hover:text-accent cursor-pointer"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line-dark text-on-dark hover:border-accent-on-dark hover:text-accent-on-dark cursor-pointer"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -76,7 +76,7 @@ export function MobileMenu({ open, onOpenChange, services }: MobileMenuProps) {
                   <span>Services</span>
                   <ChevronDown
                     className={cn(
-                      "h-6 w-6 text-accent transition-transform duration-200",
+                      "h-6 w-6 text-accent-on-dark transition-transform duration-200",
                       servicesExpanded && "rotate-180"
                     )}
                     aria-hidden="true"
@@ -88,7 +88,7 @@ export function MobileMenu({ open, onOpenChange, services }: MobileMenuProps) {
                       <Link
                         href="/services"
                         onClick={closeMenu}
-                        className="inline-flex items-center gap-1.5 py-1.5 text-sm font-semibold text-accent"
+                        className="inline-flex items-center gap-1.5 py-1.5 text-sm font-semibold text-accent-on-dark"
                       >
                         All 8 Services Overview
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -101,7 +101,7 @@ export function MobileMenu({ open, onOpenChange, services }: MobileMenuProps) {
                           onClick={closeMenu}
                           className="flex items-center gap-2.5 py-1.5 text-sm text-on-dark-muted hover:text-on-dark"
                         >
-                          <span className="font-display text-xs text-accent tabular-nums">
+                          <span className="font-display text-xs text-accent-on-dark tabular-nums">
                             {service.index}
                           </span>
                           <span>{service.title}</span>
@@ -123,11 +123,11 @@ export function MobileMenu({ open, onOpenChange, services }: MobileMenuProps) {
                   <Link
                     href={item.href}
                     onClick={closeMenu}
-                    className="group flex items-center justify-between font-display text-3xl font-bold tracking-tight text-on-dark hover:text-accent"
+                    className="group flex items-center justify-between font-display text-3xl font-bold tracking-tight text-on-dark hover:text-accent-on-dark"
                   >
                     <span>{item.label}</span>
                     <ArrowUpRight
-                      className="h-5 w-5 text-on-dark-muted group-hover:text-accent"
+                      className="h-5 w-5 text-on-dark-muted group-hover:text-accent-on-dark"
                       aria-hidden="true"
                     />
                   </Link>
@@ -142,7 +142,7 @@ export function MobileMenu({ open, onOpenChange, services }: MobileMenuProps) {
                   key={office.id}
                   className="rounded-2xl border border-line-dark bg-dark-elevated p-4"
                 >
-                  <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-accent">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-accent-on-dark">
                     <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                     {office.label}
                   </div>

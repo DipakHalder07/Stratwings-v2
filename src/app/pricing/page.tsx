@@ -69,7 +69,7 @@ export default function PricingPage() {
                     <p
                       className={cn(
                         "font-display text-2xl font-extrabold sm:text-3xl",
-                        pkg.highlighted ? "text-accent" : "text-ink"
+                        pkg.highlighted ? "text-accent-on-dark" : "text-ink"
                       )}
                     >
                       {pkg.monthlyInrLabel}
@@ -90,7 +90,7 @@ export default function PricingPage() {
                         <Check
                           className={cn(
                             "mt-0.5 h-4 w-4 shrink-0",
-                            pkg.highlighted ? "text-accent" : "text-accent-ink"
+                            pkg.highlighted ? "text-accent-on-dark" : "text-accent-ink"
                           )}
                           aria-hidden="true"
                         />

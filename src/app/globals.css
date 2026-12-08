@@ -19,13 +19,12 @@
   --border-subtle: #e5e5e8;
   --border-dark: #26262f;
 
-  /* Brand Accent
-   * TODO: Replace with exact hex from the official Stratwings SVG logo when supplied.
-   */
-  --accent: #ff4d1c;
-  --accent-hover: #e63d0f;
-  --accent-ink: #c2320a; /* WCAG AA >= 5.1:1 on #F7F5F0 */
-  --accent-soft: #ffeae3;
+  /* Brand Accent — Stratwings Cobalt Blue (#2257EB) */
+  --accent: #2257eb;
+  --accent-hover: #1b46c4;
+  --accent-ink: #1a47cc; /* WCAG AA >= 6.8:1 on #FFFFFF and #F4F4F6 */
+  --accent-soft: #eef3ff;
+  --accent-on-dark: #5b87ff; /* WCAG AA >= 5.3:1 on #0A0A0D / #15151A */
 
   /* Motion */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
@@ -51,6 +50,7 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-on-dark: var(--accent-on-dark);
 
   --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
@@ -74,7 +74,7 @@
 
   ::selection {
     background-color: var(--accent);
-    color: var(--ink-primary);
+    color: #ffffff;
   }
 
   :focus-visible {

@@ -75,7 +75,7 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
                   <Badge variant="outline">{active.industry}</Badge>
                   {active.kind === "video" ? (
                     <Badge variant="dark">
-                      <PlayCircle className="h-3 w-3 text-accent" aria-hidden="true" />
+                      <PlayCircle className="h-3 w-3 text-accent-on-dark" aria-hidden="true" />
                       Video Story
                     </Badge>
                   ) : null}
@@ -124,7 +124,13 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
                   )}
                 >
                   {item.kind === "video" ? (
-                    <PlayCircle className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                    <PlayCircle
+                      className={cn(
+                        "h-3.5 w-3.5",
+                        idx === index ? "text-accent-on-dark" : "text-accent"
+                      )}
+                      aria-hidden="true"
+                    />
                   ) : null}
                   <span>{item.company.split(",")[0]}</span>
                 </button>

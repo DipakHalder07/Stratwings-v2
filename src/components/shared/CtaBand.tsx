@@ -37,7 +37,7 @@ export function CtaBand({
           className={cn(
             "relative overflow-hidden rounded-[2rem] px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20",
             isAccent
-              ? "border border-[#FF7E5B]/50 bg-gradient-to-br from-[#FF6338] via-[#FF4D1C] to-[#E6390A] text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.34),0_28px_64px_-24px_rgba(255,77,28,0.45)]"
+              ? "border border-[#5B87FF]/45 bg-gradient-to-br from-[#3566F2] via-[#2257EB] to-[#1741BD] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_28px_64px_-24px_rgba(34,87,235,0.45)]"
               : "border border-white/10 bg-gradient-to-b from-[#15151B] to-[#0B0B0F] text-on-dark shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_32px_72px_-30px_rgba(14,14,17,0.65)]"
           )}
         >
@@ -56,7 +56,7 @@ export function CtaBand({
               <p
                 className={cn(
                   "type-lead mt-4 max-w-2xl",
-                  isAccent ? "text-ink/85" : "text-on-dark-muted"
+                  isAccent ? "text-white/85" : "text-on-dark-muted"
                 )}
               >
                 {description}
@@ -67,7 +67,7 @@ export function CtaBand({
               <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
                 <Button
                   asChild
-                  variant={isAccent ? "primary" : "accent"}
+                  variant={isAccent ? "dark" : "accent"}
                   size="lg"
                   className="justify-between sm:flex-1 lg:flex-none"
                 >
@@ -79,7 +79,7 @@ export function CtaBand({
 
                 <Button
                   asChild
-                  variant={isAccent ? "outline" : "outlineDark"}
+                  variant="outlineDark"
                   size="lg"
                   className="justify-between sm:flex-1 lg:flex-none"
                 >
@@ -98,8 +98,8 @@ export function CtaBand({
                   className={cn(
                     "mt-1 inline-flex items-center justify-center gap-2 text-xs font-semibold lg:justify-center",
                     isAccent
-                      ? "text-ink/80 hover:text-ink"
-                      : "text-on-dark-muted hover:text-accent"
+                      ? "text-white/85 hover:text-white"
+                      : "text-on-dark-muted hover:text-accent-on-dark"
                   )}
                 >
                   <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

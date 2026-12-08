@@ -102,10 +102,10 @@ export function VideoPortfolioView({
           className="bg-white px-[5%] pb-16 md:pb-24"
         >
           <div className="relative overflow-hidden rounded-[24px] border border-black/10 bg-[#0E0E11] px-6 py-14 text-white sm:px-10 md:py-20 lg:px-12">
-            {/* Subtle warm atmospheric spotlight behind the iPhone stage */}
+            {/* Subtle cobalt atmospheric spotlight behind the iPhone stage */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_75%_55%_at_50%_15%,rgba(255,77,28,0.11),transparent_72%)]"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_75%_55%_at_50%_15%,rgba(34,87,235,0.16),transparent_72%)]"
             />
 
             <div className="relative z-10 flex flex-col justify-between gap-4 border-b border-white/15 pb-8 lg:flex-row lg:items-end">

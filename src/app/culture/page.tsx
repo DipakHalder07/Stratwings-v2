@@ -163,7 +163,7 @@ export default async function CulturePage() {
                   <h3 className="mt-3 font-display text-lg font-bold text-on-dark">
                     {person.name}
                   </h3>
-                  <p className="text-xs font-medium text-accent">{person.role}</p>
+                  <p className="text-xs font-medium text-accent-on-dark">{person.role}</p>
                   <p className="mt-2 text-sm leading-relaxed text-on-dark-muted">
                     {person.note}
                   </p>

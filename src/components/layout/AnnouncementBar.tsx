@@ -32,7 +32,7 @@ export function AnnouncementBar({ monthLabel, href }: AnnouncementBarProps) {
             <span className="truncate font-normal text-white">
               The Best of What We&apos;ve Been Up To In {shortMonth}.
             </span>
-            <span className="inline-flex shrink-0 items-center gap-1 font-normal text-[#FF4D1C]">
+            <span className="inline-flex shrink-0 items-center gap-1 font-normal text-[#5B87FF]">
               <span>Check it out here.</span>
               <svg
                 viewBox="0 0 18 18"

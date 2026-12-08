@@ -23,7 +23,7 @@ export const CLIENTS: ClientCaseStudy[] = [
     isSampleData: true,
     logoText: "RAAG",
     logoSubtext: "DANCE BAR & PUB",
-    accentHex: "#FF4D1C",
+    accentHex: "#2257EB",
     coverImage: {
       src: "/images/cases/raag-minimal.jpg",
       alt: "Minimalist sculptural crystal cocktail on travertine bar counter in natural sunlight for Raag",

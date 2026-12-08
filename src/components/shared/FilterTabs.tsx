@@ -78,7 +78,7 @@ export function FilterTabs({
               "relative inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium cursor-pointer",
               tone === "dark"
                 ? isActive
-                  ? "text-ink"
+                  ? "text-white"
                   : "border border-line-dark text-on-dark-muted hover:border-on-dark/40 hover:text-on-dark"
                 : isActive
                   ? "text-on-dark"
@@ -102,7 +102,7 @@ export function FilterTabs({
                   "relative z-10 text-xs tabular-nums",
                   isActive
                     ? tone === "dark"
-                      ? "text-ink/75"
+                      ? "text-white/80"
                       : "text-on-dark/70"
                     : "opacity-65"
                 )}

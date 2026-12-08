@@ -326,7 +326,7 @@ export function VideoPlayer({
                 type="button"
                 onClick={handleStopPlayback}
                 aria-label={`Close ${video.title}`}
-                className="absolute top-3 right-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full bg-dark/80 text-on-dark backdrop-blur-sm hover:bg-accent hover:text-ink cursor-pointer"
+                className="absolute top-3 right-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full bg-dark/80 text-on-dark backdrop-blur-sm hover:bg-accent hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -355,7 +355,7 @@ export function VideoPlayer({
               type="button"
               onClick={handleStopPlayback}
               aria-label={`Close ${video.title}`}
-              className="absolute top-3 right-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full bg-dark/85 text-on-dark backdrop-blur-sm hover:bg-accent hover:text-ink cursor-pointer"
+              className="absolute top-3 right-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full bg-dark/85 text-on-dark backdrop-blur-sm hover:bg-accent hover:text-white cursor-pointer"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -452,7 +452,7 @@ export function VideoPlayer({
                 <Play className="ml-0.5 size-6 fill-current" aria-hidden="true" />
               </span>
             ) : (
-              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-accent text-ink shadow-[0_12px_36px_-6px_rgba(255,77,28,0.65)] sm:h-20 sm:w-20">
+              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-accent text-white shadow-[0_12px_36px_-6px_rgba(34,87,235,0.65)] sm:h-20 sm:w-20">
                 <Play className="ml-1 h-6 w-6 fill-current sm:h-7 sm:w-7" aria-hidden="true" />
               </span>
             )}

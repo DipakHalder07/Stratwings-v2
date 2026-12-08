@@ -230,7 +230,7 @@ export function QuoteCalculator({ options }: QuoteCalculatorProps) {
       {/* Right: Live Estimate & Lead Submission Card */}
       <div className="flex flex-col justify-between rounded-3xl bg-dark p-6 text-on-dark sm:p-8 lg:col-span-5">
         <div>
-          <p className="font-display text-sm font-bold text-accent">Your Estimated Range</p>
+          <p className="font-display text-sm font-bold text-accent-on-dark">Your Estimated Range</p>
 
           {selectedSlugs.length === 0 ? (
             <p className="mt-4 text-sm text-on-dark-muted">
@@ -251,7 +251,7 @@ export function QuoteCalculator({ options }: QuoteCalculatorProps) {
               {totals.oneTimeMax > 0 ? (
                 <div className="rounded-2xl border border-line-dark bg-dark-elevated p-4">
                   <p className="text-xs text-on-dark-muted">One-Time Project Estimate</p>
-                  <p className="mt-1 font-display text-2xl font-extrabold text-accent sm:text-3xl tabular-nums">
+                  <p className="mt-1 font-display text-2xl font-extrabold text-accent-on-dark sm:text-3xl tabular-nums">
                     {formatInr(totals.oneTimeMin)} – {formatInr(totals.oneTimeMax)}
                   </p>
                 </div>
@@ -267,8 +267,8 @@ export function QuoteCalculator({ options }: QuoteCalculatorProps) {
         {/* Submit Estimate as Lead */}
         <div className="mt-7 border-t border-line-dark pt-6">
           {status === "success" ? (
-            <div role="status" className="rounded-2xl border border-accent/40 bg-accent/10 p-5">
-              <CheckCircle2 className="h-6 w-6 text-accent" aria-hidden="true" />
+            <div role="status" className="rounded-2xl border border-accent/40 bg-accent/15 p-5">
+              <CheckCircle2 className="h-6 w-6 text-accent-on-dark" aria-hidden="true" />
               <p className="mt-2 font-display text-lg font-bold text-on-dark">
                 Proposal Request Received
               </p>
@@ -319,7 +319,7 @@ export function QuoteCalculator({ options }: QuoteCalculatorProps) {
               </div>
 
               {status === "error" && feedback ? (
-                <p role="alert" className="text-xs text-accent">
+                <p role="alert" className="text-xs text-accent-on-dark">
                   {feedback}
                 </p>
               ) : null}

@@ -302,7 +302,7 @@ export function SiteHeader({
             </Link>
           </nav>
 
-          {/* Exact live-site proportions: ml-4 (16px), px-8 py-3 -> 47.2px x ~176px flat black pill */}
+          {/* Flat obsidian black header CTA pill */}
           <Link
             href="/contact"
             onMouseEnter={() => setActiveMenu(null)}

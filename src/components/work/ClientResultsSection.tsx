@@ -57,7 +57,7 @@ export function ClientResultsSection({ client }: ClientResultsSectionProps) {
               key={counter.label}
               className="rounded-3xl border border-white/10 bg-gradient-to-b from-[#17171D] to-[#111116] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
             >
-              <p className="font-display text-3xl font-extrabold text-accent sm:text-4xl">
+              <p className="font-display text-3xl font-extrabold text-accent-on-dark sm:text-4xl">
                 <Counter
                   value={counter.value}
                   prefix={counter.prefix}
@@ -118,7 +118,7 @@ export function ClientResultsSection({ client }: ClientResultsSectionProps) {
                         {item.label}
                       </span>
                       {multiplier ? (
-                        <span className="rounded-full bg-accent/15 px-2.5 py-0.5 font-display text-xs font-bold text-accent">
+                        <span className="rounded-full bg-accent/20 px-2.5 py-0.5 font-display text-xs font-bold text-accent-on-dark">
                           {multiplier}x lift
                         </span>
                       ) : null}
@@ -153,7 +153,7 @@ export function ClientResultsSection({ client }: ClientResultsSectionProps) {
                           className="h-full origin-left rounded-full bg-accent"
                         />
                       </div>
-                      <span className="col-span-3 text-right font-display text-sm font-bold tabular-nums text-accent sm:col-span-2">
+                      <span className="col-span-3 text-right font-display text-sm font-bold tabular-nums text-accent-on-dark sm:col-span-2">
                         {item.afterDisplay}
                       </span>
                     </div>

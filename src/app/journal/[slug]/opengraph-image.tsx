@@ -42,7 +42,7 @@ export default async function JournalOpenGraphImage({
                 width: "18px",
                 height: "18px",
                 borderRadius: "4px",
-                backgroundColor: "#FF4D1C",
+                backgroundColor: "#2257EB",
               }}
             />
             <span style={{ fontSize: "28px", fontWeight: 800 }}>Stratwings Journal</span>
@@ -85,7 +85,7 @@ export default async function JournalOpenGraphImage({
           }}
         >
           <span>{meta}</span>
-          <span style={{ color: "#C2320A", fontWeight: 700 }}>stratwings.com</span>
+          <span style={{ color: "#2257EB", fontWeight: 700 }}>stratwings.com</span>
         </div>
       </div>
     ),

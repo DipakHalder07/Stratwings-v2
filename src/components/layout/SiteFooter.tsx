@@ -50,37 +50,37 @@ export function SiteFooter({ services: _services }: SiteFooterProps) {
             <nav aria-label="Footer">
               <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-white">
                 <li>
-                  <Link href="/about" className="hover:text-accent">
+                  <Link href="/about" className="hover:text-accent-on-dark">
                     About
                   </Link>
                 </li>
                 <li>
-                  <Link href="/contact" className="hover:text-accent">
+                  <Link href="/contact" className="hover:text-accent-on-dark">
                     Contact
                   </Link>
                 </li>
                 <li>
-                  <Link href="/work" className="hover:text-accent">
+                  <Link href="/work" className="hover:text-accent-on-dark">
                     Case Studies
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services" className="hover:text-accent">
+                  <Link href="/services" className="hover:text-accent-on-dark">
                     Services
                   </Link>
                 </li>
                 <li>
-                  <Link href="/journal" className="hover:text-accent">
+                  <Link href="/journal" className="hover:text-accent-on-dark">
                     Journal
                   </Link>
                 </li>
                 <li>
-                  <Link href="/careers" className="hover:text-accent">
+                  <Link href="/careers" className="hover:text-accent-on-dark">
                     Careers
                   </Link>
                 </li>
                 <li>
-                  <Link href="/privacy-policy" className="hover:text-accent">
+                  <Link href="/privacy-policy" className="hover:text-accent-on-dark">
                     Privacy
                   </Link>
                 </li>

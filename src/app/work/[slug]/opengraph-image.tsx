@@ -52,7 +52,7 @@ export default async function ClientOpenGraphImage({
                 width: "18px",
                 height: "18px",
                 borderRadius: "4px",
-                backgroundColor: "#FF4D1C",
+                backgroundColor: "#2257EB",
               }}
             />
             <span style={{ fontSize: "28px", fontWeight: 800, letterSpacing: "-0.03em" }}>
@@ -64,8 +64,8 @@ export default async function ClientOpenGraphImage({
               display: "flex",
               padding: "10px 22px",
               borderRadius: "999px",
-              backgroundColor: "rgba(255, 77, 28, 0.16)",
-              color: "#FF4D1C",
+              backgroundColor: "rgba(34, 87, 235, 0.22)",
+              color: "#5B87FF",
               fontSize: "20px",
               fontWeight: 700,
             }}
@@ -81,7 +81,7 @@ export default async function ClientOpenGraphImage({
               fontWeight: 700,
               letterSpacing: "0.14em",
               textTransform: "uppercase",
-              color: "#FF4D1C",
+              color: "#5B87FF",
             }}
           >
             CASE STUDY · {clientName.toUpperCase()}
@@ -109,7 +109,7 @@ export default async function ClientOpenGraphImage({
           }}
         >
           <div style={{ display: "flex", alignItems: "baseline", gap: "18px" }}>
-            <span style={{ fontSize: "56px", fontWeight: 800, color: "#FF4D1C" }}>
+            <span style={{ fontSize: "56px", fontWeight: 800, color: "#5B87FF" }}>
               {keyStatValue}
             </span>
             <span style={{ fontSize: "22px", color: "#A9A7B2" }}>{keyStatLabel}</span>

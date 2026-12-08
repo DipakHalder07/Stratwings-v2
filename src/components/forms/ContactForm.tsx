@@ -147,7 +147,7 @@ export function ContactForm() {
             htmlFor="contact-name"
             className="block text-[15px] font-medium text-black"
           >
-            Your Name <span className="text-[#FF4D1C]">*</span>
+            Your Name <span className="text-[#2257EB]">*</span>
           </label>
           <input
             id="contact-name"
@@ -167,7 +167,7 @@ export function ContactForm() {
             htmlFor="contact-company"
             className="block text-[15px] font-medium text-black"
           >
-            Your Brand / Organization&apos;s Name <span className="text-[#FF4D1C]">*</span>
+            Your Brand / Organization&apos;s Name <span className="text-[#2257EB]">*</span>
           </label>
           <input
             id="contact-company"
@@ -188,7 +188,7 @@ export function ContactForm() {
               htmlFor="contact-email"
               className="block text-[15px] font-medium text-black"
             >
-              Your Email <span className="text-[#FF4D1C]">*</span>
+              Your Email <span className="text-[#2257EB]">*</span>
             </label>
             <input
               id="contact-email"
@@ -208,7 +208,7 @@ export function ContactForm() {
               htmlFor="contact-phone"
               className="block text-[15px] font-medium text-black"
             >
-              Your Number / WhatsApp <span className="text-[#FF4D1C]">*</span>
+              Your Number / WhatsApp <span className="text-[#2257EB]">*</span>
             </label>
             <input
               id="contact-phone"
@@ -230,7 +230,7 @@ export function ContactForm() {
             htmlFor="contact-service"
             className="block text-[15px] font-medium text-black"
           >
-            Which service are you most interested in? <span className="text-[#FF4D1C]">*</span>
+            Which service are you most interested in? <span className="text-[#2257EB]">*</span>
           </label>
           <input id="contact-service" type="hidden" {...register("service")} />
           <div
@@ -267,7 +267,7 @@ export function ContactForm() {
               htmlFor="contact-industry"
               className="block text-[15px] font-medium text-black"
             >
-              Industry <span className="text-[#FF4D1C]">*</span>
+              Industry <span className="text-[#2257EB]">*</span>
             </label>
             <select
               id="contact-industry"
@@ -287,7 +287,7 @@ export function ContactForm() {
               htmlFor="contact-budget"
               className="block text-[15px] font-medium text-black"
             >
-              Approximate Budget <span className="text-[#FF4D1C]">*</span>
+              Approximate Budget <span className="text-[#2257EB]">*</span>
             </label>
             <select
               id="contact-budget"
@@ -311,7 +311,7 @@ export function ContactForm() {
             htmlFor="contact-message"
             className="block text-[15px] font-medium text-black"
           >
-            Project Goals &amp; Timeline <span className="text-[#FF4D1C]">*</span>
+            Project Goals &amp; Timeline <span className="text-[#2257EB]">*</span>
           </label>
           <textarea
             id="contact-message"

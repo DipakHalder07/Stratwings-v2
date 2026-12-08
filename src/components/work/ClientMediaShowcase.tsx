@@ -176,7 +176,7 @@ export function ClientMediaShowcase({ client }: ClientMediaShowcaseProps) {
         <section className="relative overflow-hidden bg-[#0E0E11] py-16 text-on-dark md:py-22">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-10 h-[480px] bg-[radial-gradient(ellipse_70%_55%_at_50%_45%,rgba(255,77,28,0.08),transparent_72%)]"
+            className="pointer-events-none absolute inset-x-0 top-10 h-[480px] bg-[radial-gradient(ellipse_70%_55%_at_50%_45%,rgba(34,87,235,0.13),transparent_72%)]"
           />
 
           <div className="container-editorial relative z-10">

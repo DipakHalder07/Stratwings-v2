@@ -6,7 +6,6 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { FeaturedReelItem } from "@/lib/cms/clients";
 import { PhoneMockup } from "@/components/shared/PhoneMockup";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import { Button } from "@/components/ui/button";
 import { getGsap } from "@/lib/gsap";
 
 interface ReelsShowcaseSectionProps {
@@ -51,10 +50,10 @@ export function ReelsShowcaseSection({ reels }: ReelsShowcaseSectionProps) {
 
   return (
     <section ref={sectionRef} className="relative overflow-hidden bg-[#0E0E11] py-18 text-on-dark md:py-24">
-      {/* Subtle warm atmospheric spotlight behind the iPhone stage */}
+      {/* Subtle cobalt atmospheric spotlight behind the iPhone stage */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-12 h-[520px] bg-[radial-gradient(ellipse_70%_55%_at_50%_45%,rgba(255,77,28,0.085),transparent_72%)]"
+        className="pointer-events-none absolute inset-x-0 top-12 h-[520px] bg-[radial-gradient(ellipse_70%_55%_at_50%_45%,rgba(34,87,235,0.14),transparent_72%)]"
       />
 
       <div className="container-editorial relative z-10">
@@ -63,23 +62,32 @@ export function ReelsShowcaseSection({ reels }: ReelsShowcaseSectionProps) {
           description="Scripted, shot, and edited in-house across Siliguri, Kolkata, and Bangalore. Tap any iPhone to watch with sound."
           tone="dark"
           action={
-            <div className="flex items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => nudgeRail(-1)}
-                aria-label="Scroll reels left"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-md hover:border-white/30 hover:bg-white/[0.12] cursor-pointer"
+            <div className="flex w-full items-center justify-between gap-5 md:w-auto md:justify-end">
+              <Link
+                href="/work"
+                className="inline-flex items-center gap-2 border-b border-white/50 pb-1 font-display text-sm font-medium text-white hover:border-white"
               >
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => nudgeRail(1)}
-                aria-label="Scroll reels right"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-md hover:border-white/30 hover:bg-white/[0.12] cursor-pointer"
-              >
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+                <span>Explore All Reels &amp; Shoots</span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
+              <div className="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => nudgeRail(-1)}
+                  aria-label="Scroll reels left"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-md hover:border-white/30 hover:bg-white/[0.12] cursor-pointer"
+                >
+                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => nudgeRail(1)}
+                  aria-label="Scroll reels right"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-md hover:border-white/30 hover:bg-white/[0.12] cursor-pointer"
+                >
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
             </div>
           }
           className="mb-10"
@@ -114,15 +122,6 @@ export function ReelsShowcaseSection({ reels }: ReelsShowcaseSectionProps) {
             </div>
           ))}
         </div>
-      </div>
-
-      <div className="container-editorial relative z-10 mt-9 flex justify-center sm:justify-start">
-        <Button asChild variant="outlineDark" size="md">
-          <Link href="/work">
-            <span>Explore All Reels &amp; Shoots</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </Button>
       </div>
     </section>
   );

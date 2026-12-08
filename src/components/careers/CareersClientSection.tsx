@@ -224,7 +224,7 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
 
             <div>
               <label htmlFor="career-role" className="block text-[15px] font-medium text-black">
-                Role Applying For <span className="text-[#FF4D1C]">*</span>
+                Role Applying For <span className="text-[#2257EB]">*</span>
               </label>
               <select
                 id="career-role"
@@ -262,7 +262,7 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
 
             <div>
               <label htmlFor="career-name" className="block text-[15px] font-medium text-black">
-                Your Name <span className="text-[#FF4D1C]">*</span>
+                Your Name <span className="text-[#2257EB]">*</span>
               </label>
               <input
                 id="career-name"
@@ -277,7 +277,7 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
 
             <div>
               <label htmlFor="career-email" className="block text-[15px] font-medium text-black">
-                Your Email <span className="text-[#FF4D1C]">*</span>
+                Your Email <span className="text-[#2257EB]">*</span>
               </label>
               <input
                 id="career-email"
@@ -327,7 +327,7 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
                 htmlFor="career-resume"
                 className="block text-[15px] font-medium text-black"
               >
-                Resume / CV (PDF, DOC, DOCX, max 5 MB) <span className="text-[#FF4D1C]">*</span>
+                Resume / CV (PDF, DOC, DOCX, max 5 MB) <span className="text-[#2257EB]">*</span>
               </label>
               <label
                 htmlFor="career-resume"
@@ -377,7 +377,7 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
             </div>
 
             {status === "error" && feedback ? (
-              <p role="alert" className="text-sm font-medium text-[#C9330A] sm:col-span-2">
+              <p role="alert" className="text-sm font-medium text-[#1A47CC] sm:col-span-2">
                 {feedback}
               </p>
             ) : null}

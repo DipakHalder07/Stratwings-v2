@@ -222,8 +222,8 @@ export function MegaMenu({
                       <div
                         className={
                           idx === 0
-                            ? "relative flex aspect-[16/9] w-full flex-col justify-between overflow-hidden rounded-xl bg-[#FF4D1C] p-6 text-[#0E0E11]"
-                            : "relative flex aspect-[16/9] w-full flex-col justify-between overflow-hidden rounded-xl bg-[#15289E] p-6 text-white"
+                            ? "relative flex aspect-[16/9] w-full flex-col justify-between overflow-hidden rounded-xl bg-[#2257EB] p-6 text-white"
+                            : "relative flex aspect-[16/9] w-full flex-col justify-between overflow-hidden rounded-xl bg-[#0E0E11] p-6 text-white"
                         }
                       >
                         <span className="font-display text-xs font-bold uppercase tracking-wider opacity-85">
