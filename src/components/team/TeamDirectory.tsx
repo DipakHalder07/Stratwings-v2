@@ -11,7 +11,7 @@ interface TeamDirectoryProps {
   members: TeamMember[];
 }
 
-export function TeamDirectory({ members }: TeamDirectoryProps) {
+export function TeamDirectory({ members }: TeamDirectoryProps) {https://cosmoq.framer.website/
   const [selected, setSelected] = React.useState<TeamMember | null>(null);
   const { stopScroll, startScroll } = useSmoothScroll();
 

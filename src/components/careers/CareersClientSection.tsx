@@ -1,10 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { Briefcase, CheckCircle2, MapPin, Upload } from "lucide-react";
+import { CheckCircle2, Upload } from "lucide-react";
 import type { CareerRole } from "@data/careers";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { SITE_CONFIG } from "@data/site";
 import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
 import { trackEvent } from "@/lib/analytics";
 
@@ -21,7 +20,9 @@ const MAX_FILE_BYTES = 5 * 1024 * 1024;
 
 export function CareersClientSection({ roles }: CareersClientSectionProps) {
   const formRef = React.useRef<HTMLDivElement>(null);
-  const [selectedRole, setSelectedRole] = React.useState<string>(roles[0]?.title ?? "General Application");
+  const [selectedRole, setSelectedRole] = React.useState<string>(
+    roles[0]?.title ?? "General Application"
+  );
   const [name, setName] = React.useState("");
   const [email, setEmail] = React.useState("");
   const [phone, setPhone] = React.useState("");
@@ -103,7 +104,7 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
         setStatus("success");
         setFeedback(
           data?.message ||
-          "Application received! Our hiring leads review portfolios every Friday."
+            "Application received! Our hiring leads review portfolios every Friday."
         );
         trackEvent("form_submit", { form: "careers", role: selectedRole });
         return;
@@ -118,55 +119,56 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
   };
 
   return (
-    <div className="space-y-16">
-      {/* Open Roles List */}
+    <div className="space-y-20">
+      {/* Direct Recruitment Note + Clean Monochrome Open Roles List */}
       <div>
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="type-display-2 text-ink">Current openings across studios</h2>
-          </div>
+        <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <h2 className="text-[28px] font-bold leading-[1.2] text-black sm:text-[36px] lg:text-[42px]">
+            Current openings across studios
+          </h2>
+          <p className="text-sm text-[#555555]">
+            Or send your CV directly to{" "}
+            <a
+              href={`mailto:${SITE_CONFIG.email}`}
+              className="font-semibold text-black underline underline-offset-4"
+            >
+              {SITE_CONFIG.email}
+            </a>
+          </p>
         </div>
 
-        <div data-gsap-stagger-group className="space-y-4">
+        <div className="divide-y divide-black/15 border-t border-b border-black/15">
           {roles.map((role) => (
-            <article
-              key={role.slug}
-              data-gsap-stagger-item
-              className="rounded-3xl border border-line bg-surface p-6 hover:border-ink/40 sm:p-8"
-            >
-              <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-start">
+            <article key={role.slug} className="py-8 sm:py-10">
+              <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
                 <div className="max-w-3xl">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Badge variant="accentSoft">{role.department}</Badge>
-                    <Badge variant="outline">
-                      <MapPin className="h-3 w-3" aria-hidden="true" />
-                      {role.location}
-                    </Badge>
-                    <Badge variant="outline">
-                      <Briefcase className="h-3 w-3" aria-hidden="true" />
-                      {role.experience}
-                    </Badge>
-                  </div>
+                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#555555]">
+                    {role.department} · {role.location} · {role.experience}
+                  </p>
 
-                  <h3 className="mt-3 font-display text-2xl font-bold text-ink">
+                  <h3 className="mt-2 text-2xl font-bold leading-[1.3] text-black sm:text-[28px]">
                     {role.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                  <p className="mt-2.5 text-[15px] leading-[1.6] text-[#333333]">
                     {role.summary}
                   </p>
 
-                  <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                  <div className="mt-6 grid gap-6 sm:grid-cols-2">
                     <div>
-                      <p className="font-display text-xs font-bold text-ink-muted">What you&apos;ll own</p>
-                      <ul className="mt-2 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-ink-secondary sm:text-[13px]">
+                      <p className="text-xs font-bold uppercase tracking-[0.1em] text-black">
+                        What you&apos;ll own
+                      </p>
+                      <ul className="mt-2.5 list-disc space-y-1.5 pl-4 text-sm leading-[1.55] text-[#333333]">
                         {role.responsibilities.map((r) => (
                           <li key={r}>{r}</li>
                         ))}
                       </ul>
                     </div>
                     <div>
-                      <p className="font-display text-xs font-bold text-ink-muted">What we look for</p>
-                      <ul className="mt-2 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-ink-secondary sm:text-[13px]">
+                      <p className="text-xs font-bold uppercase tracking-[0.1em] text-black">
+                        What we look for
+                      </p>
+                      <ul className="mt-2.5 list-disc space-y-1.5 pl-4 text-sm leading-[1.55] text-[#333333]">
                         {role.requirements.map((req) => (
                           <li key={req}>{req}</li>
                         ))}
@@ -175,50 +177,43 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
                   </div>
                 </div>
 
-                <Button
+                <button
                   type="button"
-                  variant="primary"
-                  size="md"
                   onClick={() => handleApplyClick(role.title)}
-                  className="shrink-0"
+                  className="inline-flex h-12 shrink-0 items-center justify-center gap-2.5 rounded-[8rem] border border-black bg-black px-8 text-sm font-medium text-white cursor-pointer"
                 >
                   <span>Apply Now</span>
                   <ElongatedArrow />
-                </Button>
+                </button>
               </div>
             </article>
           ))}
         </div>
       </div>
 
-      {/* Application Form with Resume Upload */}
-      <div
-        ref={formRef}
-        id="apply"
-        className="rounded-[2rem] border border-line bg-surface p-6 sm:p-10"
-      >
-        <div className="max-w-2xl">
-          <h2 className="type-display-2 text-ink">Send your portfolio &amp; resume</h2>
-          <p className="mt-2 text-sm text-ink-secondary">
-            Don&apos;t see your exact title? Choose &ldquo;General Application&rdquo; and show
-            us what you&apos;ve built, shot, or scaled.
-          </p>
-        </div>
+      {/* Minimalist Underline Portfolio & Resume Application Form */}
+      <div ref={formRef} id="apply" className="max-w-3xl pb-6">
+        <h2 className="text-[24px] font-bold leading-[1.2] text-black sm:text-[32px]">
+          Send your portfolio &amp; resume
+        </h2>
+        <p className="mt-2 text-[15px] leading-[1.6] text-[#333333]">
+          Don&apos;t see your exact title? Choose &ldquo;General Application&rdquo; and show
+          us what you&apos;ve built, shot, or scaled.
+        </p>
 
         {status === "success" ? (
           <div
             role="status"
-            className="mt-8 rounded-2xl border border-accent/40 bg-accent-soft p-6"
+            className="mt-8 border border-black/20 bg-[#f7f7f7] p-6 sm:p-8"
           >
-            <CheckCircle2 className="h-6 w-6 text-accent-ink" aria-hidden="true" />
-            <h3 className="mt-2 font-display text-xl font-bold text-ink">
+            <CheckCircle2 className="h-6 w-6 text-black" aria-hidden="true" />
+            <h3 className="mt-3 text-xl font-bold text-black">
               Application Sent!
             </h3>
-            <p className="mt-1 text-sm text-ink-secondary">{feedback}</p>
+            <p className="mt-1.5 text-[15px] leading-[1.6] text-[#333333]">{feedback}</p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-8 grid gap-5 sm:grid-cols-2">
-            {/* Honeypot anti-spam field */}
+          <form onSubmit={handleSubmit} className="mt-10 grid gap-7 sm:grid-cols-2">
             <input
               type="text"
               tabIndex={-1}
@@ -230,14 +225,14 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
             />
 
             <div>
-              <label htmlFor="career-role" className="block text-xs font-semibold uppercase tracking-wider text-ink-secondary">
-                Role Applying For *
+              <label htmlFor="career-role" className="block text-[15px] font-medium text-black">
+                Role Applying For <span className="text-[#FF4D1C]">*</span>
               </label>
               <select
                 id="career-role"
                 value={selectedRole}
                 onChange={(e) => setSelectedRole(e.target.value)}
-                className="mt-2 h-11 w-full rounded-xl border border-line bg-canvas px-4 text-sm text-ink focus:border-ink focus:outline-none"
+                className="mt-1.5 w-full border-b border-black/30 bg-transparent px-0 py-2.5 text-base text-black focus:border-black focus:outline-none"
               >
                 {roles.map((r) => (
                   <option key={r.slug} value={r.title}>
@@ -249,14 +244,17 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
             </div>
 
             <div>
-              <label htmlFor="career-location" className="block text-xs font-semibold uppercase tracking-wider text-ink-secondary">
+              <label
+                htmlFor="career-location"
+                className="block text-[15px] font-medium text-black"
+              >
                 Preferred Studio
               </label>
               <select
                 id="career-location"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
-                className="mt-2 h-11 w-full rounded-xl border border-line bg-canvas px-4 text-sm text-ink focus:border-ink focus:outline-none"
+                className="mt-1.5 w-full border-b border-black/30 bg-transparent px-0 py-2.5 text-base text-black focus:border-black focus:outline-none"
               >
                 <option value="Siliguri">Siliguri Studio</option>
                 <option value="Bangalore">Bangalore Office</option>
@@ -265,8 +263,8 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
             </div>
 
             <div>
-              <label htmlFor="career-name" className="block text-xs font-semibold uppercase tracking-wider text-ink-secondary">
-                Full Name *
+              <label htmlFor="career-name" className="block text-[15px] font-medium text-black">
+                Your Name <span className="text-[#FF4D1C]">*</span>
               </label>
               <input
                 id="career-name"
@@ -275,13 +273,13 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your full name"
-                className="mt-2 h-11 w-full rounded-xl border border-line bg-canvas px-4 text-sm text-ink focus:border-ink focus:outline-none"
+                className="mt-1.5 w-full border-b border-black/30 bg-transparent px-0 py-2.5 text-base text-black placeholder:text-black/45 focus:border-black focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="career-email" className="block text-xs font-semibold uppercase tracking-wider text-ink-secondary">
-                Email Address *
+              <label htmlFor="career-email" className="block text-[15px] font-medium text-black">
+                Your Email <span className="text-[#FF4D1C]">*</span>
               </label>
               <input
                 id="career-email"
@@ -290,12 +288,12 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@email.com"
-                className="mt-2 h-11 w-full rounded-xl border border-line bg-canvas px-4 text-sm text-ink focus:border-ink focus:outline-none"
+                className="mt-1.5 w-full border-b border-black/30 bg-transparent px-0 py-2.5 text-base text-black placeholder:text-black/45 focus:border-black focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="career-phone" className="block text-xs font-semibold uppercase tracking-wider text-ink-secondary">
+              <label htmlFor="career-phone" className="block text-[15px] font-medium text-black">
                 Phone / WhatsApp
               </label>
               <input
@@ -304,12 +302,15 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+91 98XXX XXXXX"
-                className="mt-2 h-11 w-full rounded-xl border border-line bg-canvas px-4 text-sm text-ink focus:border-ink focus:outline-none"
+                className="mt-1.5 w-full border-b border-black/30 bg-transparent px-0 py-2.5 text-base text-black placeholder:text-black/45 focus:border-black focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="career-portfolio" className="block text-xs font-semibold uppercase tracking-wider text-ink-secondary">
+              <label
+                htmlFor="career-portfolio"
+                className="block text-[15px] font-medium text-black"
+              >
                 Portfolio / Reels Drive / LinkedIn URL
               </label>
               <input
@@ -318,35 +319,38 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
                 value={portfolioUrl}
                 onChange={(e) => setPortfolioUrl(e.target.value)}
                 placeholder="https://..."
-                className="mt-2 h-11 w-full rounded-xl border border-line bg-canvas px-4 text-sm text-ink focus:border-ink focus:outline-none"
+                className="mt-1.5 w-full border-b border-black/30 bg-transparent px-0 py-2.5 text-base text-black placeholder:text-black/45 focus:border-black focus:outline-none"
               />
             </div>
 
-            {/* Resume File Upload */}
+            {/* Clean Hairline Resume Upload */}
             <div className="sm:col-span-2">
-              <label htmlFor="career-resume" className="block text-xs font-semibold uppercase tracking-wider text-ink-secondary">
-                Resume / CV (PDF, DOC, DOCX · max 5 MB) *
+              <label
+                htmlFor="career-resume"
+                className="block text-[15px] font-medium text-black"
+              >
+                Resume / CV (PDF, DOC, DOCX, max 5 MB) <span className="text-[#FF4D1C]">*</span>
               </label>
               <label
                 htmlFor="career-resume"
-                className="mt-2 flex cursor-pointer items-center justify-between gap-4 rounded-2xl border border-dashed border-ink/30 bg-canvas px-5 py-4 hover:border-accent"
+                className="mt-2.5 flex cursor-pointer items-center justify-between gap-4 border border-dashed border-black/30 bg-[#fafafa] px-5 py-4 hover:border-black"
               >
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface text-accent-ink">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/15 bg-white text-black">
                     <Upload className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="text-sm font-semibold text-ink">
+                    <p className="text-sm font-semibold text-black">
                       {resumeFile ? resumeFile.name : "Choose resume file"}
                     </p>
-                    <p className="text-xs text-ink-muted">
+                    <p className="text-xs text-[#666666]">
                       {resumeFile
                         ? `${(resumeFile.size / 1024).toFixed(0)} KB ready to upload`
                         : "PDF, DOC, or DOCX up to 5 MB"}
                     </p>
                   </div>
                 </div>
-                <span className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink">
+                <span className="rounded-full border border-black/25 bg-white px-4 py-1.5 text-xs font-medium text-black">
                   Browse
                 </span>
               </label>
@@ -361,32 +365,36 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
             </div>
 
             <div className="sm:col-span-2">
-              <label htmlFor="career-note" className="block text-xs font-semibold uppercase tracking-wider text-ink-secondary">
+              <label htmlFor="career-note" className="block text-[15px] font-medium text-black">
                 Why Stratwings? (Brief Note)
               </label>
               <textarea
                 id="career-note"
-                rows={4}
+                rows={3}
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="Tell us about a campaign, reel, website, or design you're proud of..."
-                className="mt-2 w-full rounded-2xl border border-line bg-canvas p-4 text-sm text-ink focus:border-ink focus:outline-none"
+                className="mt-1.5 w-full resize-y border-b border-black/30 bg-transparent px-0 py-2.5 text-base text-black placeholder:text-black/45 focus:border-black focus:outline-none"
               />
             </div>
 
             {status === "error" && feedback ? (
-              <p role="alert" className="text-sm font-medium text-accent-ink sm:col-span-2">
+              <p role="alert" className="text-sm font-medium text-[#C9330A] sm:col-span-2">
                 {feedback}
               </p>
             ) : null}
 
             <div className="sm:col-span-2">
-              <Button type="submit" variant="primary" size="lg" disabled={status === "submitting"}>
+              <button
+                type="submit"
+                disabled={status === "submitting"}
+                className="inline-flex h-12 items-center justify-center gap-2.5 rounded-[8rem] border border-black bg-black px-10 text-sm font-medium text-white disabled:opacity-50 cursor-pointer"
+              >
                 <span>
                   {status === "submitting" ? "Uploading Application..." : "Submit Application"}
                 </span>
                 <ElongatedArrow />
-              </Button>
+              </button>
             </div>
           </form>
         )}
@@ -394,4 +402,3 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
     </div>
   );
 }
-

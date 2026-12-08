@@ -151,9 +151,9 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-name"
-            className="block text-[15px] font-medium text-ink"
+            className="block text-[15px] font-medium text-black"
           >
-            Your Name <span className="text-accent">*</span>
+            Your Name <span className="text-[#FF4D1C]">*</span>
           </label>
           <input
             id="contact-name"
@@ -161,7 +161,7 @@ export function ContactForm() {
             autoComplete="name"
             {...register("name")}
             placeholder="Full name"
-            className="mt-1.5 w-full border-b border-ink/30 bg-transparent px-0 py-2.5 text-base text-ink placeholder:text-ink-muted/55 transition-colors focus:border-ink focus:outline-none"
+            className="mt-1.5 w-full border-b border-black/30 bg-transparent px-0 py-2.5 text-base text-black placeholder:text-black/45 focus:border-black focus:outline-none"
           />
           {errors.name ? (
             <p className="mt-1.5 text-xs text-accent-ink">{errors.name.message}</p>
@@ -171,9 +171,9 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-company"
-            className="block text-[15px] font-medium text-ink"
+            className="block text-[15px] font-medium text-black"
           >
-            Your Brand / Organization&apos;s Name <span className="text-accent">*</span>
+            Your Brand / Organization&apos;s Name <span className="text-[#FF4D1C]">*</span>
           </label>
           <input
             id="contact-company"
@@ -181,7 +181,7 @@ export function ContactForm() {
             autoComplete="organization"
             {...register("company")}
             placeholder="Your hotel, cafe, label, or business"
-            className="mt-1.5 w-full border-b border-ink/30 bg-transparent px-0 py-2.5 text-base text-ink placeholder:text-ink-muted/55 transition-colors focus:border-ink focus:outline-none"
+            className="mt-1.5 w-full border-b border-black/30 bg-transparent px-0 py-2.5 text-base text-black placeholder:text-black/45 focus:border-black focus:outline-none"
           />
           {errors.company ? (
             <p className="mt-1.5 text-xs text-accent-ink">{errors.company.message}</p>
@@ -192,9 +192,9 @@ export function ContactForm() {
           <div>
             <label
               htmlFor="contact-email"
-              className="block text-[15px] font-medium text-ink"
+              className="block text-[15px] font-medium text-black"
             >
-              Your Email <span className="text-accent">*</span>
+              Your Email <span className="text-[#FF4D1C]">*</span>
             </label>
             <input
               id="contact-email"
@@ -202,7 +202,7 @@ export function ContactForm() {
               autoComplete="email"
               {...register("email")}
               placeholder="you@brand.com"
-              className="mt-1.5 w-full border-b border-ink/30 bg-transparent px-0 py-2.5 text-base text-ink placeholder:text-ink-muted/55 transition-colors focus:border-ink focus:outline-none"
+              className="mt-1.5 w-full border-b border-black/30 bg-transparent px-0 py-2.5 text-base text-black placeholder:text-black/45 focus:border-black focus:outline-none"
             />
             {errors.email ? (
               <p className="mt-1.5 text-xs text-accent-ink">{errors.email.message}</p>
@@ -212,9 +212,9 @@ export function ContactForm() {
           <div>
             <label
               htmlFor="contact-phone"
-              className="block text-[15px] font-medium text-ink"
+              className="block text-[15px] font-medium text-black"
             >
-              Your Number / WhatsApp <span className="text-accent">*</span>
+              Your Number / WhatsApp <span className="text-[#FF4D1C]">*</span>
             </label>
             <input
               id="contact-phone"
@@ -222,7 +222,7 @@ export function ContactForm() {
               autoComplete="tel"
               {...register("phone")}
               placeholder="+91 98XXX XXXXX"
-              className="mt-1.5 w-full border-b border-ink/30 bg-transparent px-0 py-2.5 text-base text-ink placeholder:text-ink-muted/55 transition-colors focus:border-ink focus:outline-none"
+              className="mt-1.5 w-full border-b border-black/30 bg-transparent px-0 py-2.5 text-base text-black placeholder:text-black/45 focus:border-black focus:outline-none"
             />
             {errors.phone ? (
               <p className="mt-1.5 text-xs text-accent-ink">{errors.phone.message}</p>
@@ -234,9 +234,9 @@ export function ContactForm() {
         <div className="pt-2">
           <label
             htmlFor="contact-service"
-            className="block text-[15px] font-medium text-ink"
+            className="block text-[15px] font-medium text-black"
           >
-            Which service are you most interested in? <span className="text-accent">*</span>
+            Which service are you most interested in? <span className="text-[#FF4D1C]">*</span>
           </label>
           <input id="contact-service" type="hidden" {...register("service")} />
           <div
@@ -256,8 +256,8 @@ export function ContactForm() {
                   className={cn(
                     "rounded-full border px-4 py-2 text-sm cursor-pointer",
                     active
-                      ? "border-ink bg-ink font-semibold text-on-dark"
-                      : "border-ink/25 bg-transparent text-ink hover:border-ink"
+                      ? "border-black bg-black font-medium text-white"
+                      : "border-black/25 bg-white text-black hover:border-black"
                   )}
                 >
                   {svc.title}
@@ -271,14 +271,14 @@ export function ContactForm() {
           <div>
             <label
               htmlFor="contact-industry"
-              className="block text-[15px] font-medium text-ink"
+              className="block text-[15px] font-medium text-black"
             >
-              Industry <span className="text-accent">*</span>
+              Industry <span className="text-[#FF4D1C]">*</span>
             </label>
             <select
               id="contact-industry"
               {...register("industry")}
-              className="mt-1.5 w-full border-b border-ink/30 bg-transparent px-0 py-2.5 text-base text-ink focus:border-ink focus:outline-none"
+              className="mt-1.5 w-full border-b border-black/30 bg-transparent px-0 py-2.5 text-base text-black focus:border-black focus:outline-none"
             >
               {INDUSTRIES.map((ind) => (
                 <option key={ind.slug} value={ind.slug}>
@@ -291,14 +291,14 @@ export function ContactForm() {
           <div>
             <label
               htmlFor="contact-budget"
-              className="block text-[15px] font-medium text-ink"
+              className="block text-[15px] font-medium text-black"
             >
-              Approximate Budget <span className="text-accent">*</span>
+              Approximate Budget <span className="text-[#FF4D1C]">*</span>
             </label>
             <select
               id="contact-budget"
               {...register("budget")}
-              className="mt-1.5 w-full border-b border-ink/30 bg-transparent px-0 py-2.5 text-base text-ink focus:border-ink focus:outline-none"
+              className="mt-1.5 w-full border-b border-black/30 bg-transparent px-0 py-2.5 text-base text-black focus:border-black focus:outline-none"
             >
               {presetBudget && !BUDGET_OPTIONS.includes(presetBudget) ? (
                 <option value={presetBudget}>{presetBudget}</option>
@@ -315,16 +315,16 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-message"
-            className="block text-[15px] font-medium text-ink"
+            className="block text-[15px] font-medium text-black"
           >
-            Project Goals &amp; Timeline <span className="text-accent">*</span>
+            Project Goals &amp; Timeline <span className="text-[#FF4D1C]">*</span>
           </label>
           <textarea
             id="contact-message"
             rows={3}
             {...register("message")}
             placeholder="Share your Instagram handle or website URL, target city, and what success looks like in the next 90 days..."
-            className="mt-1.5 w-full resize-y border-b border-ink/30 bg-transparent px-0 py-2.5 text-base text-ink placeholder:text-ink-muted/55 transition-colors focus:border-ink focus:outline-none"
+            className="mt-1.5 w-full resize-y border-b border-black/30 bg-transparent px-0 py-2.5 text-base text-black placeholder:text-black/45 focus:border-black focus:outline-none"
           />
           {errors.message ? (
             <p className="mt-1.5 text-xs text-accent-ink">{errors.message.message}</p>

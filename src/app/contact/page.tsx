@@ -1,12 +1,8 @@
 import { Suspense } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { SITE_CONFIG } from "@data/site";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { buildWhatsAppUrl } from "@/lib/utils";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { ContactForm } from "@/components/forms/ContactForm";
 
@@ -35,201 +31,192 @@ const STUDIO_SHOWCASE_FRAMES = [
   },
 ];
 
+const OFFICE_IMAGES: Record<string, { src: string; alt: string }> = {
+  siliguri: {
+    src: "/images/real/grand-casa-rooftop.jpg",
+    alt: "Stratwings Siliguri studio campaign production location",
+  },
+  bangalore: {
+    src: "/images/placeholders/studio-editorial.jpg",
+    alt: "Stratwings Bangalore strategy and web design workspace",
+  },
+};
+
 export default function ContactPage() {
   return (
-    <GsapPageReveal className="bg-canvas">
-      {/* Schbang-Inspired Split: Minimalist Underline Form Left + Full-Bleed Studio Reel Right */}
-      <section className="border-b border-line pt-12 pb-16 md:pt-16 md:pb-24">
-        <div className="container-editorial grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-14">
-          {/* Left: Bold Editorial Heading + Underline Form */}
-          <div className="lg:col-span-7">
-            <h1 className="type-hero text-ink">
-              <span className="block overflow-hidden pb-[0.06em]">
-                <span data-gsap-line className="block">
-                  Drop Us A Message
-                </span>
-              </span>
+    <GsapPageReveal className="bg-white text-black">
+      {/* 1. Split Hero: Minimalist Underline Form Left + Full-Bleed Studio Imagery Right */}
+      <section className="relative z-[1] bg-white text-black">
+        <div className="flex flex-col-reverse lg:flex-row lg:items-start">
+          {/* Left Column: Heading + Editorial Brief Form */}
+          <div className="w-full px-[5%] pb-16 pt-10 lg:w-[60%] lg:pr-[7vw] lg:pb-24 lg:pt-12">
+            <h1 className="text-[24px] font-bold leading-[1.2] text-black sm:text-[30px]">
+              Drop Us A Message
             </h1>
-            <p
-              data-gsap-hero-fade
-              className="mt-4 max-w-xl text-[15px] leading-relaxed text-ink-secondary sm:text-base"
-            >
-              We&apos;re excited to work with you soon! Write directly to{" "}
+
+            <p className="mt-4 max-w-xl text-[15px] leading-[1.6] text-black sm:text-base">
+              We&apos;re excited to work with you soon! Please drop an email with your details &amp;
+              requirements to{" "}
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
-                className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:text-accent-ink hover:decoration-accent"
+                className="font-bold text-black underline underline-offset-4"
               >
                 {SITE_CONFIG.email}
-              </a>{" "}
-              or fill out this brief and our Siliguri or Bangalore leads will reply within
-              1 business day.
+              </a>
+              .
+            </p>
+            <p className="mt-2 max-w-xl text-[15px] leading-[1.6] text-black sm:text-base">
+              You can also fill this form &amp; we&apos;ll get back in 1 business day.
             </p>
 
-            <div data-gsap-hero-fade className="mt-10">
-              <Suspense
-                fallback={
-                  <div className="h-[580px] rounded-3xl border border-line bg-surface" />
-                }
-              >
+            <div className="mt-10">
+              <Suspense fallback={<div className="h-[580px] bg-[#f4f4f4]" />}>
                 <ContactForm />
               </Suspense>
             </div>
           </div>
 
-          {/* Right: Editorial Studio Imagery Stack + Instant Direct Contact */}
-          <div className="space-y-6 lg:col-span-5">
-            {/* Vertical Photography Reel Stack */}
-            <div data-gsap-stagger-group className="overflow-hidden rounded-3xl border border-line bg-dark">
-              {STUDIO_SHOWCASE_FRAMES.map((frame, idx) => (
-                <div
-                  key={frame.src}
-                  data-gsap-stagger-item
-                  className="group relative aspect-[4/3] w-full overflow-hidden border-b border-line-dark last:border-b-0"
-                >
-                  <Image
-                    src={frame.src}
-                    alt={frame.alt}
-                    fill
-                    loading={idx === 0 ? "eager" : "lazy"}
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark/70 via-transparent to-transparent"
-                  />
-                  <span className="absolute right-4 bottom-3.5 text-xs font-medium tracking-wide text-white/90">
-                    {frame.credit}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            {/* Instant Direct Contact Card */}
-            <div data-gsap-reveal className="rounded-3xl bg-dark p-7 text-on-dark">
-              <h2 className="font-display text-2xl font-bold text-on-dark">
-                Talk directly with Stratwings
-              </h2>
-              <p className="mt-1.5 text-sm text-on-dark-muted">
-                Monday to Saturday, 10:00 AM – 7:00 PM IST.
-              </p>
-
-              <div className="mt-5 flex flex-col gap-3">
-                <a
-                  href={buildWhatsAppUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center justify-between rounded-full border border-[#56F08A]/50 bg-gradient-to-b from-[#2FE06F] to-[#1EC35A] px-6 font-display text-sm font-bold text-[#051B0E] shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_10px_24px_-10px_rgba(37,211,102,0.45)] hover:from-[#3AE879] hover:to-[#24CF62]"
-                >
-                  <span className="inline-flex items-center gap-2">
-                    <MessageCircle className="h-4 w-4 fill-current" aria-hidden="true" />
-                    WhatsApp {SITE_CONFIG.phoneDisplay}
-                  </span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-
-                <a
-                  href={`tel:${SITE_CONFIG.phoneRaw}`}
-                  className="inline-flex h-12 items-center justify-between rounded-full border border-white/15 bg-white/[0.04] px-6 font-display text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md hover:border-white/30 hover:bg-white/[0.09]"
-                >
-                  <span className="inline-flex items-center gap-2">
-                    <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
-                    Call {SITE_CONFIG.phoneDisplay}
-                  </span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-
-                <a
-                  href={`mailto:${SITE_CONFIG.email}`}
-                  className="inline-flex h-12 items-center justify-between rounded-full border border-white/15 bg-white/[0.04] px-6 font-display text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md hover:border-white/30 hover:bg-white/[0.09]"
-                >
-                  <span className="inline-flex items-center gap-2">
-                    <Mail className="h-4 w-4 text-accent" aria-hidden="true" />
-                    {SITE_CONFIG.email}
-                  </span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-
-            {/* Calendly / Discovery Call Booking Card */}
-            <div data-gsap-reveal className="rounded-3xl border border-line bg-surface p-7">
-              <div className="flex items-center justify-end gap-2">
-                <Badge variant="outline" size="sm">
-                  20 Min · Free
-                </Badge>
-              </div>
-              <h3 className="mt-2 font-display text-xl font-bold text-ink">
-                Schedule a Strategy Discovery Call
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                Skip the email ping-pong and pick a live slot with our Siliguri or Bangalore
-                growth leads.
-              </p>
-              <Button asChild variant="primary" size="md" className="mt-5 w-full justify-between">
-                <a
-                  href={SITE_CONFIG.bookingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>Open Booking Calendar</span>
-                  <ElongatedArrow />
-                </a>
-              </Button>
-            </div>
+          {/* Right Column: Clean Edge-to-Edge Studio Showcase Photography */}
+          <div className="w-full shrink-0 bg-black lg:w-[40%]">
+            {STUDIO_SHOWCASE_FRAMES.map((frame, idx) => (
+              <figure
+                key={frame.src}
+                className={
+                  idx > 0
+                    ? "relative hidden aspect-[808/632] w-full overflow-hidden lg:block"
+                    : "relative aspect-[808/632] w-full overflow-hidden"
+                }
+              >
+                <Image
+                  src={frame.src}
+                  alt={frame.alt}
+                  fill
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="object-cover"
+                />
+                <figcaption className="absolute right-[3%] bottom-[3%] z-[1] text-xs font-normal text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]">
+                  {frame.credit}
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Both Offices with Map Embeds */}
-      <section id="offices" className="bg-surface py-16 md:py-22">
-        <div className="container-editorial">
-          <div data-gsap-reveal className="mb-10">
-            <h2 className="type-display-2 text-ink">Siliguri &amp; Bangalore Offices</h2>
-          </div>
+      {/* 2. Clean Bordered Offices & Direct Channels (Schbang Contact Row Pattern) */}
+      <section id="offices" className="relative z-[1] bg-white px-[5%] pb-16 lg:pb-24">
+        <div className="divide-y divide-black/15 border-t border-black/15">
+          {SITE_CONFIG.offices.map((office) => {
+            const media = OFFICE_IMAGES[office.id] ?? {
+              src: "/images/placeholders/studio-editorial.jpg",
+              alt: `${office.city} office studio visual`,
+            };
 
-          <div data-gsap-stagger-group className="grid gap-8 lg:grid-cols-2">
-            {SITE_CONFIG.offices.map((office) => (
+            return (
               <div
                 key={office.id}
-                data-gsap-stagger-item
-                className="overflow-hidden rounded-3xl border border-line bg-canvas"
+                className="grid grid-cols-1 gap-6 py-10 md:grid-cols-12 md:items-center md:gap-8 lg:py-14"
               >
-                <div className="p-6 sm:p-7">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-accent-ink">
-                      <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                      {office.label}
-                    </span>
-                    <a
-                      href={office.mapsQueryUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-ink hover:text-accent-ink"
-                    >
-                      <span>Directions</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
-                  </div>
-                  <h3 className="mt-2 font-display text-2xl font-bold text-ink">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#e6e5e5] md:col-span-3">
+                  <Image
+                    src={media.src}
+                    alt={media.alt}
+                    fill
+                    loading="lazy"
+                    sizes="(min-width: 768px) 22vw, 90vw"
+                    className="object-cover"
+                  />
+                </div>
+
+                <div className="md:col-span-3">
+                  <h2 className="text-[28px] font-bold leading-[1.2] text-black lg:text-[36.8px]">
                     {office.city}
-                  </h3>
-                  <address className="mt-2 not-italic text-sm leading-relaxed text-ink-secondary">
+                  </h2>
+                </div>
+
+                <div className="md:col-span-3">
+                  <address className="not-italic text-sm leading-[1.6] text-black lg:text-[15px]">
                     {office.addressLine1}, {office.addressLine2}, {office.cityStateZip}
                   </address>
                 </div>
 
-                <div className="h-64 w-full border-t border-line bg-subtle">
-                  <iframe
-                    title={`${office.label} Map`}
-                    src={office.mapsEmbedUrl}
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    className="h-full w-full border-0"
-                  />
+                <div className="flex flex-col items-start gap-1.5 md:col-span-3">
+                  <a
+                    href={`mailto:${SITE_CONFIG.email}`}
+                    className="text-sm font-bold text-black underline-offset-4 hover:underline lg:text-[15px]"
+                  >
+                    {SITE_CONFIG.email}
+                  </a>
+                  <a
+                    href={`tel:${SITE_CONFIG.phoneRaw}`}
+                    className="text-sm font-normal text-black underline-offset-4 hover:underline lg:text-[15px]"
+                  >
+                    {office.phone}
+                  </a>
+                  <a
+                    href={office.mapsQueryUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-normal text-black underline underline-offset-4 lg:text-[15px]"
+                  >
+                    Get Directions
+                  </a>
                 </div>
               </div>
-            ))}
+            );
+          })}
+
+          {/* Direct WhatsApp, Calls & Discovery Scheduling Row */}
+          <div className="grid grid-cols-1 gap-6 py-10 md:grid-cols-12 md:items-center md:gap-8 lg:py-14">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#e6e5e5] md:col-span-3">
+              <Image
+                src="/images/placeholders/showreel-poster.jpg"
+                alt="Stratwings production camera crew on set"
+                fill
+                loading="lazy"
+                sizes="(min-width: 768px) 22vw, 90vw"
+                className="object-cover"
+              />
+            </div>
+
+            <div className="md:col-span-3">
+              <h2 className="text-[28px] font-bold leading-[1.2] text-black lg:text-[36.8px]">
+                Direct
+              </h2>
+            </div>
+
+            <div className="md:col-span-3">
+              <p className="text-sm leading-[1.6] text-black lg:text-[15px]">
+                For new project briefs, WhatsApp conversations, or scheduling a 20-minute strategy
+                call (Monday to Saturday, 10:00 AM to 7:00 PM IST).
+              </p>
+            </div>
+
+            <div className="flex flex-col items-start gap-1.5 md:col-span-3">
+              <a
+                href={buildWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-bold text-black underline-offset-4 hover:underline lg:text-[15px]"
+              >
+                WhatsApp {SITE_CONFIG.phoneDisplay}
+              </a>
+              <a
+                href={`tel:${SITE_CONFIG.phoneRaw}`}
+                className="text-sm font-bold text-black underline-offset-4 hover:underline lg:text-[15px]"
+              >
+                Call {SITE_CONFIG.phoneDisplay}
+              </a>
+              <a
+                href={SITE_CONFIG.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-normal text-black underline underline-offset-4 lg:text-[15px]"
+              >
+                Schedule a Discovery Call
+              </a>
+            </div>
           </div>
         </div>
       </section>
