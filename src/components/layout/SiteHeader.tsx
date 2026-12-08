@@ -107,13 +107,14 @@ export function SiteHeader({
     at: 0,
   });
 
-  // Close open mega-menu on Escape or outside click
+  // Close open mega-menu or mobile drawer on Escape or outside click
   React.useEffect(() => {
-    if (!activeMenu) return;
+    if (!activeMenu && !mobileOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setActiveMenu(null);
+        setMobileOpen(false);
       }
     };
 
@@ -129,16 +130,17 @@ export function SiteHeader({
       window.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [activeMenu, setActiveMenu]);
+  }, [activeMenu, mobileOpen, setActiveMenu, setMobileOpen]);
 
-  // Morph logo on scroll + hide on fast scroll down / reveal immediately on scroll up
+  // Morph desktop logo on scroll + keep sticky mobile/tablet header always accessible
   React.useEffect(() => {
     const handleScroll = () => {
       const currentY = window.scrollY;
+      const isDesktop = window.innerWidth >= 1024;
       setScrolled(currentY > 12);
-      setCompactLogo(currentY > 160);
+      setCompactLogo(isDesktop && currentY > 160);
 
-      if (activeMenu || mobileOpen) {
+      if (!isDesktop || activeMenu || mobileOpen) {
         setHidden(false);
         lastScrollY.current = currentY;
         return;
@@ -154,8 +156,13 @@ export function SiteHeader({
       lastScrollY.current = currentY;
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("resize", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
   }, [activeMenu, mobileOpen]);
 
   const cancelClose = () => {
@@ -199,8 +206,8 @@ export function SiteHeader({
       onMouseEnter={cancelClose}
       className={cn(
         "sticky top-0 z-50 w-full bg-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-        hidden ? "-translate-y-[105px]" : "translate-y-0",
-        hasOpenMenu
+        hidden ? "-translate-y-full" : "translate-y-0",
+        hasOpenMenu || mobileOpen
           ? "border-b border-transparent"
           : scrolled
             ? "border-b border-line/70"
@@ -313,16 +320,41 @@ export function SiteHeader({
           </Link>
         </div>
 
-        {/* Minimalist 2-line hamburger toggle on Tablet & Mobile matching Schbang live header */}
+        {/* Minimalist 2-line hamburger toggle morphing cleanly into an X */}
         <button
           type="button"
-          onClick={() => setMobileOpen(true)}
-          aria-label="Open navigation menu"
+          onClick={() => {
+            const rect = headerRef.current?.getBoundingClientRect();
+            if (rect && headerRef.current) {
+              headerRef.current.style.setProperty(
+                "--mobile-menu-top",
+                `${Math.max(0, Math.floor(rect.bottom))}px`
+              );
+            }
+            setMobileOpen(!mobileOpen);
+          }}
+          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={mobileOpen}
-          className="relative inline-flex h-10 w-[30px] flex-col items-center justify-center gap-[6px] lg:hidden cursor-pointer"
+          aria-controls="mobile-nav-drawer"
+          className="relative -mr-2.5 inline-flex h-11 w-11 items-center justify-center lg:hidden cursor-pointer"
         >
-          <span className="block h-[2px] w-[30px] bg-black" />
-          <span className="block h-[2px] w-[30px] bg-black" />
+          <span
+            aria-hidden="true"
+            className="relative flex h-[10px] w-[22px] flex-col justify-between"
+          >
+            <span
+              className={cn(
+                "block h-[1.75px] w-full origin-center bg-black transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                mobileOpen && "translate-y-[4.1px] rotate-45"
+              )}
+            />
+            <span
+              className={cn(
+                "block h-[1.75px] w-full origin-center bg-black transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                mobileOpen && "-translate-y-[4.1px] -rotate-45"
+              )}
+            />
+          </span>
         </button>
       </div>
 
@@ -337,7 +369,12 @@ export function SiteHeader({
       />
 
       {/* Full-screen Mobile Navigation */}
-      <MobileMenu open={mobileOpen} onOpenChange={setMobileOpen} services={services} />
+      <MobileMenu
+        open={mobileOpen}
+        onOpenChange={setMobileOpen}
+        services={services}
+        latestMonthly={latestMonthly}
+      />
     </header>
   );
 }

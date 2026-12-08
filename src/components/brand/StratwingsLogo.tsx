@@ -30,8 +30,9 @@ export function StratwingsLogo({
     lg: "text-3xl sm:text-4xl tracking-[-0.04em]",
   }[size];
 
-  const primaryFill = tone === "dark" ? "var(--ink-primary)" : "var(--ink-on-dark)";
-  const secondaryFill = tone === "dark" ? "#76757E" : "#A9A7B2";
+  const primaryFill = tone === "dark" ? "#000000" : "#FFFFFF";
+  const secondaryFill = tone === "dark" ? "#ABABAB" : "#A9A7B2";
+  const secondaryOpacity = tone === "dark" ? 0.61 : 0.62;
 
   return (
     <span
@@ -48,7 +49,7 @@ export function StratwingsLogo({
         viewBox="37.5 1 40 47.5"
         fill="none"
         className={cn(
-          "shrink-0 transition-all duration-300",
+          "shrink-0 transition-[width,height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
           size === "sm" && "h-5 w-4",
           size === "md" && (compact ? "h-[26px] w-[22px]" : "h-[23px] w-[19px]"),
           size === "lg" && "h-8 w-7"
@@ -62,7 +63,7 @@ export function StratwingsLogo({
           <path
             d="M 37.105469 10.613281 C 37.660156 12.144531 38.035156 13.902344 38.066406 15.628906 C 38.097656 17.355469 37.832031 19.019531 37.332031 20.558594 C 37.316406 20.59375 37.316406 20.625 37.300781 20.65625 C 35.300781 26.441406 29.820312 30.773438 23.328125 30.972656 L 1.203125 31.367188 L 0.667969 1.199219 L 22.773438 0.804688 C 29.316406 0.769531 34.949219 4.835938 37.105469 10.613281 Z"
             fill={secondaryFill}
-            fillOpacity="0.62"
+            fillOpacity={secondaryOpacity}
           />
         </g>
       </svg>

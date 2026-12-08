@@ -73,12 +73,12 @@ export function HeroSection({ summaryLine }: HeroSectionProps) {
     >
       <div className="container-editorial flex flex-col items-start gap-3 pt-12 pb-12 md:pt-16 md:pb-10 lg:pt-[8%] lg:pb-[3%]">
         <h1 className="type-hero font-bold tracking-[0.01em] text-black">
-          <span className="block overflow-hidden">
+          <span className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
             <span data-hero-line className="block">
               Results-oriented digital marketing
             </span>
           </span>
-          <span className="block overflow-hidden">
+          <span className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
             <span data-hero-line className="block">
               for brands that want to soar.
             </span>

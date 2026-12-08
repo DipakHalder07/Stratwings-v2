@@ -24,21 +24,25 @@ export function AnnouncementBar({ monthLabel, href }: AnnouncementBarProps) {
       )}
     >
       <div className="min-h-0 overflow-hidden">
-        <div className="relative flex min-h-9 items-center px-10 lg:px-12">
+        <div className="relative flex min-h-9 items-center pl-3.5 pr-9 sm:px-10 lg:px-12">
           <Link
             href={href}
-            className="flex min-w-0 flex-1 items-center justify-center gap-1.5 text-[12px] sm:text-[13px]"
+            className="flex min-w-0 flex-1 items-center justify-center gap-1.5 text-[11.5px] sm:text-[13px]"
           >
             <span className="truncate font-normal text-white">
-              The Best of What We&apos;ve Been Up To In {shortMonth}.
+              <span className="sm:hidden">What We&apos;ve Been Up To In {shortMonth}.</span>
+              <span className="hidden sm:inline">
+                The Best of What We&apos;ve Been Up To In {shortMonth}.
+              </span>
             </span>
             <span className="inline-flex shrink-0 items-center gap-1 font-normal text-[#5B87FF]">
-              <span>Check it out here.</span>
+              <span className="sm:hidden">See highlights</span>
+              <span className="hidden sm:inline">Check it out here.</span>
               <svg
                 viewBox="0 0 18 18"
                 fill="none"
                 aria-hidden="true"
-                className="h-4 w-4 shrink-0"
+                className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4"
               >
                 <circle cx="9" cy="9" r="7.5" stroke="currentColor" strokeWidth="1.2" />
                 <path
@@ -56,7 +60,7 @@ export function AnnouncementBar({ monthLabel, href }: AnnouncementBarProps) {
             type="button"
             onClick={() => setDismissed(true)}
             aria-label="Dismiss announcement"
-            className="absolute right-3 p-1 text-white/75 hover:text-white lg:right-5 cursor-pointer"
+            className="absolute right-1.5 inline-flex h-8 w-8 items-center justify-center text-white/75 hover:text-white lg:right-4 cursor-pointer"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
           </button>

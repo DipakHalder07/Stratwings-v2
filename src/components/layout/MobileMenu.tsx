@@ -2,24 +2,90 @@
 
 import * as React from "react";
 import Link from "next/link";
-import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowUpRight, ChevronDown, MapPin, MessageCircle, X } from "lucide-react";
-import { SITE_CONFIG } from "@data/site";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import type { MonthlyUpdate } from "@/types/monthly";
 import type { ServiceDetail } from "@/types/service";
-import { StratwingsLogo } from "@/components/brand/StratwingsLogo";
-import { Button } from "@/components/ui/button";
 import { useSmoothScroll } from "@/components/layout/SmoothScrollProvider";
-import { buildWhatsAppUrl, cn } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 interface MobileMenuProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   services: ServiceDetail[];
+  latestMonthly?: MonthlyUpdate;
 }
 
-export function MobileMenu({ open, onOpenChange, services }: MobileMenuProps) {
-  const [servicesExpanded, setServicesExpanded] = React.useState(false);
+type MobileSectionKey = "work" | "solutions" | "about" | "resources";
+
+/** Exact slender chevron matching SiteHeader (viewBox 0 0 12 8) */
+function MenuChevron({ rotated }: { rotated: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 12 8"
+      aria-hidden="true"
+      className={cn(
+        "w-3 shrink-0 text-black transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        rotated && "rotate-180"
+      )}
+    >
+      <path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+/** Slender elongated editorial arrow matching Contact Us pill */
+function SlenderArrow({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 12"
+      fill="none"
+      className={cn("h-3 w-6 shrink-0", className)}
+    >
+      <path
+        d="M1 6H22M22 6L17 1M22 6L17 11"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+const WORK_LINKS = [
+  { label: "All Case Studies", href: "/work" },
+  { label: "Website Showcase", href: "/work/websites" },
+  { label: "Reels & Videos", href: "/work/videos" },
+  { label: "Brand & Social Posts", href: "/work/brand-posts" },
+];
+
+const SOLUTION_GROUPS = [
+  { label: "Brand Solutions", href: "/services/social-media-marketing" },
+  { label: "Tech Solutions", href: "/services/website-design-development" },
+  { label: "Media Solutions", href: "/services/paid-ads-ppc" },
+  { label: "All 8 Services Overview", href: "/services" },
+];
+
+const ABOUT_LINKS = [
+  { label: "How We Work", href: "/about" },
+  { label: "Our Culture", href: "/culture" },
+  { label: "Meet The Team", href: "/team" },
+  { label: "Pricing & Calculator", href: "/pricing" },
+  { label: "Siliguri & Bangalore", href: "/contact#offices" },
+];
+
+const PANEL_EASE = [0.22, 1, 0.36, 1] as const;
+
+export function MobileMenu({
+  open,
+  onOpenChange,
+  services,
+  latestMonthly,
+}: MobileMenuProps) {
+  const [expanded, setExpanded] = React.useState<MobileSectionKey | null>(null);
   const { stopScroll, startScroll } = useSmoothScroll();
+  const prefersReducedMotion = useReducedMotion();
 
   React.useEffect(() => {
     if (open) {
@@ -30,154 +96,257 @@ export function MobileMenu({ open, onOpenChange, services }: MobileMenuProps) {
     return () => startScroll();
   }, [open, stopScroll, startScroll]);
 
-  const closeMenu = () => onOpenChange(false);
+  const closeMenu = () => {
+    setExpanded(null);
+    onOpenChange(false);
+  };
+
+  const toggleSection = (key: MobileSectionKey) => {
+    setExpanded((prev) => (prev === key ? null : key));
+  };
+
+  const resourceLinks = [
+    { label: "Journal", href: "/journal" },
+    {
+      label: "Month In A Nutshell",
+      href: latestMonthly ? `/journal/${latestMonthly.journalSlug}` : "/month-in-a-nutshell",
+      liveDot: true,
+    },
+    { label: "Free Brand Audit", href: "/audit" },
+  ];
 
   return (
-    <Dialog.Root open={open} onOpenChange={onOpenChange}>
-      <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-[70] bg-dark/60 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out" />
-        <Dialog.Content
-          aria-describedby={undefined}
-          className="fixed inset-0 z-[80] flex flex-col bg-dark text-on-dark focus:outline-none"
+    <AnimatePresence>
+      {open ? (
+        <motion.div
+          id="mobile-nav-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation"
+          initial={prefersReducedMotion ? false : { opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
+          transition={{ duration: 0.24, ease: PANEL_EASE }}
+          style={{ height: "calc(100dvh - var(--mobile-menu-top, 4rem))" }}
+          className="absolute inset-x-0 top-full z-40 flex flex-col border-t border-black/10 bg-white text-black lg:hidden"
         >
-          <Dialog.Title className="sr-only">Stratwings Mobile Navigation</Dialog.Title>
-
-          {/* Header bar */}
-          <div className="container-editorial flex h-16 shrink-0 items-center justify-between border-b border-line-dark">
-            <Link href="/" onClick={closeMenu} aria-label="Stratwings Home">
-              <StratwingsLogo tone="light" size="md" />
-            </Link>
-            <Dialog.Close asChild>
-              <button
-                type="button"
-                aria-label="Close navigation menu"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line-dark text-on-dark hover:border-accent-on-dark hover:text-accent-on-dark cursor-pointer"
-              >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </Dialog.Close>
-          </div>
-
-          {/* Scrollable nav content */}
+          {/* Scrollable navigation matching Desktop editorial typography & spacing */}
           <nav
-            aria-label="Mobile navigation"
+            aria-label="Mobile navigation links"
             data-lenis-prevent
-            className="container-editorial flex-1 overflow-y-auto py-8"
+            className="flex-1 overflow-y-auto px-5 py-4 pb-6 sm:px-9"
           >
-            <ul className="space-y-1">
-              {/* Services expandable group */}
-              <li className="border-b border-line-dark py-3">
+            <ul className="divide-y divide-black/10">
+              {/* 1. Work */}
+              <li className="py-3.5">
                 <button
                   type="button"
-                  onClick={() => setServicesExpanded((prev) => !prev)}
-                  aria-expanded={servicesExpanded}
-                  className="flex w-full items-center justify-between text-left font-display text-3xl font-bold tracking-tight text-on-dark cursor-pointer"
+                  onClick={() => toggleSection("work")}
+                  aria-expanded={expanded === "work"}
+                  className="flex w-full items-center justify-between py-1 text-left font-display text-[20px] font-semibold tracking-[-0.015em] text-black cursor-pointer"
                 >
-                  <span>Services</span>
-                  <ChevronDown
-                    className={cn(
-                      "h-6 w-6 text-accent-on-dark transition-transform duration-200",
-                      servicesExpanded && "rotate-180"
-                    )}
-                    aria-hidden="true"
-                  />
+                  <span>Work</span>
+                  <MenuChevron rotated={expanded === "work"} />
                 </button>
-                {servicesExpanded ? (
-                  <ul className="mt-4 grid grid-cols-1 gap-2 pl-1 sm:grid-cols-2">
-                    <li>
-                      <Link
-                        href="/services"
-                        onClick={closeMenu}
-                        className="inline-flex items-center gap-1.5 py-1.5 text-sm font-semibold text-accent-on-dark"
-                      >
-                        All 8 Services Overview
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </Link>
-                    </li>
-                    {services.map((service) => (
-                      <li key={service.slug}>
-                        <Link
-                          href={`/services/${service.slug}`}
-                          onClick={closeMenu}
-                          className="flex items-center gap-2.5 py-1.5 text-sm text-on-dark-muted hover:text-on-dark"
-                        >
-                          <span className="font-display text-xs text-accent-on-dark tabular-nums">
-                            {service.index}
-                          </span>
-                          <span>{service.title}</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
+                <AnimatePresence initial={false}>
+                  {expanded === "work" ? (
+                    <motion.div
+                      key="mobile-work"
+                      initial={prefersReducedMotion ? false : { height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={prefersReducedMotion ? undefined : { height: 0, opacity: 0 }}
+                      transition={{ duration: 0.24, ease: PANEL_EASE }}
+                      className="overflow-hidden"
+                    >
+                      <ul className="grid grid-cols-1 gap-0.5 pt-2.5 pl-0.5 sm:grid-cols-2">
+                        {WORK_LINKS.map((item) => (
+                          <li key={item.href}>
+                            <Link
+                              href={item.href}
+                              onClick={closeMenu}
+                              className="block py-2 text-[15px] font-medium text-black/75 hover:text-black"
+                            >
+                              {item.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
               </li>
 
-              {[
-                ...SITE_CONFIG.primaryNav,
-                { label: "Team", href: "/team" },
-                { label: "Careers", href: "/careers" },
-                { label: "Free Audit", href: "/audit" },
-                { label: "Contact", href: "/contact" },
-              ].map((item) => (
-                <li key={item.href} className="border-b border-line-dark py-3">
-                  <Link
-                    href={item.href}
-                    onClick={closeMenu}
-                    className="group flex items-center justify-between font-display text-3xl font-bold tracking-tight text-on-dark hover:text-accent-on-dark"
-                  >
-                    <span>{item.label}</span>
-                    <ArrowUpRight
-                      className="h-5 w-5 text-on-dark-muted group-hover:text-accent-on-dark"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            {/* Offices & quick actions */}
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {SITE_CONFIG.offices.map((office) => (
-                <div
-                  key={office.id}
-                  className="rounded-2xl border border-line-dark bg-dark-elevated p-4"
+              {/* 2. Solutions */}
+              <li className="py-3.5">
+                <button
+                  type="button"
+                  onClick={() => toggleSection("solutions")}
+                  aria-expanded={expanded === "solutions"}
+                  className="flex w-full items-center justify-between py-1 text-left font-display text-[20px] font-semibold tracking-[-0.015em] text-black cursor-pointer"
                 >
-                  <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-accent-on-dark">
-                    <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                    {office.label}
-                  </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-on-dark-muted">
-                    {office.addressLine1}, {office.addressLine2}, {office.cityStateZip}
-                  </p>
-                </div>
-              ))}
-            </div>
+                  <span>Solutions</span>
+                  <MenuChevron rotated={expanded === "solutions"} />
+                </button>
+                <AnimatePresence initial={false}>
+                  {expanded === "solutions" ? (
+                    <motion.div
+                      key="mobile-solutions"
+                      initial={prefersReducedMotion ? false : { height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={prefersReducedMotion ? undefined : { height: 0, opacity: 0 }}
+                      transition={{ duration: 0.24, ease: PANEL_EASE }}
+                      className="overflow-hidden"
+                    >
+                      <ul className="grid grid-cols-1 gap-0.5 pt-2.5 pb-2 pl-0.5 sm:grid-cols-2">
+                        {SOLUTION_GROUPS.map((item) => (
+                          <li key={item.href}>
+                            <Link
+                              href={item.href}
+                              onClick={closeMenu}
+                              className="block py-2 text-[15px] font-medium text-black/80 hover:text-black"
+                            >
+                              {item.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                      <ul className="grid grid-cols-1 gap-0.5 border-t border-black/10 pt-2 pl-0.5 sm:grid-cols-2">
+                        {services.map((service) => (
+                          <li key={service.slug}>
+                            <Link
+                              href={`/services/${service.slug}`}
+                              onClick={closeMenu}
+                              className="flex items-center gap-2.5 py-1.5 text-sm text-black/65 hover:text-black"
+                            >
+                              <span className="font-display text-xs font-semibold text-[#2257EB] tabular-nums">
+                                {service.index}
+                              </span>
+                              <span>{service.title}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
+              </li>
+
+              {/* 3. About */}
+              <li className="py-3.5">
+                <button
+                  type="button"
+                  onClick={() => toggleSection("about")}
+                  aria-expanded={expanded === "about"}
+                  className="flex w-full items-center justify-between py-1 text-left font-display text-[20px] font-semibold tracking-[-0.015em] text-black cursor-pointer"
+                >
+                  <span>About</span>
+                  <MenuChevron rotated={expanded === "about"} />
+                </button>
+                <AnimatePresence initial={false}>
+                  {expanded === "about" ? (
+                    <motion.div
+                      key="mobile-about"
+                      initial={prefersReducedMotion ? false : { height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={prefersReducedMotion ? undefined : { height: 0, opacity: 0 }}
+                      transition={{ duration: 0.24, ease: PANEL_EASE }}
+                      className="overflow-hidden"
+                    >
+                      <ul className="grid grid-cols-1 gap-0.5 pt-2.5 pl-0.5 sm:grid-cols-2">
+                        {ABOUT_LINKS.map((item) => (
+                          <li key={item.href}>
+                            <Link
+                              href={item.href}
+                              onClick={closeMenu}
+                              className="block py-2 text-[15px] font-medium text-black/75 hover:text-black"
+                            >
+                              {item.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
+              </li>
+
+              {/* 4. Resources */}
+              <li className="py-3.5">
+                <button
+                  type="button"
+                  onClick={() => toggleSection("resources")}
+                  aria-expanded={expanded === "resources"}
+                  className="flex w-full items-center justify-between py-1 text-left font-display text-[20px] font-semibold tracking-[-0.015em] text-black cursor-pointer"
+                >
+                  <span>Resources</span>
+                  <MenuChevron rotated={expanded === "resources"} />
+                </button>
+                <AnimatePresence initial={false}>
+                  {expanded === "resources" ? (
+                    <motion.div
+                      key="mobile-resources"
+                      initial={prefersReducedMotion ? false : { height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={prefersReducedMotion ? undefined : { height: 0, opacity: 0 }}
+                      transition={{ duration: 0.24, ease: PANEL_EASE }}
+                      className="overflow-hidden"
+                    >
+                      <ul className="grid grid-cols-1 gap-0.5 pt-2.5 pl-0.5 sm:grid-cols-2">
+                        {resourceLinks.map((item) => (
+                          <li key={item.href}>
+                            <Link
+                              href={item.href}
+                              onClick={closeMenu}
+                              className="inline-flex items-center gap-2 py-2 text-[15px] font-medium text-black/75 hover:text-black"
+                            >
+                              <span>{item.label}</span>
+                              {item.liveDot ? (
+                                <span
+                                  aria-hidden="true"
+                                  className="inline-block h-2 w-2 rounded-full bg-[#2257EB]"
+                                />
+                              ) : null}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
+              </li>
+
+              {/* 5. Careers */}
+              <li className="py-3.5">
+                <Link
+                  href="/careers"
+                  onClick={closeMenu}
+                  className="flex items-center justify-between py-1 font-display text-[20px] font-semibold tracking-[-0.015em] text-black hover:text-black/65"
+                >
+                  <span>Careers</span>
+                </Link>
+              </li>
+            </ul>
           </nav>
 
-          {/* Sticky bottom actions */}
-          <div className="container-editorial shrink-0 border-t border-line-dark py-4">
-            <div className="flex flex-col gap-2.5 sm:flex-row">
-              <Button asChild variant="accent" size="lg" className="w-full sm:flex-1">
-                <Link href="/contact" onClick={closeMenu}>
-                  Start a Project
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </Button>
-              <Button asChild variant="outlineDark" size="lg" className="w-full sm:flex-1">
-                <a
-                  href={buildWhatsAppUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  WhatsApp Us
-                </a>
-              </Button>
+          {/* Clean single primary Contact Us CTA + subtle studio metadata line matching Desktop */}
+          <div className="shrink-0 border-t border-black/10 bg-white px-5 pt-4 pb-6 sm:px-9">
+            <Link
+              href="/contact"
+              onClick={closeMenu}
+              className="inline-flex h-[47px] w-full items-center justify-center gap-2.5 rounded-full bg-[#000000] px-8 font-display text-[14px] font-medium text-white hover:bg-[#1a1a1f]"
+            >
+              <span>Contact Us</span>
+              <SlenderArrow />
+            </Link>
+            <div className="mt-3 flex items-center justify-between text-xs text-[#6E6D77]">
+              <span>Siliguri &amp; Bangalore, India</span>
+              <a href="tel:+918918926359" className="font-medium text-black hover:text-[#2257EB]">
+                +91 89189 26359
+              </a>
             </div>
           </div>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
+        </motion.div>
+      ) : null}
+    </AnimatePresence>
   );
 }
-

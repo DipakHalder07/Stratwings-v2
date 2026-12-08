@@ -3,7 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { ClientCaseStudy } from "@/types/client";
 import type { MonthlyUpdate } from "@/types/monthly";
 import type { ServiceDetail } from "@/types/service";
@@ -49,6 +49,7 @@ export function MegaMenu({
   onClose,
 }: MegaMenuProps) {
   const panelRef = React.useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const showcasePair = featuredClients.slice(0, 2);
   const editionsPair =
@@ -87,13 +88,13 @@ export function MegaMenu({
           id="header-mega-panel"
           role="region"
           aria-label={`${activeMenu} menu`}
-          initial={{ opacity: 0, y: -6 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -4 }}
+          exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
           transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-x-0 top-full z-40 hidden border-b border-line bg-white lg:block"
         >
-          {/* Exact Schbang alignment: px-[72px], pt-4 (16px), pb-10 (40px), left column w-[288px] + mr-8 (32px) */}
+          {/* Exact Schbang alignment: px-[72px], pt-4 (16px), pb-10 (40px), left column w-[288px] + gap-8 */}
           <div className="mx-auto w-full px-6 pt-4 pb-10 lg:px-[72px]">
             {/* 1. SOLUTIONS PANEL */}
             {activeMenu === "solutions" ? (
@@ -202,7 +203,7 @@ export function MegaMenu({
                         {item.liveDot ? (
                           <span
                             aria-hidden="true"
-                            className="inline-block h-2 w-2 rounded-full bg-emerald-400"
+                            className="inline-block h-2 w-2 rounded-full bg-[#2257EB]"
                           />
                         ) : null}
                       </Link>
