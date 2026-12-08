@@ -44,8 +44,8 @@ export default function CareersPage() {
               ...AGENCY_SHOWREEL,
               title: "Life at Stratwings: Studio Production & Culture",
               poster: {
-                src: "/images/placeholders/showreel-poster.jpg",
-                alt: "Stratwings studio production crew filming on location",
+                src: "/images/careers/careers-studio-daylight.jpg",
+                alt: "Stratwings team collaborating around a laptop in our sunlit daylight studio",
                 width: 1376,
                 height: 768,
               },
