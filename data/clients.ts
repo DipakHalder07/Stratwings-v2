@@ -25,10 +25,10 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "DANCE BAR & PUB",
     accentHex: "#FF4D1C",
     coverImage: {
-      src: "/images/placeholders/case-raag.jpg",
-      alt: "Atmospheric luxury bar and lounge interior with amber lighting for Raag nightlife campaign",
-      width: 1600,
-      height: 900,
+      src: "/images/cases/raag-minimal.jpg",
+      alt: "Minimalist sculptural crystal cocktail on travertine bar counter in natural sunlight for Raag",
+      width: 1376,
+      height: 768,
     },
     // TODO: Verify final campaign reach number with client
     headlineResult: "Raag: 2M+ reach in 60 days",
@@ -255,10 +255,10 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "LUXURY HOTEL",
     accentHex: "#D97706",
     coverImage: {
-      src: "/images/placeholders/case-grand-casa.jpg",
-      alt: "Twilight infinity pool terrace and architectural lighting at Grand Casa luxury hotel",
-      width: 1600,
-      height: 900,
+      src: "/images/real/grand-casa-rooftop.jpg",
+      alt: "Sunlit minimalist rooftop architectural terrace at Grand Casa luxury hotel",
+      width: 1400,
+      height: 934,
     },
     headlineResult: "Grand Casa: Direct bookings up 64% in peak season",
     keyStat: {

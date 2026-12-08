@@ -38,7 +38,7 @@ export function LogoSkeleton({
       role="status"
       aria-label={label}
       className={cn(
-        "pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden select-none",
+        "pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden select-none",
         isDark ? "bg-[#111114]" : "bg-[#ECEAE4]",
         className
       )}

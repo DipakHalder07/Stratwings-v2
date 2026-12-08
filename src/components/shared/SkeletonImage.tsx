@@ -35,6 +35,12 @@ export function SkeletonImage({
 }: SkeletonImageProps) {
   const [loaded, setLoaded] = React.useState(false);
 
+  const handleImgRef = React.useCallback((node: HTMLImageElement | null) => {
+    if (node?.complete && node.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, []);
+
   return (
     <>
       {!loaded ? (
@@ -46,6 +52,7 @@ export function SkeletonImage({
       ) : null}
       <Image
         {...rest}
+        ref={handleImgRef}
         alt={alt}
         fill={fill}
         onLoad={(e) => {

@@ -1,0 +1,198 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import Image from "next/image";
+import type { BrandPostFilter, BrandPostPortfolioItem } from "@data/portfolios";
+import type { ClientLogoItem } from "@/types/home";
+import type { MediaAsset } from "@/types/common";
+import { SkeletonImage } from "@/components/shared/SkeletonImage";
+import { Lightbox } from "@/components/shared/Lightbox";
+import { cn } from "@/lib/utils";
+
+interface BrandPostPortfolioViewProps {
+  logos: ClientLogoItem[];
+  posts: BrandPostPortfolioItem[];
+}
+
+const POST_FILTERS: Array<"All" | BrandPostFilter> = [
+  "All",
+  "Social Posts",
+  "Brand Identity",
+  "Editorial Campaigns",
+];
+
+const LOGO_TONE_CLASSES: Record<ClientLogoItem["logoTone"], string> = {
+  "light-png": "object-contain brightness-0 opacity-75 scale-[1.12]",
+  "gold-png": "object-contain brightness-0 opacity-75",
+  "white-png": "object-contain brightness-0 opacity-80",
+  "paper-jpg": "object-contain mix-blend-multiply grayscale contrast-150 opacity-85 scale-[1.25]",
+  "dark-badge": "object-contain grayscale opacity-85 rounded-md",
+};
+
+export function BrandPostPortfolioView({
+  logos,
+  posts,
+}: BrandPostPortfolioViewProps) {
+  const [filter, setFilter] = React.useState<"All" | BrandPostFilter>("All");
+  const [lightboxIndex, setLightboxIndex] = React.useState<number | null>(null);
+
+  const filteredPosts = React.useMemo(() => {
+    if (filter === "All") return posts;
+    return posts.filter((p) => p.category === filter);
+  }, [posts, filter]);
+
+  const lightboxImages = React.useMemo<MediaAsset[]>(
+    () =>
+      filteredPosts.map((p) => ({
+        src: p.src,
+        alt: p.alt,
+        width: p.width,
+        height: p.height,
+        caption: `${p.client}: ${p.title}`,
+      })),
+    [filteredPosts]
+  );
+
+  return (
+    <div className="bg-white text-black">
+      {/* Part 1: Brand Identity Systems & Marks */}
+      <section
+        aria-label="Brand identities crafted by Stratwings"
+        className="px-[5%] pt-4 pb-14 md:pb-18"
+      >
+        <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <h2 className="text-[24px] font-bold leading-[1.2] text-black sm:text-[32px]">
+            Visual Identities &amp; Brand Marks
+          </h2>
+          <p className="text-sm text-[#555555]">
+            Logotypes, typography suites, and visual worlds built for category distinction.
+          </p>
+        </div>
+
+        <ul className="grid grid-cols-2 border-t border-l border-black/15 sm:grid-cols-3 lg:grid-cols-5">
+          {logos.slice(0, 10).map((logo) => {
+            const inner = (
+              <div className="flex h-full flex-col items-center justify-between gap-4 p-6 sm:p-7">
+                <div className="relative h-14 w-full max-w-[140px]">
+                  <Image
+                    src={logo.logoSrc}
+                    alt={logo.name}
+                    fill
+                    sizes="140px"
+                    className={LOGO_TONE_CLASSES[logo.logoTone]}
+                  />
+                </div>
+                <div className="text-center">
+                  <p className="text-xs font-semibold text-black">{logo.name}</p>
+                  <p className="mt-0.5 text-[10px] uppercase tracking-[0.08em] text-[#666666]">
+                    {logo.subtitle}
+                  </p>
+                </div>
+              </div>
+            );
+
+            return (
+              <li
+                key={logo.id}
+                className="border-r border-b border-black/15 bg-white"
+              >
+                {logo.slug ? (
+                  <Link href={`/work/${logo.slug}`} className="block h-full">
+                    {inner}
+                  </Link>
+                ) : (
+                  inner
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {/* Part 2: Filterable Social Posts & Campaign Design Grid with Lightbox */}
+      <section
+        aria-label="Social post and campaign feed portfolio"
+        className="px-[5%] pb-20 md:pb-24"
+      >
+        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <h2 className="text-[24px] font-bold leading-[1.2] text-black sm:text-[32px]">
+            Feed Creatives, Carousels &amp; Campaign Artwork
+          </h2>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {POST_FILTERS.map((tab) => {
+              const active = filter === tab;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => {
+                    setFilter(tab);
+                    setLightboxIndex(null);
+                  }}
+                  className={cn(
+                    "rounded-full border px-4 py-2 text-xs font-medium cursor-pointer sm:text-sm",
+                    active
+                      ? "border-black bg-black text-white"
+                      : "border-black/20 bg-white text-black hover:border-black"
+                  )}
+                >
+                  {tab}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <ul className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredPosts.map((post, idx) => (
+            <li key={post.id} className="flex flex-col">
+              <button
+                type="button"
+                data-cursor-text="View Now"
+                onClick={() => setLightboxIndex(idx)}
+                className="group relative block aspect-square w-full overflow-hidden rounded-[10px] bg-[#e6e5e5] text-left cursor-pointer"
+              >
+                <SkeletonImage
+                  src={post.src}
+                  alt={post.alt}
+                  fill
+                  loading={idx < 3 ? "eager" : "lazy"}
+                  skeletonTone="light"
+                  skeletonSize="md"
+                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+                  className="rounded-[10px] object-cover"
+                />
+              </button>
+
+              <div className="mt-3 flex items-baseline justify-between gap-3">
+                <div>
+                  <h3 className="text-base font-bold leading-[1.35] text-black">
+                    {post.client}: {post.title}
+                  </h3>
+                  <p className="mt-0.5 text-xs text-[#666666]">{post.formatLabel}</p>
+                </div>
+                {post.caseStudyHref ? (
+                  <Link
+                    href={post.caseStudyHref}
+                    className="shrink-0 text-xs font-medium text-black underline underline-offset-4"
+                  >
+                    Case Study
+                  </Link>
+                ) : null}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <Lightbox
+        images={lightboxImages}
+        activeIndex={lightboxIndex}
+        onIndexChange={setLightboxIndex}
+      />
+    </div>
+  );
+}
