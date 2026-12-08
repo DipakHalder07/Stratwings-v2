@@ -81,6 +81,8 @@ export function TeamDirectory({ members }: TeamDirectoryProps) {
                   src={selected.photo.src}
                   alt={selected.name}
                   fill
+                  priority
+                  loading="eager"
                   skeletonTone="light"
                   skeletonSize="md"
                   sizes="(min-width: 768px) 45vw, 100vw"
