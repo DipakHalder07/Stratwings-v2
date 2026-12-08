@@ -12,6 +12,7 @@ import { ShareButtons } from "@/components/journal/ShareButtons";
 import { ReadingProgressBar } from "@/components/journal/ReadingProgressBar";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
+import { VideoPlayer } from "@/components/shared/VideoPlayer";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 
@@ -23,17 +24,17 @@ const mdxComponents = {
   h2: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h2
       {...props}
-      className="mt-8 mb-3 scroll-mt-24 text-[22px] font-bold leading-[1.3] text-black sm:text-[26px]"
+      className="mt-10 mb-4 scroll-mt-24 text-[22px] font-bold leading-[1.3] text-black sm:text-[27.2px]"
     />
   ),
   h3: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h3
       {...props}
-      className="mt-6 mb-2 scroll-mt-24 text-[18px] font-bold leading-[1.35] text-black sm:text-[20px]"
+      className="mt-10 mb-5 scroll-mt-24 text-[21px] font-bold leading-[1.3] text-black sm:text-[27.2px]"
     />
   ),
   p: (props: React.HTMLAttributes<HTMLParagraphElement>) => (
-    <p {...props} className="mt-4 text-[15px] leading-[1.6] text-black" />
+    <p {...props} className="mt-5 text-[15px] leading-[1.6] text-black" />
   ),
   ul: (props: React.HTMLAttributes<HTMLUListElement>) => (
     <ul
@@ -73,6 +74,76 @@ const mdxComponents = {
       {...props}
       className="my-6 border-l-2 border-black pl-5 text-[16px] italic leading-[1.6] text-[#333333]"
     />
+  ),
+  NutshellMedia: ({
+    src,
+    alt,
+    aspect = "16/9",
+  }: {
+    src: string;
+    alt: string;
+    aspect?: "16/9" | "3/2" | "9/16";
+  }) => (
+    <figure
+      className={
+        aspect === "9/16"
+          ? "relative mx-auto my-8 aspect-[9/16] w-full max-w-[340px] overflow-hidden rounded-[12px] bg-[#e6e5e5]"
+          : aspect === "3/2"
+            ? "relative mx-auto my-8 aspect-[3/2] w-full max-w-[614px] overflow-hidden rounded-[12px] bg-[#e6e5e5]"
+            : "relative mx-auto my-8 aspect-video w-full max-w-[614px] overflow-hidden rounded-[12px] bg-[#e6e5e5]"
+      }
+    >
+      <SkeletonImage
+        src={src}
+        alt={alt}
+        fill
+        loading="eager"
+        skeletonTone="light"
+        skeletonSize="md"
+        sizes={aspect === "9/16" ? "340px" : "(min-width: 768px) 614px, 90vw"}
+        className="object-cover"
+      />
+    </figure>
+  ),
+  NutshellVideo: ({
+    id,
+    title,
+    src,
+    poster,
+    aspect = "16/9",
+  }: {
+    id: string;
+    title: string;
+    src: string;
+    poster: string;
+    aspect?: "16/9" | "9/16";
+  }) => (
+    <div
+      className={
+        aspect === "9/16"
+          ? "mx-auto my-8 w-full max-w-[340px]"
+          : "mx-auto my-8 w-full max-w-[614px]"
+      }
+    >
+      <VideoPlayer
+        video={{
+          id,
+          title,
+          url: src,
+          provider: "mp4",
+          poster: {
+            src: poster,
+            alt: title,
+            width: aspect === "9/16" ? 720 : 1600,
+            height: aspect === "9/16" ? 1280 : 900,
+          },
+        }}
+        aspectRatio={aspect}
+        cleanPhoneFrame
+        showCaption={false}
+        className="rounded-[12px] border-0 bg-[#e6e5e5]"
+      />
+    </div>
   ),
 };
 

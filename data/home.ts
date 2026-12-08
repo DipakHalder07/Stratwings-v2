@@ -160,19 +160,19 @@ export const TESTIMONIALS: TestimonialItem[] = [
 export const JOURNAL_PREVIEW_POSTS: JournalPostSummary[] = [
   {
     slug: "2026-11-month-in-a-nutshell",
-    title: "Month In A Nutshell — November 2026 Edition",
+    title: "Month In A Nutshell November 2026 Edition",
     excerpt:
-      "4.8M+ combined reels views across hospitality & nightlife, our favorite bridal carousel teardown, and celebrating November's Employee of the Month.",
+      "4.8M+ combined reels views across hospitality & nightlife, our flagship bridal storytelling series, and November highlights from our Siliguri and Bangalore studios.",
     category: "Month in a Nutshell",
     publishedAt: "2026-11-30",
-    displayDate: "Nov 30, 2026",
+    displayDate: "November 30, 2026",
     readingTime: "4 min read",
     featured: true,
     coverImage: {
-      src: "/images/placeholders/studio-editorial.jpg",
-      alt: "Stratwings November Month in a Nutshell editorial desk",
-      width: 1200,
-      height: 900,
+      src: "/images/journal/nutshell-november-2026.jpg",
+      alt: "Our Month In A Nutshell — November 2026 Edition artwork",
+      width: 1376,
+      height: 768,
     },
   },
   {

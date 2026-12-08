@@ -57,21 +57,21 @@ function extractToc(markdown: string): TocHeading[] {
 function formatDisplayDate(isoDate: string): string {
   const [year, month, day] = isoDate.split("-").map(Number);
   const months = [
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
+    "January",
+    "February",
+    "March",
+    "April",
     "May",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
   ];
   if (!year || !month || !day) return isoDate;
-  return `${months[month - 1] ?? "Jan"} ${day}, ${year}`;
+  return `${months[month - 1] ?? "January"} ${day}, ${year}`;
 }
 
 /**
