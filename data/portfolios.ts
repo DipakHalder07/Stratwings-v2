@@ -310,6 +310,30 @@ export const VERTICAL_REELS_PORTFOLIO: VideoAsset[] = [
       height: 1920,
     },
   },
+  {
+    id: "reel-portfolio-trinity",
+    title: "Trinity Hotel Evening Lounge Hook",
+    url: "https://www.stratwings.com/assets/video/hotel-resort/trinity/reel1.mp4",
+    provider: "mp4",
+    poster: {
+      src: "/images/real/trinity-reel1.jpg",
+      alt: "Warm amber lounge showcase vertical reel for Trinity Hotel",
+      width: 720,
+      height: 1280,
+    },
+  },
+  {
+    id: "reel-portfolio-sagar",
+    title: "Banyan & Sagar Coastal Brunch Reel",
+    url: "https://www.stratwings.com/assets/video/hotel-resort/sagar-group/reel1.mp4",
+    provider: "mp4",
+    poster: {
+      src: "/images/real/sagar-reel1.jpg",
+      alt: "Hospitality dining vertical reel showcase",
+      width: 720,
+      height: 1280,
+    },
+  },
 ];
 
 export const BRAND_POST_PORTFOLIO: BrandPostPortfolioItem[] = [
@@ -422,3 +446,4 @@ export const BRAND_POST_PORTFOLIO: BrandPostPortfolioItem[] = [
     height: 934,
   },
 ];
+

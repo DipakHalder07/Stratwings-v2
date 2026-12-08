@@ -1,0 +1,41 @@
+import { COMMERCIAL_VIDEOS, VERTICAL_REELS_PORTFOLIO } from "@data/portfolios";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
+import { WorkSubNav } from "@/components/work/WorkSubNav";
+import { VideoPortfolioView } from "@/components/work/VideoPortfolioView";
+
+export const metadata = createPageMetadata({
+  title: "Video & Reels Production Portfolio",
+  description:
+    "Watch Stratwings's commercial hospitality films, ad documentaries, and high-retention 9:16 vertical Reels built for organic reach and bookings.",
+  path: "/work/videos",
+});
+
+export default function VideosPortfolioPage() {
+  return (
+    <GsapPageReveal className="bg-white text-black">
+      <section className="relative z-[1] flex flex-col items-start bg-white p-[5%]">
+        <div className="overflow-hidden">
+          <h1
+            data-gsap-line
+            className="text-[24px] font-bold capitalize leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]"
+          >
+            Films &amp; Short-Form Motion Engineered To Hold Attention
+          </h1>
+        </div>
+        <p className="mt-4 max-w-2xl text-[15px] leading-[1.6] text-[#444444] sm:text-base">
+          Commercial property films, launch documentaries, and fast-paced vertical Reels shot and
+          graded by our Siliguri and Bangalore production teams.
+        </p>
+      </section>
+
+      <WorkSubNav active="videos" />
+
+      <VideoPortfolioView
+        commercialFilms={COMMERCIAL_VIDEOS}
+        reels={VERTICAL_REELS_PORTFOLIO}
+      />
+    </GsapPageReveal>
+  );
+}
+

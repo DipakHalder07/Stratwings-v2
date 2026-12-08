@@ -95,27 +95,33 @@ export function VideoPortfolioView({
         </section>
       ) : null}
 
-      {/* Band 2: Clean Titanium iPhone Stage Inside Pure White Outer Margin */}
+      {/* Band 2: Clean 4-Column Titanium iPhone Stage Inside Pure White Outer Margin */}
       {showReels ? (
         <section
           aria-label="Vertical 9:16 Reels Showcase"
           className="bg-white px-[5%] pb-16 md:pb-24"
         >
-          <div className="rounded-[24px] bg-[#0E0E11] px-6 py-14 text-white sm:px-10 md:py-20 lg:px-14">
-            <div className="mx-auto max-w-2xl text-center">
-              <h2 className="text-[28px] font-bold leading-[1.2] text-white sm:text-[38px] lg:text-[42px]">
+          <div className="relative overflow-hidden rounded-[24px] border border-black/10 bg-[#0E0E11] px-6 py-14 text-white sm:px-10 md:py-20 lg:px-12">
+            {/* Subtle warm atmospheric spotlight behind the iPhone stage */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_75%_55%_at_50%_15%,rgba(255,77,28,0.11),transparent_72%)]"
+            />
+
+            <div className="relative z-10 flex flex-col justify-between gap-4 border-b border-white/15 pb-8 lg:flex-row lg:items-end">
+              <h2 className="max-w-xl text-[26px] font-bold leading-[1.2] text-white sm:text-[34px] lg:text-[40px]">
                 Vertical Reels Built For Organic Recall
               </h2>
-              <p className="mt-3 text-[15px] leading-[1.6] text-white/70">
-                Tap any iPhone frame to preview live vertical production edits across hospitality,
-                nightlife, bridal couture, and coastal retreats.
+              <p className="max-w-md text-sm leading-[1.6] text-white/70 sm:text-[15px]">
+                Scripted, shot, and edited in-house across Siliguri, Kolkata, and Bangalore. Tap
+                any iPhone frame to watch with sound.
               </p>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-12">
+            <div className="relative z-10 mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 xl:gap-10">
               {reels.map((reel) => (
                 <div key={reel.id} className="flex justify-center">
-                  <PhoneMockup video={reel} />
+                  <PhoneMockup video={reel} className="max-w-[244px]" />
                 </div>
               ))}
             </div>
@@ -125,3 +131,4 @@ export function VideoPortfolioView({
     </div>
   );
 }
+

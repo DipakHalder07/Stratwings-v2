@@ -120,7 +120,7 @@ export function BrandPostPortfolioView({
             Feed Creatives, Carousels &amp; Campaign Artwork
           </h2>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 shrink-0 lg:flex-nowrap">
             {POST_FILTERS.map((tab) => {
               const active = filter === tab;
               return (
@@ -196,3 +196,4 @@ export function BrandPostPortfolioView({
     </div>
   );
 }
+

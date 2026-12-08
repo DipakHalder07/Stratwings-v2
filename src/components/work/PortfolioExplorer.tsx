@@ -154,13 +154,17 @@ export function PortfolioExplorer({
             </div>
           ) : null}
 
-          <ul className="grid w-full grid-cols-2 sm:ml-auto sm:flex sm:w-auto sm:gap-2.5">
-            <li className="mr-2.5 sm:mr-0">
+          <ul className="flex flex-wrap items-center gap-2 sm:ml-auto sm:gap-2.5">
+            <li>
               <button
                 type="button"
                 aria-pressed={!isDaily}
                 onClick={() => updateWorkTab("casestudy")}
-                className="relative inline-flex w-full items-center justify-center overflow-hidden rounded-[8rem] border border-black bg-black p-4 text-[10px] font-normal capitalize leading-[1.4] text-white cursor-pointer sm:w-auto sm:px-8 sm:text-sm"
+                className={
+                  !isDaily
+                    ? "inline-flex items-center justify-center rounded-[8rem] border border-black bg-black px-5 py-3 text-xs font-normal leading-[1.4] text-white cursor-pointer sm:px-7 sm:text-sm"
+                    : "inline-flex items-center justify-center rounded-[8rem] border border-black/25 bg-white px-5 py-3 text-xs font-normal leading-[1.4] text-black hover:border-black cursor-pointer sm:px-7 sm:text-sm"
+                }
               >
                 Casestudy
               </button>
@@ -170,10 +174,38 @@ export function PortfolioExplorer({
                 type="button"
                 aria-pressed={isDaily}
                 onClick={() => updateWorkTab("daily-creativity")}
-                className="relative inline-flex w-full items-center justify-center overflow-hidden rounded-[8rem] border border-black bg-black p-4 text-[10px] font-normal capitalize leading-[1.4] text-white cursor-pointer sm:w-auto sm:px-8 sm:text-sm"
+                className={
+                  isDaily
+                    ? "inline-flex items-center justify-center rounded-[8rem] border border-black bg-black px-5 py-3 text-xs font-normal leading-[1.4] text-white cursor-pointer sm:px-7 sm:text-sm"
+                    : "inline-flex items-center justify-center rounded-[8rem] border border-black/25 bg-white px-5 py-3 text-xs font-normal leading-[1.4] text-black hover:border-black cursor-pointer sm:px-7 sm:text-sm"
+                }
               >
                 Daily Creativity
               </button>
+            </li>
+            <li>
+              <Link
+                href="/work/websites"
+                className="inline-flex items-center justify-center rounded-[8rem] border border-black/25 bg-white px-5 py-3 text-xs font-normal leading-[1.4] text-black hover:border-black sm:px-7 sm:text-sm"
+              >
+                Websites
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/work/videos"
+                className="inline-flex items-center justify-center rounded-[8rem] border border-black/25 bg-white px-5 py-3 text-xs font-normal leading-[1.4] text-black hover:border-black sm:px-7 sm:text-sm"
+              >
+                Videos
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/work/brand-posts"
+                className="inline-flex items-center justify-center rounded-[8rem] border border-black/25 bg-white px-5 py-3 text-xs font-normal leading-[1.4] text-black hover:border-black sm:px-7 sm:text-sm"
+              >
+                Brand &amp; Posts
+              </Link>
             </li>
           </ul>
         </nav>
