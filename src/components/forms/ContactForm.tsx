@@ -19,7 +19,7 @@ const BUDGET_OPTIONS = [
   "₹75,000 – ₹1,50,000 / mo",
   "₹1,50,000+ / mo",
   "One-Time Website / Branding Sprint",
-  "Not sure yet — guide me",
+  "Not sure yet (guide me)",
 ];
 
 export function ContactForm() {
@@ -58,7 +58,7 @@ export function ContactForm() {
       service: matchedService,
       budget: presetBudget || BUDGET_OPTIONS[1],
       message: presetRef
-        ? `Hi Stratwings team — I loved the ${presetRef} case study and would like to explore similar growth results for our brand.`
+        ? `Hi Stratwings team, I loved the ${presetRef} case study and would like to explore similar growth results for our brand.`
         : "",
       website: "",
     },

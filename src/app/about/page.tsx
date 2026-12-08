@@ -2,7 +2,7 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 import { AboutPrinciplesSection } from "@/components/about/AboutPrinciplesSection";
 
 export const metadata = createPageMetadata({
-  title: "About Us & Our Values — Stratwings",
+  title: "About Us & Our Values",
   description:
     "Founded in 2023 and operating across Siliguri and Bangalore, Stratwings unites creative storytelling, video production, paid media, SEO, and web engineering under one roof.",
   path: "/about",
@@ -33,7 +33,7 @@ export default function AboutPage() {
             </p>
             <p>
               At Stratwings, we deliver integrated creative, short-form video production, paid media,
-              search, and modern web engineering—uniting every interdependent craft inside lean,
+              search, and modern web engineering, uniting every interdependent craft inside lean,
               senior-led teams operating across Siliguri and Bangalore.
             </p>
             <p>
@@ -43,11 +43,11 @@ export default function AboutPage() {
             </p>
             <p>
               By aligning story and performance, we build campaigns that fill hotel rooms in peak
-              season, pack restaurant tables, drive bridal appointments, and sell out venues—turning
+              season, pack restaurant tables, drive bridal appointments, and sell out venues, turning
               everyday touchpoints into lasting brand equity.
             </p>
             <p>
-              Unified strategy, craft, and technology—built so your brand takes flight and compounds
+              Unified strategy, craft, and technology built so your brand takes flight and compounds
               month after month.
             </p>
           </div>

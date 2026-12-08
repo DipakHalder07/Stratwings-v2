@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     }
 
     const data = parsed.data;
-    const html = buildKeyValueEmailHtml(`New Project Inquiry — ${data.company}`, [
+    const html = buildKeyValueEmailHtml(`New Project Inquiry: ${data.company}`, [
       { label: "Name", value: data.name },
       { label: "Email", value: data.email },
       { label: "Phone / WhatsApp", value: data.phone },
@@ -50,7 +50,7 @@ export async function POST(request: Request) {
     ]);
 
     const delivery = await sendAgencyEmail({
-      subject: `[Stratwings Lead] ${data.company} — ${data.service}`,
+      subject: `[Stratwings Lead] ${data.company} (${data.service})`,
       replyTo: data.email,
       html,
     });

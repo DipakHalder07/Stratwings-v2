@@ -53,7 +53,7 @@ export default async function CulturePage() {
         <div className="container-editorial">
           <SectionHeading
             title="Employee of the Month Archive"
-            description="Updated monthly across our Siliguri and Bangalore studios—recognizing the strategists, editors, designers, and engineers setting new craft benchmarks."
+            description="Updated monthly across our Siliguri and Bangalore studios, recognizing the strategists, editors, designers, and engineers setting new craft benchmarks."
             className="mb-10"
           />
 

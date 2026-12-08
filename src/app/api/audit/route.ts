@@ -35,7 +35,7 @@ export async function POST(request: Request) {
     }
 
     const data = parsed.data;
-    const html = buildKeyValueEmailHtml(`Free Brand Audit Request — ${data.brandTarget}`, [
+    const html = buildKeyValueEmailHtml(`Free Brand Audit Request: ${data.brandTarget}`, [
       { label: "Website / Instagram", value: data.brandTarget },
       { label: "Email", value: data.email },
       { label: "Primary Goal", value: data.goal },

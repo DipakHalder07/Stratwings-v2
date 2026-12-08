@@ -34,13 +34,13 @@ export const AGENCY_VALUES: AgencyValue[] = [
     index: "02",
     title: "Studio-Grade Craft at Internet Speed",
     description:
-      "We shoot Friday night events and cut sharp vertical edits by Tuesday—refusing to trade taste for speed or speed for taste.",
+      "We shoot Friday night events and cut sharp vertical edits by Tuesday, refusing to trade taste for speed or speed for taste.",
   },
   {
     index: "03",
     title: "Senior Attention, Zero Bloated Layers",
     description:
-      "Founders speak directly with the strategists, editors, and engineers shipping their work—never passed down a game of agency telephone.",
+      "Founders speak directly with the strategists, editors, and engineers shipping their work, never passed down a game of agency telephone.",
   },
   {
     index: "04",
@@ -61,7 +61,7 @@ export const AGENCY_TIMELINE: TimelineMilestone[] = [
     year: "2024",
     title: "In-House Reels Production & Web Engineering",
     description:
-      "Built dedicated camera, editing, branding, and web squads—delivering flagship campaigns for Grand Casa, Anuraaga, Zoctor, and EngineerDekho.",
+      "Built dedicated camera, editing, branding, and web squads, delivering flagship campaigns for Grand Casa, Anuraaga, Zoctor, and EngineerDekho.",
   },
   {
     year: "2025",
@@ -122,14 +122,14 @@ export const OFFICE_AND_EVENT_GALLERY: MediaAsset[] = [
     alt: "Siliguri creative strategy and brand design desk",
     width: 1200,
     height: 900,
-    caption: "Siliguri Studio — Brand systems & lookbook review table",
+    caption: "Siliguri Studio: Brand systems & lookbook review table",
   },
   {
     src: "/images/placeholders/showreel-poster.jpg",
     alt: "Stratwings film crew lighting a hospitality commercial set",
     width: 1600,
     height: 900,
-    caption: "On-location production day — hospitality brand film shoot",
+    caption: "On-location production day: hospitality brand film shoot",
   },
   {
     src: "/images/placeholders/case-kolkata-odyssey.jpg",

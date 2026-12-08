@@ -18,7 +18,7 @@ const PRINCIPLES: PrincipleItem[] = [
     id: "client-wins",
     title: "Client's Business Wins, We Win.",
     description:
-      "Fundamentally, we will always be an outcomes-first creative and growth studio that measures success by rooms filled, tables booked, and revenue generated—never vanity impressions.",
+      "Fundamentally, we will always be an outcomes-first creative and growth studio that measures success by rooms filled, tables booked, and revenue generated, never vanity impressions.",
     imageSrc: "/images/about/principle-1.png",
     imageAlt: "Stepped tactile architectural monoliths in yellow, acid green, ceramic white, and obsidian black",
   },
@@ -26,7 +26,7 @@ const PRINCIPLES: PrincipleItem[] = [
     id: "word-bond",
     title: "Our Word Is Our Bond.",
     description:
-      "We operate on tight launch windows across Siliguri and Bangalore—from Friday venue shoots to Tuesday vertical cuts. Holding ourselves to every timeline and metric without excuses is non-negotiable.",
+      "We operate on tight launch windows across Siliguri and Bangalore, from Friday venue shoots to Tuesday vertical cuts. Holding ourselves to every timeline and metric without excuses is non-negotiable.",
     imageSrc: "/images/about/principle-2.png",
     imageAlt: "Interlocking flame orange and orchid pink 3D sculptural capsules on dark studio backdrop",
   },
@@ -34,7 +34,7 @@ const PRINCIPLES: PrincipleItem[] = [
     id: "creativity-sacred",
     title: "Creativity Is Sacred, Aesthetics Are Non-Negotiable.",
     description:
-      "We craft distinctive films, visual identities, and digital flagships that elevate regional leaders onto national stages—ensuring every frame looks intentional and unmistakably yours.",
+      "We craft distinctive films, visual identities, and digital flagships that elevate regional leaders onto national stages, ensuring every frame looks intentional and unmistakably yours.",
     imageSrc: "/images/about/principle-3.png",
     imageAlt: "Floating glowing cyan and coral spheres in an escalating studio perspective grid",
   },
@@ -42,7 +42,7 @@ const PRINCIPLES: PrincipleItem[] = [
     id: "win-win",
     title: "Partnerships With a Win-Win Attitude.",
     description:
-      "We treat every founder, hotelier, and marketing team as a long-term collaborator—investing our best strategic thinking so both sides grow together quarter after quarter.",
+      "We treat every founder, hotelier, and marketing team as a long-term collaborator, investing our best strategic thinking so both sides grow together quarter after quarter.",
     imageSrc: "/images/about/principle-4.png",
     imageAlt: "Bauhaus checkerboard quadrant composition paired with smooth satin rose spheres on obsidian",
   },

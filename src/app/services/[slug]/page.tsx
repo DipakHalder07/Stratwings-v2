@@ -88,7 +88,7 @@ const SOLUTION_DISPLAY_META: Record<
         id: "rebrand",
         title: "New Brand Launch and Rebranding",
         description:
-          "From naming, tone-of-voice, and logo craft to go-to-market content sprints—launching memorable modern brands from zero to market leadership.",
+          "From naming, tone-of-voice, and logo craft to go-to-market content sprints, launching memorable modern brands from zero to market leadership.",
       },
     ],
   },
@@ -214,7 +214,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
 
   const display = SOLUTION_DISPLAY_META[service.slug];
   return createPageMetadata({
-    title: display ? `${display.headline} Agency — Stratwings` : `${service.title} Agency in Siliguri & Bangalore`,
+    title: display ? `${display.headline} Agency` : `${service.title} Agency in Siliguri & Bangalore`,
     description: display ? display.intro : service.shortSummary,
     path: `/services/${service.slug}`,
   });

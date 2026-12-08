@@ -11,7 +11,7 @@ export const SERVICES: ServiceDetail[] = [
       "Scroll-stopping reels, editorial feeds, and community systems engineered for reach, saves, and footfall.",
     heroHeadline: "Social channels that move audiences from scroll to booking.",
     overview:
-      "We turn Instagram, Facebook, LinkedIn, and YouTube Shorts into compounding brand engines—pairing on-ground production shoots in Siliguri and Bangalore with sharp retention editing and monthly performance loops.",
+      "We turn Instagram, Facebook, LinkedIn, and YouTube Shorts into compounding brand engines, pairing on-ground production shoots in Siliguri and Bangalore with sharp retention editing and monthly performance loops.",
     startingPriceLabel: "From ₹25,000 / mo",
     deliverables: [
       "Monthly content calendar & creative direction",
@@ -91,7 +91,7 @@ export const SERVICES: ServiceDetail[] = [
         step: "02",
         title: "Editorial Design & Prototyping",
         description:
-          "You review clickable desktop and mobile prototypes with real brand messaging—never lorem ipsum.",
+          "You review clickable desktop and mobile prototypes with real brand messaging, never lorem ipsum.",
       },
       {
         step: "03",
@@ -156,14 +156,14 @@ export const SERVICES: ServiceDetail[] = [
         step: "03",
         title: "Rank & Pipeline Tracking",
         description:
-          "Track non-branded clicks, calls, bookings, and revenue—not vanity impressions.",
+          "Track non-branded clicks, calls, bookings, and revenue rather than vanity impressions.",
       },
     ],
     faqs: [
       {
         question: "Do you handle Google Maps / Local SEO for hospitality and retail?",
         answer:
-          "Yes—local pack rankings are often the fastest revenue lever for restaurants, hotels, clinics, and studios.",
+          "Yes. Local pack rankings are often the fastest revenue lever for restaurants, hotels, clinics, and studios.",
       },
     ],
     relatedClientSlugs: ["grand-casa", "banyan-bistro"],
@@ -236,9 +236,9 @@ export const SERVICES: ServiceDetail[] = [
     shortTitle: "Branding & Identity",
     shortSummary:
       "Distinctive visual systems, naming, packaging, and brand books that make your business unmistakable.",
-    heroHeadline: "Identities built to command attention—and premium pricing.",
+    heroHeadline: "Identities built to command attention and premium pricing.",
     overview:
-      "Great marketing can't rescue a forgettable brand. We craft cohesive verbal and visual identities—from brand naming and logos to menus, packaging, signage, and digital guidelines.",
+      "Great marketing can't rescue a forgettable brand. We craft cohesive verbal and visual identities from brand naming and logos to menus, packaging, signage, and digital guidelines.",
     startingPriceLabel: "From ₹40,000 / sprint",
     deliverables: [
       "Brand positioning, naming, and messaging architecture",
@@ -258,7 +258,7 @@ export const SERVICES: ServiceDetail[] = [
         step: "02",
         title: "Visual Directions",
         description:
-          "Explore curated moodboards and real-world mockups—never isolated logos on white slides.",
+          "Explore curated moodboards and real-world mockups, never isolated logos on white slides.",
       },
       {
         step: "03",
@@ -271,7 +271,7 @@ export const SERVICES: ServiceDetail[] = [
       {
         question: "Can you refresh our existing brand without starting from scratch?",
         answer:
-          "Yes—we regularly run brand evolutions that preserve hard-earned recognition while elevating typography, colour, and digital polish.",
+          "Yes. We regularly run brand evolutions that preserve hard-earned recognition while elevating typography, colour, and digital polish.",
       },
     ],
     relatedClientSlugs: ["anuraaga", "banyan-bistro"],
@@ -292,7 +292,7 @@ export const SERVICES: ServiceDetail[] = [
       "Editorial shoots, documentary brand films, and long-form stories that build authority and trust.",
     heroHeadline: "Original photography, films, and editorial copy worth sharing.",
     overview:
-      "We pair commercial art direction with strategic storytelling—producing hospitality films, bridal lookbooks, founder stories, and search-ready editorial journals that elevate perception across every touchpoint.",
+      "We pair commercial art direction with strategic storytelling, producing hospitality films, bridal lookbooks, founder stories, and search-ready editorial journals that elevate perception across every touchpoint.",
     startingPriceLabel: "From ₹30,000 / campaign",
     deliverables: [
       "Art-directed commercial photoshoots (food, rooms, fashion, events)",
@@ -345,7 +345,7 @@ export const SERVICES: ServiceDetail[] = [
       "Lifecycle email, WhatsApp journeys, and CRM workflows that turn one-time buyers into loyal advocates.",
     heroHeadline: "Automated journeys that nurture leads while your team sleeps.",
     overview:
-      "Acquiring a customer once is expensive; bringing them back systematically is where real margin lives. We design welcome flows, cart recovery, event reminders, and WhatsApp CRM automations that feel personal—not spammy.",
+      "Acquiring a customer once is expensive; bringing them back systematically is where real margin lives. We design welcome flows, cart recovery, event reminders, and WhatsApp CRM automations that feel personal, not spammy.",
     startingPriceLabel: "From ₹18,000 / mo",
     deliverables: [
       "Lifecycle flow mapping (welcome, post-stay, win-back, VIP)",
@@ -377,7 +377,7 @@ export const SERVICES: ServiceDetail[] = [
       {
         question: "Can you connect our website forms directly to WhatsApp and CRM?",
         answer:
-          "Yes—we automate instant lead notifications, follow-ups, and calendar booking links so zero inquiries slip through.",
+          "Yes. We automate instant lead notifications, follow-ups, and calendar booking links so zero inquiries slip through.",
       },
     ],
     relatedClientSlugs: ["grand-casa", "anuraaga"],
@@ -396,7 +396,7 @@ export const SERVICES: ServiceDetail[] = [
     shortTitle: "Analytics & Reporting",
     shortSummary:
       "Clean GA4, GTM, attribution, and executive dashboards so you always know what actually drives revenue.",
-    heroHeadline: "Crystal-clear attribution—zero vanity metrics, zero guesswork.",
+    heroHeadline: "Crystal-clear attribution with zero vanity metrics and zero guesswork.",
     overview:
       "Every Stratwings engagement starts with measurement hygiene. We implement GA4, Google Tag Manager, Meta CAPI, and live Looker Studio dashboards tailored to the KPIs founders and marketing heads actually care about.",
     startingPriceLabel: "From ₹15,000 / setup",

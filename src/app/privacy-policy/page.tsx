@@ -29,7 +29,7 @@ export default function PrivacyPolicyPage() {
             </h2>
             <p className="mt-2">
               We collect only the details you voluntarily submit through our Contact, Free
-              Audit, Quote Calculator, Newsletter, or Careers forms—such as your name, email,
+              Audit, Quote Calculator, Newsletter, or Careers forms, such as your name, email,
               phone number, brand name, website/social handle, project brief, and uploaded
               resume files.
             </p>

@@ -37,7 +37,7 @@ export const CLIENTS: ClientCaseStudy[] = [
       label: "Organic & paid reach in 60 days",
     },
     brief:
-      "Raag wanted to own Friday and Saturday night culture in Siliguri—shifting perception from a neighbourhood lounge to the city's flagship destination for craft cocktails and live DJ nights.",
+      "Raag wanted to own Friday and Saturday night culture in Siliguri, shifting perception from a neighbourhood lounge to the city's flagship destination for craft cocktails and live DJ nights.",
     challenge:
       "Weekend competition spiked rapidly while static event flyers were getting ignored in Instagram feeds. Table inquiries were inconsistent on weekdays and relied purely on walk-ins.",
     approach:
@@ -92,7 +92,7 @@ export const CLIENTS: ClientCaseStudy[] = [
     reels: [
       {
         id: "raag-reel-1",
-        title: "Saturday Night Drop — Raag After-Dark Cut",
+        title: "Saturday Night Drop: Raag After-Dark Cut",
         url: "https://www.stratwings.com/assets/video/Reel-03.mp4",
         provider: "mp4",
         poster: {
@@ -306,7 +306,7 @@ export const CLIENTS: ClientCaseStudy[] = [
     reels: [
       {
         id: "gc-reel-1",
-        title: "You Don't Have a Great Day — Make It",
+        title: "You Don't Have a Great Day. Make It.",
         url: "https://www.stratwings.com/assets/video/hotel-resort/grand-casa/reel1.mp4",
         provider: "mp4",
         poster: {
@@ -352,7 +352,7 @@ export const CLIENTS: ClientCaseStudy[] = [
     ],
     documentaryVideo: {
       id: "gc-doc-1",
-      title: "Hospitality Crafted in North Bengal — Commercial Property Film",
+      title: "Hospitality Crafted in North Bengal: Commercial Property Film",
       url: "https://www.stratwings.com/assets/video/hotel-resort/chalsa-resort-tvc.mp4",
       provider: "mp4",
       poster: {
@@ -384,14 +384,14 @@ export const CLIENTS: ClientCaseStudy[] = [
         alt: "Grand Casa grand chandelier lobby photography by StratWings",
         width: 1600,
         height: 1066,
-        caption: "The Grand Casa — Main Lobby Architecture",
+        caption: "The Grand Casa: Main Lobby Architecture",
       },
       {
         src: "/images/real/grand-casa-rooftop.jpg",
         alt: "Grand Casa open-air garden rooftop venue",
         width: 1600,
         height: 1066,
-        caption: "The Grand Casa — Rooftop & Open-Air Events Deck",
+        caption: "The Grand Casa: Rooftop & Open-Air Events Deck",
       },
     ],
     campaigns: [
@@ -487,7 +487,7 @@ export const CLIENTS: ClientCaseStudy[] = [
     reels: [
       {
         id: "anu-reel-1",
-        title: "Handwoven Crimson — Anuraaga Bridal Couture Film",
+        title: "Handwoven Crimson: Anuraaga Bridal Couture Film",
         url: "https://www.stratwings.com/assets/video/hotel-resort/sagar-group/reel1.mp4",
         provider: "mp4",
         poster: {
@@ -503,7 +503,7 @@ export const CLIENTS: ClientCaseStudy[] = [
     ],
     documentaryVideo: {
       id: "anu-doc-1",
-      title: "Anuraaga Bridal Editorial — Craft & Campaign Film",
+      title: "Anuraaga Bridal Editorial: Craft & Campaign Film",
       url: "https://www.stratwings.com/assets/video/hotel-resort/summit-enigma/summit-enigma-adfilm.mp4",
       provider: "mp4",
       poster: {
@@ -631,7 +631,7 @@ export const CLIENTS: ClientCaseStudy[] = [
     challenge:
       "With only 28 days to launch ticket sales from zero social following, every creative had to trigger instant peer-to-peer sharing across college and creative circles.",
     approach:
-      "We ran artist-first micro-reels, rapid countdown stories, campus creator seeding, and Meta ticket-retargeting sprints—followed by a same-night aftermovie drop.",
+      "We ran artist-first micro-reels, rapid countdown stories, campus creator seeding, and Meta ticket-retargeting sprints, followed by a same-night aftermovie drop.",
     bestPosts: [
       {
         id: "ko-post-1",
@@ -780,7 +780,7 @@ export const CLIENTS: ClientCaseStudy[] = [
     reels: [
       {
         id: "bb-reel-1",
-        title: "First Pour at 8 AM — South Bangalore Brunch Club",
+        title: "First Pour at 8 AM: South Bangalore Brunch Club",
         url: "https://www.stratwings.com/assets/video/hotel-resort/sagar-group/reel1.mp4",
         provider: "mp4",
         poster: {

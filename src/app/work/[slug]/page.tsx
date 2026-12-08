@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: ClientPageProps): Promise<Met
   }
 
   return createPageMetadata({
-    title: `${client.name} Case Study — ${client.industryLabel}`,
+    title: `${client.name} Case Study | ${client.industryLabel}`,
     description: `${client.headlineResult}. ${client.brief}`,
     path: `/work/${client.slug}`,
   });
@@ -181,7 +181,7 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
                 <ul className="mb-2.5 list-disc pl-10 text-[15px] leading-[1.5] text-[#333333] sm:text-[18px]">
                   {client.campaigns.map((campaign) => (
                     <li key={campaign.title}>
-                      {campaign.title} — {campaign.objective} ({campaign.outcome})
+                      {campaign.title}: {campaign.objective} ({campaign.outcome})
                     </li>
                   ))}
                 </ul>
@@ -206,7 +206,7 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
 
             {client.testimonial ? (
               <p className="mt-5">
-                &ldquo;{client.testimonial.quote}&rdquo; — {client.testimonial.author},{" "}
+                &ldquo;{client.testimonial.quote}&rdquo; ({client.testimonial.author},{" "}
                 {client.testimonial.role}
               </p>
             ) : null}

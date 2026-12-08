@@ -9,7 +9,7 @@ import { VideoPlayer } from "@/components/shared/VideoPlayer";
 import { CareersClientSection } from "@/components/careers/CareersClientSection";
 
 export const metadata = createPageMetadata({
-  title: "Careers at Stratwings — Siliguri & Bangalore",
+  title: "Careers at Stratwings | Siliguri & Bangalore",
   description:
     "Join Stratwings's creative, Reels production, performance marketing, and Next.js engineering squads in Siliguri and Bangalore. Apply online with your resume.",
   path: "/careers",
@@ -44,7 +44,7 @@ export default function CareersPage() {
               <VideoPlayer
                 video={{
                   ...AGENCY_SHOWREEL,
-                  title: "Inside StratWings — Commercial Production & Creative Direction",
+                  title: "Inside StratWings: Commercial Production & Creative Direction",
                 }}
                 aspectRatio="16/9"
                 autoPlayMutedLoop
@@ -98,7 +98,7 @@ export default function CareersPage() {
               {
                 index: "01",
                 title: "Fast Ownership",
-                desc: "Ship real client shoots, Reels, websites, and live campaigns in week one—not internal slide decks.",
+                desc: "Ship real client shoots, Reels, websites, and live campaigns in week one, not internal slide decks.",
               },
               {
                 index: "02",

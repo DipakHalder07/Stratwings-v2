@@ -3,7 +3,7 @@ import type { VideoAsset } from "@/types/common";
 
 export const AGENCY_SHOWREEL: VideoAsset = {
   id: "stratwings-2026-showreel",
-  title: "StratWings Agency Showreel — Hospitality, Luxury & Brand Film Production",
+  title: "StratWings Agency Showreel: Hospitality, Luxury & Brand Film Production",
   url: "https://www.stratwings.com/assets/video/hotel-resort/chalsa-resort-tvc.mp4",
   provider: "mp4",
   poster: {
@@ -108,7 +108,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     id: "test-grand-casa",
     kind: "text",
     quote:
-      "Stratwings rebuilt how guests discover Grand Casa online. Instead of generic room photos, their reels captured the atmosphere of our property—and our festive calendar filled weeks earlier than last year.",
+      "Stratwings rebuilt how guests discover Grand Casa online. Instead of generic room photos, their reels captured the atmosphere of our property, and our festive calendar filled weeks earlier than last year.",
     author: "Arjun Malhotra",
     role: "General Manager",
     company: "Grand Casa, Siliguri",
@@ -129,7 +129,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     isSampleData: true,
     video: {
       id: "testimonial-video-hospitality",
-      title: "StratWings Production Reel — Hospitality Commercial Film",
+      title: "StratWings Production Reel: Hospitality Commercial Film",
       url: "https://www.stratwings.com/assets/video/hotel-resort/summit-enigma/summit-enigma-adfilm.mp4",
       provider: "mp4",
       poster: {
@@ -170,14 +170,14 @@ export const JOURNAL_PREVIEW_POSTS: JournalPostSummary[] = [
     featured: true,
     coverImage: {
       src: "/images/journal/nutshell-november-2026.jpg",
-      alt: "Our Month In A Nutshell — November 2026 Edition artwork",
+      alt: "Our Month In A Nutshell November 2026 Edition artwork",
       width: 1376,
       height: 768,
     },
   },
   {
     slug: "hospitality-reels-that-convert-bookings",
-    title: "Why 80% of Hotel Reels Get Views But Zero Room Bookings—And How We Fix It",
+    title: "Why 80% of Hotel Reels Get Views But Zero Room Bookings (And How We Fix It)",
     excerpt:
       "The 3-second sensory hook, room-tier framing, and WhatsApp retargeting bridge we use for luxury properties across North Bengal and Bangalore.",
     category: "Social Media",

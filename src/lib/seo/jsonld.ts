@@ -26,7 +26,7 @@ export function buildLocalBusinessJsonLd() {
   return SITE_CONFIG.offices.map((office) => ({
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    name: `${SITE_CONFIG.name} — ${office.label}`,
+    name: `${SITE_CONFIG.name} (${office.label})`,
     url: siteUrl,
     email: SITE_CONFIG.email,
     telephone: SITE_CONFIG.phoneRaw,

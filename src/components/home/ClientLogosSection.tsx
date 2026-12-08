@@ -87,7 +87,7 @@ export function ClientLogosSection({ logos }: ClientLogosSectionProps) {
                 {logo.slug ? (
                   <Link
                     href={`/work/${logo.slug}`}
-                    aria-label={`${logo.name} — view case study`}
+                    aria-label={`${logo.name}: view case study`}
                     className="absolute flex h-[44%] w-[68%] max-h-[72px] max-w-[172px] items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
                   >
                     {tileBody}

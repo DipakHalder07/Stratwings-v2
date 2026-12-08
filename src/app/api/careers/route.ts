@@ -66,7 +66,7 @@ export async function POST(request: Request) {
     const buffer = Buffer.from(await resumeEntry.arrayBuffer());
     const data = metaResult.data;
 
-    const html = buildKeyValueEmailHtml(`New Career Application — ${data.role}`, [
+    const html = buildKeyValueEmailHtml(`New Career Application: ${data.role}`, [
       { label: "Role", value: data.role },
       { label: "Applicant", value: data.name },
       { label: "Email", value: data.email },
@@ -78,7 +78,7 @@ export async function POST(request: Request) {
     ]);
 
     const delivery = await sendAgencyEmail({
-      subject: `[Careers] ${data.role} — ${data.name}`,
+      subject: `[Careers] ${data.role} (${data.name})`,
       to: process.env.CAREERS_TO_EMAIL || process.env.CONTACT_TO_EMAIL || "contact@stratwings.com",
       replyTo: data.email,
       html,

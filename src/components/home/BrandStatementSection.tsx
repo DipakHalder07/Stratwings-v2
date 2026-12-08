@@ -132,7 +132,7 @@ export function BrandStatementSection() {
           <p className="text-base font-medium leading-[1.4] text-[#838383]">
             We unite Reels directors, brand designers, Next.js engineers, and
             performance media buyers under one roof across Siliguri and
-            Bangalore—partnering with ambitious hospitality, bridal, nightlife,
+            Bangalore, partnering with ambitious hospitality, bridal, nightlife,
             and consumer brands to drive bookings, footfall, and measurable
             growth.
           </p>

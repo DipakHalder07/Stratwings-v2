@@ -35,7 +35,7 @@ export function FooterNewsletter() {
 
       if (response.ok) {
         setStatus("success");
-        setMessage("You're on the list! Expect one sharp monthly dispatch—zero fluff.");
+        setMessage("You're on the list! Expect one sharp monthly dispatch with zero fluff.");
         setEmail("");
         trackEvent("newsletter_subscribe", { location: "footer" });
         return;

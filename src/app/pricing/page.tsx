@@ -22,7 +22,7 @@ export default function PricingPage() {
   return (
     <GsapPageReveal className="bg-canvas">
       <EditorialPageHero
-        lines={["Clear investment tiers—", "zero hidden agency fees."]}
+        lines={["Clear investment tiers,", "zero hidden agency fees."]}
         subtitle="Pick a proven retainer tier or build a custom mix of Reels, websites, SEO, and performance ads using our instant Quote Calculator below."
       />
 

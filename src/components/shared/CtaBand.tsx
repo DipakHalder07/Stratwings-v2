@@ -17,7 +17,7 @@ interface CtaBandProps {
 }
 
 export function CtaBand({
-  headline = "Let's build campaigns your audience actually remembers—and buys from.",
+  headline = "Let's build campaigns your audience actually remembers and buys from.",
   description = "Tell us where your brand wants to go over the next two quarters. Our Siliguri and Bangalore teams respond within one business day.",
   primaryLabel = "Start a Project",
   primaryHref = "/contact",

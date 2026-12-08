@@ -215,7 +215,7 @@ export function PortfolioExplorer({
                       />
                     </span>
                     <h2 className="mt-2.5 text-sm font-normal leading-[1.2] text-black sm:leading-[1.4] min-[1440px]:text-base min-[1800px]:text-[22px]">
-                      {item.clientName} — {item.title}
+                      {item.clientName}: {item.title}
                     </h2>
                   </Link>
                 </li>

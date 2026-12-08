@@ -49,7 +49,7 @@ export const OPEN_ROLES: CareerRole[] = [
     requirements: [
       "Hands-on track record scaling Meta Ads, Click-to-WhatsApp, and Google Search",
       "Fluency in Google Tag Manager, GA4 events, and Meta Conversions API",
-      "Sharp analytical mindset—comfortable killing weak ads quickly",
+      "Sharp analytical mindset, comfortable cutting weak ads quickly",
     ],
   },
   {

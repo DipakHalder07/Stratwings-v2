@@ -26,7 +26,7 @@ function NutshellEditorialArtwork({ editionLabel }: { editionLabel: string }) {
       fill="none"
       className="h-full w-full select-none"
       role="img"
-      aria-label={`Our Month In A Nutshell — ${editionLabel} artwork`}
+      aria-label={`Our Month In A Nutshell: ${editionLabel} artwork`}
     >
       <defs>
         <pattern

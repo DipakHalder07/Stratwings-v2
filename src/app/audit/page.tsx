@@ -31,7 +31,7 @@ export default function AuditPage() {
               </span>
               <span className="block overflow-hidden pb-[0.06em]">
                 <span data-gsap-line className="block">
-                  leaking leads—for free.
+                  leaking leads, for free.
                 </span>
               </span>
             </h1>
