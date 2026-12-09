@@ -23,10 +23,10 @@ const POST_FILTERS: Array<"All" | BrandPostFilter> = [
 ];
 
 const LOGO_TONE_CLASSES: Record<ClientLogoItem["logoTone"], string> = {
-  "light-png": "object-contain brightness-0 opacity-75 scale-[1.12]",
+  "light-png": "object-contain brightness-0 opacity-75",
   "gold-png": "object-contain brightness-0 opacity-75",
   "white-png": "object-contain brightness-0 opacity-80",
-  "paper-jpg": "object-contain mix-blend-multiply grayscale contrast-150 opacity-85 scale-[1.25]",
+  "paper-jpg": "object-contain mix-blend-multiply grayscale contrast-150 opacity-85",
   "dark-badge": "object-contain grayscale opacity-85 rounded-md",
 };
 
