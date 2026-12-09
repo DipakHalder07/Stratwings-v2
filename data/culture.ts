@@ -118,6 +118,14 @@ export const PEOPLE_MILESTONES: PeopleMilestone[] = [
 
 export const OFFICE_AND_EVENT_GALLERY: MediaAsset[] = [
   {
+    src: "/images/team/stratwings-team-group.jpg",
+    alt: "The Stratwings team gathered together in festive studio attire",
+    width: 728,
+    height: 570,
+    caption: "The Stratwings squad celebrating together at our studio",
+    objectPosition: "top",
+  },
+  {
     src: "/images/placeholders/studio-editorial.jpg",
     alt: "Siliguri creative strategy and brand design desk",
     width: 1200,

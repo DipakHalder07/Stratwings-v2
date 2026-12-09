@@ -160,30 +160,49 @@ export function MegaMenu({
                 </div>
 
                 <div className="grid flex-1 grid-cols-2 gap-5">
-                  {showcasePair.map((client) => (
-                    <Link
-                      key={`about-${client.slug}`}
-                      data-mega-item
-                      href={`/work/${client.slug}`}
-                      onClick={onClose}
-                      className="block"
-                    >
-                      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-dark">
-                        <Image
-                          src={client.coverImage.src}
-                          alt=""
-                          width={client.coverImage.width}
-                          height={client.coverImage.height}
-                          loading="eager"
-                          sizes="480px"
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
-                      <p className="mt-2 text-[15px] font-normal leading-snug text-[#333333]">
-                        {client.headlineResult}
-                      </p>
-                    </Link>
-                  ))}
+                  <Link
+                    data-mega-item
+                    href="/team"
+                    onClick={onClose}
+                    className="block"
+                  >
+                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-subtle">
+                      <Image
+                        src="/images/team/stratwings-team-group.jpg"
+                        alt="The Stratwings team gathered together at our studio"
+                        width={728}
+                        height={570}
+                        loading="eager"
+                        sizes="480px"
+                        className="h-full w-full object-cover object-top"
+                      />
+                    </div>
+                    <p className="mt-2 text-[15px] font-normal leading-snug text-[#333333]">
+                      Meet the people behind Stratwings across Siliguri &amp; Bangalore
+                    </p>
+                  </Link>
+
+                  <Link
+                    data-mega-item
+                    href="/culture"
+                    onClick={onClose}
+                    className="block"
+                  >
+                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-subtle">
+                      <Image
+                        src="/images/careers/careers-studio-daylight.jpg"
+                        alt="Stratwings team collaborating in our sunlit studio"
+                        width={1376}
+                        height={768}
+                        loading="eager"
+                        sizes="480px"
+                        className="h-full w-full object-cover object-center"
+                      />
+                    </div>
+                    <p className="mt-2 text-[15px] font-normal leading-snug text-[#333333]">
+                      Life at Stratwings: studio culture, sprints &amp; open roles
+                    </p>
+                  </Link>
                 </div>
               </div>
             ) : null}

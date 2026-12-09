@@ -74,7 +74,14 @@ export function ClientGallerySection({
                         ? "(max-width: 768px) 100vw, 66vw"
                         : "(max-width: 768px) 100vw, 33vw"
                   }
-                  className="object-cover"
+                  className={cn(
+                    "object-cover",
+                    image.objectPosition === "top"
+                      ? "object-top"
+                      : image.objectPosition === "bottom"
+                        ? "object-bottom"
+                        : "object-center"
+                  )}
                 />
                 <span className="absolute right-3.5 bottom-3.5 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-dark/80 text-on-dark backdrop-blur-sm">
                   <Maximize2 className="h-4 w-4" aria-hidden="true" />

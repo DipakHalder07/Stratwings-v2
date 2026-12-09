@@ -25,6 +25,7 @@ export interface MediaAsset {
   width: number;
   height: number;
   caption?: string;
+  objectPosition?: "top" | "center" | "bottom";
 }
 
 export interface VideoAsset {
