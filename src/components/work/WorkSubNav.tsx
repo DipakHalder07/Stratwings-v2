@@ -40,10 +40,10 @@ export function WorkSubNav({ active }: WorkSubNavProps) {
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "inline-flex items-center justify-center rounded-[8rem] border px-5 py-3 text-xs font-normal leading-[1.4] sm:px-7 sm:text-sm",
+                    "inline-flex items-center justify-center rounded-[10px] border px-5 py-2.5 text-xs font-medium leading-[1.4] sm:px-6 sm:text-sm",
                     isActive
-                      ? "border-black bg-black text-white"
-                      : "border-black/25 bg-white text-black hover:border-black"
+                      ? "border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)]"
+                      : "border-black/20 bg-white text-black shadow-[0_2px_6px_-2px_rgba(0,0,0,0.06)] hover:border-black"
                   )}
                 >
                   {item.label}

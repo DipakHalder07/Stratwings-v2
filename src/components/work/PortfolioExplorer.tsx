@@ -162,8 +162,8 @@ export function PortfolioExplorer({
                 onClick={() => updateWorkTab("casestudy")}
                 className={
                   !isDaily
-                    ? "inline-flex items-center justify-center rounded-[8rem] border border-black bg-black px-5 py-3 text-xs font-normal leading-[1.4] text-white cursor-pointer sm:px-7 sm:text-sm"
-                    : "inline-flex items-center justify-center rounded-[8rem] border border-black/25 bg-white px-5 py-3 text-xs font-normal leading-[1.4] text-black hover:border-black cursor-pointer sm:px-7 sm:text-sm"
+                    ? "inline-flex items-center justify-center rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-5 py-2.5 text-xs font-medium leading-[1.4] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] cursor-pointer sm:px-6 sm:text-sm"
+                    : "inline-flex items-center justify-center rounded-[10px] border border-black/20 bg-white px-5 py-2.5 text-xs font-medium leading-[1.4] text-black shadow-[0_2px_6px_-2px_rgba(0,0,0,0.06)] hover:border-black cursor-pointer sm:px-6 sm:text-sm"
                 }
               >
                 Casestudy
@@ -176,8 +176,8 @@ export function PortfolioExplorer({
                 onClick={() => updateWorkTab("daily-creativity")}
                 className={
                   isDaily
-                    ? "inline-flex items-center justify-center rounded-[8rem] border border-black bg-black px-5 py-3 text-xs font-normal leading-[1.4] text-white cursor-pointer sm:px-7 sm:text-sm"
-                    : "inline-flex items-center justify-center rounded-[8rem] border border-black/25 bg-white px-5 py-3 text-xs font-normal leading-[1.4] text-black hover:border-black cursor-pointer sm:px-7 sm:text-sm"
+                    ? "inline-flex items-center justify-center rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-5 py-2.5 text-xs font-medium leading-[1.4] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] cursor-pointer sm:px-6 sm:text-sm"
+                    : "inline-flex items-center justify-center rounded-[10px] border border-black/20 bg-white px-5 py-2.5 text-xs font-medium leading-[1.4] text-black shadow-[0_2px_6px_-2px_rgba(0,0,0,0.06)] hover:border-black cursor-pointer sm:px-6 sm:text-sm"
                 }
               >
                 Daily Creativity
@@ -186,7 +186,7 @@ export function PortfolioExplorer({
             <li>
               <Link
                 href="/work/websites"
-                className="inline-flex items-center justify-center rounded-[8rem] border border-black/25 bg-white px-5 py-3 text-xs font-normal leading-[1.4] text-black hover:border-black sm:px-7 sm:text-sm"
+                className="inline-flex items-center justify-center rounded-[10px] border border-black/20 bg-white px-5 py-2.5 text-xs font-medium leading-[1.4] text-black shadow-[0_2px_6px_-2px_rgba(0,0,0,0.06)] hover:border-black sm:px-6 sm:text-sm"
               >
                 Websites
               </Link>
@@ -194,7 +194,7 @@ export function PortfolioExplorer({
             <li>
               <Link
                 href="/work/videos"
-                className="inline-flex items-center justify-center rounded-[8rem] border border-black/25 bg-white px-5 py-3 text-xs font-normal leading-[1.4] text-black hover:border-black sm:px-7 sm:text-sm"
+                className="inline-flex items-center justify-center rounded-[10px] border border-black/20 bg-white px-5 py-2.5 text-xs font-medium leading-[1.4] text-black shadow-[0_2px_6px_-2px_rgba(0,0,0,0.06)] hover:border-black sm:px-6 sm:text-sm"
               >
                 Videos
               </Link>
@@ -202,7 +202,7 @@ export function PortfolioExplorer({
             <li>
               <Link
                 href="/work/brand-posts"
-                className="inline-flex items-center justify-center rounded-[8rem] border border-black/25 bg-white px-5 py-3 text-xs font-normal leading-[1.4] text-black hover:border-black sm:px-7 sm:text-sm"
+                className="inline-flex items-center justify-center rounded-[10px] border border-black/20 bg-white px-5 py-2.5 text-xs font-medium leading-[1.4] text-black shadow-[0_2px_6px_-2px_rgba(0,0,0,0.06)] hover:border-black sm:px-6 sm:text-sm"
               >
                 Brand &amp; Posts
               </Link>
@@ -315,7 +315,7 @@ function EmptyWorkState({ onReset }: { onReset: () => void }) {
       <button
         type="button"
         onClick={onReset}
-        className="mt-6 inline-flex items-center justify-center rounded-[8rem] border border-black bg-black px-8 py-4 text-sm font-normal text-white cursor-pointer"
+        className="mt-6 inline-flex items-center justify-center rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-7 py-3.5 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] cursor-pointer"
       >
         Show All Work
       </button>

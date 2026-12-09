@@ -336,7 +336,7 @@ export function MobileMenu({
               target="_blank"
               rel="noopener noreferrer"
               onClick={closeMenu}
-              className="inline-flex h-[47px] w-full items-center justify-center gap-2.5 rounded-full bg-[#000000] px-8 font-display text-[14px] font-medium text-white hover:bg-[#1a1a1f]"
+              className="inline-flex h-[46px] w-full items-center justify-center gap-2.5 rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-7 font-display text-[14px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D]"
             >
               <span>Book a Call</span>
               <SlenderArrow />

@@ -178,7 +178,7 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
                 <button
                   type="button"
                   onClick={() => handleApplyClick(role.title)}
-                  className="inline-flex h-12 shrink-0 items-center justify-center gap-2.5 rounded-[8rem] border border-black bg-black px-8 text-sm font-medium text-white cursor-pointer"
+                  className="inline-flex h-12 shrink-0 items-center justify-center gap-2.5 rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-7 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] cursor-pointer"
                 >
                   <span>Apply Now</span>
                   <ElongatedArrow />
@@ -386,7 +386,7 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="inline-flex h-12 items-center justify-center gap-2.5 rounded-[8rem] border border-black bg-black px-10 text-sm font-medium text-white disabled:opacity-50 cursor-pointer"
+                className="inline-flex h-12 items-center justify-center gap-2.5 rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-8 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] disabled:opacity-50 cursor-pointer"
               >
                 <span>
                   {status === "submitting" ? "Uploading Application..." : "Submit Application"}

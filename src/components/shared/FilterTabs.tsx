@@ -75,7 +75,7 @@ export function FilterTabs({
             aria-selected={isActive}
             onClick={() => handleSelect(option.value)}
             className={cn(
-              "relative inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium cursor-pointer",
+              "relative inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-[10px] px-4 py-2 text-sm font-medium cursor-pointer",
               tone === "dark"
                 ? isActive
                   ? "text-white"
@@ -90,8 +90,10 @@ export function FilterTabs({
                 layoutId={layoutId}
                 transition={{ type: "spring", stiffness: 420, damping: 32 }}
                 className={cn(
-                  "absolute inset-0 rounded-full",
-                  tone === "dark" ? "bg-accent" : "bg-ink"
+                  "absolute inset-0 rounded-[10px]",
+                  tone === "dark"
+                    ? "bg-accent"
+                    : "border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)]"
                 )}
               />
             ) : null}

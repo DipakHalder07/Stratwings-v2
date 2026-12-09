@@ -10,6 +10,7 @@ import { ReelsShowcaseSection } from "@/components/home/ReelsShowcaseSection";
 import { ClientLogosSection } from "@/components/home/ClientLogosSection";
 import { JournalPreviewSection } from "@/components/home/JournalPreviewSection";
 import { PartnersSection } from "@/components/home/PartnersSection";
+import { TeamMindsSection } from "@/components/shared/TeamMindsSection";
 
 export default async function HomePage() {
   const [homeData, featuredReels, services, latestMonthly] =
@@ -50,7 +51,10 @@ export default async function HomePage() {
           monthly={latestMonthly}
         />
 
-        {/* 8. Unboxed Partner Spotlight */}
+        {/* 8. The Minds Behind The Work — Staggered 9-Column Team Mosaic */}
+        <TeamMindsSection />
+
+        {/* 9. Unboxed Partner Spotlight */}
         <PartnersSection partners={homeData.partnerSpotlights} />
       </div>
     </div>

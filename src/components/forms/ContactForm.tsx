@@ -248,10 +248,10 @@ export function ContactForm() {
                   aria-checked={active}
                   onClick={() => setValue("service", svc.slug, { shouldValidate: true })}
                   className={cn(
-                    "rounded-full border px-4 py-2 text-sm cursor-pointer",
+                    "rounded-[10px] border px-4 py-2 text-sm cursor-pointer",
                     active
-                      ? "border-black bg-black font-medium text-white"
-                      : "border-black/25 bg-white text-black hover:border-black"
+                      ? "border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)]"
+                      : "border-black/20 bg-white text-black shadow-[0_2px_6px_-2px_rgba(0,0,0,0.06)] hover:border-black"
                   )}
                 >
                   {svc.title}

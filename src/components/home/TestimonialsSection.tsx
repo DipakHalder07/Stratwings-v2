@@ -117,10 +117,10 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
                   type="button"
                   onClick={() => setIndex(idx)}
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 font-display text-xs font-semibold cursor-pointer",
+                    "inline-flex items-center gap-1.5 rounded-[10px] border px-4 py-1.5 font-display text-xs font-semibold cursor-pointer",
                     idx === index
-                      ? "border-[#2A2A33] bg-gradient-to-b from-[#202027] to-[#0B0B0E] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]"
-                      : "border-[#0E0E11]/12 bg-white/85 text-ink-secondary shadow-[inset_0_1px_0_rgba(255,255,255,1)] hover:border-[#0E0E11]/35 hover:text-ink"
+                      ? "border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)]"
+                      : "border-[#0E0E11]/15 bg-white text-ink-secondary shadow-[0_2px_6px_-2px_rgba(0,0,0,0.06)] hover:border-[#0E0E11]/40 hover:text-ink"
                   )}
                 >
                   {item.kind === "video" ? (

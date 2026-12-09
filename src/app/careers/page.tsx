@@ -29,7 +29,7 @@ export default function CareersPage() {
         </p>
         <a
           href="#openings"
-          className="mt-6 inline-flex h-12 items-center justify-center gap-2.5 rounded-[8rem] border border-black bg-black px-8 text-sm font-medium text-white cursor-pointer"
+          className="mt-6 inline-flex h-12 items-center justify-center gap-2.5 rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-7 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] cursor-pointer"
         >
           <span>See All Openings</span>
           <ElongatedArrow />
@@ -72,7 +72,7 @@ export default function CareersPage() {
         <div className="flex justify-center bg-white px-[5%] pb-16 pt-4">
           <a
             href="#openings"
-            className="inline-flex h-12 items-center justify-center gap-2.5 rounded-[8rem] border border-black bg-black px-8 text-sm font-medium text-white cursor-pointer"
+            className="inline-flex h-12 items-center justify-center gap-2.5 rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-7 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] cursor-pointer"
           >
             <span>See All Openings</span>
             <ElongatedArrow />

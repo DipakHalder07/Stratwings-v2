@@ -41,10 +41,10 @@ export function VideoPortfolioView({
                 aria-pressed={active}
                 onClick={() => setTab(option.key)}
                 className={cn(
-                  "rounded-full border px-4 py-2 text-xs font-medium cursor-pointer sm:text-sm",
+                  "rounded-[10px] border px-4 py-2 text-xs font-medium cursor-pointer sm:text-sm",
                   active
-                    ? "border-black bg-black text-white"
-                    : "border-black/20 bg-white text-black hover:border-black"
+                    ? "border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)]"
+                    : "border-black/20 bg-white text-black shadow-[0_2px_6px_-2px_rgba(0,0,0,0.06)] hover:border-black"
                 )}
               >
                 {option.label}

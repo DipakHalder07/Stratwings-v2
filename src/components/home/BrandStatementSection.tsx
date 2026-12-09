@@ -139,7 +139,7 @@ export function BrandStatementSection() {
 
           <Link
             href="/about"
-            className="inline-flex w-full max-w-[24.75rem] items-center justify-center rounded-[8rem] border border-black bg-black px-8 py-4 text-sm font-medium capitalize leading-[1.4] text-white cursor-pointer select-none"
+            className="inline-flex w-full max-w-[20rem] items-center justify-center rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-7 py-3.5 text-sm font-medium capitalize leading-[1.4] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] cursor-pointer select-none"
           >
             <span className="flex items-center gap-2">
               <span>Dive into our story</span>
