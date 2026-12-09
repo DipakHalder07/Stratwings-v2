@@ -3,9 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import type { ClientLogoItem } from "@/types/home";
-import { SectionHeading } from "@/components/shared/SectionHeading";
 import { getGsap } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 
@@ -24,16 +22,16 @@ const TONE_CLASSES: Record<ClientLogoItem["logoTone"], string> = {
 };
 
 const OPTICAL_BOX_CLASSES: Record<string, string> = {
-  "grand-casa": "h-[50px] w-[80px] lg:h-[58px] lg:w-[92px]",
-  anuraaga: "h-[32px] w-[124px] lg:h-[38px] lg:w-[152px]",
-  trinity: "h-[50px] w-[78px] lg:h-[58px] lg:w-[90px]",
-  summit: "h-[38px] w-[104px] lg:h-[44px] lg:w-[122px]",
-  istana: "h-[46px] w-[46px] lg:h-[52px] lg:w-[52px]",
-  vedas: "h-[34px] w-[132px] lg:h-[42px] lg:w-[162px]",
-  zoctor: "h-[30px] w-[120px] lg:h-[36px] lg:w-[146px]",
-  engineerdekho: "h-[24px] w-[144px] lg:h-[30px] lg:w-[178px]",
-  wikilifepedia: "h-[36px] w-[122px] lg:h-[44px] lg:w-[150px]",
-  alphabots: "h-[23px] w-[134px] lg:h-[28px] lg:w-[164px]",
+  "grand-casa": "h-[48px] w-[78px] lg:h-[56px] lg:w-[90px]",
+  anuraaga: "h-[30px] w-[120px] lg:h-[36px] lg:w-[148px]",
+  trinity: "h-[48px] w-[76px] lg:h-[56px] lg:w-[88px]",
+  summit: "h-[36px] w-[100px] lg:h-[42px] lg:w-[118px]",
+  istana: "h-[44px] w-[44px] lg:h-[50px] lg:w-[50px]",
+  vedas: "h-[32px] w-[126px] lg:h-[40px] lg:w-[156px]",
+  zoctor: "h-[28px] w-[114px] lg:h-[34px] lg:w-[142px]",
+  engineerdekho: "h-[23px] w-[138px] lg:h-[28px] lg:w-[172px]",
+  wikilifepedia: "h-[34px] w-[118px] lg:h-[42px] lg:w-[146px]",
+  alphabots: "h-[22px] w-[130px] lg:h-[26px] lg:w-[158px]",
 };
 
 export function ClientLogosSection({ logos }: ClientLogosSectionProps) {
@@ -69,26 +67,10 @@ export function ClientLogosSection({ logos }: ClientLogosSectionProps) {
   return (
     <section
       ref={sectionRef}
-      aria-label="Brands we partner with"
-      className="relative z-[1] bg-white pt-16 pb-0 md:pt-24 md:pb-0"
+      aria-label="Brands we work with"
+      className="relative z-[1] bg-white pt-10 pb-0 sm:pt-12 md:pt-14 md:pb-0"
     >
       <div className="container-editorial">
-        <SectionHeading
-          title="Brands we partner with"
-          description="Hospitality, couture, entertainment, and digital-first brands across India."
-          tone="light"
-          action={
-            <Link
-              href="/work"
-              className="inline-flex items-center gap-2 border-b border-ink/50 pb-1 font-display text-sm font-medium text-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-            >
-              <span>Explore our work</span>
-              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-            </Link>
-          }
-          className="mb-10"
-        />
-
         <ul
           role="list"
           className="grid grid-cols-2 gap-px bg-[#EBEBF0] md:grid-cols-5"
@@ -120,12 +102,12 @@ export function ClientLogosSection({ logos }: ClientLogosSectionProps) {
                   <Link
                     href={`/work/${logo.slug}`}
                     aria-label={`${logo.name}: view case study`}
-                    className="group relative flex h-[88px] w-full items-center justify-center bg-white px-4 hover:bg-[#F7F8FA] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink sm:h-[96px] md:px-3 lg:h-[112px] lg:px-6"
+                    className="group relative flex h-[80px] w-full items-center justify-center bg-white px-4 hover:bg-[#F7F8FA] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink sm:h-[88px] md:h-[92px] md:px-3 lg:h-[100px] lg:px-6"
                   >
                     {logoImage}
                   </Link>
                 ) : (
-                  <div className="group flex h-[88px] w-full items-center justify-center bg-white px-4 sm:h-[96px] md:px-3 lg:h-[112px] lg:px-6">
+                  <div className="group flex h-[80px] w-full items-center justify-center bg-white px-4 sm:h-[88px] md:h-[92px] md:px-3 lg:h-[100px] lg:px-6">
                     {logoImage}
                   </div>
                 )}

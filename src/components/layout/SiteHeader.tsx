@@ -50,7 +50,6 @@ export function SiteHeader({
   const pathname = usePathname();
   const [hidden, setHidden] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
-  const [compactLogo, setCompactLogo] = React.useState(false);
 
   const [openMenuState, setOpenMenuState] = React.useState<{
     key: DesktopMenuKey;
@@ -114,13 +113,12 @@ export function SiteHeader({
     };
   }, [activeMenu, mobileOpen, setActiveMenu, setMobileOpen]);
 
-  // Morph desktop logo on scroll + keep sticky mobile/tablet header always accessible
+  // Track scroll state + keep sticky mobile/tablet header always accessible
   React.useEffect(() => {
     const handleScroll = () => {
       const currentY = window.scrollY;
       const isDesktop = window.innerWidth >= 1024;
       setScrolled(currentY > 12);
-      setCompactLogo(isDesktop && currentY > 160);
 
       if (!isDesktop || activeMenu || mobileOpen) {
         setHidden(false);
@@ -203,7 +201,7 @@ export function SiteHeader({
           aria-label="Stratwings Home"
           className="inline-flex h-[30px] shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
-          <StratwingsLogo tone="dark" size="md" showDot={false} compact={compactLogo} />
+          <StratwingsLogo tone="dark" size="md" showDot={false} />
         </Link>
 
         {/* Desktop Nav — pixel-exact Schbang spacing: px-6, h-[67.6px], 14px font-medium */}
