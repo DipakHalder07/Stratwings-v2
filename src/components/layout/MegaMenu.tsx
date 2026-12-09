@@ -31,8 +31,8 @@ const ABOUT_LINKS = [
   { label: "Our Culture", href: "/culture" },
   { label: "All Services", href: "/services" },
   { label: "Meet The Team", href: "/team" },
-  { label: "Siliguri & Bangalore", href: "/contact#offices" },
   { label: "Pricing & Calculator", href: "/pricing" },
+  { label: "Contact & Studios", href: "/contact" },
 ];
 
 const RESOURCE_LINKS = [

@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { SITE_CONFIG } from "@data/site";
 import type { ClientCaseStudy } from "@/types/client";
 import type { MonthlyUpdate } from "@/types/monthly";
 import type { ServiceDetail } from "@/types/service";
@@ -309,15 +310,17 @@ export function SiteHeader({
             </Link>
           </nav>
 
-          {/* Flat obsidian black header CTA pill */}
-          <Link
-            href="/contact"
+          {/* Flat obsidian black header CTA pill — books discovery call on Cal.com */}
+          <a
+            href={SITE_CONFIG.bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             onMouseEnter={() => setActiveMenu(null)}
             className="ml-4 inline-flex h-[47px] items-center justify-center gap-2.5 rounded-full bg-[#000000] px-8 py-3 font-display text-[14px] font-medium text-white hover:bg-[#1a1a1f]"
           >
-            <span>Contact Us</span>
+            <span>Book a Call</span>
             <SlenderArrow />
-          </Link>
+          </a>
         </div>
 
         {/* Minimalist 2-line hamburger toggle morphing cleanly into an X */}

@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { SITE_CONFIG } from "@data/site";
 import type { MonthlyUpdate } from "@/types/monthly";
 import type { ServiceDetail } from "@/types/service";
 import { useSmoothScroll } from "@/components/layout/SmoothScrollProvider";
@@ -72,7 +73,7 @@ const ABOUT_LINKS = [
   { label: "Our Culture", href: "/culture" },
   { label: "Meet The Team", href: "/team" },
   { label: "Pricing & Calculator", href: "/pricing" },
-  { label: "Siliguri & Bangalore", href: "/contact#offices" },
+  { label: "Contact & Studios", href: "/contact" },
 ];
 
 const PANEL_EASE = [0.22, 1, 0.36, 1] as const;
@@ -328,16 +329,18 @@ export function MobileMenu({
             </ul>
           </nav>
 
-          {/* Clean single primary Contact Us CTA + subtle studio metadata line matching Desktop */}
+          {/* Clean single primary Book a Call CTA + subtle studio metadata line matching Desktop */}
           <div className="shrink-0 border-t border-black/10 bg-white px-5 pt-4 pb-6 sm:px-9">
-            <Link
-              href="/contact"
+            <a
+              href={SITE_CONFIG.bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={closeMenu}
               className="inline-flex h-[47px] w-full items-center justify-center gap-2.5 rounded-full bg-[#000000] px-8 font-display text-[14px] font-medium text-white hover:bg-[#1a1a1f]"
             >
-              <span>Contact Us</span>
+              <span>Book a Call</span>
               <SlenderArrow />
-            </Link>
+            </a>
             <div className="mt-3 flex items-center justify-between text-xs text-[#6E6D77]">
               <span>Siliguri &amp; Bangalore, India</span>
               <a href="tel:+918918926359" className="font-medium text-black hover:text-[#2257EB]">

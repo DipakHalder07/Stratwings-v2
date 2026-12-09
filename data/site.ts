@@ -15,7 +15,7 @@ export const SITE_CONFIG = {
     "Hi Stratwings team! I'd love to discuss a digital marketing project for my brand.",
   foundedYear: 2023,
   copyrightYear: 2026,
-  // TODO: Replace with your live Calendly or Cal.com scheduling link
+  // Cal.com booking URL (override via NEXT_PUBLIC_BOOKING_URL)
   bookingUrl:
     process.env.NEXT_PUBLIC_BOOKING_URL || "https://cal.com/stratwings/discovery-call",
   socials: [
