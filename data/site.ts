@@ -3,7 +3,7 @@ import type { NavLinkItem, OfficeLocation, SocialLinkItem } from "@/types/common
 export const SITE_CONFIG = {
   name: "Stratwings",
   legalName: "Stratwings Digital Marketing Agency",
-  tagline: "Results-oriented digital marketing for brands that want to soar.",
+  tagline: "Every brand has a story. We help you tell it right.",
   playfulFooterTagline: "Built in Siliguri & Bangalore. Designed to make your competitors check their analytics twice.",
   description:
     "Stratwings is a results-oriented digital marketing and creative agency with offices in Siliguri and Bangalore, partnering with hospitality, bridal, nightlife, and growth-focused brands across India.",

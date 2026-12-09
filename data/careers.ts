@@ -10,65 +10,85 @@ export interface CareerRole {
   requirements: string[];
 }
 
-// TODO: Verify active open roles and locations with Stratwings HR before launch.
 export const OPEN_ROLES: CareerRole[] = [
   {
-    slug: "reels-director-video-editor",
-    title: "Reels Director & Short-Form Video Editor",
+    slug: "performance-marketer",
+    title: "Performance Marketer",
+    department: "Performance & SEO",
+    location: "Siliguri",
+    type: "Full-Time",
+    experience: "1–3 years",
+    summary:
+      "Plan, launch, and scale ROAS-focused Meta and Google Search campaigns for hospitality, retail, real estate, and D2C brands from our Siliguri studio.",
+    responsibilities: [
+      "Manage monthly Meta Ads, Click-to-WhatsApp, and Google Search media budgets",
+      "Run structured creative testing sprints with our content and art direction team",
+      "Build clear weekly CPL, ROAS, and booking pipeline reports for partner founders",
+    ],
+    requirements: [
+      "Hands-on track record scaling Meta Ads and Google Search lead or sales funnels",
+      "Strong grasp of funnel attribution, landing-page CRO, and audience testing",
+      "In-office collaboration at our Siliguri studio",
+    ],
+  },
+  {
+    slug: "content-creator",
+    title: "Content Creator",
     department: "Creative & Reels",
     location: "Siliguri",
     type: "Full-Time",
     experience: "1–3 years",
     summary:
-      "Own on-location shoots and fast-turnaround vertical edits for luxury hotels, bridal houses, cafes, and nightlife accounts.",
+      "Concept, script, shoot, and direct high-retention Reels, brand storytelling films, and on-location shoots for flagship clients across East India.",
     responsibilities: [
-      "Script hooks, direct on-site shoots, and edit 15–20 vertical Reels monthly",
-      "Collaborate with strategists on watch-time retention and sound design",
-      "Deliver polished 48-hour event turnaround cuts when campaigns spike",
+      "Develop hooks, scripts, and shot lists for hospitality, retail, FMCG, and events",
+      "Direct on-site shoots and collaborate with editors on pacing and sound design",
+      "Stay ahead of regional cultural moments, festive campaigns, and organic trends",
     ],
     requirements: [
-      "Strong portfolio of Instagram Reels / Shorts with real pacing and taste",
-      "Proficiency in Premiere Pro / DaVinci Resolve / CapCut Pro & basic lighting",
-      "Comfortable travelling to shoots across Siliguri, Darjeeling & Kolkata",
+      "Strong portfolio of Instagram Reels, short-form commercials, or branded stories",
+      "Comfortable on camera, behind the lens, and directing client teams on set",
+      "Based in or ready to work in-office at our Siliguri studio",
     ],
   },
   {
-    slug: "performance-marketing-specialist",
-    title: "Performance Marketing Specialist (Meta & Google Ads)",
-    department: "Performance & SEO",
-    location: "Bangalore / Hybrid",
+    slug: "art-director",
+    title: "Art Director",
+    department: "Creative & Reels",
+    location: "Siliguri",
     type: "Full-Time",
     experience: "2–4 years",
     summary:
-      "Plan, launch, and scale ROAS-focused Meta and Google Search campaigns with clean GA4 and CAPI attribution.",
+      "Lead visual direction across brand identities, festive campaigns, packaging, editorial Instagram carousels, and commercial key visuals.",
     responsibilities: [
-      "Manage monthly media budgets across hospitality, retail, and D2C funnels",
-      "Run structured creative testing sprints alongside our design & video team",
-      "Build clear weekly CPL, ROAS, and pipeline reports for founders",
+      "Own campaign art direction from moodboards and typography to final delivery",
+      "Design bold brand worlds, print collateral, menus, and high-save social systems",
+      "Mentor junior designers and partner closely with motion and web teams",
     ],
     requirements: [
-      "Hands-on track record scaling Meta Ads, Click-to-WhatsApp, and Google Search",
-      "Fluency in Google Tag Manager, GA4 events, and Meta Conversions API",
-      "Sharp analytical mindset, comfortable cutting weak ads quickly",
+      "Portfolio demonstrating sharp typography, original concepts, and brand craft",
+      "Mastery of Figma, Illustrator, and Photoshop",
+      "In-office role at our Siliguri studio",
     ],
   },
   {
-    slug: "brand-social-designer",
-    title: "Visual & Brand Designer",
-    department: "Creative & Reels",
-    location: "Siliguri / Hybrid",
-    type: "Full-Time",
-    experience: "1–3 years",
+    slug: "marketing-intern",
+    title: "Marketing Intern",
+    department: "Client Growth",
+    location: "Siliguri",
+    type: "Full-Time / Internship",
+    experience: "0–1 year",
     summary:
-      "Design bold brand identities, editorial Instagram carousels, menus, packaging, and campaign key visuals.",
+      "Join our Siliguri studio floor to support live client campaigns, social calendars, shoot prep, research, and performance reporting.",
     responsibilities: [
-      "Craft logo systems, typography pairings, and brand books",
-      "Design high-save Instagram carousels and Meta ad static variations",
-      "Collaborate directly with web engineers on UI direction",
+      "Assist strategists with competitor audits, trend decks, and content calendars",
+      "Support on-location shoots, community management, and campaign launch checklists",
+      "Learn end-to-end brand storytelling, Reels production, and paid social fundamentals",
     ],
     requirements: [
-      "Portfolio demonstrating clean typography, strong grid sense, and original ideas",
-      "Proficiency in Figma, Illustrator, and Photoshop",
+      "Curious, detail-oriented, and obsessed with great digital storytelling",
+      "Clear written communication in English and Hindi (Bengali is a plus)",
+      "Available for an in-office internship in Siliguri",
     ],
   },
   {
@@ -79,15 +99,15 @@ export const OPEN_ROLES: CareerRole[] = [
     type: "Full-Time",
     experience: "1–3 years",
     summary:
-      "Build fast, accessible Next.js, TypeScript, Tailwind, and Shopify experiences that hit 90+ mobile Lighthouse scores.",
+      "Build fast, accessible Next.js, TypeScript, Tailwind, and Shopify experiences engineered for conversion and 90+ mobile Lighthouse scores.",
     responsibilities: [
-      "Translate Figma prototypes into responsive, animation-rich Next.js apps",
+      "Translate Figma prototypes into responsive, motion-crafted Next.js applications",
       "Implement technical SEO, structured JSON-LD, and headless CMS schemas",
-      "Integrate forms, booking widgets, WhatsApp triggers, and analytics cleanly",
+      "Integrate booking funnels, WhatsApp triggers, and CRM forms cleanly",
     ],
     requirements: [
       "Strong TypeScript, React / Next.js App Router, and Tailwind CSS fluency",
-      "Eye for micro-interactions (Framer Motion / GSAP) and clean semantic HTML",
+      "Eye for typography, layout precision, and clean semantic HTML",
     ],
   },
 ];

@@ -1,4 +1,8 @@
-import { COMMERCIAL_VIDEOS, VERTICAL_REELS_PORTFOLIO } from "@data/portfolios";
+import {
+  COMMERCIAL_VIDEOS,
+  INSTAGRAM_CAMPAIGN_HIGHLIGHTS,
+  VERTICAL_REELS_PORTFOLIO,
+} from "@data/portfolios";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { WorkSubNav } from "@/components/work/WorkSubNav";
@@ -7,7 +11,7 @@ import { VideoPortfolioView } from "@/components/work/VideoPortfolioView";
 export const metadata = createPageMetadata({
   title: "Video & Reels Production Portfolio",
   description:
-    "Watch Stratwings's commercial hospitality films, ad documentaries, and high-retention 9:16 vertical Reels built for organic reach and bookings.",
+    "Watch Stratwings's commercial hospitality films, 3D CGI launches, and high-retention 9:16 vertical Reels built for organic reach and bookings.",
   path: "/work/videos",
 });
 
@@ -24,8 +28,8 @@ export default function VideosPortfolioPage() {
           </h1>
         </div>
         <p className="mt-4 max-w-2xl text-[15px] leading-[1.6] text-[#444444] sm:text-base">
-          Commercial property films, launch documentaries, and fast-paced vertical Reels shot and
-          graded by our Siliguri and Bangalore production teams.
+          Commercial property films, 3D CGI launches, and fast-paced vertical Reels shot and graded
+          by our Siliguri and Bangalore production teams.
         </p>
       </section>
 
@@ -34,6 +38,7 @@ export default function VideosPortfolioPage() {
       <VideoPortfolioView
         commercialFilms={COMMERCIAL_VIDEOS}
         reels={VERTICAL_REELS_PORTFOLIO}
+        instagramCampaigns={INSTAGRAM_CAMPAIGN_HIGHLIGHTS}
       />
     </GsapPageReveal>
   );

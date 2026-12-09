@@ -1,5 +1,5 @@
 import { CLIENT_LOGOS } from "@data/home";
-import { BRAND_POST_PORTFOLIO } from "@data/portfolios";
+import { BRAND_POST_PORTFOLIO, INSTAGRAM_CAMPAIGN_HIGHLIGHTS } from "@data/portfolios";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { WorkSubNav } from "@/components/work/WorkSubNav";
@@ -32,7 +32,11 @@ export default function BrandPostsPortfolioPage() {
 
       <WorkSubNav active="brand-posts" />
 
-      <BrandPostPortfolioView logos={CLIENT_LOGOS} posts={BRAND_POST_PORTFOLIO} />
+      <BrandPostPortfolioView
+        logos={CLIENT_LOGOS}
+        posts={BRAND_POST_PORTFOLIO}
+        instagramCampaigns={INSTAGRAM_CAMPAIGN_HIGHLIGHTS}
+      />
     </GsapPageReveal>
   );
 }

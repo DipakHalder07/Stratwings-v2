@@ -38,10 +38,29 @@ export interface BrandPostPortfolioItem {
   category: BrandPostFilter;
   formatLabel: string;
   caseStudyHref?: string;
+  instagramUrl?: string;
   src: string;
   alt: string;
   width: number;
   height: number;
+}
+
+export type InstagramCampaignCategory =
+  | "CGI & VFX"
+  | "Retail & FMCG"
+  | "Hospitality & F&B"
+  | "Events & Sports"
+  | "Fashion & Tech";
+
+export interface InstagramCampaignItem {
+  id: string;
+  brand: string;
+  handle: string;
+  title: string;
+  category: InstagramCampaignCategory;
+  metric: string;
+  summary: string;
+  instagramUrl: string;
 }
 
 export const WEBSITE_PORTFOLIO: WebsitePortfolioItem[] = [
@@ -213,15 +232,16 @@ export const COMMERCIAL_VIDEOS: CommercialVideoItem[] = [
         width: 1400,
         height: 934,
       },
+      instagramUrl: "https://www.instagram.com/stratwings/reel/DWdgtcpCEqQ/",
     },
   },
   {
     id: "film-odyssey-aftermovie",
-    client: "Kolkata Odyssey",
+    client: "Kolkata Odyssey (B Praak Live)",
     title: "Live Open-Stage Campaign Aftermovie",
     category: "Event Documentary · 16:9",
     summary:
-      "Fast-turnaround festival recap capturing live crowd energy, backstage soundchecks, and acoustic headline sets.",
+      "Fast-turnaround festival recap capturing live crowd energy at PC Chandra Gardens, backstage soundchecks, and headline sets.",
     video: {
       id: "portfolio-odyssey-film",
       title: "Live Open-Stage Campaign Aftermovie",
@@ -233,6 +253,7 @@ export const COMMERCIAL_VIDEOS: CommercialVideoItem[] = [
         width: 1376,
         height: 768,
       },
+      instagramUrl: "https://www.instagram.com/kolkataodyssey/reel/DEM9v2Sz2Lw/",
     },
   },
 ];
@@ -344,6 +365,7 @@ export const BRAND_POST_PORTFOLIO: BrandPostPortfolioItem[] = [
     category: "Editorial Campaigns",
     formatLabel: "Instagram Feed & Carousel",
     caseStudyHref: "/work/anuraaga",
+    instagramUrl: "https://www.instagram.com/stratwings/p/C5QvpwbhYVZ/",
     src: "/images/real/anuraaga-feature.jpg",
     alt: "Anuraaga crimson embroidered bridal campaign creative",
     width: 691,
@@ -356,6 +378,7 @@ export const BRAND_POST_PORTFOLIO: BrandPostPortfolioItem[] = [
     category: "Social Posts",
     formatLabel: "Key Visual Poster",
     caseStudyHref: "/work/raag",
+    instagramUrl: "https://www.instagram.com/raaagsiliguri/reel/DDL6ky3Cekd/",
     src: "/images/real/raag-post.jpg",
     alt: "Raag weekend music event key visual graphic",
     width: 690,
@@ -368,6 +391,7 @@ export const BRAND_POST_PORTFOLIO: BrandPostPortfolioItem[] = [
     category: "Social Posts",
     formatLabel: "Branded Social Post",
     caseStudyHref: "/work/grand-casa",
+    instagramUrl: "https://www.instagram.com/thegrandcasahotel/reel/DC6SdMesyBF/",
     src: "/images/real/grand-casa-post.jpg",
     alt: "The Grand Casa hospitality suite Instagram creative",
     width: 691,
@@ -416,6 +440,7 @@ export const BRAND_POST_PORTFOLIO: BrandPostPortfolioItem[] = [
     category: "Social Posts",
     formatLabel: "Event Carousel Series",
     caseStudyHref: "/work/kolkata-odyssey",
+    instagramUrl: "https://www.instagram.com/kolkataodyssey/reel/DDcDhYVzWPV/",
     src: "/images/placeholders/case-kolkata-odyssey.jpg",
     alt: "Kolkata Odyssey festival lineup social campaign",
     width: 1376,
@@ -440,10 +465,234 @@ export const BRAND_POST_PORTFOLIO: BrandPostPortfolioItem[] = [
     category: "Editorial Campaigns",
     formatLabel: "Architectural Property Stills",
     caseStudyHref: "/work/grand-casa",
+    instagramUrl: "https://www.instagram.com/thegrandcasahotel/reel/DCQ0A5BNT3g/",
     src: "/images/real/grand-casa-rooftop.jpg",
     alt: "Grand Casa sunlit open-air rooftop banquet showcase",
     width: 1400,
     height: 934,
+  },
+];
+
+export const INSTAGRAM_CAMPAIGN_HIGHLIGHTS: InstagramCampaignItem[] = [
+  {
+    id: "ig-sushil-toys-cgi",
+    brand: "Sushil Toys",
+    handle: "@sushiltoys_",
+    title: "3D CGI Portal Ad Film",
+    category: "CGI & VFX",
+    metric: "332K views",
+    summary:
+      "Playful 3D CGI portal reveal bringing childhood imagination to life for Siliguri's flagship toy destination.",
+    instagramUrl: "https://www.instagram.com/sushiltoys_/reel/DR9XwZCkXVv/",
+  },
+  {
+    id: "ig-relay-automation",
+    brand: "Relay Automation",
+    handle: "@relay_automation",
+    title: "Sonos 5.1 Wireless Audio Film",
+    category: "Retail & FMCG",
+    metric: "114K views",
+    summary:
+      "Architectural smart-home reel spotlighting spatial Sonos wireless sound and connected living.",
+    instagramUrl: "https://www.instagram.com/relay_automation/reel/DUFWI9Ok1M_/",
+  },
+  {
+    id: "ig-raaag-cgi",
+    brand: "Raaag Siliguri",
+    handle: "@raaagsiliguri",
+    title: "Bollywood Night 3D CGI Sky Banner",
+    category: "CGI & VFX",
+    metric: "87.3K views",
+    summary:
+      "Mixed-reality CGI hot-air balloons and city billboard reveal driving sold-out Saturday lounge tables.",
+    instagramUrl: "https://www.instagram.com/raaagsiliguri/reel/C-7JtlSg_Bz/",
+  },
+  {
+    id: "ig-sunburn-reload",
+    brand: "Sunburn Reload Siliguri",
+    handle: "@east_unfiltered",
+    title: "Citywide Festival CGI Countdown",
+    category: "CGI & VFX",
+    metric: "64.6K views",
+    summary:
+      "Giant CGI festival banner reveal over Siliguri driving pre-event pass bookings at Utssav Resorts.",
+    instagramUrl: "https://www.instagram.com/east_unfiltered/reel/DB9YOAQhaaf/",
+  },
+  {
+    id: "ig-green-kavach",
+    brand: "Green Kavach",
+    handle: "@green_kavach",
+    title: "Mayfair Majestic Founder Feature",
+    category: "Retail & FMCG",
+    metric: "36.2K views",
+    summary:
+      "Founder-led architectural showcase of rust-proof PPGI door and window frames at Mayfair Majestic.",
+    instagramUrl: "https://www.instagram.com/green_kavach/reel/DCiphCVh1Dy/",
+  },
+  {
+    id: "ig-specsbunker-diwali",
+    brand: "SpecsBunker",
+    handle: "@specsbunker",
+    title: "Diwali Emotional Brand Ad Film",
+    category: "Retail & FMCG",
+    metric: "35.3K views",
+    summary:
+      "Warm Diwali storytelling film crafted across 8 optical stores in Siliguri, Bangalore, Hyderabad, and Vizag.",
+    instagramUrl: "https://www.instagram.com/specsbunker/reel/DP8KRLokuBs/",
+  },
+  {
+    id: "ig-tanishq-matigara",
+    brand: "Tanishq Matigara",
+    handle: "@tanishq_burdwanroad_matigara",
+    title: "Siliguri Flagship Showroom Launch",
+    category: "Retail & FMCG",
+    metric: "Store Launch",
+    summary:
+      "Golden-hour architectural exterior and wedding-season showroom launch film for Tanishq Matigara.",
+    instagramUrl: "https://www.instagram.com/tanishq_burdwanroad_matigara/reel/DfchVPkM15t/",
+  },
+  {
+    id: "ig-shree-shyam-sweets",
+    brand: "Shree Shyam Sweets",
+    handle: "@shreeshyamsweets.in",
+    title: "Diwali Gifting & Curated Hampers Film",
+    category: "Hospitality & F&B",
+    metric: "25.1K+ Series",
+    summary:
+      "Festive gifting, crunchy snacks, and studio-visit Reels series built for high seasonal footfall.",
+    instagramUrl: "https://www.instagram.com/shreeshyamsweets.in/reel/DfPo3V9C9gb/",
+  },
+  {
+    id: "ig-grand-casa-christmas",
+    brand: "The Grand Casa",
+    handle: "@thegrandcasahotel",
+    title: "Casa Christmas Market Campaign",
+    category: "Hospitality & F&B",
+    metric: "23K views",
+    summary:
+      "Multi-reel countdown and festive carnival film driving peak-season banquet and suite inquiries.",
+    instagramUrl: "https://www.instagram.com/thegrandcasahotel/reel/DD3tr-4Nv--/",
+  },
+  {
+    id: "ig-vedas-qawwali",
+    brand: "Veda's Events",
+    handle: "@vedaseventslg",
+    title: "Sagar Wali Qawwali Cinematic Recap",
+    category: "Events & Sports",
+    metric: "21.4K views",
+    summary:
+      "Teaser campaign, influencer rollout, and concert recap film at The Cindrella Hotel, Siliguri.",
+    instagramUrl: "https://www.instagram.com/vedaseventslg/reel/DEHGjiVIK0Q/",
+  },
+  {
+    id: "ig-specsbunker-meta",
+    brand: "SpecsBunker × Ray-Ban Meta",
+    handle: "@specsbunker",
+    title: "Smart Glasses Product Launch Reel",
+    category: "Retail & FMCG",
+    metric: "17.2K views",
+    summary:
+      "Crisp studio product motion reel introducing Ray-Ban Meta smart eyewear to SpecsBunker stores.",
+    instagramUrl: "https://www.instagram.com/specsbunker/reel/DKj1mrpPil9/",
+  },
+  {
+    id: "ig-spl-cricket",
+    brand: "Siliguri Premier League",
+    handle: "@siliguripremierleague",
+    title: "VFX Motion-Tracked Cricket Promo",
+    category: "Events & Sports",
+    metric: "13.2K views",
+    summary:
+      "Fast-cut turf cricket VFX reel and registration push driving 100+ team signups across Siliguri.",
+    instagramUrl: "https://www.instagram.com/siliguripremierleague/reel/DHdczVzhruO/",
+  },
+  {
+    id: "ig-kari-leaf-cgi",
+    brand: "Kari Leaf Siliguri",
+    handle: "@karileaf_slg",
+    title: "CGI Storefront & Kitchen Reels",
+    category: "CGI & VFX",
+    metric: "13.1K views",
+    summary:
+      "Mixed-reality storefront hologram CGI and witty behind-the-scenes staff reels for SF Road's South Indian spot.",
+    instagramUrl: "https://www.instagram.com/karileaf_slg/reel/DGzpTmNM0TH/",
+  },
+  {
+    id: "ig-kolkata-odyssey",
+    brand: "Kolkata Odyssey",
+    handle: "@kolkataodyssey",
+    title: "B Praak Live Concert Aftermovie",
+    category: "Events & Sports",
+    metric: "6,000+ Crowd",
+    summary:
+      "Full countdown suite and live aftermovie for B Praak Live at PC Chandra Gardens, Kolkata.",
+    instagramUrl: "https://www.instagram.com/kolkataodyssey/reel/DEM9v2Sz2Lw/",
+  },
+  {
+    id: "ig-nidhi-tea",
+    brand: "Nidhi Tea",
+    handle: "@nidhitea.siliguri",
+    title: "Shakti'r Golpo Durga Puja Film",
+    category: "Retail & FMCG",
+    metric: "Pujo Campaign",
+    summary:
+      "Emotion-led Bengali Durga Puja brand film celebrating everyday resilience and festive warmth.",
+    instagramUrl: "https://www.instagram.com/nidhitea.siliguri/reel/DehTh09jSuZ/",
+  },
+  {
+    id: "ig-istana-resort",
+    brand: "Istana Resort & Spa",
+    handle: "@stratwings",
+    title: "To Breathe Hilltop Wellness Cut",
+    category: "Hospitality & F&B",
+    metric: "Brand Film",
+    summary:
+      "Sensory spa and hillside resort hospitality film crafted on location for Istana by Sagar.",
+    instagramUrl: "https://www.instagram.com/stratwings/reel/DWdgtcpCEqQ/",
+  },
+  {
+    id: "ig-cp-real-estate",
+    brand: "CP Real Estate",
+    handle: "@cprealestate.in",
+    title: "CP Greens Luxury Residences Reel",
+    category: "Retail & FMCG",
+    metric: "84% Sold",
+    summary:
+      "Ready-to-move 3 & 4 BHK architectural walkthrough campaign on Sevoke Road, Siliguri.",
+    instagramUrl: "https://www.instagram.com/cprealestate.in/reel/Darja__iprP/",
+  },
+  {
+    id: "ig-tiffins-by-sagar",
+    brand: "Tiffins by Sagar",
+    handle: "@tiffins.by.sagar",
+    title: "Taste Like Home & Freedom Run 2026",
+    category: "Hospitality & F&B",
+    metric: "Brand & Event",
+    summary:
+      "Emotional homestyle-meals commercial and citywide Freedom Run 2026 partner aftermovie.",
+    instagramUrl: "https://www.instagram.com/shoaib_nawab09/reel/DRGrBeGiHXr/",
+  },
+  {
+    id: "ig-anuraaga-bridal",
+    brand: "Anuraaga Bridal",
+    handle: "@anuraaga._",
+    title: "Designer Bridal & Mehndi Showcase",
+    category: "Fashion & Tech",
+    metric: "Couture Reels",
+    summary:
+      "Handcrafted bridal and bridesmaid couture reels by Purnima J Agarwal driving studio appointments.",
+    instagramUrl: "https://www.instagram.com/anuraaga._/reel/C0wsgIIMOAi/",
+  },
+  {
+    id: "ig-alphabots-fintech",
+    brand: "Alphabots",
+    handle: "@alphabots.in",
+    title: "Algorithmic Trading Product Explainer",
+    category: "Fashion & Tech",
+    metric: "Fintech Reel",
+    summary:
+      "Crisp motion explainer positioning Alphabots for modern automated trading audiences.",
+    instagramUrl: "https://www.instagram.com/alphabots.in/reel/C3iFStDxEw8/",
   },
 ];
 

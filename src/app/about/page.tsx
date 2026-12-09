@@ -13,8 +13,8 @@ export default function AboutPage() {
     <div className="bg-white text-black">
       {/* 1. Stark Editorial Title */}
       <section className="relative z-[1] flex flex-col items-start bg-white p-[5%]">
-        <h1 className="text-[24px] font-bold capitalize leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]">
-          We Bring Brands Built To Soar!
+        <h1 className="text-[24px] font-bold leading-[1.2] text-black sm:text-[37px] sm:leading-[1.3] md:text-[36px] lg:text-[48px] xl:leading-[1.2]">
+          Every brand has a story. We help you tell it right.
         </h1>
       </section>
 
@@ -22,7 +22,7 @@ export default function AboutPage() {
       <section className="relative z-[1] bg-white px-[5%] pb-[5%]">
         <div className="flex flex-col gap-[25px] border-t border-[#bbbbbb] pt-[5%] md:flex-row md:gap-0">
           <h2 className="text-xl font-bold leading-[1.6] text-black md:w-[29%] md:shrink-0 lg:text-[26px]">
-            Our mission – bringing flagship creative craft and measurable growth across India!
+            Our mission: bringing flagship creative craft and measurable growth across India.
           </h2>
 
           <div className="flex flex-col gap-[1.4em] text-base leading-[1.2] text-black md:pl-10 md:leading-[1.4] min-[1440px]:w-[70%]">
