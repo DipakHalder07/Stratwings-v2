@@ -113,7 +113,7 @@ export function WebsitePortfolioView({ items }: WebsitePortfolioViewProps) {
                     className="inline-flex items-center gap-2 text-xs font-semibold text-black underline underline-offset-4"
                   >
                     <span>View Case Study</span>
-                    <ElongatedArrow className="h-2.5 w-4" />
+                    <ElongatedArrow className="h-3.5 w-3.5" />
                   </Link>
                 ) : (
                   <Link
@@ -121,7 +121,7 @@ export function WebsitePortfolioView({ items }: WebsitePortfolioViewProps) {
                     className="inline-flex items-center gap-2 text-xs font-semibold text-black underline underline-offset-4"
                   >
                     <span>Build Similar Site</span>
-                    <ElongatedArrow className="h-2.5 w-4" />
+                    <ElongatedArrow className="h-3.5 w-3.5" />
                   </Link>
                 )}
               </div>

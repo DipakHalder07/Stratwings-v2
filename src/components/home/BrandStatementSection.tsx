@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { getGsap } from "@/lib/gsap";
 
 export function BrandStatementSection() {
@@ -141,11 +142,9 @@ export function BrandStatementSection() {
             href="/about"
             className="inline-flex w-full max-w-[20rem] items-center justify-center rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-7 py-3.5 text-sm font-medium capitalize leading-[1.4] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] cursor-pointer select-none"
           >
-            <span className="flex items-center gap-2">
+            <span className="flex items-center gap-2.5">
               <span>Dive into our story</span>
-              <span aria-hidden="true" className="pb-0.5 text-[1.2rem] leading-none">
-                →
-              </span>
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </span>
           </Link>
         </div>

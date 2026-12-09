@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { SITE_CONFIG } from "@data/site";
 import type { MonthlyUpdate } from "@/types/monthly";
 import type { ServiceDetail } from "@/types/service";
@@ -30,26 +31,6 @@ function MenuChevron({ rotated }: { rotated: boolean }) {
       )}
     >
       <path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-    </svg>
-  );
-}
-
-/** Slender elongated editorial arrow matching Contact Us pill */
-function SlenderArrow({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 12"
-      fill="none"
-      className={cn("h-3 w-6 shrink-0", className)}
-    >
-      <path
-        d="M1 6H22M22 6L17 1M22 6L17 11"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
     </svg>
   );
 }
@@ -339,7 +320,7 @@ export function MobileMenu({
               className="inline-flex h-[46px] w-full items-center justify-center gap-2.5 rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-7 font-display text-[14px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D]"
             >
               <span>Book a Call</span>
-              <SlenderArrow />
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </a>
             <div className="mt-3 flex items-center justify-between text-xs text-[#6E6D77]">
               <span>Siliguri &amp; Bangalore, India</span>
