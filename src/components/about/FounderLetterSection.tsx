@@ -144,17 +144,17 @@ export function FounderLetterSection() {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white to-transparent"
       />
 
-      <div className="relative z-[1] mx-auto w-full max-w-[840px]">
+      <div className="relative z-[1] mx-auto w-full max-w-[740px]">
         {/* Clean centered heading (zero preheading/eyebrow above h2) */}
         <h2
           id="founder-letter-heading"
-          className="text-center font-display text-[32px] font-bold leading-[1.14] tracking-[-0.025em] text-black sm:text-[42px] lg:text-[48px]"
+          className="text-center font-display text-[32px] font-bold leading-[1.14] tracking-[-0.025em] text-black sm:text-[42px] lg:text-[46px]"
         >
           From our founder to you
         </h2>
 
-        {/* Stacked Two-Sheet Tactile Postcard */}
-        <div data-letter-reveal className="relative mx-auto mt-12 sm:mt-14">
+        {/* Stacked Two-Sheet Tactile Postcard matching live proportions */}
+        <div data-letter-reveal className="relative mx-auto mt-10 sm:mt-12">
           {/* Subtle second postcard sheet peeking underneath */}
           <div
             aria-hidden="true"
@@ -162,29 +162,28 @@ export function FounderLetterSection() {
           />
 
           {/* Front angled stationery postcard */}
-          <article className="relative -rotate-[0.95deg] overflow-hidden rounded-[4px] border border-black/[0.08] bg-gradient-to-br from-[#FBFBFD] via-[#F6F7FA] to-[#F0F2F6] px-7 py-9 shadow-[0_24px_60px_-24px_rgba(14,14,17,0.22),0_4px_14px_-4px_rgba(14,14,17,0.06)] sm:px-12 sm:py-12">
-            {/* Soft faded monochrome etched team photo blended into right paper edge */}
+          <article className="relative -rotate-[0.95deg] overflow-hidden rounded-[4px] border border-black/[0.08] bg-gradient-to-br from-[#FBFBFD] via-[#F6F7FA] to-[#F0F2F6] px-7 py-8 shadow-[0_24px_60px_-24px_rgba(14,14,17,0.22),0_4px_14px_-4px_rgba(14,14,17,0.06)] sm:px-10 sm:py-9">
+            {/* Pencil-sketched Stratwings team selfie blended cleanly into right corner */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 hidden w-[56%] select-none sm:block"
+              className="pointer-events-none absolute inset-y-0 right-0 hidden w-[64%] select-none sm:block"
               style={{
                 maskImage:
-                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 34%, rgba(0,0,0,0.9) 70%, rgba(0,0,0,0.95) 100%)",
+                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 32%, rgba(0,0,0,0.95) 62%, black 100%)",
                 WebkitMaskImage:
-                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 34%, rgba(0,0,0,0.9) 70%, rgba(0,0,0,0.95) 100%)",
+                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 32%, rgba(0,0,0,0.95) 62%, black 100%)",
               }}
             >
               <div className="relative h-full w-full">
                 <Image
-                  src="/images/team/stratwings-team-group.jpg"
+                  src="/images/about/team-selfie-sketch.jpg"
                   alt=""
                   fill
                   loading="eager"
                   sizes="480px"
-                  className="object-cover object-top grayscale contrast-[1.18] brightness-[1.22] opacity-[0.22] mix-blend-multiply"
+                  className="object-cover object-right-bottom opacity-[0.44] mix-blend-multiply"
                 />
               </div>
-              <div className="absolute inset-0 bg-gradient-to-b from-[#F7F8FA]/80 via-transparent to-transparent" />
             </div>
 
             {/* Official StratWings Circular Postmark Stamp in Brand Blue */}
@@ -198,7 +197,7 @@ export function FounderLetterSection() {
             </div>
 
             {/* Letter Narrative Copy */}
-            <div className="relative z-10 mt-12 max-w-[430px] space-y-5 text-[14.5px] leading-[1.68] text-[#2A2A32] sm:mt-7 sm:text-[15px]">
+            <div className="relative z-10 mt-12 max-w-[355px] space-y-4 text-[13.5px] leading-[1.64] text-[#2A2A32] sm:mt-6 sm:text-[14px]">
               <p>
                 Stratwings started in Siliguri with a simple idea: building standout brands, films,
                 and websites shouldn&apos;t feel complicated or fragile. Over time, we&apos;ve seen
@@ -214,7 +213,7 @@ export function FounderLetterSection() {
             </div>
 
             {/* Handwritten Signature & Founder Attribution */}
-            <div className="relative z-10 mt-8">
+            <div className="relative z-10 mt-6">
               <FounderSignature />
               <p className="mt-2 font-display text-[13px] font-bold leading-snug text-black">
                 Naman Agarwal
