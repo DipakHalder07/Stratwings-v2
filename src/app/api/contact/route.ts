@@ -58,7 +58,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       ok: true,
       mode: delivery.mode,
-      message: "Inquiry sent! Our Siliguri & Bangalore team will respond within 1 business day.",
+      message: "Inquiry sent! Our Siliguri team will respond within 1 business day.",
     });
   } catch (error) {
     console.error("[API /api/contact] Error:", error);

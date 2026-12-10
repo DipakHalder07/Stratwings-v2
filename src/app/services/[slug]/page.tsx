@@ -64,7 +64,7 @@ const SOLUTION_DISPLAY_META: Record<
         id: "film",
         title: "Film Production, AVs and Product Photography",
         description:
-          "End-to-end on-location cinematography, hotel property tours, tabletop food & nightlife shoots, and fashion lookbooks produced in-house across Siliguri, Kolkata, and Bangalore.",
+          "End-to-end on-location cinematography, hotel property tours, tabletop food & nightlife shoots, and fashion lookbooks produced in-house across Siliguri, North Bengal, and Kolkata.",
       },
       {
         id: "planning",
@@ -144,7 +144,7 @@ const SOLUTION_DISPLAY_META: Record<
         id: "google",
         title: "Google Search & Performance Max",
         description:
-          "Capture active high-intent queries across Siliguri, Bangalore, and pan-India while defending branded search from OTA aggregators.",
+          "Capture active high-intent queries across Siliguri, East India, and pan-India while defending branded search from OTA aggregators.",
       },
       {
         id: "capi",
@@ -214,7 +214,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
 
   const display = SOLUTION_DISPLAY_META[service.slug];
   return createPageMetadata({
-    title: display ? `${display.headline} Agency` : `${service.title} Agency in Siliguri & Bangalore`,
+    title: display ? `${display.headline} Agency` : `${service.title} Agency in Siliguri`,
     description: display ? display.intro : service.shortSummary,
     path: `/services/${service.slug}`,
   });

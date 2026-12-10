@@ -153,7 +153,7 @@ export function VideoPortfolioView({
                 Vertical Reels Built For Organic Recall
               </h2>
               <p className="max-w-md text-sm leading-[1.6] text-white/70 sm:text-[15px]">
-                Scripted, shot, and edited in-house across Siliguri, Kolkata, and Bangalore. Tap
+                Scripted, shot, and edited in-house across Siliguri, North Bengal, and Kolkata. Tap
                 any iPhone frame to watch with sound.
               </p>
             </div>

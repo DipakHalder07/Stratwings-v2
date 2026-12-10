@@ -15,7 +15,7 @@ import { ClientGallerySection } from "@/components/work/ClientGallerySection";
 export const metadata = createPageMetadata({
   title: "Culture & Life at Stratwings",
   description:
-    "Explore Stratwings studio culture across Siliguri and Bangalore: Employee of the Month archive, new joiners, work anniversaries, and shoot behind-the-scenes.",
+    "Explore Stratwings studio culture in Siliguri: Employee of the Month archive, new joiners, work anniversaries, and shoot behind-the-scenes.",
   path: "/culture",
 });
 
@@ -28,7 +28,7 @@ export default async function CulturePage() {
     <GsapPageReveal className="bg-canvas">
       <EditorialPageHero
         lines={["High craft, fast feedback,", "and celebrating our people."]}
-        subtitle="Great work only comes from curious teams who enjoy building together. Here is how we recognize standout sprints, welcome new talent, and celebrate milestones across Siliguri and Bangalore."
+        subtitle="Great work only comes from curious teams who enjoy building together. Here is how we recognize standout sprints, welcome new talent, and celebrate milestones at our Siliguri studio."
         actions={
           <>
             <Button asChild variant="primary" size="md">
@@ -52,7 +52,7 @@ export default async function CulturePage() {
         <div className="container-editorial">
           <SectionHeading
             title="Employee of the Month Archive"
-            description="Updated monthly across our Siliguri and Bangalore studios, recognizing the strategists, editors, designers, and engineers setting new craft benchmarks."
+            description="Updated monthly at our Siliguri studio, recognizing the strategists, editors, designers, and engineers setting new craft benchmarks."
             className="mb-10"
           />
 

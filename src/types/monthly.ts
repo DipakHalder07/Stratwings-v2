@@ -9,7 +9,7 @@ export interface MonthlyUpdate {
   employeeOfTheMonth: {
     name: string;
     role: string;
-    office: "Siliguri" | "Bangalore";
+    office: "Siliguri";
     photo: MediaAsset;
     citation: string;
   };

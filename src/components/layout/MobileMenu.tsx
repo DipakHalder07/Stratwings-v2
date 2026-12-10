@@ -52,7 +52,7 @@ const ABOUT_LINKS = [
   { label: "Our Culture", href: "/culture" },
   { label: "Meet The Team", href: "/team" },
   { label: "Pricing & Calculator", href: "/pricing" },
-  { label: "Contact & Studios", href: "/contact" },
+  { label: "Contact & Studio", href: "/contact" },
 ];
 
 const PANEL_EASE = [0.22, 1, 0.36, 1] as const;
@@ -319,7 +319,7 @@ export function MobileMenu({
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </a>
             <div className="mt-3 flex items-center justify-between text-xs text-[#6E6D77]">
-              <span>Siliguri &amp; Bangalore, India</span>
+              <span>Siliguri, West Bengal, India</span>
               <a href="tel:+918918926359" className="font-medium text-black hover:text-[#2257EB]">
                 +91 89189 26359
               </a>

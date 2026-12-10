@@ -18,7 +18,7 @@ export default async function JournalOpenGraphImage({
 
   const title = post?.title ?? "Stratwings Blog";
   const category = post?.category ?? "Insights";
-  const meta = post ? `${post.displayDate} · ${post.readingTime}` : "Siliguri & Bangalore";
+  const meta = post ? `${post.displayDate} · ${post.readingTime}` : "Siliguri, West Bengal";
 
   return new ImageResponse(
     (

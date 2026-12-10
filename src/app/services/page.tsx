@@ -22,7 +22,7 @@ export default async function ServicesOverviewPage() {
     <GsapPageReveal className="bg-canvas">
       <EditorialPageHero
         lines={["Eight specialized disciplines.", "Zero siloed hand-offs."]}
-        subtitle="Creative works harder when your Reels director sits beside your performance media buyer and web engineer. Explore every capability we run in-house across Siliguri and Bangalore."
+        subtitle="Creative works harder when your Reels director sits beside your performance media buyer and web engineer. Explore every capability we run in-house from our Siliguri studio."
         actions={
           <>
             <Button asChild variant="primary" size="md">

@@ -4,7 +4,7 @@ import { AboutPrinciplesSection } from "@/components/about/AboutPrinciplesSectio
 export const metadata = createPageMetadata({
   title: "About Us & Our Values",
   description:
-    "Founded in 2023 and operating across Siliguri and Bangalore, Stratwings unites creative storytelling, video production, paid media, SEO, and web engineering under one roof.",
+    "Founded in 2023 in Siliguri, West Bengal, Stratwings unites creative storytelling, video production, paid media, SEO, and web engineering under one roof.",
   path: "/about",
 });
 
@@ -34,7 +34,7 @@ export default function AboutPage() {
             <p>
               At Stratwings, we deliver integrated creative, short-form video production, paid media,
               search, and modern web engineering, uniting every interdependent craft inside lean,
-              senior-led teams operating across Siliguri and Bangalore.
+              senior-led teams operating from our Siliguri studio.
             </p>
             <p>
               Our aim is to simplify growth by acting as one cohesive partner across your entire

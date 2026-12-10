@@ -9,9 +9,9 @@ import { CareersClientSection } from "@/components/careers/CareersClientSection"
 import { VideoPlayer } from "@/components/shared/VideoPlayer";
 
 export const metadata = createPageMetadata({
-  title: "Careers at Stratwings | Siliguri & Bangalore",
+  title: "Careers at Stratwings | Siliguri Studio",
   description:
-    "Join Stratwings's creative, Reels production, performance marketing, and Next.js engineering squads in Siliguri and Bangalore. Apply online with your resume.",
+    "Join Stratwings's creative, Reels production, performance marketing, and Next.js engineering squads in Siliguri. Apply online with your resume.",
   path: "/careers",
 });
 
@@ -25,7 +25,7 @@ export default function CareersPage() {
         </h1>
         <p className="mt-4 max-w-2xl text-[15px] leading-[1.6] text-[#333333] sm:text-base">
           Want a sneak peek inside Stratwings? Watch our studio film, explore our core
-          principles, and apply to be part of our Siliguri or Bangalore teams.
+          principles, and apply to be part of our Siliguri team.
         </p>
         <a
           href="#openings"

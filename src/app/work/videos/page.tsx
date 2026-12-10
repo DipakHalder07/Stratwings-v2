@@ -29,7 +29,7 @@ export default function VideosPortfolioPage() {
         </div>
         <p className="mt-4 max-w-2xl text-[15px] leading-[1.6] text-[#444444] sm:text-base">
           Commercial property films, 3D CGI launches, and fast-paced vertical Reels shot and graded
-          by our Siliguri and Bangalore production teams.
+          by our Siliguri production team.
         </p>
       </section>
 

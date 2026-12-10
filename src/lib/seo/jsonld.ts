@@ -34,11 +34,11 @@ export function buildLocalBusinessJsonLd() {
       "@type": "PostalAddress",
       streetAddress: `${office.addressLine1}, ${office.addressLine2}`,
       addressLocality: office.city,
-      addressRegion: office.id === "siliguri" ? "West Bengal" : "Karnataka",
-      postalCode: office.id === "siliguri" ? "734001" : "560062",
+      addressRegion: "West Bengal",
+      postalCode: "734001",
       addressCountry: "IN",
     },
-    areaServed: ["Siliguri", "Kolkata", "Bengaluru", "India"],
+    areaServed: ["Siliguri", "North Bengal", "Kolkata", "India"],
   }));
 }
 

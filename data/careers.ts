@@ -2,7 +2,7 @@ export interface CareerRole {
   slug: string;
   title: string;
   department: "Creative & Reels" | "Performance & SEO" | "Engineering & Design" | "Client Growth";
-  location: "Siliguri" | "Bangalore" | "Siliguri / Hybrid" | "Bangalore / Hybrid";
+  location: "Siliguri" | "Siliguri / Hybrid";
   type: "Full-Time" | "Full-Time / Internship";
   experience: string;
   summary: string;
@@ -95,7 +95,7 @@ export const OPEN_ROLES: CareerRole[] = [
     slug: "nextjs-frontend-engineer",
     title: "Next.js & Creative Frontend Engineer",
     department: "Engineering & Design",
-    location: "Bangalore / Hybrid",
+    location: "Siliguri / Hybrid",
     type: "Full-Time",
     experience: "1–3 years",
     summary:

@@ -29,7 +29,7 @@ const ABOUT_LINKS = [
   { label: "All Services", href: "/services" },
   { label: "Meet The Team", href: "/team" },
   { label: "Pricing & Calculator", href: "/pricing" },
-  { label: "Contact & Studios", href: "/contact" },
+  { label: "Contact & Studio", href: "/contact" },
 ];
 
 const RESOURCE_LINKS = [
@@ -170,7 +170,7 @@ export function MegaMenu({
                       />
                     </div>
                     <p className="mt-2 text-[15px] font-normal leading-snug text-[#333333]">
-                      Meet the people behind Stratwings across Siliguri &amp; Bangalore
+                      Meet the people behind Stratwings at our Siliguri studio
                     </p>
                   </Link>
 

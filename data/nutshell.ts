@@ -54,7 +54,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
     featuredBrand: "Grand Casa",
     introHeading: "Stratwings' November: A Month Full of Ideas, Impact & Action",
     introBody:
-      "November brought a fresh wave of festive hospitality launches, viral nightlife Reels, bridal storytelling carousels, and cinema-grade ad films across our Siliguri and Bangalore studios. Here is the best of what our teams shipped this month.",
+      "November brought a fresh wave of festive hospitality launches, viral nightlife Reels, bridal storytelling carousels, and cinema-grade ad films from our Siliguri studio. Here is the best of what our teams shipped this month.",
     highlights: [
       {
         id: "nov-grand-casa",
@@ -186,17 +186,17 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       {
         id: "oct-tanishq-specsbunker",
         heading: "4. TANISHQ MATIGARA & SPECSBUNKER: Festive Showroom & Diwali Films",
-        body: "Our production crew rolled out golden-hour showroom launch films for Tanishq Matigara alongside an emotional Diwali brand ad film for SpecsBunker across eight optical retail locations in Siliguri, Bangalore, Hyderabad, and Vizag.",
+        body: "Our production crew rolled out golden-hour showroom launch films for Tanishq Matigara alongside an emotional Diwali brand ad film for SpecsBunker's retail stores across Siliguri and India.",
         metric: "35.3K views on SpecsBunker Diwali Film · Flagship store launch",
         instagramUrl: "https://www.instagram.com/specsbunker/reel/DP8KRLokuBs/",
       },
       {
         id: "oct-employee",
         heading: "5. STUDIO SPOTLIGHT: Celebrating Devansh Kulkarni (Employee of the Month)",
-        body: "October honours go to Devansh Kulkarni, Head of Performance Media & Analytics in Bangalore, for scaling Kolkata Odyssey's ticket funnels to 6.1x ROAS while maintaining profitable acquisition across festive hospitality accounts.",
+        body: "October honours go to Devansh Kulkarni, Head of Performance Media & Analytics in Siliguri, for scaling Kolkata Odyssey's ticket funnels to 6.1x ROAS while maintaining profitable acquisition across festive hospitality accounts.",
         image: {
           src: "/images/team/devansh-kulkarni.jpg",
-          alt: "Devansh Kulkarni, Head of Performance Media at Stratwings Bangalore",
+          alt: "Devansh Kulkarni, Head of Performance Media at Stratwings Siliguri",
           aspect: "4/3",
           objectPosition: "top",
         },
@@ -212,14 +212,14 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
     displayMonth: "September 2026",
     title: "Month In A Nutshell September Edition",
     excerpt:
-      "Relay Automation's 114K-view Sonos 5.1 audio film, Banyan Bistro's Bangalore launch, Nidhi Tea Durga Puja storytelling, and Trinity vertical shoots.",
+      "Relay Automation's 114K-view Sonos 5.1 audio film, Banyan Bistro's Siliguri launch, Nidhi Tea Durga Puja storytelling, and Trinity vertical shoots.",
     publishedAt: "2026-09-30",
     displayDate: "September 30, 2026",
     theme: "september",
     featuredBrand: "Banyan Bistro",
-    introHeading: "September: Architectural Audio, Pujo Storytelling & Bangalore Launches",
+    introHeading: "September: Architectural Audio, Pujo Storytelling & Local Launches",
     introBody:
-      "September balanced high-precision product filmmaking with heartfelt Bengali Durga Puja storytelling and hyperlocal launch playbooks in Bangalore.",
+      "September balanced high-precision product filmmaking with heartfelt Bengali Durga Puja storytelling and hyperlocal launch playbooks in Siliguri.",
     highlights: [
       {
         id: "sep-relay-sonos",
@@ -230,7 +230,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       },
       {
         id: "sep-banyan-bistro",
-        heading: "2. BANYAN BISTRO: Bangalore Launch & 3.1x Weekend Covers Lift",
+        heading: "2. BANYAN BISTRO: Siliguri Launch & 3.1x Weekend Covers Lift",
         body: "By pairing tactile sourdough and pour-over Reels with structured Google Maps optimization and mobile-first menu UX, Banyan Bistro scaled weekend brunch covers 3.1x inside 45 days.",
         metric: "3.1x weekend covers · #1 local Maps discovery",
         image: {
@@ -433,7 +433,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       },
       {
         id: "jun-studio-daylight",
-        heading: "4. BEHIND THE SCENES: Expanding Siliguri & Bangalore Production",
+        heading: "4. BEHIND THE SCENES: Expanding Siliguri Studio Production",
         body: "We expanded our in-house edit suites, sound design pipeline, and creative strategy pods to handle faster weekly turnaround across retainers.",
         image: {
           src: "/images/careers/careers-studio-daylight.jpg",

@@ -10,9 +10,9 @@ export const AGENCY_FAQ_CATEGORIES: FaqCategory[] = [
     title: "Working With Stratwings",
     items: [
       {
-        question: "Where are Stratwings's offices located and which cities do you serve?",
+        question: "Where is Stratwings located and which cities do you serve?",
         answer:
-          "We operate studios in Siliguri, West Bengal (Punjabi Para) and Bengaluru, Karnataka (Kanakapura Road). Our production crew shoots on-location across North Bengal, Kolkata, Bangalore, and destination venues across India, while our performance, SEO, and web teams serve brands nationwide.",
+          "Our studio is located in Siliguri, West Bengal (Punjabi Para). Our production crew shoots on-location across Siliguri, North Bengal, Kolkata, and destination venues across India, while our performance, SEO, and web teams serve brands nationwide.",
       },
       {
         question: "How quickly can we kick off after signing?",

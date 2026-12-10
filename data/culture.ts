@@ -5,7 +5,7 @@ export interface PeopleMilestone {
   kind: "new-joiner" | "anniversary";
   name: string;
   role: string;
-  office: "Siliguri" | "Bangalore";
+  office: "Siliguri";
   dateLabel: string;
   note: string;
 }
@@ -16,9 +16,9 @@ export const PEOPLE_MILESTONES: PeopleMilestone[] = [
     kind: "new-joiner",
     name: "Siddharth Verma",
     role: "Performance Media Specialist",
-    office: "Bangalore",
+    office: "Siliguri",
     dateLabel: "Joined Nov 2026",
-    note: "Brings D2C Meta scaling playbooks and Google Performance Max testing frameworks to our Bengaluru desk.",
+    note: "Brings D2C Meta scaling playbooks and Google Performance Max testing frameworks to our Siliguri studio.",
   },
   {
     id: "joiner-2",
@@ -43,7 +43,7 @@ export const PEOPLE_MILESTONES: PeopleMilestone[] = [
     kind: "anniversary",
     name: "Rohan Nair",
     role: "Lead Full-Stack Web Engineer",
-    office: "Bangalore",
+    office: "Siliguri",
     dateLabel: "1 Year at Stratwings",
     note: "Shipped 14 blazing-fast Next.js & Shopify launches with 90+ mobile Lighthouse targets.",
   },

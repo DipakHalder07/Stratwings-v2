@@ -4,9 +4,9 @@ export const SITE_CONFIG = {
   name: "Stratwings",
   legalName: "Stratwings Digital Marketing Agency",
   tagline: "Every brand has a story. We help you tell it right.",
-  playfulFooterTagline: "Built in Siliguri & Bangalore. Designed to make your competitors check their analytics twice.",
+  playfulFooterTagline: "Built in Siliguri. Designed to make your competitors check their analytics twice.",
   description:
-    "Stratwings is a results-oriented digital marketing and creative agency with offices in Siliguri and Bangalore, partnering with hospitality, bridal, nightlife, and growth-focused brands across India.",
+    "Stratwings is a results-oriented digital marketing and creative agency in Siliguri, West Bengal, partnering with hospitality, bridal, nightlife, and growth-focused brands across India.",
   email: "contact@stratwings.com",
   phoneDisplay: "+91 89189 26359",
   phoneRaw: "+918918926359",
@@ -58,20 +58,6 @@ export const SITE_CONFIG = {
         "https://www.google.com/maps/search/?api=1&query=Guru+Nanak+Sarani+Punjabi+Para+Siliguri+734001",
       mapsEmbedUrl:
         "https://maps.google.com/maps?q=Punjabi+Para+Siliguri+West+Bengal+734001&t=&z=14&ie=UTF8&iwloc=&output=embed",
-    },
-    {
-      id: "bangalore",
-      city: "Bangalore",
-      label: "Bangalore Office",
-      // TODO: Verify exact suite/floor details for Bangalore office before launch
-      addressLine1: "Judicial Layout, Kanakapura Rd",
-      addressLine2: "Vakil Garden City",
-      cityStateZip: "Bengaluru, Karnataka 560062",
-      phone: "+91 89189 26359",
-      mapsQueryUrl:
-        "https://www.google.com/maps/search/?api=1&query=Judicial+Layout+Kanakapura+Rd+Bengaluru+560062",
-      mapsEmbedUrl:
-        "https://maps.google.com/maps?q=Judicial+Layout+Kanakapura+Road+Bengaluru+560062&t=&z=14&ie=UTF8&iwloc=&output=embed",
     },
   ] satisfies OfficeLocation[],
   primaryNav: [

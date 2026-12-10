@@ -115,7 +115,7 @@ export default async function ClientOpenGraphImage({
             <span style={{ fontSize: "22px", color: "#A9A7B2" }}>{keyStatLabel}</span>
           </div>
           <span style={{ fontSize: "20px", color: "#A9A7B2" }}>
-            stratwings.com · Siliguri &amp; Bangalore
+            stratwings.com · Siliguri, India
           </span>
         </div>
       </div>

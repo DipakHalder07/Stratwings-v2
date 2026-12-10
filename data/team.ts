@@ -5,7 +5,7 @@ export interface TeamMember {
   name: string;
   role: string;
   department: "Leadership" | "Creative & Reels" | "Performance & SEO" | "Engineering & Design";
-  office: "Siliguri" | "Bangalore";
+  office: "Siliguri";
   photo: MediaAsset;
   bio: string;
   specialties: string[];
@@ -33,7 +33,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
       width: 1024,
       height: 1024,
     },
-    bio: "Leads account strategy, hospitality growth sprints, and commercial partnerships across East & South India. Obsessed with tying every creative shoot directly to booked revenue.",
+    bio: "Leads account strategy, hospitality growth sprints, and commercial partnerships across East India & nationwide. Obsessed with tying every creative shoot directly to booked revenue.",
     specialties: ["Growth Strategy", "Hospitality Funnels", "Client Advisory"],
     favoriteCampaign: "Grand Casa Festive Direct Booking Push",
     linkedinUrl: "https://www.linkedin.com/company/stratwings/",
@@ -62,14 +62,14 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: "Devansh Kulkarni",
     role: "Head of Performance Media & Analytics",
     department: "Performance & SEO",
-    office: "Bangalore",
+    office: "Siliguri",
     photo: {
       src: "/images/team/devansh-kulkarni.jpg",
       alt: "Devansh Kulkarni studio headshot portrait",
       width: 1024,
       height: 1024,
     },
-    bio: "Architects Meta CAPI, Google Search, and GA4 attribution systems out of our Bangalore office, ensuring founders see exact CPL, ROAS, and booked leads without vanity fluff.",
+    bio: "Architects Meta CAPI, Google Search, and GA4 attribution systems at our Siliguri studio, ensuring founders see exact CPL, ROAS, and booked leads without vanity fluff.",
     specialties: ["Meta Ads", "Google Search & Maps", "GA4 & GTM Attribution"],
     favoriteCampaign: "Kolkata Odyssey 28-Day Sell-Out Sprint",
     linkedinUrl: "https://www.linkedin.com/company/stratwings/",
@@ -98,7 +98,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: "Rohan Nair",
     role: "Lead Full-Stack Web Engineer",
     department: "Engineering & Design",
-    office: "Bangalore",
+    office: "Siliguri",
     photo: {
       src: "/images/team/rohan-nair.jpg",
       alt: "Rohan Nair studio headshot portrait",

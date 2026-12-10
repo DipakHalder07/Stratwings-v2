@@ -1,8 +1,8 @@
 {
   "month": "2026-09",
   "displayMonth": "September 2026",
-  "announcementText": "September in a Nutshell: Banyan Bistro Bangalore Launch & Local Maps Playbook",
-  "journalSlug": "local-seo-siliguri-bangalore-growth-guide",
+  "announcementText": "September in a Nutshell: Banyan Bistro Launch & Local Maps Playbook",
+  "journalSlug": "local-seo-siliguri-growth-guide",
   "isSampleData": true,
   "employeeOfTheMonth": {
     "name": "Ananya Bose",
@@ -55,7 +55,7 @@
     "industry": "restaurants-cafes",
     "cover": {
       "src": "/images/placeholders/studio-editorial.jpg",
-      "alt": "Banyan Bistro Bangalore sample campaign",
+      "alt": "Banyan Bistro Siliguri campaign showcase",
       "width": 1200,
       "height": 900
     },

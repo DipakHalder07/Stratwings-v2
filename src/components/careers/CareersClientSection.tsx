@@ -122,7 +122,7 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
       <div>
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <h2 className="text-[28px] font-bold leading-[1.2] text-black sm:text-[36px] lg:text-[42px]">
-            Current openings across studios
+            Current openings in Siliguri
           </h2>
           <p className="text-sm text-[#555555]">
             Or send your CV directly to{" "}
@@ -254,9 +254,8 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
                 onChange={(e) => setLocation(e.target.value)}
                 className="mt-1.5 w-full border-b border-black/30 bg-transparent px-0 py-2.5 text-base text-black focus:border-black focus:outline-none"
               >
-                <option value="Siliguri">Siliguri Studio</option>
-                <option value="Bangalore">Bangalore Office</option>
-                <option value="Hybrid / Remote">Hybrid / Open to Relocate</option>
+                <option value="Siliguri">Siliguri Studio (In-Office)</option>
+                <option value="Hybrid / Remote">Hybrid / Open to Relocate to Siliguri</option>
               </select>
             </div>
 

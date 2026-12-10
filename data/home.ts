@@ -203,7 +203,7 @@ export const PARTNER_SPOTLIGHTS: PartnerSpotlightItem[] = [
     name: "Google Ads Specialist",
     tier: "Search, Maps & YouTube",
     description:
-      "Capture high-intent search queries across Siliguri, Bangalore, and pan-India with transparent ROAS attribution.",
+      "Capture high-intent search queries across Siliguri, Kolkata, and pan-India with transparent ROAS attribution.",
   },
   {
     id: "shopify",

@@ -21,7 +21,7 @@ export default async function JournalPage() {
         </h1>
         <p className="mt-3 max-w-2xl text-[15px] leading-[1.6] text-[#555555] sm:text-base">
           Playbooks, Reels retention frameworks, local SEO guides, and brand growth lessons from our
-          Siliguri and Bangalore teams.
+          Siliguri team.
         </p>
       </section>
 

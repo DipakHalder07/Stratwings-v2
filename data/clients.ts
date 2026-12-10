@@ -734,7 +734,7 @@ export const CLIENTS: ClientCaseStudy[] = [
   {
     slug: "banyan-bistro",
     name: "Banyan Bistro",
-    location: "Bangalore, Karnataka",
+    location: "Siliguri, West Bengal",
     industry: "restaurants-cafes",
     industryLabel: "Restaurants & Cafes",
     services: ["social-media-marketing", "seo", "branding-identity", "website-design-development"],
@@ -755,9 +755,9 @@ export const CLIENTS: ClientCaseStudy[] = [
       label: "Weekend brunch covers & Maps directions",
     },
     brief:
-      "A Bangalore neighbourhood café & artisan kitchen engagement showcasing how Stratwings blends food reels, menu identity, and Google Maps SEO to fill weekday lunches and weekend brunches.",
+      "A Siliguri neighbourhood café & artisan kitchen engagement showcasing how Stratwings blends food reels, menu identity, and Google Maps SEO to fill weekday lunches and weekend brunches.",
     challenge:
-      "Located off the main high street in South Bangalore, organic footfall was low despite rave food reviews from regulars.",
+      "Located off the main high street along Sevoke Road in Siliguri, organic footfall was low despite rave food reviews from regulars.",
     approach:
       "We refreshed menu storytelling, launched ASMR kitchen-to-table reels, optimized Google Business Profile categories/photos, and launched a fast mobile menu + table booking microsite.",
     bestPosts: [
@@ -780,7 +780,7 @@ export const CLIENTS: ClientCaseStudy[] = [
     reels: [
       {
         id: "bb-reel-1",
-        title: "First Pour at 8 AM: South Bangalore Brunch Club",
+        title: "First Pour at 8 AM: Siliguri Brunch Club",
         url: "https://www.stratwings.com/assets/video/hotel-resort/sagar-group/reel1.mp4",
         provider: "mp4",
         poster: {
@@ -819,7 +819,7 @@ export const CLIENTS: ClientCaseStudy[] = [
     ],
     campaigns: [
       {
-        title: "Bangalore Brunch Discovery Ads",
+        title: "Siliguri Brunch Discovery Ads",
         period: "Oct 2026",
         objective: "Drive Google Maps direction taps within 6km radius.",
         outcome: "3.1x lift in weekend table covers within 45 days.",

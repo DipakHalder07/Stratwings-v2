@@ -125,7 +125,7 @@ export const WEBSITE_PORTFOLIO: WebsitePortfolioItem[] = [
     title: "Mobile-First Cafe Menu & Table Reservation Hub",
     category: "Nightlife & Events",
     summary:
-      "Zero-bloat QR digital menu and brunch table booking experience paired with structured LocalBusiness SEO for South Bangalore discovery.",
+      "Zero-bloat QR digital menu and brunch table booking experience paired with structured LocalBusiness SEO for Siliguri local discovery.",
     outcome: "3.1x weekend brunch covers",
     stack: "Next.js · Local Maps Schema · Mobile Menu UI",
     caseStudyHref: "/work/banyan-bistro",
@@ -537,7 +537,7 @@ export const INSTAGRAM_CAMPAIGN_HIGHLIGHTS: InstagramCampaignItem[] = [
     category: "Retail & FMCG",
     metric: "35.3K views",
     summary:
-      "Warm Diwali storytelling film crafted across 8 optical stores in Siliguri, Bangalore, Hyderabad, and Vizag.",
+      "Warm Diwali storytelling film crafted for SpecsBunker's retail stores across Siliguri and India.",
     instagramUrl: "https://www.instagram.com/specsbunker/reel/DP8KRLokuBs/",
   },
   {

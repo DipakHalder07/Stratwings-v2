@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/shared/JsonLd";
 export const metadata = createPageMetadata({
   title: "Frequently Asked Questions (FAQ)",
   description:
-    "Answers to common questions about Stratwings retainers, on-location Reels shoots in Siliguri and Bangalore, pricing, ad spend transparency, and website builds.",
+    "Answers to common questions about Stratwings retainers, on-location Reels shoots in Siliguri and across India, pricing, ad spend transparency, and website builds.",
   path: "/faq",
 });
 
@@ -22,7 +22,7 @@ export default function FaqPage() {
 
       <EditorialPageHero
         lines={["Straight answers before", "we start building together."]}
-        subtitle="Everything founders ask about onboarding, on-site shoots, timelines, ad-account ownership, and pricing across our Siliguri and Bangalore studios."
+        subtitle="Everything founders ask about onboarding, on-site shoots, timelines, ad-account ownership, and pricing at our Siliguri studio."
       />
 
       <section className="pt-4 pb-16 md:pb-24">

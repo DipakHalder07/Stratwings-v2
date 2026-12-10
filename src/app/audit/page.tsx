@@ -36,7 +36,7 @@ export default function AuditPage() {
               </span>
             </h1>
             <p data-gsap-hero-fade className="type-lead mt-4 text-ink-secondary">
-              No automated PDF spam. A senior strategist from our Siliguri or Bangalore
+              No automated PDF spam. A senior strategist from our Siliguri
               studio personally reviews your website or Instagram and sends a plain-English
               action sheet within 48 hours.
             </p>

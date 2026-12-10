@@ -26,7 +26,7 @@ const PRINCIPLES: PrincipleItem[] = [
     id: "word-bond",
     title: "Our Word Is Our Bond.",
     description:
-      "We operate on tight launch windows across Siliguri and Bangalore, from Friday venue shoots to Tuesday vertical cuts. Holding ourselves to every timeline and metric without excuses is non-negotiable.",
+      "We operate on tight launch windows from our Siliguri studio, from Friday venue shoots to Tuesday vertical cuts. Holding ourselves to every timeline and metric without excuses is non-negotiable.",
     imageSrc: "/images/about/principle-2.png",
     imageAlt: "Interlocking flame orange and orchid pink 3D sculptural capsules on dark studio backdrop",
   },

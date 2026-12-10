@@ -7,9 +7,9 @@ import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { ContactForm } from "@/components/forms/ContactForm";
 
 export const metadata = createPageMetadata({
-  title: "Contact Stratwings | Siliguri & Bangalore Offices",
+  title: "Contact Stratwings | Siliguri Studio",
   description:
-    "Start a digital marketing, Reels production, SEO, or website project with Stratwings. Reach our Siliguri and Bangalore studios via form, WhatsApp, phone, or discovery call.",
+    "Start a digital marketing, Reels production, SEO, or website project with Stratwings. Reach our Siliguri studio via form, WhatsApp, phone, or discovery call.",
   path: "/contact",
 });
 
@@ -35,10 +35,6 @@ const OFFICE_IMAGES: Record<string, { src: string; alt: string }> = {
   siliguri: {
     src: "/images/real/grand-casa-rooftop.jpg",
     alt: "Stratwings Siliguri studio campaign production location",
-  },
-  bangalore: {
-    src: "/images/placeholders/studio-editorial.jpg",
-    alt: "Stratwings Bangalore strategy and web design workspace",
   },
 };
 

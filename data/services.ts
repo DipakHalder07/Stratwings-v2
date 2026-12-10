@@ -11,7 +11,7 @@ export const SERVICES: ServiceDetail[] = [
       "Scroll-stopping reels, editorial feeds, and community systems engineered for reach, saves, and footfall.",
     heroHeadline: "Social channels that move audiences from scroll to booking.",
     overview:
-      "We turn Instagram, Facebook, LinkedIn, and YouTube Shorts into compounding brand engines, pairing on-ground production shoots in Siliguri and Bangalore with sharp retention editing and monthly performance loops.",
+      "We turn Instagram, Facebook, LinkedIn, and YouTube Shorts into compounding brand engines, pairing on-ground production shoots in Siliguri with sharp retention editing and monthly performance loops.",
     startingPriceLabel: "From ₹25,000 / mo",
     deliverables: [
       "Monthly content calendar & creative direction",
@@ -45,7 +45,7 @@ export const SERVICES: ServiceDetail[] = [
       {
         question: "Do you shoot reels on-site at our hotel, cafe, or studio?",
         answer:
-          "Yes. Our in-house production crew shoots on location across Siliguri, Kolkata, Bangalore, and travel destinations across India.",
+          "Yes. Our in-house production crew shoots on location across Siliguri, North Bengal, Kolkata, and travel destinations across India.",
       },
       {
         question: "How soon will we see traction?",
@@ -134,7 +134,7 @@ export const SERVICES: ServiceDetail[] = [
     startingPriceLabel: "From ₹20,000 / mo",
     deliverables: [
       "Full technical crawl, Core Web Vitals, and indexation repair",
-      "Keyword intent mapping & local SEO (Siliguri, Bangalore, pan-India)",
+      "Keyword intent mapping & local SEO (Siliguri, Kolkata, pan-India)",
       "Google Business Profile optimization & review velocity playbook",
       "On-page architecture, internal linking, and structured JSON-LD",
       "Monthly search-console & conversion attribution dashboards",

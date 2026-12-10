@@ -49,7 +49,7 @@ export default function RootOpenGraphImage() {
               color: "#A9A7B2",
             }}
           >
-            Siliguri &amp; Bangalore, India
+            Siliguri, West Bengal, India
           </span>
         </div>
 

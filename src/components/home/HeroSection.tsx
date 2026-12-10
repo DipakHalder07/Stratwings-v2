@@ -11,7 +11,7 @@ interface HeroSectionProps {
 const TICKER_PHRASES = [
   "IT'S TIME TO SOAR WITH STRATWINGS",
   "CREATIVE · MEDIA · TECHNOLOGY",
-  "SILIGURI · BANGALORE · INDIA",
+  "SILIGURI · WEST BENGAL · INDIA",
 ];
 
 function StarburstIcon() {
