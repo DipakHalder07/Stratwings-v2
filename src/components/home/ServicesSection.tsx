@@ -2,250 +2,129 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import type { ServiceDetail } from "@/types/service";
-import type { ServiceSlug } from "@/types/common";
-import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
+import { getGsap } from "@/lib/gsap";
 
 interface ServicesSectionProps {
   services: ServiceDetail[];
 }
 
-interface ServiceDisplayMeta {
-  lines: [string, string];
-  accentBg: string;
-}
-
-const SERVICE_COLUMN_META: Record<ServiceSlug, ServiceDisplayMeta> = {
-  "social-media-marketing": {
-    lines: ["Social Media", "Marketing"],
-    accentBg: "#fe6427",
-  },
-  "website-design-development": {
-    lines: ["Web Design &", "Development"],
-    accentBg: "#01d5f2",
-  },
-  seo: {
-    lines: ["Search Engine", "Optimization"],
-    accentBg: "#43ef18",
-  },
-  "paid-ads-ppc": {
-    lines: ["Paid Ads", "& Media"],
-    accentBg: "#efb9e2",
-  },
-  "branding-identity": {
-    lines: ["Branding &", "Identity"],
-    accentBg: "#fde325",
-  },
-  "content-marketing": {
-    lines: ["Content", "Production"],
-    accentBg: "#01d5f2",
-  },
-  "email-marketing-automation": {
-    lines: ["Email &", "Automation"],
-    accentBg: "#43ef18",
-  },
-  "analytics-reporting": {
-    lines: ["Analytics &", "Reporting"],
-    accentBg: "#fe6427",
-  },
-};
-
 /**
- * Full-bleed Schbang-matched Services showcase:
- * - Mobile/Tablet (<1024px): crisp stacked hairline rows in high-contrast ink.
- * - Desktop (>=1024px): 100vh horizontal multi-column track smoothly driven by
- *   cursor X position (matching Schbang's left-to-right mouse glide curve) and
- *   trackpad horizontal wheel, with rainbow column fills + "View More" cursor pill.
+ * Clean editorial horizontal row-type Services showcase on the homepage:
+ * full-width scannable hairline rows with tabular index, bold service title,
+ * concise summary + capability tags, and static brand-blue focus/hover contrast.
  */
 export function ServicesSection({ services }: ServicesSectionProps) {
   const sectionRef = React.useRef<HTMLElement>(null);
-  const trackRef = React.useRef<HTMLUListElement>(null);
-
-  const currentXRef = React.useRef(0);
-  const targetXRef = React.useRef(0);
-  const rafIdRef = React.useRef<number>(0);
-
-  const startGlideLoop = React.useCallback(() => {
-    if (rafIdRef.current) return;
-
-    const tick = () => {
-      const track = trackRef.current;
-      if (!track) {
-        rafIdRef.current = 0;
-        return;
-      }
-
-      const diff = targetXRef.current - currentXRef.current;
-      if (Math.abs(diff) < 0.35) {
-        currentXRef.current = targetXRef.current;
-        track.style.transform = `translate3d(${currentXRef.current}px, 0, 0)`;
-        rafIdRef.current = 0;
-        return;
-      }
-
-      currentXRef.current += diff * 0.1;
-      track.style.transform = `translate3d(${currentXRef.current}px, 0, 0)`;
-      rafIdRef.current = requestAnimationFrame(tick);
-    };
-
-    rafIdRef.current = requestAnimationFrame(tick);
-  }, []);
 
   React.useEffect(() => {
-    const onResize = () => {
-      if (window.innerWidth < 1024) {
-        cancelAnimationFrame(rafIdRef.current);
-        rafIdRef.current = 0;
-        currentXRef.current = 0;
-        targetXRef.current = 0;
-        if (trackRef.current) {
-          trackRef.current.style.transform = "";
-        }
-        return;
-      }
-      const section = sectionRef.current;
-      const track = trackRef.current;
-      if (!section || !track) return;
-      const maxPan = Math.max(0, track.scrollWidth - section.clientWidth);
-      targetXRef.current = Math.max(-maxPan, Math.min(0, targetXRef.current));
-      currentXRef.current = Math.max(-maxPan, Math.min(0, currentXRef.current));
-      track.style.transform = `translate3d(${currentXRef.current}px, 0, 0)`;
-    };
+    const { gsap } = getGsap();
+    const mm = gsap.matchMedia();
 
-    window.addEventListener("resize", onResize, { passive: true });
-    return () => {
-      window.removeEventListener("resize", onResize);
-      cancelAnimationFrame(rafIdRef.current);
-    };
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const ctx = gsap.context(() => {
+        gsap.from("[data-service-row]", {
+          y: 20,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.05,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: "[data-service-list]",
+            start: "top 86%",
+            once: true,
+          },
+        });
+      }, sectionRef);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
   }, []);
-
-  const updateTargetX = React.useCallback(
-    (nextX: number) => {
-      const track = trackRef.current;
-      if (!track || window.innerWidth < 1024) return;
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      targetXRef.current = nextX;
-      if (reducedMotion) {
-        currentXRef.current = nextX;
-        track.style.transform = `translate3d(${nextX}px, 0, 0)`;
-        return;
-      }
-      startGlideLoop();
-    },
-    [startGlideLoop]
-  );
-
-  const handleMouseMove = React.useCallback(
-    (e: React.MouseEvent<HTMLElement>) => {
-      if (window.innerWidth < 1024) return;
-      const section = sectionRef.current;
-      const track = trackRef.current;
-      if (!section || !track) return;
-
-      const maxPan = Math.max(0, track.scrollWidth - section.clientWidth);
-      if (maxPan <= 0) return;
-
-      const rect = section.getBoundingClientRect();
-      const rawRatio = (e.clientX - rect.left) / Math.max(1, rect.width);
-      // Match Schbang's 10% left settling zone -> linear sweep to 94% right edge
-      const normalized = Math.min(1, Math.max(0, (rawRatio - 0.1) / 0.84));
-      updateTargetX(-normalized * maxPan);
-    },
-    [updateTargetX]
-  );
-
-  const handleWheel = React.useCallback(
-    (e: React.WheelEvent<HTMLElement>) => {
-      if (window.innerWidth < 1024) return;
-      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-
-      const section = sectionRef.current;
-      const track = trackRef.current;
-      if (!section || !track) return;
-
-      const maxPan = Math.max(0, track.scrollWidth - section.clientWidth);
-      if (maxPan <= 0) return;
-
-      const nextX = Math.max(-maxPan, Math.min(0, targetXRef.current - e.deltaX));
-      updateTargetX(nextX);
-    },
-    [updateTargetX]
-  );
-
-  const handleColumnFocus = React.useCallback(
-    (index: number) => {
-      if (window.innerWidth < 1024) return;
-      const section = sectionRef.current;
-      const track = trackRef.current;
-      if (!section || !track) return;
-
-      const item = track.children[index] as HTMLElement | undefined;
-      if (!item) return;
-
-      const maxPan = Math.max(0, track.scrollWidth - section.clientWidth);
-      const idealLeft =
-        item.offsetLeft - section.clientWidth / 2 + item.clientWidth / 2;
-      const clampedPan = Math.min(maxPan, Math.max(0, idealLeft));
-      updateTargetX(-clampedPan);
-    },
-    [updateTargetX]
-  );
 
   return (
     <section
       ref={sectionRef}
       aria-label="Our Services"
-      onMouseMove={handleMouseMove}
-      onWheel={handleWheel}
-      className="relative z-[1] border-t border-[#D4D8DD]/55 bg-white lg:h-screen lg:overflow-hidden [@media(hover:none)]:lg:overflow-x-auto"
+      className="relative z-[1] border-t border-black/10 bg-white py-16 md:py-24"
     >
-      <ul
-        ref={trackRef}
-        className="flex flex-col will-change-transform max-lg:!transform-none lg:h-full lg:w-max lg:flex-row lg:overflow-visible"
-      >
-        {services.map((service, index) => {
-          const meta = SERVICE_COLUMN_META[service.slug];
-          const [line1, line2] = meta?.lines ?? [service.shortTitle, ""];
-          const accentBg = meta?.accentBg ?? "#fe6427";
+      <div className="container-editorial">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <h2 className="font-display text-[36px] font-bold leading-[1.1] text-ink sm:text-[42px] lg:text-[46.56px]">
+            What we do
+          </h2>
 
-          return (
-            <li
-              key={service.slug}
-              className="border-b border-[#D4D8DD]/55 last:border-b-0 lg:h-full lg:w-[26vw] lg:min-w-[340px] lg:shrink-0 lg:border-r lg:border-b-0"
-            >
+          <Link
+            href="/services"
+            className="inline-flex w-fit shrink-0 items-center gap-2 border-b border-black/50 pb-1 font-display text-sm font-medium text-ink hover:border-black"
+          >
+            <span>All Services</span>
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <ul
+          data-service-list
+          className="mt-10 divide-y divide-black/12 border-t border-b border-black/12 md:mt-14"
+        >
+          {services.map((service) => (
+            <li key={service.slug} data-service-row>
               <Link
                 href={`/services/${service.slug}`}
                 data-cursor-text="View More"
                 aria-label={`Explore ${service.title}`}
-                onFocus={() => handleColumnFocus(index)}
-                style={{ "--svc-bg": accentBg } as React.CSSProperties}
-                className="group flex h-full flex-col items-center gap-5 bg-white px-6 py-14 text-center focus-visible:bg-[var(--svc-bg)] focus-visible:outline-none lg:justify-start lg:pt-[22vh] lg:hover:bg-[var(--svc-bg)]"
+                className="group -mx-3 block rounded-xl bg-white px-3 py-6 hover:bg-[#F7F8FB] focus-visible:bg-[#F7F8FB] focus-visible:outline-none sm:-mx-4 sm:px-4 md:py-8 lg:-mx-6 lg:px-6"
               >
-                <h2 className="font-display text-[34px] font-semibold leading-[1.22] tracking-[-0.02em] text-ink lg:text-[38px] xl:text-[42px] xl:leading-[1.25] lg:text-[#D4D8DD] lg:group-hover:text-white lg:group-focus-visible:text-white">
-                  {line1}
-                  {line2 ? (
-                    <>
-                      <br />
-                      {line2}
-                    </>
-                  ) : null}
-                </h2>
+                <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:items-center lg:gap-6">
+                  {/* Index + Title + Mobile Arrow */}
+                  <div className="flex items-start justify-between gap-4 lg:col-span-5 lg:items-center lg:justify-start lg:gap-6">
+                    <div className="flex items-baseline gap-4 lg:items-center lg:gap-6">
+                      <span className="shrink-0 font-display text-xs font-semibold text-[#2257EB] tabular-nums sm:text-sm">
+                        {service.index}
+                      </span>
+                      <h3 className="font-display text-[22px] font-bold leading-[1.2] tracking-[-0.02em] text-ink group-hover:text-[#2257EB] group-focus-visible:text-[#2257EB] sm:text-[26px] lg:text-[28px]">
+                        {service.title}
+                      </h3>
+                    </div>
 
-                <p className="max-w-md text-sm font-medium leading-[1.45] text-[#333333] lg:min-h-[19vh] lg:px-6 lg:text-base lg:text-white lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100">
-                  {service.shortSummary}
-                </p>
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/15 bg-white text-ink group-hover:border-[#2257EB] group-hover:bg-[#2257EB] group-hover:text-white group-focus-visible:border-[#2257EB] group-focus-visible:bg-[#2257EB] group-focus-visible:text-white lg:hidden"
+                    >
+                      <ArrowRight className="h-4 w-4 shrink-0" />
+                    </span>
+                  </div>
 
-                <span
-                  aria-hidden="true"
-                  className="inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#D4D8DD] bg-white text-ink lg:h-[76px] lg:w-[76px] lg:group-hover:border-white lg:group-focus-visible:border-white"
-                >
-                  <ElongatedArrow />
-                </span>
+                  {/* Concise Summary + Inline Tags */}
+                  <div className="pl-8 sm:pl-9 lg:col-span-6 lg:pl-0">
+                    <p className="text-sm leading-[1.6] text-[#4B4B55] sm:text-[15px]">
+                      {service.shortSummary}
+                    </p>
+                    {service.tags.length > 0 ? (
+                      <p className="mt-2 text-xs font-medium text-[#767682]">
+                        {service.tags.slice(0, 3).join(" · ")}
+                      </p>
+                    ) : null}
+                  </div>
+
+                  {/* Desktop Right Arrow Circle */}
+                  <div className="hidden lg:col-span-1 lg:flex lg:justify-end">
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-black/15 bg-white text-ink group-hover:border-[#2257EB] group-hover:bg-[#2257EB] group-hover:text-white group-focus-visible:border-[#2257EB] group-focus-visible:bg-[#2257EB] group-focus-visible:text-white"
+                    >
+                      <ArrowRight className="h-4 w-4 shrink-0" />
+                    </span>
+                  </div>
+                </div>
               </Link>
             </li>
-          );
-        })}
-      </ul>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
