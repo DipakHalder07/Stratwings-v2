@@ -145,12 +145,10 @@ export default function AboutPage() {
       <FounderLetterSection />
 
       {/* 5. Principles 4x2 Card Grid */}
-      <div className="border-t border-black/10">
-        <AboutPrinciplesSection
-          title="Principles That Matter"
-          subtitle="Eight clear standards our Siliguri studio works by on every shoot, campaign, and website build."
-        />
-      </div>
+      <AboutPrinciplesSection
+        title="Principles That Matter"
+        subtitle="Eight clear standards our Siliguri studio works by on every shoot, campaign, and website build."
+      />
     </div>
   );
 }

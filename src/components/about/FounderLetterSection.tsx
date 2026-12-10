@@ -217,7 +217,7 @@ export function FounderLetterSection() {
     <section
       ref={sectionRef}
       aria-labelledby="founder-letter-heading"
-      className="relative z-[1] overflow-hidden border-t border-black/10 bg-white px-5 py-20 sm:px-9 md:py-28 lg:px-[72px]"
+      className="relative z-[1] overflow-hidden bg-white px-5 py-20 sm:px-9 md:py-28 lg:px-[72px]"
     >
       {/* Subtle monochrome botanical line-art framing left & right */}
       <PalmSketchBackdrop side="left" />
