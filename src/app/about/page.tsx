@@ -105,9 +105,9 @@ export default function AboutPage() {
         <AboutTeamStack photos={ABOUT_TEAM_PHOTOS} />
       </div>
 
-      {/* 3. Top Divider + Asymmetric 29% / 70% Mission Narrative Split */}
-      <section className="relative z-[1] bg-white px-5 pb-[5%] sm:px-9 lg:px-[72px]">
-        <div className="flex w-full flex-col gap-[25px] border-t border-[#bbbbbb] pt-[5%] md:flex-row md:gap-0">
+      {/* 3. Asymmetric 29% / 70% Mission Narrative Split */}
+      <section className="relative z-[1] bg-white px-5 pt-6 pb-[5%] sm:px-9 sm:pt-10 lg:px-[72px]">
+        <div className="flex w-full flex-col gap-[25px] md:flex-row md:gap-0">
           <h2 className="text-xl font-bold leading-[1.6] text-black md:w-[29%] md:shrink-0 lg:text-[26px]">
             Our mission: bringing flagship creative craft and measurable growth across India.
           </h2>
