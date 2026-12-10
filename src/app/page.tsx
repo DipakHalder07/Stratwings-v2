@@ -1,4 +1,3 @@
-import { getAllServices } from "@/lib/cms/services";
 import { getFeaturedReels } from "@/lib/cms/clients";
 import { getHomePageData } from "@/lib/cms/home";
 import { HeroSection } from "@/components/home/HeroSection";
@@ -12,10 +11,9 @@ import { PartnersSection } from "@/components/home/PartnersSection";
 import { TeamMindsSection } from "@/components/shared/TeamMindsSection";
 
 export default async function HomePage() {
-  const [homeData, featuredReels, services] = await Promise.all([
+  const [homeData, featuredReels] = await Promise.all([
     getHomePageData(),
     getFeaturedReels(),
-    getAllServices(),
   ]);
 
   return (
@@ -33,8 +31,8 @@ export default async function HomePage() {
         {/* 3. Bold Brand Statement ("What defines us") */}
         <BrandStatementSection />
 
-        {/* 4. Featured Services Slider */}
-        <ServicesSection services={services} />
+        {/* 4. Featured Solutions Accordion */}
+        <ServicesSection />
 
         {/* 5. Reels Showcase — Titanium iPhones on Dark Stage */}
         <ReelsShowcaseSection reels={featuredReels} />

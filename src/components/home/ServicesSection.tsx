@@ -2,21 +2,62 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import type { ServiceDetail } from "@/types/service";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { getGsap } from "@/lib/gsap";
+import { cn } from "@/lib/utils";
 
-interface ServicesSectionProps {
-  services: ServiceDetail[];
+interface SolutionPillar {
+  index: string;
+  slug: string;
+  title: string;
+  href: string;
+  summary: string;
+  tags: string[];
 }
 
+const SOLUTION_PILLARS: SolutionPillar[] = [
+  {
+    index: "01",
+    slug: "brand-solutions",
+    title: "Brand Solutions",
+    href: "/services/social-media-marketing",
+    summary:
+      "We build unmistakable brands through strategic positioning, visual identity, scroll-stopping Reels, and editorial content production engineered to turn attention into loyal audiences and footfall.",
+    tags: ["Social Media", "Reels & Video", "Branding & Identity", "Content Production"],
+  },
+  {
+    index: "02",
+    slug: "tech-solutions",
+    title: "Tech Solutions",
+    href: "/services/website-design-development",
+    summary:
+      "Fast, conversion-first Next.js and Shopify websites, mobile-first UI/UX systems, local & technical SEO, and WhatsApp CRM automation built to load instantly and turn visitors into bookings.",
+    tags: ["Next.js & Shopify", "UI/UX Systems", "Local & Technical SEO", "CRM Automation"],
+  },
+  {
+    index: "03",
+    slug: "media-solutions",
+    title: "Media Solutions",
+    href: "/services/paid-ads-ppc",
+    summary:
+      "Full-funnel Meta and Google performance campaigns backed by clean GA4 tracking, server-side attribution, and continuous creative testing focused on ROAS, qualified leads, and booked tables.",
+    tags: ["Meta Ads", "Google PPC", "GA4 & Attribution", "ROAS Scaling"],
+  },
+];
+
+const ACCORDION_EASE = [0.22, 1, 0.36, 1] as const;
+
 /**
- * Clean editorial horizontal row-type Services showcase on the homepage:
- * full-width scannable hairline rows with tabular index, bold service title,
- * concise summary + capability tags, and static brand-blue focus/hover contrast.
+ * Interactive 3-pillar expandable row Services section on the homepage:
+ * Brand Solutions, Tech Solutions, and Media Solutions.
  */
-export function ServicesSection({ services }: ServicesSectionProps) {
+export function ServicesSection() {
   const sectionRef = React.useRef<HTMLElement>(null);
+  const [activeSlug, setActiveSlug] = React.useState<string | null>(
+    SOLUTION_PILLARS[0].slug
+  );
+  const prefersReducedMotion = useReducedMotion();
 
   React.useEffect(() => {
     const { gsap } = getGsap();
@@ -25,10 +66,10 @@ export function ServicesSection({ services }: ServicesSectionProps) {
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const ctx = gsap.context(() => {
         gsap.from("[data-service-row]", {
-          y: 20,
+          y: 18,
           opacity: 0,
           duration: 0.55,
-          stagger: 0.05,
+          stagger: 0.06,
           ease: "power3.out",
           clearProps: "transform,opacity",
           scrollTrigger: {
@@ -44,6 +85,10 @@ export function ServicesSection({ services }: ServicesSectionProps) {
 
     return () => mm.revert();
   }, []);
+
+  const toggleRow = (slug: string) => {
+    setActiveSlug((prev) => (prev === slug ? null : slug));
+  };
 
   return (
     <section
@@ -70,59 +115,110 @@ export function ServicesSection({ services }: ServicesSectionProps) {
           data-service-list
           className="mt-10 divide-y divide-black/12 border-t border-b border-black/12 md:mt-14"
         >
-          {services.map((service) => (
-            <li key={service.slug} data-service-row>
-              <Link
-                href={`/services/${service.slug}`}
-                data-cursor-text="View More"
-                aria-label={`Explore ${service.title}`}
-                className="group -mx-3 block rounded-xl bg-white px-3 py-6 hover:bg-[#F7F8FB] focus-visible:bg-[#F7F8FB] focus-visible:outline-none sm:-mx-4 sm:px-4 md:py-8 lg:-mx-6 lg:px-6"
-              >
-                <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12 lg:items-center lg:gap-6">
-                  {/* Index + Title + Mobile Arrow */}
-                  <div className="flex items-start justify-between gap-4 lg:col-span-5 lg:items-center lg:justify-start lg:gap-6">
-                    <div className="flex items-baseline gap-4 lg:items-center lg:gap-6">
-                      <span className="shrink-0 font-display text-xs font-semibold text-[#2257EB] tabular-nums sm:text-sm">
-                        {service.index}
+          {SOLUTION_PILLARS.map((pillar) => {
+            const isActive = activeSlug === pillar.slug;
+            const panelId = `service-panel-${pillar.slug}`;
+
+            return (
+              <li key={pillar.slug} data-service-row>
+                <div className="flex items-stretch justify-between gap-4 py-7 sm:gap-8 sm:py-9 lg:py-11">
+                  {/* Left + Middle clickable accordion column */}
+                  <div className="min-w-0 flex-1">
+                    <button
+                      type="button"
+                      aria-expanded={isActive}
+                      aria-controls={panelId}
+                      onClick={() => toggleRow(pillar.slug)}
+                      className="flex w-full items-baseline gap-5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:gap-10 lg:gap-14 cursor-pointer"
+                    >
+                      <span
+                        className={cn(
+                          "w-7 shrink-0 font-display text-sm font-semibold tabular-nums sm:w-9 sm:text-base",
+                          isActive ? "text-[#2257EB]" : "text-black/45"
+                        )}
+                      >
+                        {pillar.index}
                       </span>
-                      <h3 className="font-display text-[22px] font-bold leading-[1.2] tracking-[-0.02em] text-ink group-hover:text-[#2257EB] group-focus-visible:text-[#2257EB] sm:text-[26px] lg:text-[28px]">
-                        {service.title}
+
+                      <h3
+                        className={cn(
+                          "font-display text-[26px] font-bold leading-[1.2] tracking-[-0.02em] sm:text-[34px] lg:text-[40px]",
+                          isActive ? "text-ink" : "text-black/40 hover:text-black/70"
+                        )}
+                      >
+                        {pillar.title}
                       </h3>
-                    </div>
+                    </button>
 
-                    <span
-                      aria-hidden="true"
-                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/15 bg-white text-ink group-hover:border-[#2257EB] group-hover:bg-[#2257EB] group-hover:text-white group-focus-visible:border-[#2257EB] group-focus-visible:bg-[#2257EB] group-focus-visible:text-white lg:hidden"
-                    >
-                      <ArrowRight className="h-4 w-4 shrink-0" />
-                    </span>
+                    <AnimatePresence initial={false}>
+                      {isActive ? (
+                        <motion.div
+                          id={panelId}
+                          key={panelId}
+                          initial={
+                            prefersReducedMotion
+                              ? false
+                              : { height: 0, opacity: 0 }
+                          }
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={
+                            prefersReducedMotion
+                              ? undefined
+                              : { height: 0, opacity: 0 }
+                          }
+                          transition={{ duration: 0.28, ease: ACCORDION_EASE }}
+                          className="overflow-hidden"
+                        >
+                          <div className="pt-4 pl-12 sm:pt-5 sm:pl-[76px] lg:pl-[92px]">
+                            <p className="max-w-2xl text-[15px] leading-[1.7] text-[#4B4B55] sm:text-base">
+                              {pillar.summary}
+                            </p>
+
+                            <ul
+                              aria-label={`${pillar.title} capabilities`}
+                              className="mt-5 flex flex-wrap items-center gap-2"
+                            >
+                              {pillar.tags.map((tag) => (
+                                <li
+                                  key={tag}
+                                  className="rounded-full border border-black/15 bg-white px-3.5 py-1 text-xs font-medium text-[#3F3F46]"
+                                >
+                                  {tag}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        </motion.div>
+                      ) : null}
+                    </AnimatePresence>
                   </div>
 
-                  {/* Concise Summary + Inline Tags */}
-                  <div className="pl-8 sm:pl-9 lg:col-span-6 lg:pl-0">
-                    <p className="text-sm leading-[1.6] text-[#4B4B55] sm:text-[15px]">
-                      {service.shortSummary}
-                    </p>
-                    {service.tags.length > 0 ? (
-                      <p className="mt-2 text-xs font-medium text-[#767682]">
-                        {service.tags.slice(0, 3).join(" · ")}
-                      </p>
-                    ) : null}
-                  </div>
-
-                  {/* Desktop Right Arrow Circle */}
-                  <div className="hidden lg:col-span-1 lg:flex lg:justify-end">
-                    <span
-                      aria-hidden="true"
-                      className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-black/15 bg-white text-ink group-hover:border-[#2257EB] group-hover:bg-[#2257EB] group-hover:text-white group-focus-visible:border-[#2257EB] group-focus-visible:bg-[#2257EB] group-focus-visible:text-white"
-                    >
-                      <ArrowRight className="h-4 w-4 shrink-0" />
-                    </span>
+                  {/* Right Action Column: blue arrow when collapsed -> solid #2257EB circle (↗) when expanded */}
+                  <div className="flex shrink-0 items-center">
+                    {isActive ? (
+                      <Link
+                        href={pillar.href}
+                        data-cursor-text="View Solution"
+                        aria-label={`Explore ${pillar.title}`}
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#2257EB] text-white hover:bg-[#1A47CC] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:h-14 sm:w-14 lg:h-16 lg:w-16"
+                      >
+                        <ArrowUpRight className="h-5 w-5 lg:h-6 lg:w-6" aria-hidden="true" />
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => toggleRow(pillar.slug)}
+                        aria-label={`Expand ${pillar.title}`}
+                        className="inline-flex h-10 w-10 items-center justify-center text-[#2257EB] hover:text-[#1A47CC] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent cursor-pointer"
+                      >
+                        <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                      </button>
+                    )}
                   </div>
                 </div>
-              </Link>
-            </li>
-          ))}
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>
