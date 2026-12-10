@@ -59,9 +59,9 @@ export function AboutTeamStack({
   return (
     <section
       aria-label="Stratwings team gallery"
-      className="relative z-[1] overflow-x-clip bg-transparent px-[5%] pb-14 pt-0 sm:pb-20"
+      className="relative z-[1] overflow-x-clip bg-transparent px-5 pb-14 pt-0 sm:px-9 sm:pb-20 lg:px-[72px]"
     >
-      <div className="mx-auto max-w-[1260px]">
+      <div className="w-full">
         {/* Stacked White-Bordered Photo Deck */}
         <div className="relative mx-auto py-6 sm:py-9">
           <div className="relative aspect-[16/10] w-full sm:aspect-[16/9]">

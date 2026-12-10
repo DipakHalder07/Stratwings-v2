@@ -61,8 +61,8 @@ export default function AboutPage() {
           className="pointer-events-none absolute -top-20 left-[52%] -z-10 h-[580px] w-[150px] rotate-[34deg] rounded-full bg-gradient-to-b from-[#5B87FF]/22 via-[#2257EB]/14 to-transparent blur-[66px] sm:w-[190px]"
         />
 
-        <section className="relative z-[1] px-[5%] pt-16 pb-10 sm:pt-24 sm:pb-12">
-          <div className="mx-auto grid max-w-[1260px] grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+        <section className="relative z-[1] px-5 pt-16 pb-10 sm:px-9 sm:pt-24 sm:pb-12 lg:px-[72px]">
+          <div className="grid w-full grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
             <div className="lg:col-span-7">
               <h1 className="font-display text-[34px] font-bold leading-[1.12] tracking-[-0.028em] text-black sm:text-[46px] lg:text-[54px]">
                 Built by people who care{" "}
@@ -70,29 +70,31 @@ export default function AboutPage() {
               </h1>
             </div>
 
-            <div className="lg:col-span-5 lg:pl-4">
-              <p className="max-w-md text-[15px] leading-[1.6] text-[#555555] sm:text-base">
-                We&apos;re a team in Siliguri who values clear thinking, open collaboration, and
-                work that holds up over time.
-              </p>
+            <div className="lg:col-span-5 lg:flex lg:flex-col lg:items-end">
+              <div className="w-full max-w-md">
+                <p className="text-[15px] leading-[1.6] text-[#555555] sm:text-base">
+                  We&apos;re a team in Siliguri who values clear thinking, open collaboration, and
+                  work that holds up over time.
+                </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <a
-                  href={SITE_CONFIG.bookingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center justify-center gap-2.5 rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-6 font-display text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] cursor-pointer"
-                >
-                  <span>Book a Call</span>
-                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                </a>
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <a
+                    href={SITE_CONFIG.bookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-12 items-center justify-center gap-2.5 rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-6 font-display text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] cursor-pointer"
+                  >
+                    <span>Book a Call</span>
+                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </a>
 
-                <Link
-                  href="/careers"
-                  className="inline-flex h-12 items-center justify-center rounded-[10px] border border-black/15 bg-white px-6 font-display text-sm font-medium text-black hover:border-black cursor-pointer"
-                >
-                  View Open Positions
-                </Link>
+                  <Link
+                    href="/careers"
+                    className="inline-flex h-12 items-center justify-center rounded-[10px] border border-black/15 bg-white px-6 font-display text-sm font-medium text-black hover:border-black cursor-pointer"
+                  >
+                    View Open Positions
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
@@ -103,8 +105,8 @@ export default function AboutPage() {
       </div>
 
       {/* 3. Top Divider + Asymmetric 29% / 70% Mission Narrative Split */}
-      <section className="relative z-[1] bg-white px-[5%] pb-[5%]">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-[25px] border-t border-[#bbbbbb] pt-[5%] md:flex-row md:gap-0">
+      <section className="relative z-[1] bg-white px-5 pb-[5%] sm:px-9 lg:px-[72px]">
+        <div className="flex w-full flex-col gap-[25px] border-t border-[#bbbbbb] pt-[5%] md:flex-row md:gap-0">
           <h2 className="text-xl font-bold leading-[1.6] text-black md:w-[29%] md:shrink-0 lg:text-[26px]">
             Our mission: bringing flagship creative craft and measurable growth across India.
           </h2>

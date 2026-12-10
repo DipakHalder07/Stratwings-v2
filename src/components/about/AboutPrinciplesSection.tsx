@@ -130,9 +130,9 @@ export function AboutPrinciplesSection({
     <section
       ref={sectionRef}
       aria-label="Our Principles"
-      className="relative z-[1] bg-white px-[5%] py-16 md:py-24"
+      className="relative z-[1] bg-white px-5 py-16 sm:px-9 md:py-24 lg:px-[72px]"
     >
-      <div className="mx-auto max-w-[1440px]">
+      <div className="w-full">
         {/* Centered clean heading + simplified subtitle */}
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-display text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-black sm:text-[40px] lg:text-[46px]">
