@@ -1,6 +1,5 @@
 import {
   COMMERCIAL_VIDEOS,
-  INSTAGRAM_CAMPAIGN_HIGHLIGHTS,
   VERTICAL_REELS_PORTFOLIO,
 } from "@data/portfolios";
 import { createPageMetadata } from "@/lib/seo/metadata";
@@ -38,7 +37,6 @@ export default function VideosPortfolioPage() {
       <VideoPortfolioView
         commercialFilms={COMMERCIAL_VIDEOS}
         reels={VERTICAL_REELS_PORTFOLIO}
-        instagramCampaigns={INSTAGRAM_CAMPAIGN_HIGHLIGHTS}
       />
     </GsapPageReveal>
   );

@@ -1,63 +1,21 @@
-"use client";
-
-import * as React from "react";
 import Link from "next/link";
-import type { WebsiteCategory, WebsitePortfolioItem } from "@data/portfolios";
+import type { WebsitePortfolioItem } from "@data/portfolios";
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
-import { cn } from "@/lib/utils";
 
 interface WebsitePortfolioViewProps {
   items: WebsitePortfolioItem[];
 }
 
-const CATEGORIES: Array<"All" | WebsiteCategory> = [
-  "All",
-  "Hospitality",
-  "Bridal & D2C",
-  "Nightlife & Events",
-  "Tech & Platforms",
-];
-
 export function WebsitePortfolioView({ items }: WebsitePortfolioViewProps) {
-  const [selectedCategory, setSelectedCategory] = React.useState<"All" | WebsiteCategory>("All");
-
-  const filtered = React.useMemo(() => {
-    if (selectedCategory === "All") return items;
-    return items.filter((item) => item.category === selectedCategory);
-  }, [items, selectedCategory]);
-
   return (
     <section
       aria-label="Website showcase portfolio"
-      className="relative z-[1] bg-white px-[5%] pb-16 pt-4 md:pb-24"
+      className="relative z-[1] bg-white px-[5%] pb-16 pt-8 md:pb-24"
     >
-      {/* Category filter strip matching theme hairline grammar */}
-      <div className="mb-10 flex flex-wrap items-center gap-2">
-        {CATEGORIES.map((cat) => {
-          const active = selectedCategory === cat;
-          return (
-            <button
-              key={cat}
-              type="button"
-              aria-pressed={active}
-              onClick={() => setSelectedCategory(cat)}
-              className={cn(
-                "rounded-[10px] border px-4 py-2 text-xs font-medium cursor-pointer sm:text-sm",
-                active
-                  ? "border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)]"
-                  : "border-black/20 bg-white text-black shadow-[0_2px_6px_-2px_rgba(0,0,0,0.06)] hover:border-black"
-              )}
-            >
-              {cat}
-            </button>
-          );
-        })}
-      </div>
-
       {/* 2-Column Minimal Safari Chrome Showcase Grid */}
       <ul className="grid grid-cols-1 gap-x-8 gap-y-12 lg:grid-cols-2">
-        {filtered.map((item, idx) => (
+        {items.map((item, idx) => (
           <li key={item.id} className="flex flex-col">
             <div className="overflow-hidden rounded-[12px] border border-black/15 bg-[#f7f7f7]">
               {/* Crisp minimal desktop browser top chrome bar */}
@@ -117,7 +75,7 @@ export function WebsitePortfolioView({ items }: WebsitePortfolioViewProps) {
                   </Link>
                 ) : (
                   <Link
-                    href={`/contact?service=website-design-development`}
+                    href="/contact?service=website-design-development"
                     className="inline-flex items-center gap-2 text-xs font-semibold text-black underline underline-offset-4"
                   >
                     <span>Build Similar Site</span>
@@ -132,4 +90,3 @@ export function WebsitePortfolioView({ items }: WebsitePortfolioViewProps) {
     </section>
   );
 }
-
