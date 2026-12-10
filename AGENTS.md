@@ -98,5 +98,6 @@ src/
   - Avoid synchronous `setState` inside `useEffect` (React 19 ESLint rules).
   - Use `next/image` with explicit `sizes` or `fill`; set `loading="eager"` on poster/above-the-fold frames inside horizontal carousels.
 - **Verification before finishing any change**:
-  - Always run `npm run typecheck && npm run lint && npm run build`.
-  - When changing UI or layout, inspect Desktop (`1440px`), Tablet (`768px`), and Mobile (`390px`) in headless Chromium via `playwright-core` (wait for `load` + `document.fonts.ready`, never `networkidle` on `/` because `ShowreelBand` streams a 28MB MP4 loop).
+  - Run `npm run check` (`typecheck` + cached `lint`) on every code change; for fast iteration while editing only 1–2 files, `npm run typecheck` + `npx eslint <changed-files>` is sufficient.
+  - Run `npm run build` only when changing routes, `next.config.*`, `"use cache"` / Server Component boundaries, API routes, shared layout/metadata, or before final handoff/deployment (avoid rebuilding all 59 static pages on small UI/CSS/copy tweaks).
+  - When changing UI or layout, inspect against the already-running `http://localhost:3000` dev server (if active, avoiding extra `next build` + `next start` boot) in headless Chromium via `playwright-core` (wait for `load` + `document.fonts.ready`, never `networkidle` on `/` because `ShowreelBand` streams a 28MB MP4 loop). Check `1440px` and `390px` (and `768px` when responsive breakpoints/grids change) using DOM assertions first, capturing screenshots only for sections needing visual inspection.
