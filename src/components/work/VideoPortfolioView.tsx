@@ -10,6 +10,7 @@ import type {
 import type { VideoAsset } from "@/types/common";
 import { VideoPlayer } from "@/components/shared/VideoPlayer";
 import { PhoneMockup } from "@/components/shared/PhoneMockup";
+import { CosmicBlueBackdrop } from "@/components/shared/CosmicBlueBackdrop";
 import { InstagramLogoIcon } from "@/components/ui/SocialIcons";
 import { cn } from "@/lib/utils";
 
@@ -141,12 +142,8 @@ export function VideoPortfolioView({
           aria-label="Vertical 9:16 Reels Showcase"
           className="bg-white px-[5%] pb-16 md:pb-20"
         >
-          <div className="relative overflow-hidden rounded-[24px] border border-black/10 bg-[#0E0E11] px-6 py-14 text-white sm:px-10 md:py-20 lg:px-12">
-            {/* Subtle cobalt atmospheric spotlight behind the iPhone stage */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_75%_55%_at_50%_15%,rgba(34,87,235,0.16),transparent_72%)]"
-            />
+          <div className="relative overflow-hidden rounded-[24px] border border-black/10 bg-[#070B1E] px-6 py-14 text-white sm:px-10 md:py-20 lg:px-12">
+            <CosmicBlueBackdrop />
 
             <div className="relative z-10 flex flex-col justify-between gap-4 border-b border-white/15 pb-8 lg:flex-row lg:items-end">
               <h2 className="max-w-xl text-[26px] font-bold leading-[1.2] text-white sm:text-[34px] lg:text-[40px]">
