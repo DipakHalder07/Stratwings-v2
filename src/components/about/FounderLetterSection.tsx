@@ -161,20 +161,20 @@ function FounderSignature() {
   return (
     <svg
       aria-hidden="true"
-      viewBox="0 0 210 46"
+      viewBox="0 0 220 46"
       fill="none"
       className="h-9 w-auto text-black sm:h-10"
     >
-      {/* Fluid handwritten script signature for Aarav Sharma */}
+      {/* Fluid handwritten script signature for Naman Agarwal */}
       <path
-        d="M10 34 C14 20, 22 6, 26 6 C29 6, 27 25, 29 33 M14 24 C20 22, 28 21, 35 22 C33 27, 34 32, 39 31 C43 30, 46 23, 49 23 C51 23, 50 31, 55 31 C60 31, 63 22, 67 22 C70 22, 70 30, 74 30 C78 30, 82 22, 85 24 C88 26, 89 31, 93 29 C96 27, 100 20, 103 20"
+        d="M8 34 C11 22, 14 10, 17 8 C20 15, 24 27, 28 33 C31 23, 35 12, 38 9 C39 17, 39 27, 42 32 C46 31, 49 23, 53 23 C55 23, 55 31, 59 31 C63 31, 66 23, 70 23 C73 23, 73 30, 77 30 C81 30, 84 22, 88 23 C91 24, 91 31, 95 31 C99 31, 102 22, 106 23 C109 24, 110 31, 114 29"
         stroke="currentColor"
         strokeWidth="1.95"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
-        d="M119 14 C112 10, 105 16, 111 22 C117 27, 123 30, 117 35 C112 39, 106 36, 108 32 M126 11 C124 20, 124 28, 124 33 C126 27, 130 23, 134 24 C136 25, 135 31, 139 31 C143 31, 146 24, 150 24 C153 24, 153 31, 157 31 C161 31, 164 23, 168 23 C171 23, 171 30, 175 30 C179 30, 182 23, 186 24 C189 25, 189 30, 193 30 C197 30, 200 24, 204 26"
+        d="M124 34 C128 21, 134 8, 138 7 C141 7, 140 24, 142 32 M127 24 C133 22, 140 21, 147 22 C145 28, 146 33, 151 31 C156 29, 158 23, 161 23 C163 23, 162 36, 158 39 C155 41, 153 38, 156 34 C161 28, 168 23, 172 24 C175 25, 174 31, 178 31 C182 31, 185 24, 189 24 C192 24, 193 30, 197 30 C201 30, 206 16, 209 11 C208 20, 207 28, 211 30"
         stroke="currentColor"
         strokeWidth="1.85"
         strokeLinecap="round"
@@ -306,7 +306,7 @@ export function FounderLetterSection() {
             <div className="relative z-10 mt-8">
               <FounderSignature />
               <p className="mt-2 font-display text-[13px] font-bold leading-snug text-black">
-                Aarav Sharma
+                Naman Agarwal
               </p>
               <p className="text-[12px] text-[#66666E]">Co-Founder, Stratwings</p>
             </div>

@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { SITE_CONFIG } from "@data/site";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { AboutPrinciplesSection } from "@/components/about/AboutPrinciplesSection";
+import { AboutFoundersSection } from "@/components/about/AboutFoundersSection";
 import { FounderLetterSection } from "@/components/about/FounderLetterSection";
 import {
   AboutTeamStack,
@@ -144,7 +145,10 @@ export default function AboutPage() {
       {/* 4. Founder Letter Postcard */}
       <FounderLetterSection />
 
-      {/* 5. Principles 4x2 Card Grid */}
+      {/* 5. Meet the Co-Founders */}
+      <AboutFoundersSection />
+
+      {/* 6. Principles 4x2 Card Grid */}
       <AboutPrinciplesSection
         title="Principles That Matter"
         subtitle="Eight clear standards our Siliguri studio works by on every shoot, campaign, and website build."
