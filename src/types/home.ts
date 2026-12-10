@@ -1,13 +1,4 @@
-import type { IndustrySlug, MediaAsset, VideoAsset } from "./common";
-
-export interface AgencyStat {
-  id: string;
-  value: number;
-  prefix?: string;
-  suffix: string;
-  label: string;
-  isSampleData: boolean;
-}
+import type { IndustrySlug, MediaAsset } from "./common";
 
 export interface IndustryItem {
   slug: IndustrySlug;
@@ -16,24 +7,11 @@ export interface IndustryItem {
   sampleClientCount: number;
 }
 
-export interface TestimonialItem {
-  id: string;
-  kind: "text" | "video";
-  quote: string;
-  author: string;
-  role: string;
-  company: string;
-  industry: string;
-  metricBadge: string;
-  isSampleData: boolean;
-  video?: VideoAsset;
-}
-
 export interface JournalPostSummary {
   slug: string;
   title: string;
   excerpt: string;
-  category: "Month in a Nutshell" | "Strategy" | "Social Media" | "SEO & Web" | "Branding";
+  category: "Strategy" | "Social Media" | "SEO & Web" | "Branding";
   publishedAt: string;
   displayDate: string;
   readingTime: string;
@@ -50,4 +28,3 @@ export interface ClientLogoItem {
   logoTone: "light-png" | "gold-png" | "white-png" | "paper-jpg" | "dark-badge";
   styleVariant: "editorial" | "serif" | "mono" | "bold";
 }
-

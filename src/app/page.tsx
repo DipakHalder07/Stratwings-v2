@@ -1,6 +1,5 @@
 import { getAllServices } from "@/lib/cms/services";
 import { getFeaturedReels } from "@/lib/cms/clients";
-import { getLatestMonthlyUpdate } from "@/lib/cms/monthly";
 import { getHomePageData } from "@/lib/cms/home";
 import { HeroSection } from "@/components/home/HeroSection";
 import { ShowreelBand } from "@/components/home/ShowreelBand";
@@ -13,13 +12,11 @@ import { PartnersSection } from "@/components/home/PartnersSection";
 import { TeamMindsSection } from "@/components/shared/TeamMindsSection";
 
 export default async function HomePage() {
-  const [homeData, featuredReels, services, latestMonthly] =
-    await Promise.all([
-      getHomePageData(),
-      getFeaturedReels(),
-      getAllServices(),
-      getLatestMonthlyUpdate(),
-    ]);
+  const [homeData, featuredReels, services] = await Promise.all([
+    getHomePageData(),
+    getFeaturedReels(),
+    getAllServices(),
+  ]);
 
   return (
     <div className="bg-canvas">
@@ -45,11 +42,8 @@ export default async function HomePage() {
         {/* 6. Minimal Client Logo Grid */}
         <ClientLogosSection logos={homeData.clientLogos} />
 
-        {/* 7. Trending Now ("Month In A Nutshell" + Clean Journal Rows) */}
-        <JournalPreviewSection
-          posts={homeData.journalPreview}
-          monthly={latestMonthly}
-        />
+        {/* 7. Trending Now ("Month In A Nutshell" + Blog Rows) */}
+        <JournalPreviewSection posts={homeData.journalPreview} />
 
         {/* 8. The Minds Behind The Work — Staggered 9-Column Team Mosaic */}
         <TeamMindsSection />

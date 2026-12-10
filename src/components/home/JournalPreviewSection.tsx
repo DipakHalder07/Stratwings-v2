@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getLatestNutshellEdition } from "@data/nutshell";
 import type { JournalPostSummary } from "@/types/home";
-import type { MonthlyUpdate } from "@/types/monthly";
 import { Button } from "@/components/ui/button";
 import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
@@ -14,10 +13,9 @@ import { getGsap } from "@/lib/gsap";
 
 interface JournalPreviewSectionProps {
   posts: JournalPostSummary[];
-  monthly?: MonthlyUpdate;
 }
 
-export function JournalPreviewSection({ posts, monthly }: JournalPreviewSectionProps) {
+export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
   const sectionRef = React.useRef<HTMLElement>(null);
   const latestEdition = getLatestNutshellEdition();
 
@@ -48,9 +46,7 @@ export function JournalPreviewSection({ posts, monthly }: JournalPreviewSectionP
     return () => mm.revert();
   }, []);
 
-  const secondaryPosts = posts
-    .filter((post) => post.slug !== monthly?.journalSlug)
-    .slice(0, 2);
+  const secondaryPosts = posts.slice(0, 2);
 
   return (
     <section ref={sectionRef} className="relative z-[1] bg-white py-16 md:py-24">

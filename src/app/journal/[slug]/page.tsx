@@ -12,7 +12,6 @@ import { ShareButtons } from "@/components/journal/ShareButtons";
 import { ReadingProgressBar } from "@/components/journal/ReadingProgressBar";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
-import { VideoPlayer } from "@/components/shared/VideoPlayer";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 
@@ -74,76 +73,6 @@ const mdxComponents = {
       {...props}
       className="my-6 border-l-2 border-black pl-5 text-[16px] italic leading-[1.6] text-[#333333]"
     />
-  ),
-  NutshellMedia: ({
-    src,
-    alt,
-    aspect = "16/9",
-  }: {
-    src: string;
-    alt: string;
-    aspect?: "16/9" | "3/2" | "9/16";
-  }) => (
-    <figure
-      className={
-        aspect === "9/16"
-          ? "relative mx-auto my-8 aspect-[9/16] w-full max-w-[340px] overflow-hidden rounded-[12px] bg-[#e6e5e5]"
-          : aspect === "3/2"
-            ? "relative mx-auto my-8 aspect-[3/2] w-full max-w-[614px] overflow-hidden rounded-[12px] bg-[#e6e5e5]"
-            : "relative mx-auto my-8 aspect-video w-full max-w-[614px] overflow-hidden rounded-[12px] bg-[#e6e5e5]"
-      }
-    >
-      <SkeletonImage
-        src={src}
-        alt={alt}
-        fill
-        loading="eager"
-        skeletonTone="light"
-        skeletonSize="md"
-        sizes={aspect === "9/16" ? "340px" : "(min-width: 768px) 614px, 90vw"}
-        className="object-cover"
-      />
-    </figure>
-  ),
-  NutshellVideo: ({
-    id,
-    title,
-    src,
-    poster,
-    aspect = "16/9",
-  }: {
-    id: string;
-    title: string;
-    src: string;
-    poster: string;
-    aspect?: "16/9" | "9/16";
-  }) => (
-    <div
-      className={
-        aspect === "9/16"
-          ? "mx-auto my-8 w-full max-w-[340px]"
-          : "mx-auto my-8 w-full max-w-[614px]"
-      }
-    >
-      <VideoPlayer
-        video={{
-          id,
-          title,
-          url: src,
-          provider: "mp4",
-          poster: {
-            src: poster,
-            alt: title,
-            width: aspect === "9/16" ? 720 : 1600,
-            height: aspect === "9/16" ? 1280 : 900,
-          },
-        }}
-        aspectRatio={aspect}
-        cleanPhoneFrame
-        showCaption={false}
-        className="rounded-[12px] border-0 bg-[#e6e5e5]"
-      />
-    </div>
   ),
 };
 

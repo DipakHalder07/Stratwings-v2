@@ -3,10 +3,7 @@ import { Montserrat, Sora } from "next/font/google";
 import { SITE_CONFIG } from "@data/site";
 import { getAllServices } from "@/lib/cms/services";
 import { getFeaturedClients } from "@/lib/cms/clients";
-import {
-  getAllMonthlyUpdates,
-  getLatestMonthlyUpdate,
-} from "@/lib/cms/monthly";
+import { getLatestMonthlyUpdate } from "@/lib/cms/monthly";
 import { getSiteUrl } from "@/lib/utils";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
@@ -55,13 +52,11 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const [services, featuredClients, latestMonthly, monthlyUpdates] =
-    await Promise.all([
-      getAllServices(),
-      getFeaturedClients(),
-      getLatestMonthlyUpdate(),
-      getAllMonthlyUpdates(),
-    ]);
+  const [services, featuredClients, latestMonthly] = await Promise.all([
+    getAllServices(),
+    getFeaturedClients(),
+    getLatestMonthlyUpdate(),
+  ]);
 
   return (
     <html
@@ -84,13 +79,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <SiteHeader
             services={services}
             featuredClients={featuredClients}
-            latestMonthly={latestMonthly}
-            monthlyUpdates={monthlyUpdates}
           />
           <main id="main-content" className="flex-1 bg-white">
             {children}
           </main>
-          <SiteFooter services={services} />
+          <SiteFooter />
           <CustomCursor />
         </SmoothScrollProvider>
         <JsonLd data={buildOrganizationJsonLd()} />

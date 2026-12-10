@@ -1,16 +1,9 @@
 import Link from "next/link";
 import { SITE_CONFIG } from "@data/site";
-import type { ServiceDetail } from "@/types/service";
 import { FooterWordmarkArt } from "@/components/layout/FooterWordmarkArt";
 import { SocialPlatformIcon } from "@/components/ui/SocialIcons";
 
-interface SiteFooterProps {
-  services: ServiceDetail[];
-}
-
-export function SiteFooter({ services: _services }: SiteFooterProps) {
-  void _services;
-
+export function SiteFooter() {
   return (
     <div className="relative z-10 bg-black">
       {/* Curved white bottom transition into pure obsidian footer without GPU sticky overlap */}

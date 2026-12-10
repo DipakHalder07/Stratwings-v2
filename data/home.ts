@@ -1,4 +1,4 @@
-import type { ClientLogoItem, JournalPostSummary, TestimonialItem } from "@/types/home";
+import type { ClientLogoItem } from "@/types/home";
 import type { VideoAsset } from "@/types/common";
 
 export const AGENCY_SHOWREEL: VideoAsset = {
@@ -179,112 +179,6 @@ export const CLIENT_LOGOS: ClientLogoItem[] = [
     logoSrc: "/images/brands/alphabots.png",
     logoTone: "light-png",
     styleVariant: "mono",
-  },
-];
-
-// TODO: Replace sample testimonials with approved client quotes & recorded video links
-export const TESTIMONIALS: TestimonialItem[] = [
-  {
-    id: "test-grand-casa",
-    kind: "text",
-    quote:
-      "Stratwings rebuilt how guests discover Grand Casa online. Instead of generic room photos, their reels captured the atmosphere of our property, and our festive calendar filled weeks earlier than last year.",
-    author: "Arjun Malhotra",
-    role: "General Manager",
-    company: "Grand Casa, Siliguri",
-    industry: "Hotels & Resorts",
-    metricBadge: "Direct bookings +64%",
-    isSampleData: true,
-  },
-  {
-    id: "test-anuraaga",
-    kind: "video",
-    quote:
-      "Everyone is loving your work. People keep asking us who is handling our marketing. Super happy with the response we are receiving. Let's grow this to the next level.",
-    author: "Anuraaga",
-    role: "Founder",
-    company: "Anuraaga Bridal",
-    industry: "Fashion & Bridal",
-    metricBadge: "4.6x bridal inquiries",
-    isSampleData: false,
-    video: {
-      id: "testimonial-video-hospitality",
-      title: "StratWings Production Reel: Hospitality Commercial Film",
-      url: "https://www.stratwings.com/assets/video/hotel-resort/summit-enigma/summit-enigma-adfilm.mp4",
-      provider: "mp4",
-      poster: {
-        src: "/images/real/summit-enigma-poster.jpg",
-        alt: "Aerial Himalayan hospitality campaign production frame by StratWings",
-        width: 1600,
-        height: 900,
-      },
-      duration: "01:30",
-      viewsLabel: "Brand Film",
-    },
-  },
-  {
-    id: "test-raag",
-    kind: "text",
-    quote:
-      "Nightlife marketing moves at weekend speed. Stratwings shoots on Friday night, turns around razor-sharp reels by Tuesday, and keeps our Saturday guestlist consistently oversubscribed.",
-    author: "Kabir Khanna",
-    role: "Managing Partner",
-    company: "Raag Dance Bar & Pub",
-    industry: "Nightlife & Events",
-    metricBadge: "2M+ reach in 60 days",
-    isSampleData: true,
-  },
-];
-
-export const JOURNAL_PREVIEW_POSTS: JournalPostSummary[] = [
-  {
-    slug: "hospitality-reels-that-convert-bookings",
-    title: "Why 80% of Hotel Reels Get Views But Zero Room Bookings (And How We Fix It)",
-    excerpt:
-      "The 3-second sensory hook, room-tier framing, and WhatsApp retargeting bridge we use for luxury properties across North Bengal and Bangalore.",
-    category: "Social Media",
-    publishedAt: "2026-11-18",
-    displayDate: "Nov 18, 2026",
-    readingTime: "6 min read",
-    featured: true,
-    coverImage: {
-      src: "/images/placeholders/case-grand-casa.jpg",
-      alt: "Luxury hotel pool twilight shoot for hospitality reels playbook",
-      width: 1600,
-      height: 900,
-    },
-  },
-  {
-    slug: "local-seo-siliguri-bangalore-growth-guide",
-    title: "Local SEO Playbook: Ranking #1 on Google Maps in Tier-1 & Tier-2 Indian Cities",
-    excerpt:
-      "How restaurants, clinics, and studios turn Google Business Profiles, structured schema, and review velocity into daily organic calls.",
-    category: "SEO & Web",
-    publishedAt: "2026-11-05",
-    displayDate: "Nov 05, 2026",
-    readingTime: "7 min read",
-    coverImage: {
-      src: "/images/placeholders/case-kolkata-odyssey.jpg",
-      alt: "Live cultural event spotlight representing local audience growth",
-      width: 1600,
-      height: 900,
-    },
-  },
-  {
-    slug: "bridal-brand-storytelling-instagram-playbook",
-    title: "Bridal Brand Storytelling on Instagram: Turning Craft Into High-Intent Studio Bookings",
-    excerpt:
-      "How couture labels move beyond static catalogue grids with macro texture Reels, editorial carousels, and warm DM booking flows.",
-    category: "Branding",
-    publishedAt: "2026-10-22",
-    displayDate: "Oct 22, 2026",
-    readingTime: "5 min read",
-    coverImage: {
-      src: "/images/placeholders/case-anuraaga.jpg",
-      alt: "Anuraaga bridal couture editorial lookbook frame",
-      width: 1600,
-      height: 900,
-    },
   },
 ];
 

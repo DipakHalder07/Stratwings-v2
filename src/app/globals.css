@@ -216,20 +216,6 @@ html[data-custom-cursor] [data-cursor-arrow] {
   animation-play-state: paused;
 }
 
-/* Lenis smooth scrolling integration */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;

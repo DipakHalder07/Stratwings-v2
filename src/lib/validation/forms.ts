@@ -29,10 +29,6 @@ export const auditSchema = z.object({
 
 export type AuditFormValues = z.infer<typeof auditSchema>;
 
-export const newsletterSchema = z.object({
-  email: z.string().trim().email("Please enter a valid email address."),
-});
-
 export const careersMetaSchema = z.object({
   role: z.string().trim().min(2, "Role is required.").max(120),
   name: z.string().trim().min(2, "Full name is required.").max(100),

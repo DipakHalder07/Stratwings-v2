@@ -6,8 +6,6 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { getAllNutshellEditions } from "@data/nutshell";
 import type { ClientCaseStudy } from "@/types/client";
-import type { MonthlyUpdate } from "@/types/monthly";
-import type { ServiceDetail } from "@/types/service";
 import { NutshellEditionArtwork } from "@/components/monthly/NutshellEditionArtwork";
 import { getGsap } from "@/lib/gsap";
 
@@ -15,10 +13,7 @@ export type DesktopMenuKey = "solutions" | "about" | "resources" | null;
 
 interface MegaMenuProps {
   activeMenu: DesktopMenuKey;
-  services: ServiceDetail[];
   featuredClients: ClientCaseStudy[];
-  latestMonthly: MonthlyUpdate;
-  monthlyUpdates?: MonthlyUpdate[];
   onClose: () => void;
 }
 
@@ -46,12 +41,8 @@ const RESOURCE_LINKS = [
 export function MegaMenu({
   activeMenu,
   featuredClients,
-  latestMonthly: _latestMonthly,
-  monthlyUpdates: _monthlyUpdates = [],
   onClose,
 }: MegaMenuProps) {
-  void _latestMonthly;
-  void _monthlyUpdates;
   const panelRef = React.useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
 

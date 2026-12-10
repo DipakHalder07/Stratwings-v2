@@ -5,7 +5,6 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { SITE_CONFIG } from "@data/site";
-import type { MonthlyUpdate } from "@/types/monthly";
 import type { ServiceDetail } from "@/types/service";
 import { useSmoothScroll } from "@/components/layout/SmoothScrollProvider";
 import { cn } from "@/lib/utils";
@@ -14,7 +13,6 @@ interface MobileMenuProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   services: ServiceDetail[];
-  latestMonthly?: MonthlyUpdate;
 }
 
 type MobileSectionKey = "work" | "solutions" | "about" | "resources";
@@ -63,9 +61,7 @@ export function MobileMenu({
   open,
   onOpenChange,
   services,
-  latestMonthly: _latestMonthly,
 }: MobileMenuProps) {
-  void _latestMonthly;
   const [expanded, setExpanded] = React.useState<MobileSectionKey | null>(null);
   const { stopScroll, startScroll } = useSmoothScroll();
   const prefersReducedMotion = useReducedMotion();
@@ -116,8 +112,7 @@ export function MobileMenu({
           {/* Scrollable navigation matching Desktop editorial typography & spacing */}
           <nav
             aria-label="Mobile navigation links"
-            data-lenis-prevent
-            className="flex-1 overflow-y-auto px-5 py-4 pb-6 sm:px-9"
+            className="flex-1 overflow-y-auto overscroll-contain px-5 py-4 pb-6 sm:px-9"
           >
             <ul className="divide-y divide-black/10">
               {/* 1. Work */}

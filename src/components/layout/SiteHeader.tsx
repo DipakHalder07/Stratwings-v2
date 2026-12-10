@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { SITE_CONFIG } from "@data/site";
 import type { ClientCaseStudy } from "@/types/client";
-import type { MonthlyUpdate } from "@/types/monthly";
 import type { ServiceDetail } from "@/types/service";
 import { StratwingsLogo } from "@/components/brand/StratwingsLogo";
 import { MegaMenu, type DesktopMenuKey } from "@/components/layout/MegaMenu";
@@ -16,8 +15,6 @@ import { cn } from "@/lib/utils";
 interface SiteHeaderProps {
   services: ServiceDetail[];
   featuredClients: ClientCaseStudy[];
-  latestMonthly: MonthlyUpdate;
-  monthlyUpdates?: MonthlyUpdate[];
 }
 
 /** Exact slender chevron matching Schbang live header SVG (viewBox 0 0 12 8) */
@@ -44,8 +41,6 @@ function NavChevron({ rotated }: { rotated: boolean }) {
 export function SiteHeader({
   services,
   featuredClients,
-  latestMonthly,
-  monthlyUpdates = [],
 }: SiteHeaderProps) {
   const pathname = usePathname();
   const [hidden, setHidden] = React.useState(false);
@@ -343,10 +338,7 @@ export function SiteHeader({
       {/* Unified Seamless Full-Width Visual Mega Menu Panel */}
       <MegaMenu
         activeMenu={activeMenu}
-        services={services}
         featuredClients={featuredClients}
-        latestMonthly={latestMonthly}
-        monthlyUpdates={monthlyUpdates}
         onClose={() => setActiveMenu(null)}
       />
 
@@ -355,7 +347,6 @@ export function SiteHeader({
         open={mobileOpen}
         onOpenChange={setMobileOpen}
         services={services}
-        latestMonthly={latestMonthly}
       />
     </header>
   );
