@@ -1,10 +1,8 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { OPEN_ROLES } from "@data/careers";
-import { TEAM_MEMBERS } from "@data/team";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { WorkingAtStratwingsSection } from "@/components/careers/WorkingAtStratwingsSection";
-import { ColleagueVoicesSection } from "@/components/careers/ColleagueVoicesSection";
 import { CareersClientSection } from "@/components/careers/CareersClientSection";
 import { Marquee } from "@/components/shared/Marquee";
 
@@ -111,15 +109,15 @@ export default function CareersPage() {
               </span>
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-[15px] leading-[1.6] text-[#555555] sm:text-base">
-              Build standout brands, films, and websites with our Siliguri studio. Explore our
-              culture, how we work, and current openings below.
+              Build standout brands, films, and websites with our Siliguri studio. Explore how we
+              work and send your application below.
             </p>
             <div className="mt-7 flex justify-center">
               <a
-                href="#openings"
+                href="#apply"
                 className="inline-flex h-12 items-center justify-center gap-2.5 rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-7 font-display text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] cursor-pointer"
               >
-                <span>View Open Roles</span>
+                <span>Apply Now</span>
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </a>
             </div>
@@ -157,13 +155,10 @@ export default function CareersPage() {
       {/* 3. What working at Stratwings looks like? (3x2 Asymmetric Card Grid) */}
       <WorkingAtStratwingsSection />
 
-      {/* 4. Hear From Your Future Colleagues Carousel */}
-      <ColleagueVoicesSection members={TEAM_MEMBERS} />
-
-      {/* 5. Current Openings + Portfolio & Resume Application */}
+      {/* 4. Portfolio & Resume Application Form */}
       <section
-        id="openings"
-        className="relative z-[1] border-t border-black/15 bg-white px-[5%] py-16 md:py-24"
+        id="apply"
+        className="relative z-[1] scroll-mt-16 border-t border-black/10 bg-white px-[5%] py-16 md:py-24"
       >
         <CareersClientSection roles={OPEN_ROLES} />
       </section>
