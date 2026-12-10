@@ -59,17 +59,14 @@ export default function CareersPage() {
         </div>
       </section>
 
-      {/* 3. Principles Manifesto Heading + Horizontal Scroll Cards + Centered CTA */}
-      <section className="relative z-[1] bg-white pt-[5%]">
-        <div className="px-[5%]">
-          <h2 className="my-5 whitespace-pre-line text-[24px] font-semibold leading-[1.2] text-black sm:my-0 sm:text-[28px] sm:leading-[1.5] lg:text-[32px]">
-            {"Have you got what it takes to build with Stratwings?\nCheck out our core principles. If they align with your values, do apply."}
-          </h2>
-        </div>
+      {/* 3. Principles 4x2 Card Grid + Centered Openings CTA */}
+      <div className="border-t border-black/10 bg-white">
+        <AboutPrinciplesSection
+          title="Principles That Matter"
+          subtitle="Before you apply, here are the eight values our Siliguri team works by every day."
+        />
 
-        <AboutPrinciplesSection />
-
-        <div className="flex justify-center bg-white px-[5%] pb-16 pt-4">
+        <div className="flex justify-center bg-white px-[5%] pb-16">
           <a
             href="#openings"
             className="inline-flex h-12 items-center justify-center gap-2.5 rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-7 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] cursor-pointer"
@@ -78,7 +75,7 @@ export default function CareersPage() {
             <ElongatedArrow />
           </a>
         </div>
-      </section>
+      </div>
 
       {/* 4. Hear From Your Future Colleagues Carousel */}
       <ColleagueVoicesSection members={TEAM_MEMBERS} />

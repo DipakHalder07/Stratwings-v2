@@ -1,172 +1,181 @@
 "use client";
 
 import * as React from "react";
-import { useReducedMotion } from "framer-motion";
-import { SkeletonImage } from "@/components/shared/SkeletonImage";
-import { cn } from "@/lib/utils";
+import {
+  BarChart3,
+  Compass,
+  Cpu,
+  Handshake,
+  Rocket,
+  ShieldCheck,
+  Sparkles,
+  TrendingUp,
+} from "lucide-react";
+import { getGsap } from "@/lib/gsap";
 
-interface PrincipleItem {
+interface PrincipleCard {
   id: string;
+  tag: string;
   title: string;
   description: string;
-  imageSrc: string;
-  imageAlt: string;
+  icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
 }
 
-const PRINCIPLES: PrincipleItem[] = [
+interface AboutPrinciplesSectionProps {
+  title?: string;
+  subtitle?: string;
+}
+
+const PRINCIPLES: PrincipleCard[] = [
   {
     id: "client-wins",
-    title: "Client's Business Wins, We Win.",
+    tag: "01 · Outcomes",
+    title: "Client Wins First",
     description:
-      "Fundamentally, we will always be an outcomes-first creative and growth studio that measures success by rooms filled, tables booked, and revenue generated, never vanity impressions.",
-    imageSrc: "/images/about/principle-1.png",
-    imageAlt: "Stepped tactile architectural monoliths in yellow, acid green, ceramic white, and obsidian black",
+      "We measure success by bookings, footfall, and revenue, never vanity views.",
+    icon: TrendingUp,
   },
   {
     id: "word-bond",
-    title: "Our Word Is Our Bond.",
+    tag: "02 · Reliability",
+    title: "Word Is Our Bond",
     description:
-      "We operate on tight launch windows from our Siliguri studio, from Friday venue shoots to Tuesday vertical cuts. Holding ourselves to every timeline and metric without excuses is non-negotiable.",
-    imageSrc: "/images/about/principle-2.png",
-    imageAlt: "Interlocking flame orange and orchid pink 3D sculptural capsules on dark studio backdrop",
+      "Tight deadlines and clear promises kept from shoot day to live launch.",
+    icon: ShieldCheck,
   },
   {
-    id: "creativity-sacred",
-    title: "Creativity Is Sacred, Aesthetics Are Non-Negotiable.",
+    id: "craft-matters",
+    tag: "03 · Aesthetics",
+    title: "Craft Matters",
     description:
-      "We craft distinctive films, visual identities, and digital flagships that elevate regional leaders onto national stages, ensuring every frame looks intentional and unmistakably yours.",
-    imageSrc: "/images/about/principle-3.png",
-    imageAlt: "Floating glowing cyan and coral spheres in an escalating studio perspective grid",
+      "Every film, feed, and website is designed to look sharp and unmistakably yours.",
+    icon: Sparkles,
   },
   {
     id: "win-win",
-    title: "Partnerships With a Win-Win Attitude.",
+    tag: "04 · Partnership",
+    title: "Win-Win Attitude",
     description:
-      "We treat every founder, hotelier, and marketing team as a long-term collaborator, investing our best strategic thinking so both sides grow together quarter after quarter.",
-    imageSrc: "/images/about/principle-4.png",
-    imageAlt: "Bauhaus checkerboard quadrant composition paired with smooth satin rose spheres on obsidian",
+      "We work alongside founders as one team focused on long-term growth.",
+    icon: Handshake,
   },
   {
-    id: "culturally-relevant",
-    title: "Be Culturally Relevant, Always.",
+    id: "stay-relevant",
+    tag: "05 · Culture",
+    title: "Stay Relevant",
     description:
-      "Trends shift weekly across Instagram, Maps, and Search. We embed directly into local culture, language, and seasonal moments so our partner brands lead conversations first.",
-    imageSrc: "/images/about/principle-5.png",
-    imageAlt: "Overlapping frosted alabaster and rose-quartz kinetic discs mounted on dark surface",
+      "Rooted in local trends, moments, and language so your brand leads conversations.",
+    icon: Compass,
   },
   {
-    id: "tech-simplify",
-    title: "Technology to Simplify.",
+    id: "tech-simplifies",
+    tag: "06 · Systems",
+    title: "Tech That Simplifies",
     description:
-      "Whether automating WhatsApp booking flows, engineering sub-second Next.js websites, or tightening conversion tracking, technology exists to turn complex customer journeys effortless.",
-    imageSrc: "/images/about/principle-6.png",
-    imageAlt: "Rhythmic accelerating solar-yellow vertical light fins against deep studio shadow",
+      "Fast websites, clean tracking, and WhatsApp flows that make buying effortless.",
+    icon: Cpu,
   },
   {
-    id: "think-plan-execute",
-    title: "Think. Plan. And Execute Fearlessly.",
+    id: "ship-fast",
+    tag: "07 · Execution",
+    title: "Plan & Ship Fast",
     description:
-      "Ambition matters most when paired with disciplined execution. We combine sharp performance data with rapid production experimentation to test, ship, and scale without hesitation.",
-    imageSrc: "/images/about/principle-7.png",
-    imageAlt: "Sharp layered dark architectural chevrons illuminated by electric cyan planes",
+      "Sharp strategy paired with weekly testing so strong ideas go live quickly.",
+    icon: Rocket,
+  },
+  {
+    id: "full-ownership",
+    tag: "08 · Transparency",
+    title: "Full Transparency",
+    description:
+      "You own every ad account, pixel, domain, and dashboard from day one.",
+    icon: BarChart3,
   },
 ];
 
-export function AboutPrinciplesSection() {
-  const prefersReducedMotion = useReducedMotion();
-  const containerRef = React.useRef<HTMLDivElement>(null);
-  const trackRef = React.useRef<HTMLDivElement>(null);
+export function AboutPrinciplesSection({
+  title = "Principles That Matter",
+  subtitle = "Eight clear standards our Siliguri studio works by on every shoot, campaign, and website build.",
+}: AboutPrinciplesSectionProps) {
+  const sectionRef = React.useRef<HTMLElement>(null);
 
   React.useEffect(() => {
-    if (prefersReducedMotion) return;
+    const { gsap } = getGsap();
+    const mm = gsap.matchMedia();
 
-    let rafId = 0;
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const ctx = gsap.context(() => {
+        gsap.from("[data-principle-card]", {
+          y: 20,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.05,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: "[data-principles-grid]",
+            start: "top 86%",
+            once: true,
+          },
+        });
+      }, sectionRef);
 
-    const updateHorizontalOffset = () => {
-      rafId = 0;
-      const container = containerRef.current;
-      const track = trackRef.current;
-      if (!container || !track) return;
+      return () => ctx.revert();
+    });
 
-      if (window.innerWidth < 768) {
-        track.style.transform = "";
-        return;
-      }
-
-      const rect = container.getBoundingClientRect();
-      const scrollable = Math.max(1, container.offsetHeight - window.innerHeight);
-      const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
-      const maxTranslate = Math.max(0, track.scrollWidth - window.innerWidth + 24);
-      track.style.transform = `translate3d(${-progress * maxTranslate}px, 0, 0)`;
-    };
-
-    const scheduleUpdate = () => {
-      if (rafId) return;
-      rafId = window.requestAnimationFrame(updateHorizontalOffset);
-    };
-
-    updateHorizontalOffset();
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate, { passive: true });
-
-    return () => {
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
-      if (rafId) window.cancelAnimationFrame(rafId);
-    };
-  }, [prefersReducedMotion]);
+    return () => mm.revert();
+  }, []);
 
   return (
-    <div
-      ref={containerRef}
-      className={cn(
-        "relative z-[1] bg-white",
-        !prefersReducedMotion && "md:h-[600vw]"
-      )}
+    <section
+      ref={sectionRef}
+      aria-label="Our Principles"
+      className="relative z-[1] bg-white px-[5%] py-16 md:py-24"
     >
-      <div
-        className={cn(
-          !prefersReducedMotion
-            ? "md:sticky md:top-0 md:h-screen md:pt-14 md:overflow-hidden"
-            : "md:overflow-x-auto md:py-12 md:no-scrollbar"
-        )}
-      >
-        <div
-          ref={trackRef}
-          className="flex flex-col items-center gap-0 px-[5%] py-12 max-md:!transform-none md:grid md:h-full md:w-max md:auto-cols-max md:grid-flow-col md:content-center md:items-stretch md:px-0 md:py-0 md:pr-[5%] will-change-transform"
-        >
-          {PRINCIPLES.map((principle, idx) => (
-            <article
-              key={principle.id}
-              className="relative my-4 w-full max-w-[480px] shrink-0 overflow-hidden border border-[#838383]/20 bg-white max-md:rounded-b-[2rem] md:mx-2 md:my-0 md:w-[40vw] md:max-w-none lg:ml-4 lg:mr-1 lg:w-[480px]"
-            >
-              <div className="relative aspect-square w-full overflow-hidden bg-black">
-                <SkeletonImage
-                  src={principle.imageSrc}
-                  alt={principle.imageAlt}
-                  fill
-                  loading={idx < 3 ? "eager" : "lazy"}
-                  skeletonTone="dark"
-                  skeletonSize="md"
-                  sizes="(min-width: 1024px) 480px, (min-width: 768px) 40vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-
-              <div className="flex px-8 pb-8 pt-4">
-                <div className="flex flex-col text-center text-[#1d1d1f]">
-                  <h3 className="text-2xl font-bold leading-[1.4]">
-                    {principle.title}
-                  </h3>
-                  <p className="mt-2 text-base font-medium leading-normal">
-                    {principle.description}
-                  </p>
-                </div>
-              </div>
-            </article>
-          ))}
+      <div className="mx-auto max-w-[1440px]">
+        {/* Centered clean heading + simplified subtitle */}
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="font-display text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-black sm:text-[40px] lg:text-[46px]">
+            {title}
+          </h2>
+          <p className="mt-3.5 text-[15px] leading-[1.6] text-[#555555] sm:text-base">
+            {subtitle}
+          </p>
         </div>
+
+        {/* Clean 4x2 soft-surface card grid */}
+        <ul
+          data-principles-grid
+          className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4"
+        >
+          {PRINCIPLES.map((item) => {
+            const Icon = item.icon;
+            return (
+              <li
+                key={item.id}
+                data-principle-card
+                className="flex flex-col rounded-[20px] border border-black/10 bg-white p-7"
+              >
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F2F3F5] text-black">
+                  <Icon className="h-5 w-5" aria-hidden={true} />
+                </span>
+
+                <h3 className="mt-6 font-display text-[17px] font-bold leading-snug text-black">
+                  {item.title}
+                </h3>
+
+                <p className="mt-1 text-xs font-medium text-[#66666E]">
+                  {item.tag}
+                </p>
+
+                <p className="mt-3 text-[13.5px] leading-[1.6] text-[#555555]">
+                  {item.description}
+                </p>
+              </li>
+            );
+          })}
+        </ul>
       </div>
-    </div>
+    </section>
   );
 }

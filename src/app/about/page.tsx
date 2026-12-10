@@ -54,15 +54,13 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 3. Principles Heading */}
-      <section className="relative z-[1] flex bg-white px-[5%] pt-[5%]">
-        <h2 className="text-[1.75rem] font-bold leading-[1.4] text-[#333333] md:text-[2.5rem]">
-          Our Principles
-        </h2>
-      </section>
-
-      {/* 4. Scroll-Driven Sticky Horizontal Principles Deck (Stacked on Mobile) */}
-      <AboutPrinciplesSection />
+      {/* 3. Principles 4x2 Card Grid */}
+      <div className="border-t border-black/10">
+        <AboutPrinciplesSection
+          title="Principles That Matter"
+          subtitle="Eight clear standards our Siliguri studio works by on every shoot, campaign, and website build."
+        />
+      </div>
     </div>
   );
 }
