@@ -1,8 +1,6 @@
 import { TEAM_MEMBERS } from "@data/team";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { TeamDirectory } from "@/components/team/TeamDirectory";
-import { TeamMindsSection } from "@/components/shared/TeamMindsSection";
-import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 
 export const metadata = createPageMetadata({
   title: "Our Team | Meet The Stratwings Squad",
@@ -13,11 +11,8 @@ export const metadata = createPageMetadata({
 
 export default function TeamPage() {
   return (
-    <GsapPageReveal className="bg-white text-black">
-      {/* Staggered 9-Column Team Mosaic Hero */}
-      <TeamMindsSection headingTag="h1" />
-
+    <div className="bg-white text-black">
       <TeamDirectory members={TEAM_MEMBERS} />
-    </GsapPageReveal>
+    </div>
   );
 }

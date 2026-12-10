@@ -6,7 +6,8 @@ export interface TeamMember {
   role: string;
   department: "Leadership" | "Creative & Reels" | "Performance & SEO" | "Engineering & Design";
   office: "Siliguri";
-  photo: MediaAsset;
+  photo?: MediaAsset;
+  initialPlaceholder?: string;
   bio: string;
   specialties: string[];
   favoriteCampaign: string;
@@ -17,14 +18,43 @@ export interface TeamMember {
 
 /**
  * Stratwings Team Directory.
- * TODO: Verify every team member's real name, title, bio, photo, and social links
- * against the old static Stratwings website before publishing live.
  */
 export const TEAM_MEMBERS: TeamMember[] = [
   {
-    id: "arav-sharma",
+    id: "naman-agarwal",
+    name: "Naman Agarwal",
+    role: "Co-Founder",
+    department: "Leadership",
+    office: "Siliguri",
+    photo: {
+      src: "/images/team/naman-agarwal.jpg",
+      alt: "Naman Agarwal, Co-Founder of Stratwings",
+      width: 1024,
+      height: 1024,
+    },
+    bio: "Co-founder leading client partnerships, hospitality growth strategy, and commercial direction across East India from our Siliguri studio.",
+    specialties: ["Founder Strategy", "Brand Positioning", "Commercial Growth"],
+    favoriteCampaign: "Grand Casa Festive Direct Booking Push",
+    linkedinUrl: "https://www.linkedin.com/company/stratwings/",
+    needsVerification: false,
+  },
+  {
+    id: "ayusman-goswami",
+    name: "Ayusman Goswami",
+    role: "Co-Founder",
+    department: "Leadership",
+    office: "Siliguri",
+    initialPlaceholder: "A",
+    bio: "Co-founder overseeing creative direction, campaign systems, and multi-channel execution so regional and national brands scale with consistency.",
+    specialties: ["Creative Systems", "Operations", "Brand Direction"],
+    favoriteCampaign: "Raag: 2M+ Reach in 60 Days",
+    linkedinUrl: "https://www.linkedin.com/company/stratwings/",
+    needsVerification: false,
+  },
+  {
+    id: "aarav-sharma",
     name: "Aarav Sharma",
-    role: "Co-Founder & Growth Strategy Lead",
+    role: "Growth Strategy Lead",
     department: "Leadership",
     office: "Siliguri",
     photo: {
@@ -36,13 +66,12 @@ export const TEAM_MEMBERS: TeamMember[] = [
     bio: "Leads account strategy, hospitality growth sprints, and commercial partnerships across East India & nationwide. Obsessed with tying every creative shoot directly to booked revenue.",
     specialties: ["Growth Strategy", "Hospitality Funnels", "Client Advisory"],
     favoriteCampaign: "Grand Casa Festive Direct Booking Push",
-    linkedinUrl: "https://www.linkedin.com/company/stratwings/",
     needsVerification: true,
   },
   {
     id: "riya-sen",
     name: "Riya Sen",
-    role: "Lead Reels Director & Creative Strategist",
+    role: "Lead Reels Director",
     department: "Creative & Reels",
     office: "Siliguri",
     photo: {
@@ -60,7 +89,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "devansh-kulkarni",
     name: "Devansh Kulkarni",
-    role: "Head of Performance Media & Analytics",
+    role: "Head of Performance Media",
     department: "Performance & SEO",
     office: "Siliguri",
     photo: {
@@ -114,7 +143,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "priya-agarwal",
     name: "Priya Agarwal",
-    role: "Client Success & Lifecycle Manager",
+    role: "Client Success Lead",
     department: "Performance & SEO",
     office: "Siliguri",
     photo: {
