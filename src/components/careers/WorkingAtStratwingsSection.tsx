@@ -26,7 +26,7 @@ const CULTURE_CARDS: CultureCard[] = [
     id: "work-that-ships",
     title: "Work that actually ships",
     description:
-      "You'll build and launch real campaigns, films, and websites for real clients. No endless iterations disappearing into folders; your work goes live and makes an impact.",
+      "You'll build and launch real campaigns, films, and websites for real clients. No endless decks stuck in folders; your work goes live and makes an impact.",
     icon: Rocket,
   },
   {
@@ -119,7 +119,7 @@ export function WorkingAtStratwingsSection() {
               <article
                 key={card.id}
                 data-culture-card
-                className="flex min-h-[264px] flex-col justify-between rounded-[4px] border border-black/10 bg-white p-7 sm:p-8"
+                className="flex flex-col rounded-[4px] border border-black/10 bg-white p-7 sm:p-8"
               >
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-[4px] bg-[#F2F3F5] text-black">
                   <Icon
@@ -129,14 +129,12 @@ export function WorkingAtStratwingsSection() {
                   />
                 </span>
 
-                <div className="mt-12">
-                  <h3 className="font-display text-[18px] font-bold leading-[1.3] tracking-[-0.015em] text-black">
-                    {card.title}
-                  </h3>
-                  <p className="mt-2.5 text-[14px] leading-[1.6] text-[#66666E]">
-                    {card.description}
-                  </p>
-                </div>
+                <h3 className="mt-12 font-display text-[18px] font-bold leading-[1.3] tracking-[-0.015em] text-black">
+                  {card.title}
+                </h3>
+                <p className="mt-2.5 text-[14px] leading-[1.6] text-[#66666E]">
+                  {card.description}
+                </p>
               </article>
             );
           })}
