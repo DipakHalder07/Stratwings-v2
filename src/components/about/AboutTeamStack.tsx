@@ -14,6 +14,7 @@ export interface TeamStackPhoto {
 
 interface AboutTeamStackProps {
   photos: TeamStackPhoto[];
+  autoPlayMs?: number;
 }
 
 const STACK_TRANSFORMS = [
@@ -23,7 +24,10 @@ const STACK_TRANSFORMS = [
   "translate3d(-4px, 10px, 0px) rotate(-1.35deg) scale(0.978)",
 ];
 
-export function AboutTeamStack({ photos }: AboutTeamStackProps) {
+export function AboutTeamStack({
+  photos,
+  autoPlayMs = 4000,
+}: AboutTeamStackProps) {
   const [activeIndex, setActiveIndex] = React.useState(0);
   const total = photos.length;
 
@@ -35,6 +39,19 @@ export function AboutTeamStack({ photos }: AboutTeamStackProps) {
     setActiveIndex((prev) => (prev - 1 + total) % total);
   }, [total]);
 
+  React.useEffect(() => {
+    if (total <= 1 || autoPlayMs <= 0) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const timer = window.setInterval(() => {
+      if (!document.hidden) {
+        setActiveIndex((prev) => (prev + 1) % total);
+      }
+    }, autoPlayMs);
+
+    return () => window.clearInterval(timer);
+  }, [activeIndex, total, autoPlayMs]);
+
   if (total === 0) return null;
 
   const activePhoto = photos[activeIndex] ?? photos[0];
@@ -42,7 +59,7 @@ export function AboutTeamStack({ photos }: AboutTeamStackProps) {
   return (
     <section
       aria-label="Stratwings team gallery"
-      className="relative z-[1] overflow-x-clip bg-white px-[5%] pb-12 pt-2 sm:pb-16 sm:pt-4"
+      className="relative z-[1] overflow-x-clip bg-transparent px-[5%] pb-14 pt-0 sm:pb-20"
     >
       <div className="mx-auto max-w-[1260px]">
         {/* Stacked White-Bordered Photo Deck */}

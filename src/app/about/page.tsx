@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { SITE_CONFIG } from "@data/site";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { AboutPrinciplesSection } from "@/components/about/AboutPrinciplesSection";
 import {
@@ -46,19 +49,62 @@ export const metadata = createPageMetadata({
 export default function AboutPage() {
   return (
     <div className="bg-white text-black">
-      {/* 1. Stark Editorial Title */}
-      <section className="relative z-[1] flex flex-col items-start bg-white px-[5%] pt-[5%] pb-6 sm:pb-8">
-        <h1 className="text-[24px] font-bold leading-[1.2] text-black sm:text-[37px] sm:leading-[1.3] md:text-[36px] lg:text-[48px] xl:leading-[1.2]">
-          Every brand has a story. We help you tell it right.
-        </h1>
-      </section>
+      {/* 1 & 2. Split Hero + Stacked White-Bordered Team Photo Deck behind Transparent Header */}
+      <div className="relative isolate -mt-16 overflow-x-clip bg-white pt-16 text-black lg:-mt-[67.6px] lg:pt-[67.6px]">
+        {/* Two subtle diagonal blurred blue light beams matching the site hero language */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-28 left-[32%] -z-10 h-[560px] w-[170px] rotate-[34deg] rounded-full bg-gradient-to-b from-[#2257EB]/24 via-[#3B72FF]/15 to-transparent blur-[60px] sm:w-[210px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 left-[52%] -z-10 h-[580px] w-[150px] rotate-[34deg] rounded-full bg-gradient-to-b from-[#5B87FF]/22 via-[#2257EB]/14 to-transparent blur-[66px] sm:w-[190px]"
+        />
 
-      {/* 2. Stacked White-Bordered Team Photo Deck */}
-      <AboutTeamStack photos={ABOUT_TEAM_PHOTOS} />
+        <section className="relative z-[1] px-[5%] pt-16 pb-10 sm:pt-24 sm:pb-12">
+          <div className="mx-auto grid max-w-[1260px] grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <div className="lg:col-span-7">
+              <h1 className="font-display text-[34px] font-bold leading-[1.12] tracking-[-0.028em] text-black sm:text-[46px] lg:text-[54px]">
+                Built by people who care{" "}
+                <span className="sm:block">about the work</span>
+              </h1>
+            </div>
+
+            <div className="lg:col-span-5 lg:pl-4">
+              <p className="max-w-md text-[15px] leading-[1.6] text-[#555555] sm:text-base">
+                We&apos;re a team in Siliguri who values clear thinking, open collaboration, and
+                work that holds up over time.
+              </p>
+
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <a
+                  href={SITE_CONFIG.bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-12 items-center justify-center gap-2.5 rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-6 font-display text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] cursor-pointer"
+                >
+                  <span>Book a Call</span>
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </a>
+
+                <Link
+                  href="/careers"
+                  className="inline-flex h-12 items-center justify-center rounded-[10px] border border-black/15 bg-white px-6 font-display text-sm font-medium text-black hover:border-black cursor-pointer"
+                >
+                  View Open Positions
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Stacked White-Bordered Team Photo Deck */}
+        <AboutTeamStack photos={ABOUT_TEAM_PHOTOS} />
+      </div>
 
       {/* 3. Top Divider + Asymmetric 29% / 70% Mission Narrative Split */}
       <section className="relative z-[1] bg-white px-[5%] pb-[5%]">
-        <div className="flex flex-col gap-[25px] border-t border-[#bbbbbb] pt-[5%] md:flex-row md:gap-0">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-[25px] border-t border-[#bbbbbb] pt-[5%] md:flex-row md:gap-0">
           <h2 className="text-xl font-bold leading-[1.6] text-black md:w-[29%] md:shrink-0 lg:text-[26px]">
             Our mission: bringing flagship creative craft and measurable growth across India.
           </h2>
@@ -92,7 +138,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 3. Principles 4x2 Card Grid */}
+      {/* 4. Principles 4x2 Card Grid */}
       <div className="border-t border-black/10">
         <AboutPrinciplesSection
           title="Principles That Matter"
