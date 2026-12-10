@@ -14,7 +14,7 @@ export function CosmicBlueBackdrop() {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(135deg, #090E27 0%, #070B1E 48%, #0A1130 100%)",
+            "linear-gradient(135deg, #070B20 0%, #050817 50%, #09102C 100%)",
         }}
       />
 
@@ -23,7 +23,7 @@ export function CosmicBlueBackdrop() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 68% 78% at 92% 24%, rgba(59, 114, 255, 0.56) 0%, rgba(34, 87, 235, 0.3) 40%, rgba(20, 48, 148, 0.1) 68%, transparent 84%)",
+            "radial-gradient(ellipse 68% 78% at 92% 20%, rgba(59, 114, 255, 0.54) 0%, rgba(34, 87, 235, 0.28) 40%, rgba(20, 48, 148, 0.08) 68%, transparent 84%)",
         }}
       />
 
@@ -32,22 +32,22 @@ export function CosmicBlueBackdrop() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle 460px at 96% 18%, rgba(116, 165, 255, 0.32), rgba(34, 87, 235, 0.12) 48%, transparent 74%)",
+            "radial-gradient(circle 460px at 96% 16%, rgba(120, 168, 255, 0.34), rgba(34, 87, 235, 0.12) 48%, transparent 74%)",
         }}
       />
 
-      {/* Upper-left & bottom-left subtle cobalt corner blooms */}
+      {/* Subtle centered stage glow behind hardware frames + upper-left & bottom-left blooms */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 52% 56% at 6% 14%, rgba(34, 87, 235, 0.24), transparent 72%), radial-gradient(ellipse 60% 62% at 14% 88%, rgba(34, 87, 235, 0.3), transparent 72%)",
+            "radial-gradient(ellipse 52% 48% at 50% 56%, rgba(34, 87, 235, 0.16), transparent 72%), radial-gradient(ellipse 52% 56% at 6% 14%, rgba(34, 87, 235, 0.24), transparent 72%), radial-gradient(ellipse 60% 62% at 14% 88%, rgba(34, 87, 235, 0.3), transparent 72%)",
         }}
       />
 
       {/* Fine matte cosmic film-grain speckle across the entire backdrop */}
       <div
-        className="absolute inset-0 opacity-[0.22] mix-blend-soft-light"
+        className="absolute inset-0 opacity-[0.24] mix-blend-soft-light"
         style={{
           backgroundImage: GRAIN_SVG_DATA_URI,
           backgroundRepeat: "repeat",
@@ -55,7 +55,7 @@ export function CosmicBlueBackdrop() {
         }}
       />
       <div
-        className="absolute inset-0 opacity-[0.07] mix-blend-screen"
+        className="absolute inset-0 opacity-[0.075] mix-blend-screen"
         style={{
           backgroundImage: GRAIN_SVG_DATA_URI,
           backgroundRepeat: "repeat",
@@ -65,4 +65,3 @@ export function CosmicBlueBackdrop() {
     </div>
   );
 }
-

@@ -7,11 +7,13 @@ import type {
   InstagramCampaignCategory,
   InstagramCampaignItem,
 } from "@data/portfolios";
+import { SITE_CONFIG } from "@data/site";
 import type { VideoAsset } from "@/types/common";
 import { VideoPlayer } from "@/components/shared/VideoPlayer";
 import { PhoneMockup } from "@/components/shared/PhoneMockup";
 import { CosmicBlueBackdrop } from "@/components/shared/CosmicBlueBackdrop";
 import { InstagramLogoIcon } from "@/components/ui/SocialIcons";
+import { getGsap } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 
 interface VideoPortfolioViewProps {
@@ -36,6 +38,7 @@ export function VideoPortfolioView({
   reels,
   instagramCampaigns = [],
 }: VideoPortfolioViewProps) {
+  const reelsSectionRef = React.useRef<HTMLElement>(null);
   const [tab, setTab] = React.useState<VideoTab>("all");
   const [campaignFilter, setCampaignFilter] = React.useState<
     "All" | InstagramCampaignCategory
@@ -44,6 +47,34 @@ export function VideoPortfolioView({
   const showFilms = tab === "all" || tab === "films";
   const showReels = tab === "all" || tab === "reels";
   const showTagged = tab === "all" || tab === "tagged";
+
+  React.useEffect(() => {
+    if (!showReels) return;
+    const { gsap } = getGsap();
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const ctx = gsap.context(() => {
+        gsap.from("[data-portfolio-reel-phone]", {
+          y: 22,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.06,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: reelsSectionRef.current,
+            start: "top 82%",
+            once: true,
+          },
+        });
+      }, reelsSectionRef);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, [showReels]);
 
   const filteredCampaigns = React.useMemo(() => {
     if (campaignFilter === "All") return instagramCampaigns;
@@ -136,29 +167,46 @@ export function VideoPortfolioView({
         </section>
       ) : null}
 
-      {/* Band 2: Clean 4-Column Titanium iPhone Stage Inside Pure White Outer Margin */}
+      {/* Band 2: Full-Width Cosmic Blue Stage with 4-Column Titanium iPhone Grid */}
       {showReels ? (
         <section
+          ref={reelsSectionRef}
           aria-label="Vertical 9:16 Reels Showcase"
-          className="bg-white px-[5%] pb-16 md:pb-20"
+          className="relative overflow-hidden bg-[#050817] py-18 text-white md:py-24"
         >
-          <div className="relative overflow-hidden rounded-[24px] border border-black/10 bg-[#070B1E] px-6 py-14 text-white sm:px-10 md:py-20 lg:px-12">
-            <CosmicBlueBackdrop />
+          <CosmicBlueBackdrop />
 
-            <div className="relative z-10 flex flex-col justify-between gap-4 border-b border-white/15 pb-8 lg:flex-row lg:items-end">
-              <h2 className="max-w-xl text-[26px] font-bold leading-[1.2] text-white sm:text-[34px] lg:text-[40px]">
-                Vertical Reels Built For Organic Recall
-              </h2>
-              <p className="max-w-md text-sm leading-[1.6] text-white/70 sm:text-[15px]">
-                Scripted, shot, and edited in-house across Siliguri, North Bengal, and Kolkata. Tap
-                any iPhone frame to watch with sound.
-              </p>
+          <div className="relative z-10 w-full px-5 sm:px-9 lg:px-[72px]">
+            <div className="flex flex-col justify-between gap-6 border-b border-white/15 pb-8 md:flex-row md:items-end">
+              <div className="max-w-2xl">
+                <h2 className="type-display-2 font-bold text-white">
+                  Vertical Reels Built For Organic Recall
+                </h2>
+                <p className="mt-4 max-w-xl text-[15px] leading-[1.6] text-white/75 sm:text-base">
+                  Scripted, shot, and edited in-house across Siliguri, North Bengal, and Kolkata.
+                  Tap any iPhone frame to watch with sound.
+                </p>
+              </div>
+
+              <a
+                href={SITE_CONFIG.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-fit shrink-0 items-center gap-2 border-b border-white/50 pb-1 font-display text-sm font-medium text-white hover:border-white"
+              >
+                <span>Book a Reels Sprint</span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </a>
             </div>
 
-            <div className="relative z-10 mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 xl:gap-10">
+            <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-x-7 lg:gap-y-12">
               {reels.map((reel) => (
-                <div key={reel.id} className="flex justify-center">
-                  <PhoneMockup video={reel} className="max-w-[244px]" />
+                <div
+                  key={reel.id}
+                  data-portfolio-reel-phone
+                  className="flex justify-center"
+                >
+                  <PhoneMockup video={reel} className="max-w-[264px]" />
                 </div>
               ))}
             </div>
@@ -170,7 +218,7 @@ export function VideoPortfolioView({
       {showTagged && instagramCampaigns.length > 0 ? (
         <section
           aria-label="Featured Campaigns on Instagram"
-          className="bg-white px-[5%] pb-20 md:pb-24"
+          className="bg-white px-[5%] pt-16 pb-20 md:pt-24 md:pb-24"
         >
           <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
