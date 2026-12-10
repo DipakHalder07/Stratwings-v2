@@ -97,18 +97,23 @@ export function ServicesSection() {
       className="relative z-[1] border-t border-black/10 bg-white py-16 md:py-24"
     >
       <div className="container-editorial">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-display text-[36px] font-bold leading-[1.1] text-ink sm:text-[42px] lg:text-[46.56px]">
             What we do
           </h2>
-
-          <Link
-            href="/services"
-            className="inline-flex w-fit shrink-0 items-center gap-2 border-b border-black/50 pb-1 font-display text-sm font-medium text-ink hover:border-black"
-          >
-            <span>All Services</span>
-            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-          </Link>
+          <p className="mt-3 text-[15px] leading-[1.6] text-[#555555] sm:text-base">
+            Integrated brand, technology, and media solutions built to turn attention into
+            measurable growth.
+          </p>
+          <div className="mt-5">
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 border-b border-black/50 pb-1 font-display text-sm font-medium text-ink hover:border-black"
+            >
+              <span>All Services</span>
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
 
         <ul
@@ -129,7 +134,7 @@ export function ServicesSection() {
                       aria-expanded={isActive}
                       aria-controls={panelId}
                       onClick={() => toggleRow(pillar.slug)}
-                      className="flex w-full items-baseline gap-5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:gap-10 lg:gap-14 cursor-pointer"
+                      className="flex w-full items-center gap-5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:gap-10 lg:gap-14 cursor-pointer"
                     >
                       <span
                         className={cn(
