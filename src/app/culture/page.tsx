@@ -11,7 +11,6 @@ import { EditorialPageHero } from "@/components/shared/EditorialPageHero";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { ClientGallerySection } from "@/components/work/ClientGallerySection";
-import { CtaBand } from "@/components/shared/CtaBand";
 
 export const metadata = createPageMetadata({
   title: "Culture & Life at Stratwings",
@@ -194,15 +193,6 @@ export default async function CulturePage() {
       <ClientGallerySection
         title="Studio events, late-night edits & production days."
         images={OFFICE_AND_EVENT_GALLERY}
-      />
-
-      <CtaBand
-        headline="Want your name on next quarter's highlight reel?"
-        description="We're always meeting sharp editors, designers, performance marketers, and engineers in Siliguri and Bangalore."
-        primaryLabel="Explore Careers"
-        primaryHref="/careers"
-        secondaryLabel="Say Hello"
-        secondaryHref="/contact"
       />
     </GsapPageReveal>
   );

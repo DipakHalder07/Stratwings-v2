@@ -8,7 +8,6 @@ import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
 import { EditorialPageHero } from "@/components/shared/EditorialPageHero";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { QuoteCalculator } from "@/components/pricing/QuoteCalculator";
-import { CtaBand } from "@/components/shared/CtaBand";
 import { cn } from "@/lib/utils";
 
 export const metadata = createPageMetadata({
@@ -131,15 +130,6 @@ export default function PricingPage() {
           <QuoteCalculator options={CALCULATOR_SERVICES} />
         </div>
       </section>
-
-      <CtaBand
-        headline="Start with a Free 15-Point Brand & Instagram Audit."
-        description="Zero obligation. See where your quick growth wins are before committing to a retainer."
-        primaryLabel="Request Free Audit"
-        primaryHref="/audit"
-        secondaryLabel="Talk on WhatsApp"
-        secondaryHref="/contact"
-      />
     </GsapPageReveal>
   );
 }

@@ -7,7 +7,6 @@ import {
   getAllNutshellEditions,
   getNutshellEditionBySlug,
 } from "@data/nutshell";
-import { SITE_CONFIG } from "@data/site";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { getSiteUrl } from "@/lib/utils";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
@@ -16,7 +15,6 @@ import { ShareButtons } from "@/components/journal/ShareButtons";
 import { NutshellEditionArtwork } from "@/components/monthly/NutshellEditionArtwork";
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { VideoPlayer } from "@/components/shared/VideoPlayer";
-import { CtaBand } from "@/components/shared/CtaBand";
 import { InstagramLogoIcon } from "@/components/ui/SocialIcons";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
@@ -279,15 +277,6 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
           </ul>
         </div>
       </section>
-
-      <CtaBand
-        headline="Want your brand featured in next month's Nutshell?"
-        description="Book a strategy call with our Siliguri and Bangalore teams to plan your next campaign, 3D CGI drop, or Reels series."
-        primaryLabel="Book a Call"
-        primaryHref={SITE_CONFIG.bookingUrl}
-        secondaryLabel="Read Our Blog"
-        secondaryHref="/journal"
-      />
     </GsapPageReveal>
   );
 }

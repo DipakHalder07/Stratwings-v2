@@ -4,7 +4,6 @@ import { buildFaqPageJsonLd } from "@/lib/seo/jsonld";
 import { FaqAccordion } from "@/components/shared/FaqAccordion";
 import { EditorialPageHero } from "@/components/shared/EditorialPageHero";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
-import { CtaBand } from "@/components/shared/CtaBand";
 import { JsonLd } from "@/components/shared/JsonLd";
 
 export const metadata = createPageMetadata({
@@ -44,14 +43,6 @@ export default function FaqPage() {
           ))}
         </div>
       </section>
-
-      <CtaBand
-        headline="Message our team directly and get a straight answer today."
-        primaryLabel="Contact Stratwings"
-        primaryHref="/contact"
-        secondaryLabel="Request Free Audit"
-        secondaryHref="/audit"
-      />
     </GsapPageReveal>
   );
 }

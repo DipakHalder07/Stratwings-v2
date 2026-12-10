@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
 import { EditorialPageHero } from "@/components/shared/EditorialPageHero";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
-import { CtaBand } from "@/components/shared/CtaBand";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 
 export const metadata = createPageMetadata({
@@ -112,11 +111,10 @@ export default async function ServicesOverviewPage() {
       </section>
 
       {/* How We Operate */}
-      <section className="border-y border-line bg-dark py-18 text-on-dark md:py-24">
+      <section className="border-t border-line bg-white py-18 text-ink md:py-24">
         <div className="container-editorial">
           <SectionHeading
             title="How every Stratwings sprint compounds month over month."
-            tone="dark"
             className="mb-10"
           />
           <div data-gsap-stagger-group className="grid gap-6 md:grid-cols-3">
@@ -140,12 +138,12 @@ export default async function ServicesOverviewPage() {
               <div
                 key={item.step}
                 data-gsap-stagger-item
-                className="rounded-3xl border border-white/10 bg-gradient-to-b from-[#17171D] to-[#111116] p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
+                className="rounded-2xl border border-black/10 bg-canvas p-7"
               >
-                <h3 className="font-display text-xl font-bold text-on-dark">
+                <h3 className="font-display text-xl font-bold text-ink">
                   {item.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-on-dark-muted">
+                <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
                   {item.desc}
                 </p>
               </div>
@@ -153,14 +151,6 @@ export default async function ServicesOverviewPage() {
           </div>
         </div>
       </section>
-
-      <CtaBand
-        headline="Build a custom scope in 60 seconds with our Quote Calculator."
-        primaryLabel="Open Quote Calculator"
-        primaryHref="/pricing#calculator"
-        secondaryLabel="Book a Discovery Call"
-        secondaryHref="/contact"
-      />
     </GsapPageReveal>
   );
 }
