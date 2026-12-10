@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { OPEN_ROLES } from "@data/careers";
 import { TEAM_MEMBERS } from "@data/team";
 import { createPageMetadata } from "@/lib/seo/metadata";
-import { AboutPrinciplesSection } from "@/components/about/AboutPrinciplesSection";
+import { WorkingAtStratwingsSection } from "@/components/careers/WorkingAtStratwingsSection";
 import { ColleagueVoicesSection } from "@/components/careers/ColleagueVoicesSection";
 import { CareersClientSection } from "@/components/careers/CareersClientSection";
 import { Marquee } from "@/components/shared/Marquee";
@@ -112,7 +112,7 @@ export default function CareersPage() {
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-[15px] leading-[1.6] text-[#555555] sm:text-base">
               Build standout brands, films, and websites with our Siliguri studio. Explore our
-              culture, core principles, and current openings below.
+              culture, how we work, and current openings below.
             </p>
             <div className="mt-7 flex justify-center">
               <a
@@ -154,13 +154,8 @@ export default function CareersPage() {
         </section>
       </div>
 
-      {/* 3. Principles 4x2 Card Grid */}
-      <div className="border-t border-black/10 bg-white">
-        <AboutPrinciplesSection
-          title="Principles That Matter"
-          subtitle="Before you apply, here are the eight values our Siliguri team works by every day."
-        />
-      </div>
+      {/* 3. What working at Stratwings looks like? (3x2 Asymmetric Card Grid) */}
+      <WorkingAtStratwingsSection />
 
       {/* 4. Hear From Your Future Colleagues Carousel */}
       <ColleagueVoicesSection members={TEAM_MEMBERS} />
