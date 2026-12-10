@@ -1,7 +1,22 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { SITE_CONFIG } from "@data/site";
+import {
+  isMysqlConfigured,
+  mysqlDeleteRecord,
+  mysqlInsertApplication,
+  mysqlInsertAudit,
+  mysqlInsertBooking,
+  mysqlInsertLead,
+  mysqlReadAgencyStore,
+  mysqlSaveSettings,
+  mysqlUpdateApplicationStatus,
+  mysqlUpdateAudit,
+  mysqlUpdateBooking,
+  mysqlUpdateLeadStatus,
+} from "@/lib/agency/mysql";
 
+export type StorageMode = "mysql" | "local";
 export type BookingStatus = "scheduled" | "completed" | "rescheduled" | "cancelled";
 export type LeadStatus = "new" | "contacted" | "proposal" | "won" | "lost";
 export type AuditStatus = "pending" | "in_review" | "sent";
@@ -217,8 +232,13 @@ const PRIMARY_STORE_PATH = path.join(process.cwd(), "data", ".agency-store.json"
 const FALLBACK_STORE_PATH = "/tmp/stratwings-agency-store.json";
 
 let memoryStore: AgencyStoreData | null = null;
+let lastActiveMode: StorageMode = isMysqlConfigured() ? "mysql" : "local";
 
-async function resolveStorePath(): Promise<string> {
+export function getStorageMode(): StorageMode {
+  return lastActiveMode;
+}
+
+async function resolveLocalStorePath(): Promise<string> {
   try {
     await fs.access(path.dirname(PRIMARY_STORE_PATH));
     return PRIMARY_STORE_PATH;
@@ -227,7 +247,7 @@ async function resolveStorePath(): Promise<string> {
   }
 }
 
-export async function readAgencyStore(): Promise<AgencyStoreData> {
+async function readLocalStore(): Promise<AgencyStoreData> {
   if (memoryStore) {
     return memoryStore;
   }
@@ -252,85 +272,313 @@ export async function readAgencyStore(): Promise<AgencyStoreData> {
       };
       return memoryStore;
     } catch {
-      // Try next path or seed fresh
+      // Try next candidate
     }
   }
 
   const seeded = buildInitialSeed();
-  await writeAgencyStore(seeded);
+  await writeLocalStore(seeded);
   return seeded;
 }
 
-export async function writeAgencyStore(data: AgencyStoreData): Promise<void> {
+async function writeLocalStore(data: AgencyStoreData): Promise<void> {
   memoryStore = data;
   const serialized = JSON.stringify(data, null, 2);
-  const target = await resolveStorePath();
+  const target = await resolveLocalStorePath();
   try {
     await fs.writeFile(/*turbopackIgnore: true*/ target, serialized, "utf8");
   } catch {
     try {
       await fs.writeFile(/*turbopackIgnore: true*/ FALLBACK_STORE_PATH, serialized, "utf8");
     } catch {
-      // Keep in-memory store even on strictly read-only environments
+      // Retain in memory on read-only FS
     }
   }
+}
+
+export async function readAgencyStore(): Promise<AgencyStoreData> {
+  if (isMysqlConfigured()) {
+    try {
+      const data = await mysqlReadAgencyStore(DEFAULT_SETTINGS, buildInitialSeed);
+      lastActiveMode = "mysql";
+      return data;
+    } catch (error) {
+      console.error("[Agency Store] MySQL read failed, falling back to local store:", error);
+    }
+  }
+
+  lastActiveMode = "local";
+  return readLocalStore();
+}
+
+export async function writeAgencyStore(data: AgencyStoreData): Promise<void> {
+  await writeLocalStore(data);
 }
 
 export async function addDiscoveryBooking(
   booking: Omit<DiscoveryBooking, "id" | "createdAt">
 ): Promise<DiscoveryBooking> {
-  const store = await readAgencyStore();
   const entry: DiscoveryBooking = {
     ...booking,
     id: `bk-${Date.now().toString(36)}`,
     createdAt: new Date().toISOString(),
   };
+
+  if (isMysqlConfigured()) {
+    try {
+      await mysqlInsertBooking(entry, DEFAULT_SETTINGS, buildInitialSeed);
+      lastActiveMode = "mysql";
+      return entry;
+    } catch (error) {
+      console.error("[Agency Store] MySQL insert booking failed:", error);
+    }
+  }
+
+  lastActiveMode = "local";
+  const store = await readLocalStore();
   store.bookings.unshift(entry);
-  await writeAgencyStore(store);
+  await writeLocalStore(store);
   return entry;
+}
+
+export async function updateDiscoveryBooking(
+  id: string,
+  updates: { status?: BookingStatus; notes?: string }
+): Promise<{ found: boolean; data: AgencyStoreData }> {
+  if (isMysqlConfigured()) {
+    try {
+      await mysqlUpdateBooking(id, updates, DEFAULT_SETTINGS, buildInitialSeed);
+      const data = await mysqlReadAgencyStore(DEFAULT_SETTINGS, buildInitialSeed);
+      lastActiveMode = "mysql";
+      return { found: data.bookings.some((b) => b.id === id), data };
+    } catch (error) {
+      console.error("[Agency Store] MySQL update booking failed:", error);
+    }
+  }
+
+  lastActiveMode = "local";
+  const store = await readLocalStore();
+  const item = store.bookings.find((b) => b.id === id);
+  if (!item) return { found: false, data: store };
+  if (updates.status) item.status = updates.status;
+  if (typeof updates.notes === "string") item.notes = updates.notes;
+  await writeLocalStore(store);
+  return { found: true, data: store };
 }
 
 export async function addAgencyLead(
   lead: Omit<AgencyLead, "id" | "createdAt" | "status">
 ): Promise<AgencyLead> {
-  const store = await readAgencyStore();
   const entry: AgencyLead = {
     ...lead,
     id: `ld-${Date.now().toString(36)}`,
     status: "new",
     createdAt: new Date().toISOString(),
   };
+
+  if (isMysqlConfigured()) {
+    try {
+      await mysqlInsertLead(entry, DEFAULT_SETTINGS, buildInitialSeed);
+      lastActiveMode = "mysql";
+      return entry;
+    } catch (error) {
+      console.error("[Agency Store] MySQL insert lead failed:", error);
+    }
+  }
+
+  lastActiveMode = "local";
+  const store = await readLocalStore();
   store.leads.unshift(entry);
-  await writeAgencyStore(store);
+  await writeLocalStore(store);
   return entry;
+}
+
+export async function updateAgencyLeadStatus(
+  id: string,
+  status: LeadStatus
+): Promise<{ found: boolean; data: AgencyStoreData }> {
+  if (isMysqlConfigured()) {
+    try {
+      await mysqlUpdateLeadStatus(id, status, DEFAULT_SETTINGS, buildInitialSeed);
+      const data = await mysqlReadAgencyStore(DEFAULT_SETTINGS, buildInitialSeed);
+      lastActiveMode = "mysql";
+      return { found: data.leads.some((l) => l.id === id), data };
+    } catch (error) {
+      console.error("[Agency Store] MySQL update lead failed:", error);
+    }
+  }
+
+  lastActiveMode = "local";
+  const store = await readLocalStore();
+  const item = store.leads.find((l) => l.id === id);
+  if (!item) return { found: false, data: store };
+  item.status = status;
+  await writeLocalStore(store);
+  return { found: true, data: store };
 }
 
 export async function addAgencyAudit(
   audit: Omit<AgencyAuditRequest, "id" | "createdAt" | "status">
 ): Promise<AgencyAuditRequest> {
-  const store = await readAgencyStore();
   const entry: AgencyAuditRequest = {
     ...audit,
     id: `au-${Date.now().toString(36)}`,
     status: "pending",
     createdAt: new Date().toISOString(),
   };
+
+  if (isMysqlConfigured()) {
+    try {
+      await mysqlInsertAudit(entry, DEFAULT_SETTINGS, buildInitialSeed);
+      lastActiveMode = "mysql";
+      return entry;
+    } catch (error) {
+      console.error("[Agency Store] MySQL insert audit failed:", error);
+    }
+  }
+
+  lastActiveMode = "local";
+  const store = await readLocalStore();
   store.audits.unshift(entry);
-  await writeAgencyStore(store);
+  await writeLocalStore(store);
   return entry;
+}
+
+export async function updateAgencyAudit(
+  id: string,
+  updates: { status?: AuditStatus; notes?: string }
+): Promise<{ found: boolean; data: AgencyStoreData }> {
+  if (isMysqlConfigured()) {
+    try {
+      await mysqlUpdateAudit(id, updates, DEFAULT_SETTINGS, buildInitialSeed);
+      const data = await mysqlReadAgencyStore(DEFAULT_SETTINGS, buildInitialSeed);
+      lastActiveMode = "mysql";
+      return { found: data.audits.some((a) => a.id === id), data };
+    } catch (error) {
+      console.error("[Agency Store] MySQL update audit failed:", error);
+    }
+  }
+
+  lastActiveMode = "local";
+  const store = await readLocalStore();
+  const item = store.audits.find((a) => a.id === id);
+  if (!item) return { found: false, data: store };
+  if (updates.status) item.status = updates.status;
+  if (typeof updates.notes === "string") item.notes = updates.notes;
+  await writeLocalStore(store);
+  return { found: true, data: store };
 }
 
 export async function addAgencyApplication(
   application: Omit<AgencyCareerApplication, "id" | "createdAt" | "status">
 ): Promise<AgencyCareerApplication> {
-  const store = await readAgencyStore();
   const entry: AgencyCareerApplication = {
     ...application,
     id: `ap-${Date.now().toString(36)}`,
     status: "new",
     createdAt: new Date().toISOString(),
   };
+
+  if (isMysqlConfigured()) {
+    try {
+      await mysqlInsertApplication(entry, DEFAULT_SETTINGS, buildInitialSeed);
+      lastActiveMode = "mysql";
+      return entry;
+    } catch (error) {
+      console.error("[Agency Store] MySQL insert application failed:", error);
+    }
+  }
+
+  lastActiveMode = "local";
+  const store = await readLocalStore();
   store.applications.unshift(entry);
-  await writeAgencyStore(store);
+  await writeLocalStore(store);
   return entry;
+}
+
+export async function updateAgencyApplicationStatus(
+  id: string,
+  status: ApplicationStatus
+): Promise<{ found: boolean; data: AgencyStoreData }> {
+  if (isMysqlConfigured()) {
+    try {
+      await mysqlUpdateApplicationStatus(id, status, DEFAULT_SETTINGS, buildInitialSeed);
+      const data = await mysqlReadAgencyStore(DEFAULT_SETTINGS, buildInitialSeed);
+      lastActiveMode = "mysql";
+      return { found: data.applications.some((a) => a.id === id), data };
+    } catch (error) {
+      console.error("[Agency Store] MySQL update application failed:", error);
+    }
+  }
+
+  lastActiveMode = "local";
+  const store = await readLocalStore();
+  const item = store.applications.find((a) => a.id === id);
+  if (!item) return { found: false, data: store };
+  item.status = status;
+  await writeLocalStore(store);
+  return { found: true, data: store };
+}
+
+export async function saveAgencySettings(
+  updates: Partial<WidgetSettings>
+): Promise<AgencyStoreData> {
+  if (isMysqlConfigured()) {
+    try {
+      const current = await mysqlReadAgencyStore(DEFAULT_SETTINGS, buildInitialSeed);
+      const merged: WidgetSettings = {
+        ...current.settings,
+        ...updates,
+      };
+      await mysqlSaveSettings(merged, DEFAULT_SETTINGS, buildInitialSeed);
+      const refreshed = await mysqlReadAgencyStore(DEFAULT_SETTINGS, buildInitialSeed);
+      lastActiveMode = "mysql";
+      return refreshed;
+    } catch (error) {
+      console.error("[Agency Store] MySQL save settings failed:", error);
+    }
+  }
+
+  lastActiveMode = "local";
+  const store = await readLocalStore();
+  store.settings = {
+    ...store.settings,
+    ...updates,
+  };
+  await writeLocalStore(store);
+  return store;
+}
+
+export async function deleteAgencyRecord(
+  type: "booking" | "lead" | "audit" | "application",
+  id: string
+): Promise<AgencyStoreData> {
+  const tableMap = {
+    booking: "sw_bookings",
+    lead: "sw_leads",
+    audit: "sw_audits",
+    application: "sw_applications",
+  } as const;
+
+  if (isMysqlConfigured()) {
+    try {
+      await mysqlDeleteRecord(tableMap[type], id, DEFAULT_SETTINGS, buildInitialSeed);
+      const refreshed = await mysqlReadAgencyStore(DEFAULT_SETTINGS, buildInitialSeed);
+      lastActiveMode = "mysql";
+      return refreshed;
+    } catch (error) {
+      console.error("[Agency Store] MySQL delete record failed:", error);
+    }
+  }
+
+  lastActiveMode = "local";
+  const store = await readLocalStore();
+  if (type === "booking") store.bookings = store.bookings.filter((b) => b.id !== id);
+  if (type === "lead") store.leads = store.leads.filter((l) => l.id !== id);
+  if (type === "audit") store.audits = store.audits.filter((a) => a.id !== id);
+  if (type === "application") {
+    store.applications = store.applications.filter((a) => a.id !== id);
+  }
+  await writeLocalStore(store);
+  return store;
 }

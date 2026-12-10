@@ -9,6 +9,7 @@ import {
   CalendarCheck,
   Check,
   Copy,
+  Database,
   Download,
   LayoutDashboard,
   Lock,
@@ -32,6 +33,7 @@ import type {
   AuditStatus,
   BookingStatus,
   LeadStatus,
+  StorageMode,
   WidgetSettings,
 } from "@/lib/agency/store";
 
@@ -82,6 +84,7 @@ export function AgencyDashboardClient() {
   const [authSubmitting, setAuthSubmitting] = React.useState(false);
 
   const [data, setData] = React.useState<AgencyStoreData | null>(null);
+  const [storageMode, setStorageMode] = React.useState<StorageMode>("local");
   const [loading, setLoading] = React.useState(false);
   const [activeTab, setActiveTab] = React.useState<TabId>("overview");
   const [mobileNavOpen, setMobileNavOpen] = React.useState(false);
@@ -125,8 +128,13 @@ export function AgencyDashboardClient() {
         setLoading(false);
         return;
       }
-      const json = (await res.json()) as AgencyStoreData;
+      const json = (await res.json()) as AgencyStoreData & {
+        storageMode?: StorageMode;
+      };
       setData(json);
+      if (json.storageMode) {
+        setStorageMode(json.storageMode);
+      }
       setSettingsDraft(json.settings);
       setSlotsInput(json.settings.timeSlots.join(", "));
       setAuthState("authenticated");
@@ -139,14 +147,23 @@ export function AgencyDashboardClient() {
     let active = true;
     void (async () => {
       try {
-        const res = await fetch("/api/dashboard/auth", { cache: "no-store" });
-        const json = (await res.json()) as { authenticated?: boolean };
+        const res = await fetch("/api/dashboard", { cache: "no-store" });
         if (!active) return;
-        if (json.authenticated) {
-          await fetchDashboardData();
-        } else {
+        if (res.status === 401 || !res.ok) {
           setAuthState("locked");
+          return;
         }
+        const json = (await res.json()) as AgencyStoreData & {
+          storageMode?: StorageMode;
+        };
+        if (!active) return;
+        setData(json);
+        if (json.storageMode) {
+          setStorageMode(json.storageMode);
+        }
+        setSettingsDraft(json.settings);
+        setSlotsInput(json.settings.timeSlots.join(", "));
+        setAuthState("authenticated");
       } catch {
         if (active) setAuthState("locked");
       }
@@ -154,7 +171,7 @@ export function AgencyDashboardClient() {
     return () => {
       active = false;
     };
-  }, [fetchDashboardData]);
+  }, []);
 
   const handleLogin = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -203,8 +220,12 @@ export function AgencyDashboardClient() {
       body: JSON.stringify({ type, id, status }),
     });
     if (res.ok) {
-      const json = (await res.json()) as { data: AgencyStoreData };
+      const json = (await res.json()) as {
+        data: AgencyStoreData;
+        storageMode?: StorageMode;
+      };
       setData(json.data);
+      if (json.storageMode) setStorageMode(json.storageMode);
       notify("Status updated");
     }
   };
@@ -219,8 +240,12 @@ export function AgencyDashboardClient() {
       body: JSON.stringify({ type, id }),
     });
     if (res.ok) {
-      const json = (await res.json()) as { data: AgencyStoreData };
+      const json = (await res.json()) as {
+        data: AgencyStoreData;
+        storageMode?: StorageMode;
+      };
       setData(json.data);
+      if (json.storageMode) setStorageMode(json.storageMode);
       notify("Record removed");
     }
   };
@@ -290,8 +315,12 @@ export function AgencyDashboardClient() {
     });
     setSavingSettings(false);
     if (res.ok) {
-      const json = (await res.json()) as { data: AgencyStoreData };
+      const json = (await res.json()) as {
+        data: AgencyStoreData;
+        storageMode?: StorageMode;
+      };
       setData(json.data);
+      if (json.storageMode) setStorageMode(json.storageMode);
       setSettingsDraft(json.data.settings);
       setSlotsInput(json.data.settings.timeSlots.join(", "));
       notify("Widget & Cal.com settings saved");
@@ -418,6 +447,10 @@ export function AgencyDashboardClient() {
                 className="mt-1.5 w-full border-b border-black/30 bg-transparent px-0 py-2.5 text-base text-black placeholder:text-black/40 focus:border-black focus:outline-none"
               />
               <p className="mt-2 text-xs text-[#66666E]">
+                Session stays signed in on this browser for{" "}
+                <span className="font-semibold text-black">30 days</span> before asking again.
+              </p>
+              <p className="mt-1 text-[11px] text-[#66666E]">
                 Default passcode: <code className="font-semibold text-black">stratwings2026</code>{" "}
                 (override via <code className="text-black">AGENCY_DASHBOARD_PIN</code>)
               </p>
@@ -572,6 +605,12 @@ export function AgencyDashboardClient() {
         </nav>
 
         <div className="space-y-1.5 border-t border-black/10 p-4 text-sm">
+          <div className="mb-2 flex items-center gap-2 rounded-[8px] bg-[#F2F3F5] px-3 py-2 text-xs">
+            <Database className="h-3.5 w-3.5 shrink-0 text-black" aria-hidden="true" />
+            <span className="font-medium text-black">
+              {storageMode === "mysql" ? "MySQL Connected" : "Local Storage"}
+            </span>
+          </div>
           <a
             href={data.settings.calUrl}
             target="_blank"
@@ -1479,138 +1518,176 @@ export function AgencyDashboardClient() {
 
           {/* TAB: WIDGET & CAL.COM SETTINGS */}
           {activeTab === "settings" && settingsDraft ? (
-            <form
-              onSubmit={handleSaveSettings}
-              className="max-w-2xl rounded-[14px] border border-black/10 bg-white p-6 sm:p-8"
-            >
-              <div className="flex items-center justify-between gap-4 border-b border-black/10 pb-5">
-                <div>
-                  <h2 className="font-display text-lg font-bold text-black">
-                    Floating Discovery Call Widget
-                  </h2>
-                  <p className="mt-0.5 text-xs text-[#66666E]">
-                    Changes update the live floating widget across your Stratwings website.
-                  </p>
+            <div className="grid max-w-4xl gap-6 lg:grid-cols-12">
+              <form
+                onSubmit={handleSaveSettings}
+                className="rounded-[14px] border border-black/10 bg-white p-6 sm:p-8 lg:col-span-8"
+              >
+                <div className="flex items-center justify-between gap-4 border-b border-black/10 pb-5">
+                  <div>
+                    <h2 className="font-display text-lg font-bold text-black">
+                      Floating Discovery Call Widget
+                    </h2>
+                    <p className="mt-0.5 text-xs text-[#66666E]">
+                      Changes update the live floating widget across your Stratwings website.
+                    </p>
+                  </div>
+                  <label className="inline-flex items-center gap-2 text-xs font-semibold text-black cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={settingsDraft.enabled}
+                      onChange={(e) =>
+                        setSettingsDraft({ ...settingsDraft, enabled: e.target.checked })
+                      }
+                      className="h-4 w-4 accent-[#2257EB]"
+                    />
+                    <span>{settingsDraft.enabled ? "Enabled" : "Hidden"}</span>
+                  </label>
                 </div>
-                <label className="inline-flex items-center gap-2 text-xs font-semibold text-black cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={settingsDraft.enabled}
-                    onChange={(e) =>
-                      setSettingsDraft({ ...settingsDraft, enabled: e.target.checked })
-                    }
-                    className="h-4 w-4 accent-[#2257EB]"
-                  />
-                  <span>{settingsDraft.enabled ? "Enabled" : "Hidden"}</span>
-                </label>
-              </div>
 
-              <div className="mt-6 grid gap-6 sm:grid-cols-2">
-                <div>
-                  <label className="block text-xs font-medium text-[#555555]">Host Name</label>
-                  <input
-                    type="text"
-                    required
-                    value={settingsDraft.hostName}
-                    onChange={(e) =>
-                      setSettingsDraft({ ...settingsDraft, hostName: e.target.value })
-                    }
-                    className="mt-1 w-full border-b border-black/25 py-2 text-sm text-black focus:border-black focus:outline-none"
-                  />
+                <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                  <div>
+                    <label className="block text-xs font-medium text-[#555555]">Host Name</label>
+                    <input
+                      type="text"
+                      required
+                      value={settingsDraft.hostName}
+                      onChange={(e) =>
+                        setSettingsDraft({ ...settingsDraft, hostName: e.target.value })
+                      }
+                      className="mt-1 w-full border-b border-black/25 py-2 text-sm text-black focus:border-black focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-[#555555]">Host Role</label>
+                    <input
+                      type="text"
+                      required
+                      value={settingsDraft.hostRole}
+                      onChange={(e) =>
+                        setSettingsDraft({ ...settingsDraft, hostRole: e.target.value })
+                      }
+                      className="mt-1 w-full border-b border-black/25 py-2 text-sm text-black focus:border-black focus:outline-none"
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="block text-xs font-medium text-[#555555]">
+                      Widget Headline
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={settingsDraft.headline}
+                      onChange={(e) =>
+                        setSettingsDraft({ ...settingsDraft, headline: e.target.value })
+                      }
+                      className="mt-1 w-full border-b border-black/25 py-2 text-sm text-black focus:border-black focus:outline-none"
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="block text-xs font-medium text-[#555555]">
+                      Widget Description
+                    </label>
+                    <textarea
+                      rows={2}
+                      required
+                      value={settingsDraft.subtitle}
+                      onChange={(e) =>
+                        setSettingsDraft({ ...settingsDraft, subtitle: e.target.value })
+                      }
+                      className="mt-1 w-full border-b border-black/25 py-2 text-sm text-black focus:border-black focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-[#555555]">
+                      Button Label
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={settingsDraft.ctaLabel}
+                      onChange={(e) =>
+                        setSettingsDraft({ ...settingsDraft, ctaLabel: e.target.value })
+                      }
+                      className="mt-1 w-full border-b border-black/25 py-2 text-sm text-black focus:border-black focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-[#555555]">
+                      Cal.com Booking URL
+                    </label>
+                    <input
+                      type="url"
+                      required
+                      value={settingsDraft.calUrl}
+                      onChange={(e) =>
+                        setSettingsDraft({ ...settingsDraft, calUrl: e.target.value })
+                      }
+                      className="mt-1 w-full border-b border-black/25 py-2 text-sm text-black focus:border-black focus:outline-none"
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="block text-xs font-medium text-[#555555]">
+                      Daily IST Time Slots (comma-separated)
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={slotsInput}
+                      onChange={(e) => setSlotsInput(e.target.value)}
+                      placeholder="10:30 AM, 12:00 PM, 3:00 PM, 4:30 PM, 6:00 PM"
+                      className="mt-1 w-full border-b border-black/25 py-2 text-sm text-black focus:border-black focus:outline-none"
+                    />
+                  </div>
                 </div>
-                <div>
-                  <label className="block text-xs font-medium text-[#555555]">Host Role</label>
-                  <input
-                    type="text"
-                    required
-                    value={settingsDraft.hostRole}
-                    onChange={(e) =>
-                      setSettingsDraft({ ...settingsDraft, hostRole: e.target.value })
-                    }
-                    className="mt-1 w-full border-b border-black/25 py-2 text-sm text-black focus:border-black focus:outline-none"
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium text-[#555555]">
-                    Widget Headline
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={settingsDraft.headline}
-                    onChange={(e) =>
-                      setSettingsDraft({ ...settingsDraft, headline: e.target.value })
-                    }
-                    className="mt-1 w-full border-b border-black/25 py-2 text-sm text-black focus:border-black focus:outline-none"
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium text-[#555555]">
-                    Widget Description
-                  </label>
-                  <textarea
-                    rows={2}
-                    required
-                    value={settingsDraft.subtitle}
-                    onChange={(e) =>
-                      setSettingsDraft({ ...settingsDraft, subtitle: e.target.value })
-                    }
-                    className="mt-1 w-full border-b border-black/25 py-2 text-sm text-black focus:border-black focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-[#555555]">
-                    Button Label
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={settingsDraft.ctaLabel}
-                    onChange={(e) =>
-                      setSettingsDraft({ ...settingsDraft, ctaLabel: e.target.value })
-                    }
-                    className="mt-1 w-full border-b border-black/25 py-2 text-sm text-black focus:border-black focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-[#555555]">
-                    Cal.com Booking URL
-                  </label>
-                  <input
-                    type="url"
-                    required
-                    value={settingsDraft.calUrl}
-                    onChange={(e) =>
-                      setSettingsDraft({ ...settingsDraft, calUrl: e.target.value })
-                    }
-                    className="mt-1 w-full border-b border-black/25 py-2 text-sm text-black focus:border-black focus:outline-none"
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium text-[#555555]">
-                    Daily IST Time Slots (comma-separated)
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={slotsInput}
-                    onChange={(e) => setSlotsInput(e.target.value)}
-                    placeholder="10:30 AM, 12:00 PM, 3:00 PM, 4:30 PM, 6:00 PM"
-                    className="mt-1 w-full border-b border-black/25 py-2 text-sm text-black focus:border-black focus:outline-none"
-                  />
-                </div>
-              </div>
 
-              <div className="mt-8 flex items-center justify-end gap-3">
-                <button
-                  type="submit"
-                  disabled={savingSettings}
-                  className="inline-flex h-11 items-center justify-center rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-6 font-display text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] disabled:opacity-50 cursor-pointer"
-                >
-                  {savingSettings ? "Saving..." : "Save Widget Settings"}
-                </button>
-              </div>
-            </form>
+                <div className="mt-8 flex items-center justify-end gap-3">
+                  <button
+                    type="submit"
+                    disabled={savingSettings}
+                    className="inline-flex h-11 items-center justify-center rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-6 font-display text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] disabled:opacity-50 cursor-pointer"
+                  >
+                    {savingSettings ? "Saving..." : "Save Widget Settings"}
+                  </button>
+                </div>
+              </form>
+
+              {/* Hostinger MySQL Database Status Card */}
+              <aside className="rounded-[14px] border border-black/10 bg-white p-6 lg:col-span-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] bg-[#F2F3F5] text-black">
+                    <Database className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <span
+                    className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                      storageMode === "mysql"
+                        ? "bg-[#16A34A]/10 text-[#15803D]"
+                        : "bg-black/5 text-black"
+                    }`}
+                  >
+                    {storageMode === "mysql" ? "MySQL Active" : "Local Fallback"}
+                  </span>
+                </div>
+
+                <h3 className="mt-5 font-display text-base font-bold text-black">
+                  Hostinger MySQL Database
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-[#66666E]">
+                  {storageMode === "mysql"
+                    ? "All Discovery Calls, Leads, Brand Audits, Careers, and Widget Settings are saving directly into your MySQL database."
+                    : "Currently saving locally for development. When deploying on Hostinger Node.js, add your hPanel MySQL credentials and tables will auto-create on first request."}
+                </p>
+
+                <div className="mt-5 space-y-2 rounded-[8px] bg-[#FAFAFA] p-3.5 text-[11px] text-[#44444A]">
+                  <p className="font-semibold text-black">Hostinger Env Variables:</p>
+                  <code className="block">MYSQL_HOST=127.0.0.1</code>
+                  <code className="block">MYSQL_PORT=3306</code>
+                  <code className="block">MYSQL_DATABASE=your_db</code>
+                  <code className="block">MYSQL_USER=your_user</code>
+                  <code className="block">MYSQL_PASSWORD=your_pass</code>
+                </div>
+              </aside>
+            </div>
           ) : null}
         </main>
       </div>

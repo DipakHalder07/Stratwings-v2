@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { SITE_CONFIG } from "@data/site";
+import { getGsap } from "@/lib/gsap";
 import type { WidgetSettings } from "@/lib/agency/store";
 
 interface DateOption {
@@ -20,6 +21,9 @@ interface DateOption {
   dayNum: string;
   fullLabel: string;
 }
+
+const DISMISSED_KEY = "sw_widget_dismissed";
+const AUTO_OPENED_KEY = "sw_widget_auto_opened";
 
 const FALLBACK_SETTINGS: WidgetSettings = {
   enabled: true,
@@ -56,6 +60,9 @@ export function DiscoveryCallWidget() {
   const pathname = usePathname();
   const isDashboard = pathname.startsWith("/dashboard");
 
+  const popupRef = React.useRef<HTMLDivElement>(null);
+  const launcherRef = React.useRef<HTMLButtonElement>(null);
+
   const [isOpen, setIsOpen] = React.useState(false);
   const [step, setStep] = React.useState<"date" | "details" | "confirmed">("date");
   const [dates, setDates] = React.useState<DateOption[]>([]);
@@ -72,7 +79,6 @@ export function DiscoveryCallWidget() {
   const [submitting, setSubmitting] = React.useState(false);
   const [error, setError] = React.useState("");
 
-  // Load live widget settings, booked slots, and client-local upcoming dates
   const refreshSettings = React.useCallback(async () => {
     const upcoming = buildUpcomingDates();
     setDates(upcoming);
@@ -98,10 +104,11 @@ export function DiscoveryCallWidget() {
         setBookedSlots(json.bookedSlots);
       }
     } catch {
-      // Fall back gracefully to defaults
+      // Fall back gracefully
     }
   }, []);
 
+  // Load initial settings & upcoming dates
   React.useEffect(() => {
     if (isDashboard) return;
     let cancelled = false;
@@ -144,6 +151,104 @@ export function DiscoveryCallWidget() {
     };
   }, [isDashboard]);
 
+  // GSAP floating launcher entrance + automatic scroll-triggered widget popup
+  React.useEffect(() => {
+    if (isDashboard || !settings.enabled) return;
+
+    const { gsap } = getGsap();
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const ctx = gsap.context(() => {
+        if (launcherRef.current) {
+          gsap.from(launcherRef.current, {
+            scale: 0.75,
+            y: 16,
+            opacity: 0,
+            duration: 0.55,
+            ease: "back.out(1.6)",
+            clearProps: "transform",
+          });
+        }
+      });
+      return () => ctx.revert();
+    });
+
+    const tryAutoOpen = () => {
+      try {
+        if (
+          window.sessionStorage.getItem(DISMISSED_KEY) === "1" ||
+          window.sessionStorage.getItem(AUTO_OPENED_KEY) === "1"
+        ) {
+          return;
+        }
+        window.sessionStorage.setItem(AUTO_OPENED_KEY, "1");
+      } catch {
+        // Ignore sessionStorage restrictions
+      }
+      setIsOpen(true);
+    };
+
+    const handleScroll = () => {
+      if (window.scrollY > 220) {
+        tryAutoOpen();
+        window.removeEventListener("scroll", handleScroll);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      mm.revert();
+    };
+  }, [isDashboard, settings.enabled]);
+
+  // Smooth GSAP entrance choreography whenever popup card opens
+  React.useEffect(() => {
+    if (!isOpen || !popupRef.current) return;
+
+    const { gsap } = getGsap();
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const ctx = gsap.context(() => {
+        gsap.fromTo(
+          popupRef.current,
+          { y: 26, scale: 0.94, opacity: 0, transformOrigin: "bottom right" },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.48,
+            ease: "power3.out",
+            clearProps: "transform",
+          }
+        );
+
+        const staggerTargets = popupRef.current?.querySelectorAll("[data-widget-stagger]");
+        if (staggerTargets && staggerTargets.length > 0) {
+          gsap.fromTo(
+            staggerTargets,
+            { y: 10, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.38,
+              stagger: 0.045,
+              delay: 0.08,
+              ease: "power2.out",
+              clearProps: "transform",
+            }
+          );
+        }
+      }, popupRef);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, [isOpen]);
+
   if (isDashboard || !settings.enabled) {
     return null;
   }
@@ -154,12 +259,22 @@ export function DiscoveryCallWidget() {
   const isSlotTaken = (slot: string) =>
     Boolean(activeDate && bookedSlots.includes(`${activeDate.iso}|${slot}`));
 
-  const handleToggle = () => {
-    const next = !isOpen;
-    setIsOpen(next);
-    if (next) {
-      void refreshSettings();
+  const handleClose = () => {
+    try {
+      window.sessionStorage.setItem(DISMISSED_KEY, "1");
+    } catch {
+      // Ignore storage failures
     }
+    setIsOpen(false);
+  };
+
+  const handleToggle = () => {
+    if (isOpen) {
+      handleClose();
+      return;
+    }
+    setIsOpen(true);
+    void refreshSettings();
   };
 
   const handleProceedToDetails = () => {
@@ -230,12 +345,16 @@ export function DiscoveryCallWidget() {
       {/* Expanding White Booking Card */}
       {isOpen ? (
         <div
+          ref={popupRef}
           role="dialog"
           aria-label="Book your 1-1 Discovery call"
           className="mb-3 w-[352px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-[18px] border border-black/10 bg-white text-black shadow-[0_24px_60px_-16px_rgba(14,14,17,0.22),0_4px_14px_-4px_rgba(14,14,17,0.08)]"
         >
           {/* Host Profile Header */}
-          <div className="flex items-start justify-between gap-3 px-5 pt-5 pb-3">
+          <div
+            data-widget-stagger
+            className="flex items-start justify-between gap-3 px-5 pt-5 pb-3"
+          >
             <div className="flex items-center gap-3">
               <div className="relative h-11 w-11 shrink-0">
                 <div className="relative h-11 w-11 overflow-hidden rounded-full bg-[#0B2239]">
@@ -265,7 +384,7 @@ export function DiscoveryCallWidget() {
 
             <button
               type="button"
-              onClick={() => setIsOpen(false)}
+              onClick={handleClose}
               aria-label="Close booking widget"
               className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#66666E] hover:text-black cursor-pointer"
             >
@@ -277,15 +396,18 @@ export function DiscoveryCallWidget() {
           <div className="px-5 pb-5 pt-1">
             {step === "date" ? (
               <div>
-                <h3 className="font-display text-[16px] font-bold leading-snug text-black">
-                  {settings.headline}
-                </h3>
-                <p className="mt-1.5 text-[13.5px] leading-[1.52] text-[#555555]">
-                  {settings.subtitle}
-                </p>
+                <div data-widget-stagger>
+                  <h3 className="font-display text-[16px] font-bold leading-snug text-black">
+                    {settings.headline}
+                  </h3>
+                  <p className="mt-1.5 text-[13.5px] leading-[1.52] text-[#555555]">
+                    {settings.subtitle}
+                  </p>
+                </div>
 
                 {/* 5 Upcoming Date Tiles */}
                 <div
+                  data-widget-stagger
                   role="radiogroup"
                   aria-label="Choose a day for your discovery call"
                   className="mt-5 grid grid-cols-5 gap-2"
@@ -317,13 +439,15 @@ export function DiscoveryCallWidget() {
                 </div>
 
                 {/* Primary CTA Button */}
-                <button
-                  type="button"
-                  onClick={handleProceedToDetails}
-                  className="mt-5 inline-flex h-12 w-full items-center justify-center rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-5 font-display text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] cursor-pointer"
-                >
-                  {settings.ctaLabel}
-                </button>
+                <div data-widget-stagger>
+                  <button
+                    type="button"
+                    onClick={handleProceedToDetails}
+                    className="mt-5 inline-flex h-12 w-full items-center justify-center rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-5 font-display text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] cursor-pointer"
+                  >
+                    {settings.ctaLabel}
+                  </button>
+                </div>
               </div>
             ) : step === "details" ? (
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -492,6 +616,7 @@ export function DiscoveryCallWidget() {
 
       {/* Floating Circular Launcher Button */}
       <button
+        ref={launcherRef}
         type="button"
         onClick={handleToggle}
         aria-expanded={isOpen}

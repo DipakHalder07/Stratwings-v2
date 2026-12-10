@@ -1,6 +1,20 @@
 {
   "bookings": [
     {
+      "name": "Halder",
+      "email": "dipakh810@gmail.com",
+      "phone": "08617513004",
+      "company": "Software company",
+      "dateIso": "2026-12-11",
+      "dateLabel": "Fri, 11 Dec",
+      "timeSlot": "10:30 AM",
+      "notes": "",
+      "status": "scheduled",
+      "source": "widget",
+      "id": "bk-mxhrnwl3",
+      "createdAt": "2026-12-10T16:23:37.143Z"
+    },
+    {
       "id": "bk-101",
       "name": "Rohan Mehta",
       "email": "rohan@himalayanretreat.in",

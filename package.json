@@ -21,6 +21,7 @@
     "gray-matter": "^4.0.3",
     "gsap": "^3.15.1",
     "lucide-react": "^1.87.0",
+    "mysql2": "^3.26.6",
     "next": "16.5.0",
     "next-mdx-remote": "^6.0.0",
     "react": "19.3.1",

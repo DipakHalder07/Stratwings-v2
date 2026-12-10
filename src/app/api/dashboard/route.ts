@@ -3,12 +3,14 @@ import { z } from "zod";
 import { isDashboardAuthenticated } from "@/lib/agency/auth";
 import {
   addDiscoveryBooking,
+  deleteAgencyRecord,
+  getStorageMode,
   readAgencyStore,
-  writeAgencyStore,
-  type ApplicationStatus,
-  type AuditStatus,
-  type BookingStatus,
-  type LeadStatus,
+  saveAgencySettings,
+  updateAgencyApplicationStatus,
+  updateAgencyAudit,
+  updateAgencyLeadStatus,
+  updateDiscoveryBooking,
 } from "@/lib/agency/store";
 
 const patchSchema = z.discriminatedUnion("type", [
@@ -76,9 +78,12 @@ export async function GET() {
   if (denied) return denied;
 
   const store = await readAgencyStore();
-  return NextResponse.json(store, {
-    headers: { "Cache-Control": "no-store" },
-  });
+  return NextResponse.json(
+    { ...store, storageMode: getStorageMode() },
+    {
+      headers: { "Cache-Control": "no-store" },
+    }
+  );
 }
 
 export async function POST(request: Request) {
@@ -101,7 +106,11 @@ export async function POST(request: Request) {
     source: "manual",
   });
 
-  return NextResponse.json({ ok: true, booking: created });
+  return NextResponse.json({
+    ok: true,
+    booking: created,
+    storageMode: getStorageMode(),
+  });
 }
 
 export async function PATCH(request: Request) {
@@ -117,43 +126,86 @@ export async function PATCH(request: Request) {
     );
   }
 
-  const store = await readAgencyStore();
   const payload = parsed.data;
 
   if (payload.type === "booking") {
-    const item = store.bookings.find((b) => b.id === payload.id);
-    if (!item) return NextResponse.json({ error: "Booking not found." }, { status: 404 });
-    if (payload.status) item.status = payload.status as BookingStatus;
-    if (typeof payload.notes === "string") item.notes = payload.notes;
-  } else if (payload.type === "lead") {
-    const item = store.leads.find((l) => l.id === payload.id);
-    if (!item) return NextResponse.json({ error: "Lead not found." }, { status: 404 });
-    if (payload.status) item.status = payload.status as LeadStatus;
-  } else if (payload.type === "audit") {
-    const item = store.audits.find((a) => a.id === payload.id);
-    if (!item) return NextResponse.json({ error: "Audit not found." }, { status: 404 });
-    if (payload.status) item.status = payload.status as AuditStatus;
-    if (typeof payload.notes === "string") item.notes = payload.notes;
-  } else if (payload.type === "application") {
-    const item = store.applications.find((a) => a.id === payload.id);
-    if (!item) return NextResponse.json({ error: "Application not found." }, { status: 404 });
-    if (payload.status) item.status = payload.status as ApplicationStatus;
-  } else if (payload.type === "settings") {
-    store.settings = {
-      ...store.settings,
-      ...(typeof payload.enabled === "boolean" ? { enabled: payload.enabled } : {}),
-      ...(payload.hostName ? { hostName: payload.hostName } : {}),
-      ...(payload.hostRole ? { hostRole: payload.hostRole } : {}),
-      ...(payload.headline ? { headline: payload.headline } : {}),
-      ...(payload.subtitle ? { subtitle: payload.subtitle } : {}),
-      ...(payload.ctaLabel ? { ctaLabel: payload.ctaLabel } : {}),
-      ...(payload.calUrl ? { calUrl: payload.calUrl } : {}),
-      ...(payload.timeSlots ? { timeSlots: payload.timeSlots } : {}),
-    };
+    const result = await updateDiscoveryBooking(payload.id, {
+      status: payload.status,
+      notes: payload.notes,
+    });
+    if (!result.found) {
+      return NextResponse.json({ error: "Booking not found." }, { status: 404 });
+    }
+    return NextResponse.json({
+      ok: true,
+      data: result.data,
+      storageMode: getStorageMode(),
+    });
   }
 
-  await writeAgencyStore(store);
-  return NextResponse.json({ ok: true, data: store });
+  if (payload.type === "lead") {
+    if (!payload.status) {
+      const data = await readAgencyStore();
+      return NextResponse.json({ ok: true, data, storageMode: getStorageMode() });
+    }
+    const result = await updateAgencyLeadStatus(payload.id, payload.status);
+    if (!result.found) {
+      return NextResponse.json({ error: "Lead not found." }, { status: 404 });
+    }
+    return NextResponse.json({
+      ok: true,
+      data: result.data,
+      storageMode: getStorageMode(),
+    });
+  }
+
+  if (payload.type === "audit") {
+    const result = await updateAgencyAudit(payload.id, {
+      status: payload.status,
+      notes: payload.notes,
+    });
+    if (!result.found) {
+      return NextResponse.json({ error: "Audit not found." }, { status: 404 });
+    }
+    return NextResponse.json({
+      ok: true,
+      data: result.data,
+      storageMode: getStorageMode(),
+    });
+  }
+
+  if (payload.type === "application") {
+    if (!payload.status) {
+      const data = await readAgencyStore();
+      return NextResponse.json({ ok: true, data, storageMode: getStorageMode() });
+    }
+    const result = await updateAgencyApplicationStatus(payload.id, payload.status);
+    if (!result.found) {
+      return NextResponse.json({ error: "Application not found." }, { status: 404 });
+    }
+    return NextResponse.json({
+      ok: true,
+      data: result.data,
+      storageMode: getStorageMode(),
+    });
+  }
+
+  const data = await saveAgencySettings({
+    ...(typeof payload.enabled === "boolean" ? { enabled: payload.enabled } : {}),
+    ...(payload.hostName ? { hostName: payload.hostName } : {}),
+    ...(payload.hostRole ? { hostRole: payload.hostRole } : {}),
+    ...(payload.headline ? { headline: payload.headline } : {}),
+    ...(payload.subtitle ? { subtitle: payload.subtitle } : {}),
+    ...(payload.ctaLabel ? { ctaLabel: payload.ctaLabel } : {}),
+    ...(payload.calUrl ? { calUrl: payload.calUrl } : {}),
+    ...(payload.timeSlots ? { timeSlots: payload.timeSlots } : {}),
+  });
+
+  return NextResponse.json({
+    ok: true,
+    data,
+    storageMode: getStorageMode(),
+  });
 }
 
 export async function DELETE(request: Request) {
@@ -166,14 +218,6 @@ export async function DELETE(request: Request) {
     return NextResponse.json({ error: "Invalid delete request." }, { status: 400 });
   }
 
-  const store = await readAgencyStore();
-  const { type, id } = parsed.data;
-  if (type === "booking") store.bookings = store.bookings.filter((b) => b.id !== id);
-  if (type === "lead") store.leads = store.leads.filter((l) => l.id !== id);
-  if (type === "audit") store.audits = store.audits.filter((a) => a.id !== id);
-  if (type === "application") store.applications = store.applications.filter((a) => a.id !== id);
-
-  await writeAgencyStore(store);
-  return NextResponse.json({ ok: true, data: store });
+  const data = await deleteAgencyRecord(parsed.data.type, parsed.data.id);
+  return NextResponse.json({ ok: true, data, storageMode: getStorageMode() });
 }
-

@@ -3,6 +3,7 @@ import {
   createSessionToken,
   DASHBOARD_COOKIE_NAME,
   isDashboardAuthenticated,
+  SESSION_DURATION_SECONDS,
   verifyPasscode,
 } from "@/lib/agency/auth";
 import { checkRateLimit, getClientIp } from "@/lib/security/rate-limit";
@@ -32,14 +33,24 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Incorrect agency passcode." }, { status: 401 });
   }
 
+  const isHttps =
+    request.headers.get("x-forwarded-proto") === "https" ||
+    request.url.startsWith("https://");
+
   const token = createSessionToken();
-  const response = NextResponse.json({ ok: true, authenticated: true });
+  const expires = new Date(Date.now() + SESSION_DURATION_SECONDS * 1000);
+  const response = NextResponse.json({
+    ok: true,
+    authenticated: true,
+    maxAgeSeconds: SESSION_DURATION_SECONDS,
+  });
   response.cookies.set(DASHBOARD_COOKIE_NAME, token, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: isHttps,
     path: "/",
-    maxAge: 60 * 60 * 24 * 7, // 7 days
+    maxAge: SESSION_DURATION_SECONDS, // 30-day persistent login in Chrome
+    expires,
   });
   return response;
 }
