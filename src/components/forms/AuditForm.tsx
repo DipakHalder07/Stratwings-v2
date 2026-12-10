@@ -90,11 +90,7 @@ export function AuditForm() {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      noValidate
-      className="rounded-[2rem] border border-line bg-surface p-6 sm:p-9"
-    >
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-8">
       <h2 className="type-display-3 text-ink">Request your 48-hour brand teardown</h2>
 
       {/* Hidden honeypot field */}
@@ -107,27 +103,33 @@ export function AuditForm() {
         className="hidden"
       />
 
-      <div className="mt-6 space-y-5">
+      <div className="space-y-7">
         <div>
-          <label htmlFor="audit-target" className="block text-xs font-semibold uppercase tracking-wider text-ink-secondary">
-            Website URL or Instagram Handle *
+          <label
+            htmlFor="audit-target"
+            className="block text-[15px] font-medium text-black"
+          >
+            Website URL or Instagram Handle <span className="text-[#2257EB]">*</span>
           </label>
           <input
             id="audit-target"
             type="text"
             {...register("brandTarget")}
             placeholder="https://yourbrand.com or @yourbrand"
-            className="mt-2 h-11 w-full rounded-xl border border-line bg-canvas px-4 text-sm text-ink focus:border-ink focus:outline-none"
+            className="mt-1.5 w-full border-b border-black/30 bg-transparent px-0 py-2.5 text-base text-black placeholder:text-black/45 focus:border-black focus:outline-none"
           />
           {errors.brandTarget ? (
             <p className="mt-1.5 text-xs text-accent-ink">{errors.brandTarget.message}</p>
           ) : null}
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-7 sm:grid-cols-2">
           <div>
-            <label htmlFor="audit-email" className="block text-xs font-semibold uppercase tracking-wider text-ink-secondary">
-              Where should we send the audit? *
+            <label
+              htmlFor="audit-email"
+              className="block text-[15px] font-medium text-black"
+            >
+              Where should we send the audit? <span className="text-[#2257EB]">*</span>
             </label>
             <input
               id="audit-email"
@@ -135,7 +137,7 @@ export function AuditForm() {
               autoComplete="email"
               {...register("email")}
               placeholder="you@brand.com"
-              className="mt-2 h-11 w-full rounded-xl border border-line bg-canvas px-4 text-sm text-ink focus:border-ink focus:outline-none"
+              className="mt-1.5 w-full border-b border-black/30 bg-transparent px-0 py-2.5 text-base text-black placeholder:text-black/45 focus:border-black focus:outline-none"
             />
             {errors.email ? (
               <p className="mt-1.5 text-xs text-accent-ink">{errors.email.message}</p>
@@ -143,7 +145,10 @@ export function AuditForm() {
           </div>
 
           <div>
-            <label htmlFor="audit-phone" className="block text-xs font-semibold uppercase tracking-wider text-ink-secondary">
+            <label
+              htmlFor="audit-phone"
+              className="block text-[15px] font-medium text-black"
+            >
               WhatsApp Number (Optional)
             </label>
             <input
@@ -151,19 +156,22 @@ export function AuditForm() {
               type="tel"
               {...register("phone")}
               placeholder="+91 98XXX XXXXX"
-              className="mt-2 h-11 w-full rounded-xl border border-line bg-canvas px-4 text-sm text-ink focus:border-ink focus:outline-none"
+              className="mt-1.5 w-full border-b border-black/30 bg-transparent px-0 py-2.5 text-base text-black placeholder:text-black/45 focus:border-black focus:outline-none"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="audit-goal" className="block text-xs font-semibold uppercase tracking-wider text-ink-secondary">
-            Primary Growth Goal *
+          <label
+            htmlFor="audit-goal"
+            className="block text-[15px] font-medium text-black"
+          >
+            Primary Growth Goal <span className="text-[#2257EB]">*</span>
           </label>
           <select
             id="audit-goal"
             {...register("goal")}
-            className="mt-2 h-11 w-full rounded-xl border border-line bg-canvas px-4 text-sm text-ink focus:border-ink focus:outline-none"
+            className="mt-1.5 w-full border-b border-black/30 bg-transparent px-0 py-2.5 text-base text-black focus:border-black focus:outline-none"
           >
             {GOALS.map((g) => (
               <option key={g} value={g}>
@@ -174,7 +182,10 @@ export function AuditForm() {
         </div>
 
         <div>
-          <label htmlFor="audit-notes" className="block text-xs font-semibold uppercase tracking-wider text-ink-secondary">
+          <label
+            htmlFor="audit-notes"
+            className="block text-[15px] font-medium text-black"
+          >
             Anything specific we should check? (Optional)
           </label>
           <textarea
@@ -182,27 +193,29 @@ export function AuditForm() {
             rows={3}
             {...register("notes")}
             placeholder="E.g. festive booking season coming up, low Instagram saves, slow mobile checkout..."
-            className="mt-2 w-full rounded-2xl border border-line bg-canvas p-4 text-sm text-ink focus:border-ink focus:outline-none"
+            className="mt-1.5 w-full resize-y border-b border-black/30 bg-transparent px-0 py-2.5 text-base text-black placeholder:text-black/45 focus:border-black focus:outline-none"
           />
         </div>
       </div>
 
       {serverError ? (
-        <p role="alert" className="mt-4 text-sm font-medium text-accent-ink">
+        <p role="alert" className="text-sm font-medium text-accent-ink">
           {serverError}
         </p>
       ) : null}
 
-      <Button
-        type="submit"
-        variant="primary"
-        size="lg"
-        disabled={isSubmitting}
-        className="mt-7 w-full sm:w-auto"
-      >
-        <span>{isSubmitting ? "Submitting..." : "Send My Free Brand Audit"}</span>
-        <ElongatedArrow />
-      </Button>
+      <div className="pt-2">
+        <Button
+          type="submit"
+          variant="primary"
+          size="lg"
+          disabled={isSubmitting}
+          className="w-full sm:w-auto"
+        >
+          <span>{isSubmitting ? "Submitting..." : "Send My Free Brand Audit"}</span>
+          <ElongatedArrow />
+        </Button>
+      </div>
     </form>
   );
 }

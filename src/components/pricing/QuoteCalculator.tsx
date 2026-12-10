@@ -277,7 +277,7 @@ export function QuoteCalculator({ options }: QuoteCalculatorProps) {
               </p>
             </div>
           ) : (
-            <form onSubmit={handleLeadSubmit} className="space-y-3">
+            <form onSubmit={handleLeadSubmit} className="space-y-4">
               <p className="font-display text-base font-bold text-on-dark">
                 Send this estimate to Stratwings
               </p>
@@ -288,7 +288,7 @@ export function QuoteCalculator({ options }: QuoteCalculatorProps) {
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your name *"
                 aria-label="Your name"
-                className="h-11 w-full rounded-xl border border-line-dark bg-dark-elevated px-4 text-sm text-on-dark placeholder:text-on-dark-muted/70 focus:border-accent focus:outline-none"
+                className="w-full border-b border-white/30 bg-transparent px-0 py-2.5 text-sm text-on-dark placeholder:text-on-dark-muted/70 focus:border-white focus:outline-none"
               />
               <input
                 type="email"
@@ -297,16 +297,16 @@ export function QuoteCalculator({ options }: QuoteCalculatorProps) {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Work email *"
                 aria-label="Work email"
-                className="h-11 w-full rounded-xl border border-line-dark bg-dark-elevated px-4 text-sm text-on-dark placeholder:text-on-dark-muted/70 focus:border-accent focus:outline-none"
+                className="w-full border-b border-white/30 bg-transparent px-0 py-2.5 text-sm text-on-dark placeholder:text-on-dark-muted/70 focus:border-white focus:outline-none"
               />
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-2">
                 <input
                   type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="WhatsApp / Phone"
                   aria-label="Phone number"
-                  className="h-11 w-full rounded-xl border border-line-dark bg-dark-elevated px-4 text-sm text-on-dark placeholder:text-on-dark-muted/70 focus:border-accent focus:outline-none"
+                  className="w-full border-b border-white/30 bg-transparent px-0 py-2.5 text-sm text-on-dark placeholder:text-on-dark-muted/70 focus:border-white focus:outline-none"
                 />
                 <input
                   type="text"
@@ -314,7 +314,7 @@ export function QuoteCalculator({ options }: QuoteCalculatorProps) {
                   onChange={(e) => setCompany(e.target.value)}
                   placeholder="Brand / Company"
                   aria-label="Company name"
-                  className="h-11 w-full rounded-xl border border-line-dark bg-dark-elevated px-4 text-sm text-on-dark placeholder:text-on-dark-muted/70 focus:border-accent focus:outline-none"
+                  className="w-full border-b border-white/30 bg-transparent px-0 py-2.5 text-sm text-on-dark placeholder:text-on-dark-muted/70 focus:border-white focus:outline-none"
                 />
               </div>
 

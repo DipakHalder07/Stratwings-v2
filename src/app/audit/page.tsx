@@ -19,7 +19,7 @@ const AUDIT_CHECKLIST = [
 
 export default function AuditPage() {
   return (
-    <GsapPageReveal className="bg-canvas">
+    <GsapPageReveal className="bg-white">
       <section className="py-14 md:py-22">
         <div className="container-editorial grid gap-12 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
