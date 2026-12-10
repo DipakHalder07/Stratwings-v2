@@ -43,7 +43,6 @@ export function SiteHeader({
   featuredClients,
 }: SiteHeaderProps) {
   const pathname = usePathname();
-  const [hidden, setHidden] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
 
   const [openMenuState, setOpenMenuState] = React.useState<{
@@ -76,7 +75,6 @@ export function SiteHeader({
   );
 
   const headerRef = React.useRef<HTMLElement>(null);
-  const lastScrollY = React.useRef(0);
   const closeTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const hoverOpenedRef = React.useRef<{ key: DesktopMenuKey; at: number }>({
     key: null,
@@ -108,37 +106,18 @@ export function SiteHeader({
     };
   }, [activeMenu, mobileOpen, setActiveMenu, setMobileOpen]);
 
-  // Track scroll state + keep sticky mobile/tablet header always accessible
+  // Track scroll state: transparent at page top, crisp frosted white background on scroll
   React.useEffect(() => {
     const handleScroll = () => {
-      const currentY = window.scrollY;
-      const isDesktop = window.innerWidth >= 1024;
-      setScrolled(currentY > 12);
-
-      if (!isDesktop || activeMenu || mobileOpen) {
-        setHidden(false);
-        lastScrollY.current = currentY;
-        return;
-      }
-
-      const delta = currentY - lastScrollY.current;
-      if (currentY > 240 && delta > 10) {
-        setHidden(true);
-      } else if (delta < -4 || currentY < 100) {
-        setHidden(false);
-      }
-
-      lastScrollY.current = currentY;
+      setScrolled(window.scrollY > 12);
     };
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
     };
-  }, [activeMenu, mobileOpen]);
+  }, []);
 
   const cancelClose = () => {
     if (closeTimeoutRef.current) {
@@ -180,13 +159,12 @@ export function SiteHeader({
       onMouseLeave={scheduleClose}
       onMouseEnter={cancelClose}
       className={cn(
-        "sticky top-0 z-50 w-full bg-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-        hidden ? "-translate-y-full" : "translate-y-0",
+        "sticky top-0 z-50 w-full motion-safe:transition-[background-color,border-color,box-shadow] motion-safe:duration-300",
         hasOpenMenu || mobileOpen
-          ? "border-b border-transparent"
+          ? "border-b border-transparent bg-white"
           : scrolled
-            ? "border-b border-line/70"
-            : "border-b border-transparent"
+            ? "border-b border-line/70 bg-white/95 shadow-[0_6px_24px_-16px_rgba(14,14,17,0.12)] backdrop-blur-md"
+            : "border-b border-transparent bg-transparent"
       )}
     >
       <div className="mx-auto flex h-16 w-full items-center justify-between px-5 sm:px-9 lg:h-[67.6px] lg:px-[72px]">

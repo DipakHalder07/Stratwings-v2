@@ -63,7 +63,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${sora.variable} ${montserrat.variable} antialiased`}
     >
-      <body className="flex min-h-screen flex-col bg-canvas text-ink">
+      <body className="flex min-h-screen flex-col bg-white text-ink">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"

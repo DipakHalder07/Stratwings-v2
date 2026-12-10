@@ -86,16 +86,16 @@ function GalleryCard({ frame }: { frame: GalleryFrame }) {
 export default function CareersPage() {
   return (
     <div className="bg-white text-black">
-      {/* 1 & 2. Clean White Hero + Two-Row Photo Gallery with 2 Soft Blue Blur Gradients */}
-      <div className="relative isolate overflow-hidden bg-white text-black">
+      {/* 1 & 2. Clean White Hero + Two-Row Photo Gallery with 2 Soft Blue Blur Gradients extending behind transparent header */}
+      <div className="relative isolate -mt-16 overflow-hidden bg-white pt-16 text-black lg:-mt-[67.6px] lg:pt-[67.6px]">
         {/* Two diagonal top-right to bottom-left blurred blue light-beam gradients on white canvas */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-44 left-[36%] -z-10 h-[560px] w-[170px] rotate-[34deg] rounded-full bg-gradient-to-b from-[#2257EB]/30 via-[#3B72FF]/20 to-transparent blur-[58px] sm:w-[210px]"
+          className="pointer-events-none absolute -top-28 left-[36%] -z-10 h-[580px] w-[170px] rotate-[34deg] rounded-full bg-gradient-to-b from-[#2257EB]/30 via-[#3B72FF]/20 to-transparent blur-[58px] sm:w-[210px]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-36 left-[54%] -z-10 h-[580px] w-[150px] rotate-[34deg] rounded-full bg-gradient-to-b from-[#5B87FF]/28 via-[#2257EB]/18 to-transparent blur-[64px] sm:w-[190px]"
+          className="pointer-events-none absolute -top-20 left-[54%] -z-10 h-[600px] w-[150px] rotate-[34deg] rounded-full bg-gradient-to-b from-[#5B87FF]/28 via-[#2257EB]/18 to-transparent blur-[64px] sm:w-[190px]"
         />
 
         {/* Centered Hero Copy + Single Primary CTA */}
