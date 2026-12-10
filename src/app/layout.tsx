@@ -9,7 +9,9 @@ import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteChrome } from "@/components/layout/SiteChrome";
 import { CustomCursor } from "@/components/layout/CustomCursor";
+import { DiscoveryCallWidget } from "@/components/shared/DiscoveryCallWidget";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { buildLocalBusinessJsonLd, buildOrganizationJsonLd } from "@/lib/seo/jsonld";
 import "./globals.css";
@@ -80,18 +82,24 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         </a>
 
         <SmoothScrollProvider>
-          <AnnouncementBar
-            monthLabel={latestMonthly.displayMonth}
-            href="/month-in-a-nutshell/november-edition"
-          />
-          <SiteHeader
-            services={services}
-            featuredClients={featuredClients}
-          />
-          <main id="main-content" className="flex-1 bg-white">
+          <SiteChrome
+            announcement={
+              <AnnouncementBar
+                monthLabel={latestMonthly.displayMonth}
+                href="/month-in-a-nutshell/november-edition"
+              />
+            }
+            header={
+              <SiteHeader
+                services={services}
+                featuredClients={featuredClients}
+              />
+            }
+            footer={<SiteFooter />}
+            floatingWidget={<DiscoveryCallWidget />}
+          >
             {children}
-          </main>
-          <SiteFooter />
+          </SiteChrome>
           <CustomCursor />
         </SmoothScrollProvider>
         <JsonLd data={buildOrganizationJsonLd()} />

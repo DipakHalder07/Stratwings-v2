@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { auditSchema } from "@/lib/validation/forms";
 import { checkRateLimit, getClientIp } from "@/lib/security/rate-limit";
 import { buildKeyValueEmailHtml, sendAgencyEmail } from "@/lib/email/resend";
+import { addAgencyAudit } from "@/lib/agency/store";
 
 export async function POST(request: Request) {
   try {
@@ -35,6 +36,14 @@ export async function POST(request: Request) {
     }
 
     const data = parsed.data;
+    await addAgencyAudit({
+      brandTarget: data.brandTarget,
+      email: data.email,
+      phone: data.phone || "",
+      goal: data.goal,
+      notes: data.notes || "",
+    }).catch(() => undefined);
+
     const html = buildKeyValueEmailHtml(`Free Brand Audit Request: ${data.brandTarget}`, [
       { label: "Website / Instagram", value: data.brandTarget },
       { label: "Email", value: data.email },

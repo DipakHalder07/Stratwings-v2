@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { careersMetaSchema } from "@/lib/validation/forms";
 import { checkRateLimit, getClientIp } from "@/lib/security/rate-limit";
 import { buildKeyValueEmailHtml, sendAgencyEmail } from "@/lib/email/resend";
+import { addAgencyApplication } from "@/lib/agency/store";
 
 const MAX_RESUME_BYTES = 5 * 1024 * 1024;
 const ALLOWED_EXT = /\.(pdf|doc|docx)$/i;
@@ -65,6 +66,17 @@ export async function POST(request: Request) {
 
     const buffer = Buffer.from(await resumeEntry.arrayBuffer());
     const data = metaResult.data;
+
+    await addAgencyApplication({
+      role: data.role,
+      name: data.name,
+      email: data.email,
+      phone: data.phone || "",
+      location: data.location || "Siliguri",
+      portfolioUrl: data.portfolioUrl || "",
+      resumeName: resumeEntry.name,
+      note: data.note || "",
+    }).catch(() => undefined);
 
     const html = buildKeyValueEmailHtml(`New Career Application: ${data.role}`, [
       { label: "Role", value: data.role },

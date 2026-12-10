@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { contactSchema } from "@/lib/validation/forms";
 import { checkRateLimit, getClientIp } from "@/lib/security/rate-limit";
 import { buildKeyValueEmailHtml, sendAgencyEmail } from "@/lib/email/resend";
+import { addAgencyLead } from "@/lib/agency/store";
 
 export async function POST(request: Request) {
   try {
@@ -38,6 +39,17 @@ export async function POST(request: Request) {
     }
 
     const data = parsed.data;
+    await addAgencyLead({
+      name: data.name,
+      email: data.email,
+      phone: data.phone,
+      company: data.company,
+      industry: data.industry,
+      service: data.service,
+      budget: data.budget,
+      message: data.message,
+    }).catch(() => undefined);
+
     const html = buildKeyValueEmailHtml(`New Project Inquiry: ${data.company}`, [
       { label: "Name", value: data.name },
       { label: "Email", value: data.email },

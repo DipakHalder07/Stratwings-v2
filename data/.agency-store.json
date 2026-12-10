@@ -1,0 +1,117 @@
+{
+  "bookings": [
+    {
+      "id": "bk-101",
+      "name": "Rohan Mehta",
+      "email": "rohan@himalayanretreat.in",
+      "phone": "+91 98320 44112",
+      "company": "Himalayan Retreat Resort",
+      "dateIso": "2026-12-11",
+      "dateLabel": "Fri, 11 Dec",
+      "timeSlot": "12:00 PM",
+      "notes": "Looking for winter booking Reels campaign + website refresh.",
+      "status": "scheduled",
+      "source": "widget",
+      "createdAt": "2026-12-10T10:10:45.838Z"
+    },
+    {
+      "id": "bk-102",
+      "name": "Ankita Agarwal",
+      "email": "ankita@velvetatelier.co",
+      "phone": "+91 97331 82019",
+      "company": "Velvet Bridal Atelier",
+      "dateIso": "2026-12-12",
+      "dateLabel": "Sat, 12 Dec",
+      "timeSlot": "4:30 PM",
+      "notes": "Want to scale Instagram bridal inquiries across North Bengal.",
+      "status": "scheduled",
+      "source": "widget",
+      "createdAt": "2026-12-09T21:10:45.838Z"
+    },
+    {
+      "id": "bk-103",
+      "name": "Vikram Poddar",
+      "email": "vikram@poddarjewels.in",
+      "phone": "+91 94340 19822",
+      "company": "Poddar Heritage Jewels",
+      "dateIso": "2026-12-09",
+      "dateLabel": "Wed, 9 Dec",
+      "timeSlot": "3:00 PM",
+      "notes": "Festive campaign shoot and Meta lead gen funnel.",
+      "status": "completed",
+      "source": "widget",
+      "createdAt": "2026-12-08T21:10:45.838Z"
+    }
+  ],
+  "leads": [
+    {
+      "id": "ld-201",
+      "name": "Siddharth Bansal",
+      "email": "siddharth@terrateas.in",
+      "phone": "+91 98322 77410",
+      "company": "Terra Estate Teas",
+      "industry": "D2C & Retail",
+      "service": "Website Design & Development",
+      "budget": "₹1L – ₹2.5L",
+      "message": "Need a fast D2C storefront + brand film for our Darjeeling first-flush launch.",
+      "status": "proposal",
+      "createdAt": "2026-12-10T07:10:45.838Z"
+    },
+    {
+      "id": "ld-202",
+      "name": "Megha Singhal",
+      "email": "megha@aurabistro.in",
+      "phone": "+91 89180 55412",
+      "company": "Aura Rooftop Bistro",
+      "industry": "Hospitality & F&B",
+      "service": "Social Media Marketing",
+      "budget": "₹60K – ₹1L / mo",
+      "message": "Monthly Reels production + weekend table reservation Meta ads in Siliguri.",
+      "status": "new",
+      "createdAt": "2026-12-10T13:10:45.838Z"
+    }
+  ],
+  "audits": [
+    {
+      "id": "au-301",
+      "brandTarget": "https://instagram.com/siliguri.bakes",
+      "email": "founders@siliguribakes.in",
+      "phone": "+91 98324 10293",
+      "goal": "More direct WhatsApp & store orders",
+      "notes": "Strong reels views but low DMs converting to cake orders.",
+      "status": "pending",
+      "createdAt": "2026-12-10T09:10:45.838Z"
+    }
+  ],
+  "applications": [
+    {
+      "id": "ap-401",
+      "role": "Short-Form Video Editor (Reels)",
+      "name": "Pratik Roy",
+      "email": "pratik.edits@gmail.com",
+      "phone": "+91 70012 44821",
+      "location": "Siliguri",
+      "portfolioUrl": "https://instagram.com/pratikedits",
+      "resumeName": "Pratik_Roy_Reels_CV.pdf",
+      "note": "3 years editing hospitality & lifestyle Reels in Premiere Pro and DaVinci Resolve.",
+      "status": "shortlisted",
+      "createdAt": "2026-12-09T19:10:45.838Z"
+    }
+  ],
+  "settings": {
+    "enabled": true,
+    "hostName": "Naman Agarwal",
+    "hostRole": "Co-Founder, Stratwings",
+    "headline": "Book your 1-1 Discovery call",
+    "subtitle": "Book a 25-min session to see how we can scale your brand, content, and conversions!",
+    "ctaLabel": "Schedule a call",
+    "calUrl": "https://cal.com/stratwings/discovery-call",
+    "timeSlots": [
+      "10:30 AM",
+      "12:00 PM",
+      "3:00 PM",
+      "4:30 PM",
+      "6:00 PM"
+    ]
+  }
+}
