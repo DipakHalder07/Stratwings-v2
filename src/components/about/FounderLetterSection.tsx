@@ -67,7 +67,7 @@ function StratwingsPostmarkStamp() {
 
 function FounderSignature() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 220 46" fill="none" className="h-9 w-auto text-black sm:h-10">
+    <svg aria-hidden="true" viewBox="0 0 220 46" fill="none" className="h-8 w-auto text-black sm:h-9">
       {/* Fluid handwritten script signature for Naman Agarwal */}
       <path
         d="M8 34 C11 22, 14 10, 17 8 C20 15, 24 27, 28 33 C31 23, 35 12, 38 9 C39 17, 39 27, 42 32 C46 31, 49 23, 53 23 C55 23, 55 31, 59 31 C63 31, 66 23, 70 23 C73 23, 73 30, 77 30 C81 30, 84 22, 88 23 C91 24, 91 31, 95 31 C99 31, 102 22, 106 23 C109 24, 110 31, 114 29"
@@ -162,11 +162,11 @@ export function FounderLetterSection() {
           />
 
           {/* Front angled stationery postcard */}
-          <article className="relative -rotate-[0.95deg] overflow-hidden rounded-[4px] border border-black/[0.08] bg-gradient-to-br from-[#FBFBFD] via-[#F6F7FA] to-[#F0F2F6] px-7 py-8 shadow-[0_24px_60px_-24px_rgba(14,14,17,0.22),0_4px_14px_-4px_rgba(14,14,17,0.06)] sm:px-10 sm:py-9">
+          <article className="relative -rotate-[0.95deg] overflow-hidden rounded-[4px] border border-black/[0.08] bg-gradient-to-br from-[#FBFBFD] via-[#F6F7FA] to-[#F0F2F6] px-7 py-7 shadow-[0_24px_60px_-24px_rgba(14,14,17,0.22),0_4px_14px_-4px_rgba(14,14,17,0.06)] sm:px-9 sm:py-8">
             {/* Pencil-sketched Stratwings team selfie blended cleanly into right corner */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 hidden w-[64%] select-none sm:block"
+              className="pointer-events-none absolute inset-y-0 right-0 hidden w-[62%] select-none sm:block"
               style={{
                 maskImage:
                   "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 32%, rgba(0,0,0,0.95) 62%, black 100%)",
@@ -196,29 +196,27 @@ export function FounderLetterSection() {
               <span className="h-3.5 w-4 rounded-[2px] border border-[#2257EB]/45" />
             </div>
 
-            {/* Letter Narrative Copy */}
-            <div className="relative z-10 mt-12 max-w-[355px] space-y-4 text-[13.5px] leading-[1.64] text-[#2A2A32] sm:mt-6 sm:text-[14px]">
+            {/* Concise Letter Narrative Copy */}
+            <div className="relative z-10 mt-10 max-w-[355px] space-y-3.5 text-[13px] leading-[1.58] text-[#2A2A32] sm:mt-5 sm:text-[13.5px]">
               <p>
-                Stratwings started in Siliguri with a simple idea: building standout brands, films,
-                and websites shouldn&apos;t feel complicated or fragile. Over time, we&apos;ve seen
-                how much difference the right creative and digital foundation makes, not just for
-                audiences discovering you, but for the teams running the business every day.
-                That&apos;s what we focus on here. Clear thinking, solid systems, and craft that
+                Stratwings started in Siliguri with a simple idea: building standout brands and
+                websites shouldn&apos;t feel complicated. We&apos;ve seen how much difference the
+                right foundation makes every day. Clear thinking, solid systems, and craft that
                 serves a real purpose.
               </p>
               <p>
                 Every project is a partnership, and every decision is made with long-term growth in
-                mind for our clients.
+                mind.
               </p>
             </div>
 
             {/* Handwritten Signature & Founder Attribution */}
-            <div className="relative z-10 mt-6">
+            <div className="relative z-10 mt-5">
               <FounderSignature />
-              <p className="mt-2 font-display text-[13px] font-bold leading-snug text-black">
+              <p className="mt-1.5 font-display text-[12.5px] font-bold leading-snug text-black">
                 Naman Agarwal
               </p>
-              <p className="text-[12px] text-[#66666E]">Co-Founder, Stratwings</p>
+              <p className="text-[11.5px] text-[#66666E]">Co-Founder, Stratwings</p>
             </div>
           </article>
         </div>
