@@ -1,5 +1,40 @@
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { AboutPrinciplesSection } from "@/components/about/AboutPrinciplesSection";
+import {
+  AboutTeamStack,
+  type TeamStackPhoto,
+} from "@/components/about/AboutTeamStack";
+
+const ABOUT_TEAM_PHOTOS: TeamStackPhoto[] = [
+  {
+    id: "siliguri-team-group",
+    src: "/images/team/stratwings-team-group.jpg",
+    alt: "The Stratwings creative, media, and engineering team together at our Siliguri studio",
+    caption: "Stratwings Team · Siliguri",
+    objectPosition: "top",
+  },
+  {
+    id: "siliguri-studio-daylight",
+    src: "/images/careers/careers-studio-daylight.jpg",
+    alt: "Stratwings strategists and designers collaborating around a laptop in our sunlit studio",
+    caption: "Inside the Siliguri Studio",
+    objectPosition: "center",
+  },
+  {
+    id: "production-crew-set",
+    src: "/images/placeholders/showreel-poster.jpg",
+    alt: "Stratwings film crew lighting a hospitality commercial set",
+    caption: "On Set · Commercial Film Production",
+    objectPosition: "center",
+  },
+  {
+    id: "brand-craft-desk",
+    src: "/images/placeholders/studio-editorial.jpg",
+    alt: "Stratwings brand identity and photography craft workspace in daylight",
+    caption: "Design & Editorial Craft · Siliguri",
+    objectPosition: "center",
+  },
+];
 
 export const metadata = createPageMetadata({
   title: "About Us & Our Values",
@@ -12,13 +47,16 @@ export default function AboutPage() {
   return (
     <div className="bg-white text-black">
       {/* 1. Stark Editorial Title */}
-      <section className="relative z-[1] flex flex-col items-start bg-white p-[5%]">
+      <section className="relative z-[1] flex flex-col items-start bg-white px-[5%] pt-[5%] pb-6 sm:pb-8">
         <h1 className="text-[24px] font-bold leading-[1.2] text-black sm:text-[37px] sm:leading-[1.3] md:text-[36px] lg:text-[48px] xl:leading-[1.2]">
           Every brand has a story. We help you tell it right.
         </h1>
       </section>
 
-      {/* 2. Top Divider + Asymmetric 29% / 70% Mission Narrative Split */}
+      {/* 2. Stacked White-Bordered Team Photo Deck */}
+      <AboutTeamStack photos={ABOUT_TEAM_PHOTOS} />
+
+      {/* 3. Top Divider + Asymmetric 29% / 70% Mission Narrative Split */}
       <section className="relative z-[1] bg-white px-[5%] pb-[5%]">
         <div className="flex flex-col gap-[25px] border-t border-[#bbbbbb] pt-[5%] md:flex-row md:gap-0">
           <h2 className="text-xl font-bold leading-[1.6] text-black md:w-[29%] md:shrink-0 lg:text-[26px]">
