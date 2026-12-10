@@ -64,6 +64,7 @@ export function DiscoveryCallWidget() {
   const launcherRef = React.useRef<HTMLButtonElement>(null);
 
   const [isOpen, setIsOpen] = React.useState(false);
+  const [isClosing, setIsClosing] = React.useState(false);
   const [step, setStep] = React.useState<"date" | "details" | "confirmed">("date");
   const [dates, setDates] = React.useState<DateOption[]>([]);
   const [selectedDateIso, setSelectedDateIso] = React.useState<string>("");
@@ -196,58 +197,131 @@ export function DiscoveryCallWidget() {
       }
     };
 
+    const initialCheckTimer = window.setTimeout(() => {
+      if (window.scrollY > 220) {
+        tryAutoOpen();
+        window.removeEventListener("scroll", handleScroll);
+      }
+    }, 350);
+
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
+      window.clearTimeout(initialCheckTimer);
       window.removeEventListener("scroll", handleScroll);
       mm.revert();
     };
   }, [isDashboard, settings.enabled]);
 
-  // Smooth GSAP entrance choreography whenever popup card opens
+  // Smooth GSAP entrance and exit choreography for popup card
   React.useEffect(() => {
-    if (!isOpen || !popupRef.current) return;
+    const el = popupRef.current;
+    if (!el || (!isOpen && !isClosing)) return;
 
     const { gsap } = getGsap();
     const mm = gsap.matchMedia();
 
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const ctx = gsap.context(() => {
-        gsap.fromTo(
-          popupRef.current,
-          { y: 26, scale: 0.94, opacity: 0, transformOrigin: "bottom right" },
-          {
-            y: 0,
-            scale: 1,
-            opacity: 1,
-            duration: 0.48,
-            ease: "power3.out",
-            clearProps: "transform",
-          }
-        );
-
-        const staggerTargets = popupRef.current?.querySelectorAll("[data-widget-stagger]");
-        if (staggerTargets && staggerTargets.length > 0) {
+    if (isOpen) {
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const ctx = gsap.context(() => {
           gsap.fromTo(
-            staggerTargets,
-            { y: 10, opacity: 0 },
+            el,
+            {
+              y: 26,
+              scale: 0.94,
+              opacity: 0,
+              pointerEvents: "auto",
+              transformOrigin: "bottom right",
+            },
             {
               y: 0,
+              scale: 1,
               opacity: 1,
-              duration: 0.38,
-              stagger: 0.045,
-              delay: 0.08,
-              ease: "power2.out",
+              duration: 0.48,
+              ease: "power3.out",
               clearProps: "transform",
             }
           );
-        }
-      }, popupRef);
 
-      return () => ctx.revert();
-    });
+          const staggerTargets = el.querySelectorAll("[data-widget-stagger]");
+          if (staggerTargets.length > 0) {
+            gsap.fromTo(
+              staggerTargets,
+              { y: 10, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.38,
+                stagger: 0.045,
+                delay: 0.08,
+                ease: "power2.out",
+                clearProps: "transform",
+              }
+            );
+          }
+        }, popupRef);
+
+        return () => ctx.revert();
+      });
+    } else if (isClosing) {
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const ctx = gsap.context(() => {
+          gsap.fromTo(
+            el,
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              pointerEvents: "none",
+              transformOrigin: "bottom right",
+            },
+            {
+              y: 24,
+              scale: 0.92,
+              opacity: 0,
+              duration: 0.32,
+              ease: "power3.in",
+              onComplete: () => {
+                setIsClosing(false);
+              },
+            }
+          );
+        }, popupRef);
+
+        return () => ctx.revert();
+      });
+    }
 
     return () => mm.revert();
+  }, [isOpen, isClosing]);
+
+  const handleClose = React.useCallback(() => {
+    try {
+      window.sessionStorage.setItem(DISMISSED_KEY, "1");
+    } catch {
+      // Ignore storage failures
+    }
+    if (!isOpen) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !popupRef.current) {
+      setIsClosing(false);
+      setIsOpen(false);
+      return;
+    }
+
+    setIsClosing(true);
+    setIsOpen(false);
   }, [isOpen]);
+
+  React.useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        handleClose();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, handleClose]);
 
   if (isDashboard || !settings.enabled) {
     return null;
@@ -259,20 +333,12 @@ export function DiscoveryCallWidget() {
   const isSlotTaken = (slot: string) =>
     Boolean(activeDate && bookedSlots.includes(`${activeDate.iso}|${slot}`));
 
-  const handleClose = () => {
-    try {
-      window.sessionStorage.setItem(DISMISSED_KEY, "1");
-    } catch {
-      // Ignore storage failures
-    }
-    setIsOpen(false);
-  };
-
   const handleToggle = () => {
     if (isOpen) {
       handleClose();
       return;
     }
+    setIsClosing(false);
     setIsOpen(true);
     void refreshSettings();
   };
@@ -342,8 +408,8 @@ export function DiscoveryCallWidget() {
 
   return (
     <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end">
-      {/* Expanding White Booking Card */}
-      {isOpen ? (
+      {/* Expanding White Booking Card (stays mounted during GSAP close exit) */}
+      {isOpen || isClosing ? (
         <div
           ref={popupRef}
           role="dialog"

@@ -147,9 +147,16 @@ export function AgencyDashboardClient() {
     let active = true;
     void (async () => {
       try {
+        const authRes = await fetch("/api/dashboard/auth", { cache: "no-store" });
+        const authJson = (await authRes.json()) as { authenticated?: boolean };
+        if (!active) return;
+        if (!authJson.authenticated) {
+          setAuthState("locked");
+          return;
+        }
         const res = await fetch("/api/dashboard", { cache: "no-store" });
         if (!active) return;
-        if (res.status === 401 || !res.ok) {
+        if (!res.ok) {
           setAuthState("locked");
           return;
         }
