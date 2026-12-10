@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { SITE_CONFIG } from "@data/site";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { AboutPrinciplesSection } from "@/components/about/AboutPrinciplesSection";
+import { FounderLetterSection } from "@/components/about/FounderLetterSection";
 import {
   AboutTeamStack,
   type TeamStackPhoto,
@@ -140,7 +141,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 4. Principles 4x2 Card Grid */}
+      {/* 4. Founder Letter Postcard */}
+      <FounderLetterSection />
+
+      {/* 5. Principles 4x2 Card Grid */}
       <div className="border-t border-black/10">
         <AboutPrinciplesSection
           title="Principles That Matter"
