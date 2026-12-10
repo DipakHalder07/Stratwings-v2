@@ -101,9 +101,14 @@ export default function CareersPage() {
         {/* Centered Hero Copy + Single Primary CTA */}
         <section className="relative z-[1] px-[5%] pt-16 pb-12 text-center sm:pt-24 sm:pb-16">
           <div className="mx-auto max-w-3xl">
-            <h1 className="font-display text-[32px] font-bold leading-[1.15] tracking-[-0.025em] text-black sm:text-[46px] lg:text-[56px]">
-              Passionate about building,
-              <span className="block">as one team? Join us today</span>
+            <h1 className="font-display text-[36px] font-bold leading-[1.12] tracking-[-0.025em] text-black sm:text-[50px] lg:text-[62px]">
+              Build the Work You&apos;ll
+              <span className="block">
+                Be{" "}
+                <span className="font-serif font-normal italic tracking-[-0.01em]">
+                  Proud Of
+                </span>
+              </span>
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-[15px] leading-[1.6] text-[#555555] sm:text-base">
               Build standout brands, films, and websites with our Siliguri studio. Explore our

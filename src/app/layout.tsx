@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Montserrat, Sora } from "next/font/google";
+import { Montserrat, Playfair_Display, Sora } from "next/font/google";
 import { SITE_CONFIG } from "@data/site";
 import { getAllServices } from "@/lib/cms/services";
 import { getFeaturedClients } from "@/lib/cms/clients";
@@ -28,6 +28,14 @@ const montserrat = Montserrat({
   variable: "--font-montserrat",
   display: "swap",
   preload: true,
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["italic"],
+  variable: "--font-editorial-serif",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -61,7 +69,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${sora.variable} ${montserrat.variable} antialiased`}
+      className={`${sora.variable} ${montserrat.variable} ${playfair.variable} antialiased`}
     >
       <body className="flex min-h-screen flex-col bg-white text-ink">
         <a

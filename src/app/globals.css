@@ -54,6 +54,7 @@
 
   --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-editorial-serif), Georgia, serif;
   --font-division: var(--font-montserrat), var(--font-sora), ui-sans-serif, system-ui, sans-serif;
 }
 
