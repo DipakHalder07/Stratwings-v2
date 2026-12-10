@@ -9,10 +9,10 @@
     "role": "Lead Reels Director & Creative Strategist",
     "office": "Siliguri",
     "photo": {
-      "src": "/images/placeholders/studio-editorial.jpg",
-      "alt": "Creative director reviewing storyboards in the Stratwings studio",
-      "width": 1200,
-      "height": 900
+      "src": "/images/team/riya-sen.jpg",
+      "alt": "Riya Sen, Lead Reels Director & Creative Strategist at Stratwings",
+      "width": 1024,
+      "height": 1024
     },
     "citation": "Spearheaded three back-to-back hospitality shoots and unlocked a 3.4x jump in average 3-second reel retention across Q4 retainers."
   },
@@ -35,8 +35,8 @@
     "video": {
       "id": "nov-top-reel",
       "title": "Saturday Night Drop: Raag After-Dark Cut",
-      "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
-      "provider": "youtube",
+      "url": "https://www.stratwings.com/assets/video/Reel-03.mp4",
+      "provider": "mp4",
       "poster": {
         "src": "/images/placeholders/reel-hospitality.jpg",
         "alt": "Vertical reel still from Raag nightlife campaign",

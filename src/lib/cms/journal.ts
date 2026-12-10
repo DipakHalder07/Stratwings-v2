@@ -119,7 +119,9 @@ export async function getAllJournalPosts(): Promise<JournalPost[]> {
     })
   );
 
-  return posts.sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1));
+  return posts
+    .filter((post) => post.category !== "Month in a Nutshell")
+    .sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1));
 }
 
 export async function getJournalPostBySlug(slug: string): Promise<JournalPost | undefined> {

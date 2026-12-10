@@ -16,7 +16,7 @@ export default async function JournalOpenGraphImage({
   const { slug } = await params;
   const post = await getJournalPostBySlug(slug);
 
-  const title = post?.title ?? "Stratwings Journal";
+  const title = post?.title ?? "Stratwings Blog";
   const category = post?.category ?? "Insights";
   const meta = post ? `${post.displayDate} · ${post.readingTime}` : "Siliguri & Bangalore";
 
@@ -45,7 +45,7 @@ export default async function JournalOpenGraphImage({
                 backgroundColor: "#2257EB",
               }}
             />
-            <span style={{ fontSize: "28px", fontWeight: 800 }}>Stratwings Journal</span>
+            <span style={{ fontSize: "28px", fontWeight: 800 }}>Stratwings Blog</span>
           </div>
           <span
             style={{

@@ -63,8 +63,8 @@ export function MonthlySpotlightSection({ monthly }: MonthlySpotlightSectionProp
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Button asChild variant="primary" size="md">
-                <Link href={`/journal/${monthly.journalSlug}`}>
-                  <span>Read the edition</span>
+                <Link href="/month-in-a-nutshell">
+                  <span>Explore Month In A Nutshell</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </Button>
@@ -76,7 +76,7 @@ export function MonthlySpotlightSection({ monthly }: MonthlySpotlightSectionProp
 
           <div className="lg:col-span-6">
             <Link
-              href={`/journal/${monthly.journalSlug}`}
+              href="/month-in-a-nutshell"
               className="relative block overflow-hidden rounded-[2rem] border border-[#5B87FF]/45 bg-gradient-to-br from-[#3566F2] via-[#2257EB] to-[#1741BD] p-7 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_28px_64px_-24px_rgba(34,87,235,0.45)] sm:p-9"
             >
               <div
@@ -130,16 +130,16 @@ export function MonthlySpotlightSection({ monthly }: MonthlySpotlightSectionProp
                 width={monthly.employeeOfTheMonth.photo.width}
                 height={monthly.employeeOfTheMonth.photo.height}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-top"
               />
             </div>
             <div className="flex flex-1 flex-col p-5">
-              <span className="text-xs font-semibold text-accent-ink">
-                Employee of the Month · {monthly.employeeOfTheMonth.office} Studio
-              </span>
-              <h3 className="mt-1 font-display text-base font-bold text-ink">
+              <h3 className="font-display text-base font-bold text-ink">
                 {monthly.employeeOfTheMonth.name}
               </h3>
+              <span className="mt-1 text-xs font-semibold text-accent-ink">
+                Employee of the Month · {monthly.employeeOfTheMonth.office} Studio
+              </span>
               <p className="text-xs font-medium text-ink-muted">
                 {monthly.employeeOfTheMonth.role}
               </p>
@@ -165,12 +165,12 @@ export function MonthlySpotlightSection({ monthly }: MonthlySpotlightSectionProp
             </div>
             <div className="flex flex-1 flex-col justify-between p-5">
               <div>
-                <span className="text-xs font-semibold text-accent-ink">
-                  Best Post · {monthly.bestPostOfTheMonth.clientName}
-                </span>
-                <h3 className="mt-1 font-display text-base font-bold text-ink">
+                <h3 className="font-display text-base font-bold text-ink">
                   {monthly.bestPostOfTheMonth.title}
                 </h3>
+                <span className="mt-1 block text-xs font-semibold text-accent-ink">
+                  Best Post · {monthly.bestPostOfTheMonth.clientName}
+                </span>
                 <p className="mt-2 text-xs font-semibold text-ink-secondary">
                   {monthly.bestPostOfTheMonth.metric}
                 </p>
@@ -203,12 +203,12 @@ export function MonthlySpotlightSection({ monthly }: MonthlySpotlightSectionProp
             </div>
             <div className="flex flex-1 flex-col justify-between p-5">
               <div>
-                <span className="text-xs font-semibold text-accent-on-dark">
-                  Top Reel · {monthly.topReelOfTheMonth.clientName}
-                </span>
-                <h3 className="mt-1 font-display text-base font-bold text-on-dark">
+                <h3 className="font-display text-base font-bold text-on-dark">
                   {monthly.topReelOfTheMonth.video.title}
                 </h3>
+                <span className="mt-1 block text-xs font-semibold text-accent-on-dark">
+                  Top Reel · {monthly.topReelOfTheMonth.clientName}
+                </span>
                 <p className="mt-2 text-xs font-semibold text-on-dark-muted">
                   {monthly.topReelOfTheMonth.views}
                 </p>
@@ -239,12 +239,12 @@ export function MonthlySpotlightSection({ monthly }: MonthlySpotlightSectionProp
             </div>
             <div className="flex flex-1 flex-col justify-between p-5">
               <div>
-                <span className="text-xs font-semibold text-accent-ink">
-                  Client of the Month
-                </span>
-                <h3 className="mt-1 font-display text-base font-bold text-ink">
+                <h3 className="font-display text-base font-bold text-ink">
                   {monthly.clientOfTheMonth.name}
                 </h3>
+                <span className="mt-1 block text-xs font-semibold text-accent-ink">
+                  Brand Case Study of the Month
+                </span>
                 <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
                   {monthly.clientOfTheMonth.highlight}
                 </p>

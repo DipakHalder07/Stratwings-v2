@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getAllNutshellEditions } from "@data/nutshell";
 import { getAllClients } from "@/lib/cms/clients";
 import { getAllServices } from "@/lib/cms/services";
 import { getAllJournalPosts } from "@/lib/cms/journal";
@@ -63,6 +64,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.75,
   }));
 
-  return [...staticEntries, ...clientEntries, ...serviceEntries, ...journalEntries];
+  const nutshellEntries: MetadataRoute.Sitemap = getAllNutshellEditions().map(
+    (edition) => ({
+      url: `${siteUrl}/month-in-a-nutshell/${edition.slug}`,
+      lastModified: edition.publishedAt,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    })
+  );
+
+  return [
+    ...staticEntries,
+    ...clientEntries,
+    ...serviceEntries,
+    ...journalEntries,
+    ...nutshellEntries,
+  ];
 }
 

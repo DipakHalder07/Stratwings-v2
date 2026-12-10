@@ -71,7 +71,12 @@ export function SiteFooter({ services: _services }: SiteFooterProps) {
                 </li>
                 <li>
                   <Link href="/journal" className="hover:text-accent-on-dark">
-                    Journal
+                    Blog
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/month-in-a-nutshell" className="hover:text-accent-on-dark">
+                    Month In A Nutshell
                   </Link>
                 </li>
                 <li>

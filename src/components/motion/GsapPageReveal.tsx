@@ -173,10 +173,24 @@ export function GsapPageReveal({ children, className }: GsapPageRevealProps) {
         });
       }, root);
 
-      // Refresh after fonts settle so ScrollTrigger positions stay pixel-exact
-      const rafId = window.requestAnimationFrame(() => ScrollTrigger.refresh());
+      // Refresh after fonts settle and whenever Suspense/filter content resizes the page
+      let rafId = window.requestAnimationFrame(() => ScrollTrigger.refresh());
+      let lastHeight = root.offsetHeight;
+      const resizeObserver =
+        typeof ResizeObserver !== "undefined"
+          ? new ResizeObserver(() => {
+              const nextHeight = root.offsetHeight;
+              if (Math.abs(nextHeight - lastHeight) > 24) {
+                lastHeight = nextHeight;
+                window.cancelAnimationFrame(rafId);
+                rafId = window.requestAnimationFrame(() => ScrollTrigger.refresh());
+              }
+            })
+          : null;
+      resizeObserver?.observe(root);
 
       return () => {
+        resizeObserver?.disconnect();
         window.cancelAnimationFrame(rafId);
         ctx.revert();
       };

@@ -4,9 +4,11 @@ import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { getAllNutshellEditions } from "@data/nutshell";
 import type { ClientCaseStudy } from "@/types/client";
 import type { MonthlyUpdate } from "@/types/monthly";
 import type { ServiceDetail } from "@/types/service";
+import { NutshellEditionArtwork } from "@/components/monthly/NutshellEditionArtwork";
 import { getGsap } from "@/lib/gsap";
 
 export type DesktopMenuKey = "solutions" | "about" | "resources" | null;
@@ -36,26 +38,25 @@ const ABOUT_LINKS = [
 ];
 
 const RESOURCE_LINKS = [
-  { label: "Journal", href: "/journal" },
-  { label: "Month In A Nutshell", href: "/journal/2026-11-month-in-a-nutshell", liveDot: true },
+  { label: "Blog", href: "/journal" },
+  { label: "Month In A Nutshell", href: "/month-in-a-nutshell", liveDot: true },
   { label: "Free Brand Audit", href: "/audit" },
 ];
 
 export function MegaMenu({
   activeMenu,
   featuredClients,
-  latestMonthly,
-  monthlyUpdates = [],
+  latestMonthly: _latestMonthly,
+  monthlyUpdates: _monthlyUpdates = [],
   onClose,
 }: MegaMenuProps) {
+  void _latestMonthly;
+  void _monthlyUpdates;
   const panelRef = React.useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
   const showcasePair = featuredClients.slice(0, 2);
-  const editionsPair =
-    monthlyUpdates.length >= 2
-      ? monthlyUpdates.slice(0, 2)
-      : [latestMonthly];
+  const editionsPair = getAllNutshellEditions().slice(0, 2);
 
   // Crisp editorial stagger on panel open/switch
   React.useEffect(() => {
@@ -231,35 +232,22 @@ export function MegaMenu({
                 </div>
 
                 <div className="grid flex-1 grid-cols-2 gap-5">
-                  {editionsPair.map((edition, idx) => (
+                  {editionsPair.map((edition) => (
                     <Link
-                      key={edition.month}
+                      key={edition.slug}
                       data-mega-item
-                      href={`/journal/${edition.journalSlug}`}
+                      href={`/month-in-a-nutshell/${edition.slug}`}
                       onClick={onClose}
                       className="block"
                     >
-                      <div
-                        className={
-                          idx === 0
-                            ? "relative flex aspect-[16/9] w-full flex-col justify-between overflow-hidden rounded-xl bg-[#2257EB] p-6 text-white"
-                            : "relative flex aspect-[16/9] w-full flex-col justify-between overflow-hidden rounded-xl bg-[#0E0E11] p-6 text-white"
-                        }
-                      >
-                        <span className="font-display text-xs font-bold uppercase tracking-wider opacity-85">
-                          {edition.displayMonth}
-                        </span>
-                        <p className="font-display text-3xl font-extrabold uppercase leading-[0.94] tracking-[-0.04em]">
-                          OUR MONTH
-                          <br />
-                          IN A NUTSHELL
-                        </p>
-                        <span className="font-display text-xs font-medium opacity-85">
-                          Siliguri &amp; Bangalore Dispatch
-                        </span>
+                      <div className="relative aspect-video w-full overflow-hidden rounded-xl">
+                        <NutshellEditionArtwork
+                          theme={edition.theme}
+                          editionLabel={edition.editionLabel}
+                        />
                       </div>
                       <p className="mt-2 text-[15px] font-normal leading-snug text-[#333333]">
-                        Month In A Nutshell {edition.displayMonth} Edition
+                        {edition.title}
                       </p>
                     </Link>
                   ))}

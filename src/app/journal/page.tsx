@@ -4,9 +4,9 @@ import { JournalExplorer } from "@/components/journal/JournalExplorer";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 
 export const metadata = createPageMetadata({
-  title: "Journal & Month In A Nutshell",
+  title: "Blog",
   description:
-    "Digital marketing playbooks, Reels retention frameworks, Local SEO guides, and monthly Month In A Nutshell recaps from the Stratwings team.",
+    "Digital marketing playbooks, Reels retention frameworks, Local SEO guides, and brand strategy insights from the Stratwings team.",
   path: "/journal",
 });
 
@@ -15,11 +15,14 @@ export default async function JournalPage() {
 
   return (
     <GsapPageReveal className="bg-white text-black">
-      {/* Centered Editorial Title Matching Live Blogs Reference */}
-      <section className="relative z-[1] flex flex-col items-center bg-white p-[5%] max-[479px]:py-[10%]">
-        <h1 className="text-[24px] font-bold capitalize leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]">
-          Journal
+      <section className="relative z-[1] flex flex-col items-start bg-white px-[5%] pt-[5%] pb-8">
+        <h1 className="text-[28px] font-bold leading-[1.2] text-black sm:text-[37px] sm:leading-[1.3] lg:text-[48px] xl:leading-[1.2]">
+          Blog
         </h1>
+        <p className="mt-3 max-w-2xl text-[15px] leading-[1.6] text-[#555555] sm:text-base">
+          Playbooks, Reels retention frameworks, local SEO guides, and brand growth lessons from our
+          Siliguri and Bangalore teams.
+        </p>
       </section>
 
       <JournalExplorer posts={posts} />

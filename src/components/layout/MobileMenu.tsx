@@ -63,8 +63,9 @@ export function MobileMenu({
   open,
   onOpenChange,
   services,
-  latestMonthly,
+  latestMonthly: _latestMonthly,
 }: MobileMenuProps) {
+  void _latestMonthly;
   const [expanded, setExpanded] = React.useState<MobileSectionKey | null>(null);
   const { stopScroll, startScroll } = useSmoothScroll();
   const prefersReducedMotion = useReducedMotion();
@@ -88,10 +89,10 @@ export function MobileMenu({
   };
 
   const resourceLinks = [
-    { label: "Journal", href: "/journal" },
+    { label: "Blog", href: "/journal" },
     {
       label: "Month In A Nutshell",
-      href: latestMonthly ? `/journal/${latestMonthly.journalSlug}` : "/month-in-a-nutshell",
+      href: "/month-in-a-nutshell",
       liveDot: true,
     },
     { label: "Free Brand Audit", href: "/audit" },

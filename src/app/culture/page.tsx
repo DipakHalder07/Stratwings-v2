@@ -72,31 +72,47 @@ export default async function CulturePage() {
                     height={entry.employeeOfTheMonth.photo.height}
                     loading={idx < 3 ? "eager" : "lazy"}
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-top"
                   />
                 </div>
                 <div className="mt-4 flex flex-1 flex-col justify-between">
                   <div>
-                    <span className="text-xs font-semibold text-accent-ink">
-                      {entry.displayMonth} · {entry.employeeOfTheMonth.office} Studio
-                    </span>
-                    <h3 className="mt-1 font-display text-xl font-bold text-ink">
+                    <h3 className="font-display text-xl font-bold text-ink">
                       {entry.employeeOfTheMonth.name}
                     </h3>
-                    <p className="text-xs font-medium text-ink-muted">
+                    <span className="mt-1 block text-xs font-semibold text-accent-ink">
+                      {entry.displayMonth} · {entry.employeeOfTheMonth.office} Studio
+                    </span>
+                    <p className="mt-0.5 text-xs font-medium text-ink-muted">
                       {entry.employeeOfTheMonth.role}
                     </p>
                     <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
                       {entry.employeeOfTheMonth.citation}
                     </p>
                   </div>
-                  <div className="mt-4 border-t border-line pt-3 text-xs text-ink-muted">
-                    Client of the Month:{" "}
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs text-ink-muted">
+                    <span>
+                      Case Study:{" "}
+                      <Link
+                        href={`/work/${entry.clientOfTheMonth.slug}`}
+                        className="font-semibold text-ink hover:text-accent-ink"
+                      >
+                        {entry.clientOfTheMonth.name}
+                      </Link>
+                    </span>
                     <Link
-                      href={`/work/${entry.clientOfTheMonth.slug}`}
+                      href={
+                        entry.month === "2026-11"
+                          ? "/month-in-a-nutshell/november-edition"
+                          : entry.month === "2026-10"
+                            ? "/month-in-a-nutshell/october-edition"
+                            : entry.month === "2026-09"
+                              ? "/month-in-a-nutshell/september-edition"
+                              : "/month-in-a-nutshell"
+                      }
                       className="font-semibold text-ink hover:text-accent-ink"
                     >
-                      {entry.clientOfTheMonth.name} →
+                      Month Spotlight →
                     </Link>
                   </div>
                 </div>

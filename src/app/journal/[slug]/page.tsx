@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
@@ -160,7 +160,7 @@ export async function generateMetadata({
   if (!post) {
     return createPageMetadata({
       title: "Article Not Found",
-      description: "Requested Stratwings Journal article could not be found.",
+      description: "Requested Stratwings Blog article could not be found.",
       path: `/journal/${slug}`,
       noIndex: true,
     });
@@ -186,6 +186,9 @@ function ArticleSkeleton() {
 
 async function JournalArticleContent({ params }: JournalArticleProps) {
   const { slug } = await params;
+  if (slug.includes("month-in-a-nutshell")) {
+    redirect("/month-in-a-nutshell/november-edition");
+  }
   const post = await getJournalPostBySlug(slug);
 
   if (!post) {
@@ -201,7 +204,7 @@ async function JournalArticleContent({ params }: JournalArticleProps) {
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Journal", path: "/journal" },
+          { name: "Blog", path: "/journal" },
           { name: post.title, path: `/journal/${post.slug}` },
         ])}
       />

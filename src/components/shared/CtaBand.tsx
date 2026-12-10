@@ -71,10 +71,21 @@ export function CtaBand({
                   size="lg"
                   className="justify-between sm:flex-1 lg:flex-none"
                 >
-                  <Link href={primaryHref}>
-                    <span>{primaryLabel}</span>
-                    <ElongatedArrow />
-                  </Link>
+                  {primaryHref.startsWith("http") ? (
+                    <a
+                      href={primaryHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>{primaryLabel}</span>
+                      <ElongatedArrow />
+                    </a>
+                  ) : (
+                    <Link href={primaryHref}>
+                      <span>{primaryLabel}</span>
+                      <ElongatedArrow />
+                    </Link>
+                  )}
                 </Button>
 
                 <Button

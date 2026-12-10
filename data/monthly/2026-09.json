@@ -9,10 +9,10 @@
     "role": "Brand & Editorial Design Lead",
     "office": "Siliguri",
     "photo": {
-      "src": "/images/placeholders/studio-editorial.jpg",
-      "alt": "Brand identity swatches and editorial lookbook desk",
-      "width": 1200,
-      "height": 900
+      "src": "/images/team/ananya-bose.jpg",
+      "alt": "Ananya Bose, Brand & Editorial Design Lead at Stratwings",
+      "width": 1024,
+      "height": 1024
     },
     "citation": "Delivered complete visual identity, menu design, and carousel systems for two flagship hospitality launches back-to-back."
   },
@@ -35,8 +35,8 @@
     "video": {
       "id": "sep-top-reel",
       "title": "Check-In to Twilight: 20s Suite Experience",
-      "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
-      "provider": "youtube",
+      "url": "https://www.stratwings.com/assets/video/hotel-resort/grand-casa/reel1.mp4",
+      "provider": "mp4",
       "poster": {
         "src": "/images/placeholders/case-grand-casa.jpg",
         "alt": "Grand Casa twilight pool reel frame",

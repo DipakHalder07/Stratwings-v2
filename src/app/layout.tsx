@@ -79,7 +79,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <SmoothScrollProvider>
           <AnnouncementBar
             monthLabel={latestMonthly.displayMonth}
-            href={`/journal/${latestMonthly.journalSlug}`}
+            href="/month-in-a-nutshell/november-edition"
           />
           <SiteHeader
             services={services}

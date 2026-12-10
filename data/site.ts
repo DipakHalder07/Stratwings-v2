@@ -78,7 +78,7 @@ export const SITE_CONFIG = {
     { label: "Work", href: "/work" },
     { label: "About", href: "/about" },
     { label: "Culture", href: "/culture" },
-    { label: "Journal", href: "/journal" },
+    { label: "Blog", href: "/journal" },
     { label: "Pricing", href: "/pricing" },
   ] satisfies NavLinkItem[],
   footerNav: {
@@ -90,7 +90,8 @@ export const SITE_CONFIG = {
       { label: "Careers", href: "/careers", badge: "Hiring" },
     ] satisfies NavLinkItem[],
     resources: [
-      { label: "Journal & Insights", href: "/journal" },
+      { label: "Blog & Insights", href: "/journal" },
+      { label: "Month In A Nutshell", href: "/month-in-a-nutshell" },
       { label: "Pricing & Quote Calculator", href: "/pricing" },
       { label: "Free Brand Audit", href: "/audit", badge: "Free" },
       { label: "FAQs", href: "/faq" },

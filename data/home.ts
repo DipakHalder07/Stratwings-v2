@@ -236,25 +236,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
   },
 ];
 
-// TODO: Phase 5 replaces this preview feed dynamically from /content/journal/*.mdx
 export const JOURNAL_PREVIEW_POSTS: JournalPostSummary[] = [
-  {
-    slug: "2026-11-month-in-a-nutshell",
-    title: "Month In A Nutshell November 2026 Edition",
-    excerpt:
-      "4.8M+ combined reels views across hospitality & nightlife, our flagship bridal storytelling series, and November highlights from our Siliguri and Bangalore studios.",
-    category: "Month in a Nutshell",
-    publishedAt: "2026-11-30",
-    displayDate: "November 30, 2026",
-    readingTime: "4 min read",
-    featured: true,
-    coverImage: {
-      src: "/images/journal/nutshell-november-2026.jpg",
-      alt: "Our Month In A Nutshell November 2026 Edition artwork",
-      width: 1376,
-      height: 768,
-    },
-  },
   {
     slug: "hospitality-reels-that-convert-bookings",
     title: "Why 80% of Hotel Reels Get Views But Zero Room Bookings (And How We Fix It)",
@@ -264,6 +246,7 @@ export const JOURNAL_PREVIEW_POSTS: JournalPostSummary[] = [
     publishedAt: "2026-11-18",
     displayDate: "Nov 18, 2026",
     readingTime: "6 min read",
+    featured: true,
     coverImage: {
       src: "/images/placeholders/case-grand-casa.jpg",
       alt: "Luxury hotel pool twilight shoot for hospitality reels playbook",
@@ -283,6 +266,22 @@ export const JOURNAL_PREVIEW_POSTS: JournalPostSummary[] = [
     coverImage: {
       src: "/images/placeholders/case-kolkata-odyssey.jpg",
       alt: "Live cultural event spotlight representing local audience growth",
+      width: 1600,
+      height: 900,
+    },
+  },
+  {
+    slug: "bridal-brand-storytelling-instagram-playbook",
+    title: "Bridal Brand Storytelling on Instagram: Turning Craft Into High-Intent Studio Bookings",
+    excerpt:
+      "How couture labels move beyond static catalogue grids with macro texture Reels, editorial carousels, and warm DM booking flows.",
+    category: "Branding",
+    publishedAt: "2026-10-22",
+    displayDate: "Oct 22, 2026",
+    readingTime: "5 min read",
+    coverImage: {
+      src: "/images/placeholders/case-anuraaga.jpg",
+      alt: "Anuraaga bridal couture editorial lookbook frame",
       width: 1600,
       height: 900,
     },
