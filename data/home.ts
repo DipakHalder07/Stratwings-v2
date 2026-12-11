@@ -73,6 +73,7 @@ export const CLIENT_LOGOS: ClientLogoItem[] = [
     id: "shree-shyam-sweets",
     name: "Shree Shyam Sweets",
     subtitle: "MITHAI & SAVORIES",
+    slug: "shree-shyam-sweets",
     logoSrc: "/images/brands/shree-shyam-official.png",
     logoTone: "light-png",
     styleVariant: "serif",
