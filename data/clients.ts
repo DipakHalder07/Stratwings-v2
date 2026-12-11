@@ -13,6 +13,83 @@ import type { ClientCaseStudy } from "@/types/client";
  */
 export const CLIENTS: ClientCaseStudy[] = [
   {
+    slug: "lod-siliguri",
+    name: "LOD Siliguri",
+    location: "Siliguri, West Bengal",
+    industry: "nightlife-events",
+    industryLabel: "Nightlife & Events",
+    services: [
+      "branding-identity",
+      "social-media-marketing",
+      "content-marketing",
+      "paid-ads-ppc",
+    ],
+    featuredOnHome: true,
+    isSampleData: false,
+    logoText: "LOD",
+    logoSubtext: "LOD SILIGURI",
+    accentHex: "#EA6A1F",
+    coverImage: {
+      src: "/images/cases/lod-siliguri-cover.jpg",
+      alt: "LOD Siliguri elevated lounge interior, signature cocktails, and brand identity case study",
+      width: 1024,
+      height: 576,
+    },
+    headlineResult: "LOD Siliguri: Crafting an elevated lounge identity & nightlife films",
+    keyStat: {
+      value: "360°",
+      label: "Lounge visual identity, launch Reels & event coverage",
+    },
+    brief:
+      "LOD Siliguri partnered with Stratwings to craft an elevated lounge visual identity, moody hospitality cinematography, and high-retention vertical Reels built to fill weekend tables and signature cocktail nights.",
+    challenge:
+      "Positioning LOD Siliguri as the city's premier upscale lounge destination while balancing energetic weekend nightlife storytelling with refined dining and cocktail craft.",
+    approach:
+      "We built a warm amber-and-charcoal visual language, directed atmospheric bar and kitchen Reels, and rolled out targeted local nightlife campaigns.",
+    bestPosts: [
+      {
+        id: "lod-post-1",
+        title: "LOD Siliguri: Crafting an Elevated Lounge Identity",
+        image: {
+          src: "/images/cases/lod-siliguri-cover.jpg",
+          alt: "LOD Siliguri lounge interior and brand case study artwork",
+          width: 1024,
+          height: 576,
+        },
+        reach: "110K",
+        likes: "5.2K",
+        saves: "1.8K",
+        instagramUrl: "https://www.instagram.com/stratwings/",
+        format: "static",
+      },
+    ],
+    reels: [],
+    stories: [],
+    photoshootGallery: [
+      {
+        src: "/images/cases/lod-siliguri-cover.jpg",
+        alt: "LOD Siliguri elevated lounge interior and cocktail showcase",
+        width: 1024,
+        height: 576,
+      },
+    ],
+    campaigns: [
+      {
+        title: "Elevated Lounge Launch & Weekend Table Push",
+        period: "2026",
+        objective: "Establish upscale lounge positioning and drive weekend reservations in Siliguri",
+        outcome: "Unified lounge brand identity, photography, and nightlife campaign system",
+      },
+    ],
+    results: {
+      counters: [
+        { value: 360, suffix: "°", label: "Lounge Brand & Film Suite" },
+        { value: 100, suffix: "%", label: "In-House Shot & Directed" },
+      ],
+      beforeAfter: [],
+    },
+  },
+  {
     slug: "shree-shyam-sweets",
     name: "Shree Shyam Sweets",
     location: "Siliguri, West Bengal",
