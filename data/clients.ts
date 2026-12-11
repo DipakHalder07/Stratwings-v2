@@ -358,10 +358,10 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "DANCE BAR & PUB",
     accentHex: "#2257EB",
     coverImage: {
-      src: "/images/cases/raag-minimal.jpg",
-      alt: "Minimalist sculptural crystal cocktail on travertine bar counter in natural sunlight for Raag",
-      width: 1376,
-      height: 768,
+      src: "/images/cases/raag-cover.jpg",
+      alt: "RAAAG bar interior, signature cocktails, and vibrant nightlife brand case study",
+      width: 1024,
+      height: 576,
     },
     // TODO: Verify final campaign reach number with client
     headlineResult: "Raag: 2M+ reach in 60 days",
