@@ -46,16 +46,16 @@ const P: Record<string, MosaicPhoto> = {
 };
 
 /**
- * Exact 9-column Flowtrix-matched staggered arch top-to-bottom:
- * - Top edge: Col 1 & 9 open with full rounded top portraits; Col 2..8 open with staggered upward-fading ghost tiles.
+ * 7-column Flowtrix-matched staggered arch top-to-bottom:
+ * - Top edge: Col 1 & 7 open with full rounded top portraits; Col 2..6 open with staggered upward-fading ghost tiles.
  * - Mid arch: Cradles centered "The minds behind the work" + subtitle + "Schedule a call" CTA.
- * - Bottom wings: Col 1, Col 2 (staggered lower), and Col 9 extend smoothly below the CTA before feathering to white.
+ * - Bottom wings: Col 1, Col 2, Col 6, and Col 7 extend smoothly below the CTA before feathering to white.
  * - Every portrait tile autonomously runs staggered 3D Y-axis flips cycling cleanly through team faces.
  */
 const DESKTOP_COLUMNS: MosaicColumn[] = [
   {
     id: "col-1",
-    offsetClass: "mt-[34px]",
+    offsetClass: "mt-[24px]",
     parity: "odd",
     tiles: [
       { kind: "photo", sequence: [P.m12, P.t02, P.m08], flipDelayMs: 2600, flipIntervalMs: 6400 },
@@ -63,25 +63,23 @@ const DESKTOP_COLUMNS: MosaicColumn[] = [
       { kind: "photo", sequence: [P.m01, P.t04, P.m10], flipDelayMs: 1400, flipIntervalMs: 5600 },
       { kind: "ghost", direction: "down" },
       { kind: "photo", sequence: [P.m08, P.t06, P.m12], flipDelayMs: 3900, flipIntervalMs: 6200 },
-      { kind: "ghost", direction: "down", subtle: true },
     ],
   },
   {
     id: "col-2",
-    offsetClass: "-mt-[16px]",
+    offsetClass: "-mt-[24px]",
     parity: "even",
     tiles: [
       { kind: "ghost", direction: "up" },
       { kind: "photo", sequence: [P.m02, P.t01, P.m05], flipDelayMs: 1900, flipIntervalMs: 5800 },
       { kind: "ghost", direction: "down" },
       { kind: "photo", sequence: [P.m03, P.t05, P.m11], flipDelayMs: 4200, flipIntervalMs: 6600 },
-      { kind: "ghost", direction: "down" },
-      { kind: "photo", sequence: [P.m09, P.m07, P.t03], flipDelayMs: 2800, flipIntervalMs: 6000 },
+      { kind: "ghost", direction: "down", subtle: true },
     ],
   },
   {
     id: "col-3",
-    offsetClass: "mt-[62px]",
+    offsetClass: "mt-[48px]",
     parity: "odd",
     tiles: [
       { kind: "ghost", direction: "up" },
@@ -91,7 +89,7 @@ const DESKTOP_COLUMNS: MosaicColumn[] = [
   },
   {
     id: "col-4",
-    offsetClass: "-mt-[48px]",
+    offsetClass: "-mt-[44px]",
     parity: "even",
     tiles: [
       { kind: "ghost", direction: "up" },
@@ -101,7 +99,7 @@ const DESKTOP_COLUMNS: MosaicColumn[] = [
   },
   {
     id: "col-5",
-    offsetClass: "mt-[18px]",
+    offsetClass: "mt-[48px]",
     parity: "odd",
     tiles: [
       { kind: "ghost", direction: "up" },
@@ -111,47 +109,26 @@ const DESKTOP_COLUMNS: MosaicColumn[] = [
   },
   {
     id: "col-6",
-    offsetClass: "-mt-[48px]",
+    offsetClass: "-mt-[24px]",
     parity: "even",
     tiles: [
       { kind: "ghost", direction: "up" },
-      { kind: "photo", sequence: [P.m07, P.m04, P.t03], flipDelayMs: 3500, flipIntervalMs: 5900 },
+      { kind: "photo", sequence: [P.m07, P.m04, P.t02], flipDelayMs: 3500, flipIntervalMs: 5900 },
+      { kind: "ghost", direction: "down" },
+      { kind: "photo", sequence: [P.m09, P.t06, P.m01], flipDelayMs: 2450, flipIntervalMs: 5500 },
       { kind: "ghost", direction: "down", subtle: true },
     ],
   },
   {
     id: "col-7",
-    offsetClass: "mt-[62px]",
-    parity: "odd",
-    tiles: [
-      { kind: "ghost", direction: "up" },
-      { kind: "photo", sequence: [P.m08, P.t02, P.m01], flipDelayMs: 1650, flipIntervalMs: 5700 },
-      { kind: "ghost", direction: "down", subtle: true },
-    ],
-  },
-  {
-    id: "col-8",
-    offsetClass: "-mt-[16px]",
-    parity: "even",
-    tiles: [
-      { kind: "ghost", direction: "up" },
-      { kind: "photo", sequence: [P.m09, P.m06, P.t01], flipDelayMs: 4600, flipIntervalMs: 6500 },
-      { kind: "ghost", direction: "down" },
-      { kind: "photo", sequence: [P.m10, P.t06, P.m01], flipDelayMs: 2450, flipIntervalMs: 5500 },
-      { kind: "ghost", direction: "down", subtle: true },
-    ],
-  },
-  {
-    id: "col-9",
-    offsetClass: "mt-[34px]",
+    offsetClass: "mt-[24px]",
     parity: "odd",
     tiles: [
       { kind: "photo", sequence: [P.t03, P.m05, P.m04], flipDelayMs: 3700, flipIntervalMs: 6300 },
       { kind: "ghost", direction: "down" },
       { kind: "photo", sequence: [P.m11, P.m03, P.t05], flipDelayMs: 1300, flipIntervalMs: 5600 },
       { kind: "ghost", direction: "down" },
-      { kind: "photo", sequence: [P.m02, P.m06, P.t01], flipDelayMs: 2950, flipIntervalMs: 6100 },
-      { kind: "ghost", direction: "down", subtle: true },
+      { kind: "photo", sequence: [P.m10, P.m06, P.t01], flipDelayMs: 2950, flipIntervalMs: 6100 },
     ],
   },
 ];
@@ -403,9 +380,12 @@ export function TeamMindsSection({
       aria-label="The minds behind the work"
       className={cn("relative overflow-hidden bg-white py-14 md:py-0", className)}
     >
-      {/* Desktop (>=1024px): Exact 9-Column Staggered Mosaic with Bottom Wings */}
-      <div className="relative mx-auto hidden max-w-[1640px] px-3 lg:block lg:h-[1010px] xl:h-[1105px] xl:px-4">
-        <div className="grid grid-cols-9 gap-3 xl:gap-3.5">
+      {/* Desktop (>=1024px): 7-Column Staggered Mosaic with Bottom Wings */}
+      <div className="relative mx-auto hidden max-w-[1640px] px-3 lg:block lg:h-[820px] xl:h-[1060px] xl:px-4">
+        <div
+          style={{ gridTemplateColumns: "repeat(7, minmax(0, 1fr))" }}
+          className="grid gap-3 xl:gap-3.5"
+        >
           {DESKTOP_COLUMNS.map((col) => (
             <div
               key={col.id}
@@ -422,7 +402,7 @@ export function TeamMindsSection({
                     sequence={tile.sequence}
                     flipDelayMs={tile.flipDelayMs}
                     flipIntervalMs={tile.flipIntervalMs}
-                    sizes="(min-width: 1280px) 11vw, 12vw"
+                    sizes="(min-width: 1280px) 15vw, 15vw"
                   />
                 ) : (
                   <GhostTile
@@ -442,14 +422,14 @@ export function TeamMindsSection({
           className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28 bg-gradient-to-b from-white via-white/70 to-transparent"
         />
 
-        {/* Subtle bottom white feather over bottom edge while keeping Col 1/2/9 portraits crisp */}
+        {/* Subtle bottom white feather over bottom edge while keeping Col 1/2/6/7 portraits crisp */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-20 bg-gradient-to-t from-white via-white/75 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-white via-white/80 to-transparent"
         />
 
         {/* Centered Headline, Subtitle & Primary Schedule CTA cradled between top arch & bottom wings */}
-        <div className="absolute inset-x-0 top-[460px] z-20 mx-auto flex max-w-[580px] flex-col items-center px-6 text-center xl:top-[505px]">
+        <div className="absolute inset-x-0 top-[420px] z-20 mx-auto flex max-w-[560px] flex-col items-center px-6 text-center xl:top-[555px]">
           <Heading className="font-display text-[48px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0B0B0E] xl:text-[58px]">
             The minds behind
             <br />
