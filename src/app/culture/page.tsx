@@ -26,26 +26,49 @@ export default async function CulturePage() {
 
   return (
     <GsapPageReveal className="bg-canvas">
-      <EditorialPageHero
-        lines={["High craft, fast feedback,", "and celebrating our people."]}
-        subtitle="Great work only comes from curious teams who enjoy building together. Here is how we recognize standout sprints, welcome new talent, and celebrate milestones at our Siliguri studio."
-        actions={
-          <>
-            <Button asChild variant="primary" size="md">
-              <Link href="/careers">
-                <span>View Open Roles</span>
-                <ElongatedArrow />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" size="md">
-              <Link href="/team">
-                <span>Meet The Whole Team</span>
-                <ElongatedArrow />
-              </Link>
-            </Button>
-          </>
-        }
-      />
+      <div className="relative isolate -mt-16 overflow-hidden bg-white pt-16 lg:-mt-[67.6px] lg:pt-[67.6px]">
+        {/* Soft right-side light blue glow extending behind transparent header */}
+        <div
+          aria-hidden="true"
+          style={{
+            background:
+              "radial-gradient(circle at 78% 36%, rgba(96, 165, 250, 0.30) 0%, rgba(59, 130, 246, 0.16) 44%, rgba(34, 87, 235, 0) 76%)",
+            filter: "blur(52px)",
+          }}
+          className="pointer-events-none absolute -top-24 right-[-8%] -z-10 h-[520px] w-[620px] sm:h-[580px] sm:w-[780px]"
+        />
+        <div
+          aria-hidden="true"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(147, 197, 253, 0.36) 0%, rgba(59, 130, 246, 0.18) 50%, rgba(34, 87, 235, 0) 100%)",
+            filter: "blur(58px)",
+          }}
+          className="pointer-events-none absolute -top-24 right-[10%] -z-10 h-[540px] w-[200px] rotate-[34deg] rounded-full sm:w-[240px]"
+        />
+
+        <EditorialPageHero
+          className="relative z-[1] bg-transparent"
+          lines={["High craft, fast feedback,", "and celebrating our people."]}
+          subtitle="Great work only comes from curious teams who enjoy building together. Here is how we recognize standout sprints, welcome new talent, and celebrate milestones at our Siliguri studio."
+          actions={
+            <>
+              <Button asChild variant="primary" size="md">
+                <Link href="/careers">
+                  <span>View Open Roles</span>
+                  <ElongatedArrow />
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="md">
+                <Link href="/team">
+                  <span>Meet The Whole Team</span>
+                  <ElongatedArrow />
+                </Link>
+              </Button>
+            </>
+          }
+        />
+      </div>
 
       {/* Employee of the Month Multi-Month Archive (live from /data/monthly/*.json) */}
       <section className="border-b border-line bg-white py-16 md:py-24">
