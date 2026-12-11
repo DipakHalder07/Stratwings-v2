@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { FeaturedReelItem } from "@/lib/cms/clients";
 import { PhoneMockup } from "@/components/shared/PhoneMockup";
-import { CosmicBlueBackdrop } from "@/components/shared/CosmicBlueBackdrop";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { getGsap } from "@/lib/gsap";
 
@@ -50,19 +49,17 @@ export function ReelsShowcaseSection({ reels }: ReelsShowcaseSectionProps) {
   };
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden bg-[#070B1E] py-18 text-on-dark md:py-24">
-      <CosmicBlueBackdrop />
-
+    <section ref={sectionRef} className="relative overflow-hidden bg-white py-18 text-ink md:py-24">
       <div className="container-editorial relative z-10">
         <SectionHeading
           title="Reels built for retention, saves & bookings."
           description="Scripted, shot, and edited in-house across Siliguri, North Bengal, and Kolkata. Tap any iPhone to watch with sound."
-          tone="dark"
+          tone="light"
           action={
             <div className="flex w-full items-center justify-between gap-5 md:w-auto md:justify-end">
               <Link
                 href="/work"
-                className="inline-flex items-center gap-2 border-b border-white/50 pb-1 font-display text-sm font-medium text-white hover:border-white"
+                className="inline-flex items-center gap-2 border-b border-black/45 pb-1 font-display text-sm font-medium text-ink hover:border-black"
               >
                 <span>Explore All Reels &amp; Shoots</span>
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -72,7 +69,7 @@ export function ReelsShowcaseSection({ reels }: ReelsShowcaseSectionProps) {
                   type="button"
                   onClick={() => nudgeRail(-1)}
                   aria-label="Scroll reels left"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-md hover:border-white/30 hover:bg-white/[0.12] cursor-pointer"
+                  className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-black/15 bg-white text-ink shadow-sm hover:border-black/40 hover:bg-[#F4F4F6]"
                 >
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -80,7 +77,7 @@ export function ReelsShowcaseSection({ reels }: ReelsShowcaseSectionProps) {
                   type="button"
                   onClick={() => nudgeRail(1)}
                   aria-label="Scroll reels right"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-md hover:border-white/30 hover:bg-white/[0.12] cursor-pointer"
+                  className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-black/15 bg-white text-ink shadow-sm hover:border-black/40 hover:bg-[#F4F4F6]"
                 >
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -91,7 +88,7 @@ export function ReelsShowcaseSection({ reels }: ReelsShowcaseSectionProps) {
         />
       </div>
 
-      {/* Full-bleed horizontal iPhone rail feathered cleanly into the cosmic blue stage */}
+      {/* Full-bleed horizontal iPhone rail feathered cleanly into white canvas */}
       <div className="relative z-10">
         <div
           ref={railRef}
