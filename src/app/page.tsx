@@ -40,11 +40,11 @@ export default async function HomePage() {
         {/* 6. Minimal Client Logo Grid */}
         <ClientLogosSection logos={homeData.clientLogos} />
 
-        {/* 7. Trending Now ("Month In A Nutshell" + Blog Rows) */}
-        <JournalPreviewSection posts={homeData.journalPreview} />
+        {/* 7. The Minds Behind The Work — Staggered 7-Column Team Mosaic */}
+        <TeamMindsSection className="mt-8 md:mt-14" />
 
-        {/* 8. The Minds Behind The Work — Staggered 9-Column Team Mosaic */}
-        <TeamMindsSection />
+        {/* 8. Trending Now ("Month In A Nutshell" + Blog Rows) */}
+        <JournalPreviewSection posts={homeData.journalPreview} />
 
         {/* 9. Unboxed Partner Spotlight */}
         <PartnersSection partners={homeData.partnerSpotlights} />
