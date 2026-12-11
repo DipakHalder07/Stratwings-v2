@@ -1046,10 +1046,10 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "SWEETS & SAVORIES",
     accentHex: "#2A3E52",
     coverImage: {
-      src: "/images/cases/shree-shyam-reel-1.jpg",
-      alt: "Shree Shyam Sweets commercial video production frame",
-      width: 1280,
-      height: 720,
+      src: "/images/cases/shree-shyam-cover.jpg",
+      alt: "Shree Shyam Sweets & Savories storefront, mithai plates, and royal brand case study",
+      width: 1024,
+      height: 576,
     },
     headlineResult: "Shree Shyam Sweets: Heritage mithai storytelling & festive gifting films",
     keyStat: {
