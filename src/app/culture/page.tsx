@@ -48,72 +48,41 @@ export default async function CulturePage() {
       />
 
       {/* Employee of the Month Multi-Month Archive (live from /data/monthly/*.json) */}
-      <section className="border-b border-line bg-surface py-16 md:py-24">
+      <section className="border-b border-line bg-white py-16 md:py-24">
         <div className="container-editorial">
           <SectionHeading
             title="Employee of the Month Archive"
-            description="Updated monthly at our Siliguri studio, recognizing the strategists, editors, designers, and engineers setting new craft benchmarks."
-            className="mb-10"
+            description="Recognizing the strategists, editors, designers, and engineers setting new craft benchmarks each month at our Siliguri studio."
+            className="mb-10 lg:mb-12"
           />
 
-          <div data-gsap-stagger-group className="grid gap-8 md:grid-cols-3">
+          <div
+            data-gsap-stagger-group
+            className="grid grid-cols-1 gap-6 sm:grid-cols-3 lg:gap-7"
+          >
             {monthlyArchive.map((entry, idx) => (
               <article
                 key={entry.month}
                 data-gsap-stagger-item
                 className="flex flex-col"
               >
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-subtle">
+                <div className="relative aspect-square w-full overflow-hidden rounded-[16px] bg-[#F2F3F5]">
                   <Image
                     src={entry.employeeOfTheMonth.photo.src}
                     alt={entry.employeeOfTheMonth.photo.alt}
-                    width={entry.employeeOfTheMonth.photo.width}
-                    height={entry.employeeOfTheMonth.photo.height}
+                    fill
                     loading={idx < 3 ? "eager" : "lazy"}
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="h-full w-full object-cover object-top"
+                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 32vw, 92vw"
+                    className="object-cover object-top"
                   />
                 </div>
-                <div className="mt-4 flex flex-1 flex-col justify-between">
-                  <div>
-                    <h3 className="font-display text-xl font-bold text-ink">
-                      {entry.employeeOfTheMonth.name}
-                    </h3>
-                    <span className="mt-1 block text-xs font-semibold text-accent-ink">
-                      {entry.displayMonth} · {entry.employeeOfTheMonth.office} Studio
-                    </span>
-                    <p className="mt-0.5 text-xs font-medium text-ink-muted">
-                      {entry.employeeOfTheMonth.role}
-                    </p>
-                    <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
-                      {entry.employeeOfTheMonth.citation}
-                    </p>
-                  </div>
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs text-ink-muted">
-                    <span>
-                      Case Study:{" "}
-                      <Link
-                        href={`/work/${entry.clientOfTheMonth.slug}`}
-                        className="font-semibold text-ink hover:text-accent-ink"
-                      >
-                        {entry.clientOfTheMonth.name}
-                      </Link>
-                    </span>
-                    <Link
-                      href={
-                        entry.month === "2026-11"
-                          ? "/wings-of-the-month/november-edition"
-                          : entry.month === "2026-10"
-                            ? "/wings-of-the-month/october-edition"
-                            : entry.month === "2026-09"
-                              ? "/wings-of-the-month/september-edition"
-                              : "/wings-of-the-month"
-                      }
-                      className="font-semibold text-ink hover:text-accent-ink"
-                    >
-                      Month Spotlight →
-                    </Link>
-                  </div>
+                <div className="mt-4">
+                  <h3 className="font-display text-[18px] font-bold leading-snug text-black sm:text-[19px]">
+                    {entry.employeeOfTheMonth.name}
+                  </h3>
+                  <p className="mt-0.5 text-sm text-[#66666E]">
+                    {entry.displayMonth}
+                  </p>
                 </div>
               </article>
             ))}
