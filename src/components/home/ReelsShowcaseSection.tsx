@@ -53,7 +53,7 @@ export function ReelsShowcaseSection({ reels }: ReelsShowcaseSectionProps) {
       <div className="container-editorial relative z-10">
         <SectionHeading
           title="Reels built for retention, saves & bookings."
-          description="Scripted, shot, and edited in-house across Siliguri, North Bengal, and Kolkata. Tap any iPhone to watch with sound."
+          description="Shot and cut in-house across Siliguri and Kolkata. Tap any phone to watch."
           tone="light"
           action={
             <div className="flex w-full items-center justify-between gap-5 md:w-auto md:justify-end">
@@ -61,7 +61,7 @@ export function ReelsShowcaseSection({ reels }: ReelsShowcaseSectionProps) {
                 href="/work"
                 className="inline-flex items-center gap-2 border-b border-black/45 pb-1 font-display text-sm font-medium text-ink hover:border-black"
               >
-                <span>Explore All Reels &amp; Shoots</span>
+                <span>All Reels &amp; Shoots</span>
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </Link>
               <div className="flex items-center gap-2.5">

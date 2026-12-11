@@ -29,10 +29,10 @@ const SOLUTION_PILLARS: SolutionPillar[] = [
   {
     index: "01",
     slug: "brand-solutions",
-    headline: "Brand Solutions that build lasting recall",
+    headline: "Brand Solutions built for lasting recall",
     href: "/services/social-media-marketing",
     summary:
-      "From brand identities and editorial lookbooks to fast-paced Reels and social systems, we craft visual storytelling engineered to capture attention, build emotion, and drive measurable demand.",
+      "Visual identities, lookbooks, and social storytelling engineered to capture attention and earn lasting loyalty.",
     thumbs: [
       {
         src: "/images/cases/nouri-film-poster.jpg",
@@ -59,10 +59,10 @@ const SOLUTION_PILLARS: SolutionPillar[] = [
   {
     index: "02",
     slug: "tech-solutions",
-    headline: "Tech Solutions built for speed & conversion",
+    headline: "Tech Solutions built for instant speed",
     href: "/services/website-design-development",
     summary:
-      "High-velocity Next.js and Shopify websites, mobile-first UI/UX systems, structured technical SEO, and WhatsApp CRM workflows engineered to load in milliseconds and turn visits into bookings.",
+      "Next.js and Shopify flagships, mobile UI systems, and WhatsApp funnels engineered to turn visits into bookings.",
     thumbs: [
       {
         src: "/images/real/grand-casa-rooftop.jpg",
@@ -90,10 +90,10 @@ const SOLUTION_PILLARS: SolutionPillar[] = [
   {
     index: "03",
     slug: "media-solutions",
-    headline: "Media Solutions that turn reach into revenue",
+    headline: "Media Solutions that scale real demand",
     href: "/services/paid-ads-ppc",
     summary:
-      "Full-funnel Meta and Google performance campaigns backed by launch films, server-side GA4 tracking, and relentless creative iteration focused on ROAS, qualified leads, and table covers.",
+      "Launch commercials, vertical Reels, and Meta & Google ad systems focused on measurable ROAS and footfall.",
     thumbs: [
       {
         src: "/images/cases/nouri-reel-poster.jpg",
