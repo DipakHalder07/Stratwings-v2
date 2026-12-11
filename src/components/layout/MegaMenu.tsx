@@ -182,10 +182,10 @@ export function MegaMenu({
                   >
                     <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-subtle">
                       <Image
-                        src="/images/careers/careers-studio-daylight.jpg"
-                        alt="Stratwings team collaborating in our sunlit studio"
-                        width={1376}
-                        height={768}
+                        src="/images/culture/best-employee-celebration.png"
+                        alt="Best Month of Employee celebration moment at Stratwings"
+                        width={1672}
+                        height={941}
                         loading="eager"
                         sizes="480px"
                         className="h-full w-full object-cover object-center"
