@@ -120,13 +120,13 @@ export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
           <ul
             data-journal-grid
             aria-label="Latest blog articles"
-            className="group/list flex snap-x snap-mandatory gap-4 overflow-x-auto pt-2 [scrollbar-width:none] md:gap-14 md:pt-0 [&::-webkit-scrollbar]:hidden"
+            className="flex snap-x snap-mandatory gap-4 overflow-x-auto pt-2 [scrollbar-width:none] md:gap-14 md:pt-0 [&::-webkit-scrollbar]:hidden"
           >
             {secondaryPosts.map((post) => (
               <li
                 key={post.slug}
                 data-journal-card
-                className="w-[85%] shrink-0 snap-start border-b border-[#D4D8DD] group-has-[li:hover]/list:opacity-30 hover:!opacity-100 min-[600px]:w-[calc((100%-1rem)/2)] md:w-[calc((100%-3.5rem)/2)]"
+                className="w-[85%] shrink-0 snap-start border-b border-[#D4D8DD] min-[600px]:w-[calc((100%-1rem)/2)] md:w-[calc((100%-3.5rem)/2)]"
               >
                 <Link
                   href={`/journal/${post.slug}`}
