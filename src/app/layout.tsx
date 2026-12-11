@@ -13,7 +13,11 @@ import { SiteChrome } from "@/components/layout/SiteChrome";
 import { CustomCursor } from "@/components/layout/CustomCursor";
 import { DiscoveryCallWidget } from "@/components/shared/DiscoveryCallWidget";
 import { JsonLd } from "@/components/shared/JsonLd";
-import { buildLocalBusinessJsonLd, buildOrganizationJsonLd } from "@/lib/seo/jsonld";
+import {
+  buildLocalBusinessJsonLd,
+  buildOrganizationJsonLd,
+  buildWebSiteJsonLd,
+} from "@/lib/seo/jsonld";
 import "./globals.css";
 
 const sora = Sora({
@@ -40,13 +44,50 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
-  metadataBase: new URL(getSiteUrl()),
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${SITE_CONFIG.name} | Video Production & Brand Film Studio`,
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.description,
+  authors: [{ name: SITE_CONFIG.name, url: siteUrl }],
+  creator: SITE_CONFIG.legalName,
+  publisher: SITE_CONFIG.legalName,
+  category: "Video Production & Creative Studio",
+  keywords: [
+    "video production studio Siliguri",
+    "brand film production India",
+    "commercial ad film agency",
+    "3D CGI advertising India",
+    "Instagram Reels production studio",
+    "hospitality video production",
+    "Stratwings",
+  ],
+  alternates: {
+    types: {
+      "text/markdown": [
+        { url: `${siteUrl}/llms.txt`, title: "Stratwings LLM Summary (llms.txt)" },
+        { url: `${siteUrl}/llms-full.txt`, title: "Stratwings Full AI Context (llms-full.txt)" },
+      ],
+    },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    "max-snippet": -1,
+    "max-image-preview": "large",
+    "max-video-preview": -1,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -102,6 +143,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           </SiteChrome>
           <CustomCursor />
         </SmoothScrollProvider>
+        <JsonLd data={buildWebSiteJsonLd()} />
         <JsonLd data={buildOrganizationJsonLd()} />
         <JsonLd data={buildLocalBusinessJsonLd()} />
       </body>

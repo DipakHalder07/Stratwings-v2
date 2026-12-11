@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { getAllClients, getClientBySlug } from "@/lib/cms/clients";
 import { getAllServices } from "@/lib/cms/services";
 import { createPageMetadata } from "@/lib/seo/metadata";
-import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
+import { buildBreadcrumbJsonLd, buildVideoObjectJsonLd } from "@/lib/seo/jsonld";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
@@ -105,6 +105,19 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
           { name: client.name, path: `/work/${client.slug}` },
         ])}
       />
+      {[
+        ...(showcaseVideo ? [showcaseVideo] : []),
+        ...client.reels,
+      ].map((video) => (
+        <JsonLd
+          key={video.id}
+          data={buildVideoObjectJsonLd({
+            video,
+            description: `${client.name} — ${video.title}. ${client.headlineResult}.`,
+            pagePath: `/work/${client.slug}`,
+          })}
+        />
+      ))}
 
       <article className="bg-white text-black">
         {/* 1. Editorial Hero Headline Matching Live Reference */}

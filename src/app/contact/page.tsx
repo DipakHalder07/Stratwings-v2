@@ -3,6 +3,8 @@ import Image from "next/image";
 import { SITE_CONFIG } from "@data/site";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { buildWhatsAppUrl } from "@/lib/utils";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from "@/lib/seo/jsonld";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { ContactForm } from "@/components/forms/ContactForm";
 
@@ -41,6 +43,21 @@ const OFFICE_IMAGES: Record<string, { src: string; alt: string }> = {
 export default function ContactPage() {
   return (
     <GsapPageReveal className="bg-white text-black">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ])}
+      />
+      <JsonLd
+        data={buildWebPageJsonLd({
+          type: "ContactPage",
+          name: "Contact Stratwings Siliguri Studio",
+          description:
+            "Start a brand film, commercial shoot, 3D CGI reel, or creative project with Stratwings.",
+          path: "/contact",
+        })}
+      />
       {/* 1. Split Hero: Minimalist Underline Form Left + Full-Bleed Studio Imagery Right */}
       <section className="relative z-[1] bg-white text-black">
         <div className="flex flex-col-reverse lg:flex-row lg:items-start">

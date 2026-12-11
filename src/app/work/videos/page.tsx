@@ -7,7 +7,11 @@ import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { WorkSubNav } from "@/components/work/WorkSubNav";
 import { VideoPortfolioView } from "@/components/work/VideoPortfolioView";
 import { JsonLd } from "@/components/shared/JsonLd";
-import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
+import {
+  buildBreadcrumbJsonLd,
+  buildVideoObjectJsonLd,
+  buildWebPageJsonLd,
+} from "@/lib/seo/jsonld";
 
 export const metadata = createPageMetadata({
   title: "Video & Reels Production Portfolio",
@@ -26,6 +30,25 @@ export default function VideosPortfolioPage() {
           { name: "Video & Reels Production", path: "/work/videos" },
         ])}
       />
+      <JsonLd
+        data={buildWebPageJsonLd({
+          type: "CollectionPage",
+          name: "Video & Reels Production Portfolio",
+          description:
+            "Commercial property films, 3D CGI launches, and high-retention 9:16 vertical Reels shot and graded by Stratwings.",
+          path: "/work/videos",
+        })}
+      />
+      {COMMERCIAL_VIDEOS.map((item) => (
+        <JsonLd
+          key={item.id}
+          data={buildVideoObjectJsonLd({
+            video: item.video,
+            description: `${item.client} — ${item.summary}`,
+            pagePath: "/work/videos",
+          })}
+        />
+      ))}
       <section className="relative z-[1] flex flex-col items-start bg-white p-[5%]">
         <div className="overflow-hidden">
           <h1

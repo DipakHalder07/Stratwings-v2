@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { SITE_CONFIG } from "@data/site";
 import { getFeaturedReels } from "@/lib/cms/clients";
 import { getHomePageData } from "@/lib/cms/home";
+import { getSiteUrl } from "@/lib/utils";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { buildVideoObjectJsonLd } from "@/lib/seo/jsonld";
 import { HeroSection } from "@/components/home/HeroSection";
 import { ShowreelBand } from "@/components/home/ShowreelBand";
 import { BrandStatementSection } from "@/components/home/BrandStatementSection";
@@ -12,6 +15,8 @@ import { JournalPreviewSection } from "@/components/home/JournalPreviewSection";
 import { PartnersSection } from "@/components/home/PartnersSection";
 import { TeamMindsSection } from "@/components/shared/TeamMindsSection";
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
   title: {
     absolute: `${SITE_CONFIG.name} | Video Production & Brand Film Studio`,
@@ -19,6 +24,26 @@ export const metadata: Metadata = {
   description: SITE_CONFIG.description,
   alternates: {
     canonical: "/",
+    types: {
+      "text/markdown": [
+        { url: `${siteUrl}/llms.txt`, title: "Stratwings LLM Summary (llms.txt)" },
+        { url: `${siteUrl}/llms-full.txt`, title: "Stratwings Full AI Context (llms-full.txt)" },
+      ],
+    },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    "max-snippet": -1,
+    "max-image-preview": "large",
+    "max-video-preview": -1,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
   },
   openGraph: {
     title: `${SITE_CONFIG.name} | Video Production & Brand Film Studio`,
@@ -52,6 +77,13 @@ export default async function HomePage() {
 
   return (
     <div className="bg-canvas">
+      <JsonLd
+        data={buildVideoObjectJsonLd({
+          video: homeData.showreel,
+          description: SITE_CONFIG.description,
+          pagePath: "/",
+        })}
+      />
       {/* 1 & 2. Sticky Hero + Cinema Showreel scoped to upper stage so Hero releases cleanly before lower sections */}
       <div className="relative">
         <HeroSection summaryLine={homeData.heroStatsSummary} />

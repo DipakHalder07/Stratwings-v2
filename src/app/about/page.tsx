@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SITE_CONFIG } from "@data/site";
 import { createPageMetadata } from "@/lib/seo/metadata";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from "@/lib/seo/jsonld";
 import { AboutPrinciplesSection } from "@/components/about/AboutPrinciplesSection";
 import { AboutFoundersSection } from "@/components/about/AboutFoundersSection";
 import { FounderLetterSection } from "@/components/about/FounderLetterSection";
@@ -51,6 +53,21 @@ export const metadata = createPageMetadata({
 export default function AboutPage() {
   return (
     <div className="bg-white text-black">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ])}
+      />
+      <JsonLd
+        data={buildWebPageJsonLd({
+          type: "AboutPage",
+          name: "About Stratwings",
+          description:
+            "Founded in 2023 in Siliguri, Stratwings is a video production and creative film studio uniting directors, editors, 3D artists, and strategists.",
+          path: "/about",
+        })}
+      />
       {/* 1 & 2. Split Hero + Stacked White-Bordered Team Photo Deck behind Transparent Header */}
       <div className="relative isolate -mt-16 overflow-x-clip bg-white pt-16 text-black lg:-mt-[67.6px] lg:pt-[67.6px]">
         {/* Two subtle diagonal blurred blue light beams matching the site hero language */}

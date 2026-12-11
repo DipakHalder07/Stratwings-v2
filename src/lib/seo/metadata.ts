@@ -45,10 +45,29 @@ export function createPageMetadata({
     description: safeDescription,
     alternates: {
       canonical: canonicalUrl,
+      types: {
+        "text/markdown": [
+          { url: `${siteUrl}/llms.txt`, title: "Stratwings LLM Summary (llms.txt)" },
+          { url: `${siteUrl}/llms-full.txt`, title: "Stratwings Full AI Context (llms-full.txt)" },
+        ],
+      },
     },
     robots: noIndex
       ? { index: false, follow: false }
-      : { index: true, follow: true },
+      : {
+          index: true,
+          follow: true,
+          "max-snippet": -1,
+          "max-image-preview": "large",
+          "max-video-preview": -1,
+          googleBot: {
+            index: true,
+            follow: true,
+            "max-snippet": -1,
+            "max-image-preview": "large",
+            "max-video-preview": -1,
+          },
+        },
     openGraph: {
       type: "website",
       locale: "en_IN",

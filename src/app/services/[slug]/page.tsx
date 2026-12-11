@@ -7,7 +7,11 @@ import { CLIENT_LOGOS } from "@data/home";
 import { getAllClients } from "@/lib/cms/clients";
 import { getServiceBySlug, getServiceSlugs } from "@/lib/cms/services";
 import { createPageMetadata } from "@/lib/seo/metadata";
-import { buildBreadcrumbJsonLd, buildFaqPageJsonLd } from "@/lib/seo/jsonld";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqPageJsonLd,
+  buildServiceJsonLd,
+} from "@/lib/seo/jsonld";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
@@ -274,6 +278,14 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
           { name: "Services", path: "/services" },
           { name: displayHeadline, path: `/services/${service.slug}` },
         ])}
+      />
+      <JsonLd
+        data={buildServiceJsonLd({
+          slug: service.slug,
+          name: displayHeadline,
+          serviceType: service.title,
+          description: displayIntro,
+        })}
       />
       {service.faqs.length > 0 ? <JsonLd data={buildFaqPageJsonLd(service.faqs)} /> : null}
 
