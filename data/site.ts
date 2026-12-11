@@ -77,7 +77,7 @@ export const SITE_CONFIG = {
     ] satisfies NavLinkItem[],
     resources: [
       { label: "Blog & Insights", href: "/journal" },
-      { label: "Month In A Nutshell", href: "/month-in-a-nutshell" },
+      { label: "Wings of the Month", href: "/wings-of-the-month" },
       { label: "Pricing & Quote Calculator", href: "/pricing" },
       { label: "Free Brand Audit", href: "/audit", badge: "Free" },
       { label: "FAQs", href: "/faq" },

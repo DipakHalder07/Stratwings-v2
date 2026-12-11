@@ -68,8 +68,8 @@ export function SiteFooter() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/month-in-a-nutshell" className="hover:text-accent-on-dark">
-                    Month In A Nutshell
+                  <Link href="/wings-of-the-month" className="hover:text-accent-on-dark">
+                    Wings of the Month
                   </Link>
                 </li>
                 <li>

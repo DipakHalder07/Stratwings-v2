@@ -87,8 +87,8 @@ export function MobileMenu({
   const resourceLinks = [
     { label: "Blog", href: "/journal" },
     {
-      label: "Month In A Nutshell",
-      href: "/month-in-a-nutshell",
+      label: "Wings of the Month",
+      href: "/wings-of-the-month",
       liveDot: true,
     },
     { label: "Free Brand Audit", href: "/audit" },

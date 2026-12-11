@@ -58,7 +58,7 @@ export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
         {/* Featured Monthly Highlights: Best of November Edition */}
         <article className="mt-10 grid items-center gap-8 md:mt-14 lg:grid-cols-2 lg:gap-10 xl:gap-14">
           <Link
-            href={`/month-in-a-nutshell/${latestEdition.slug}`}
+            href={`/wings-of-the-month/${latestEdition.slug}`}
             data-cursor-text="Read Edition"
             aria-label={`Read ${latestEdition.title}`}
             className="relative block aspect-video overflow-hidden rounded-2xl lg:order-last lg:rounded-[20px]"
@@ -72,10 +72,10 @@ export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
           <div className="flex flex-col items-start">
             <h3 className="font-display text-[32px] font-bold leading-[1.1] text-ink sm:text-[42px] xl:text-[52px]">
               <Link
-                href={`/month-in-a-nutshell/${latestEdition.slug}`}
+                href={`/wings-of-the-month/${latestEdition.slug}`}
                 data-cursor-text="Read Edition"
               >
-                Month In A Nutshell
+                Wings of the Month
                 <span className="block">{latestEdition.editionLabel}</span>
               </Link>
             </h3>
@@ -86,13 +86,13 @@ export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
 
             <div className="mt-7 flex flex-wrap items-center gap-5">
               <Button asChild variant="primary" size="lg">
-                <Link href={`/month-in-a-nutshell/${latestEdition.slug}`}>
+                <Link href={`/wings-of-the-month/${latestEdition.slug}`}>
                   <span>Read the edition</span>
                   <ElongatedArrow />
                 </Link>
               </Button>
               <Link
-                href="/month-in-a-nutshell"
+                href="/wings-of-the-month"
                 className="inline-flex items-center gap-2 border-b border-black/50 pb-1 font-display text-sm font-medium text-ink hover:border-black"
               >
                 <span>All Editions</span>
@@ -102,7 +102,7 @@ export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
           </div>
         </article>
 
-        {/* Bottom 2-column Blog articles strip cleanly separated from Month In A Nutshell */}
+        {/* Bottom 2-column Blog articles strip cleanly separated from Wings of the Month */}
         <div className="mt-12 border-t border-[#D4D8DD] pt-8 md:mt-14">
           <div className="mb-4 flex items-end justify-between gap-4">
             <h3 className="font-display text-xl font-bold text-ink sm:text-2xl">

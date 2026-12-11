@@ -16,7 +16,7 @@ interface NutshellEditionArtworkProps {
   className?: string;
 }
 
-/** Shared cracked walnut motif matching the editorial "Month In A Nutshell" poster identity */
+/** Shared cracked walnut motif matching the editorial "Wings of the Month" poster identity */
 function WalnutGraphic({
   gradId,
   x,
@@ -70,7 +70,7 @@ function WalnutGraphic({
 }
 
 /**
- * Six bespoke 16:9 editorial poster illustrations for Stratwings "Month In A Nutshell",
+ * Six bespoke 16:9 editorial poster illustrations for Stratwings "Wings of the Month",
  * giving each monthly edition its own joyful color palette and print-inspired visual identity.
  */
 export function NutshellEditionArtwork({
@@ -96,7 +96,7 @@ export function NutshellEditionArtwork({
         fill="none"
         className={className}
         role="img"
-        aria-label={`Month In A Nutshell ${editionLabel} poster artwork`}
+        aria-label={`Wings of the Month ${editionLabel} poster artwork`}
       >
         <defs>
           {walnutDef}
@@ -140,33 +140,24 @@ export function NutshellEditionArtwork({
         {/* Bold stacked festive title */}
         <text
           x="248"
-          y="150"
+          y="184"
           textAnchor="middle"
           fill="#FDE047"
-          className="font-display text-[48px] font-extrabold tracking-[-0.03em]"
+          className="font-display text-[64px] font-extrabold tracking-[-0.03em]"
         >
-          OUR
+          WINGS
         </text>
         <text
           x="248"
-          y="202"
-          textAnchor="middle"
-          fill="#FDE047"
-          className="font-display text-[56px] font-extrabold tracking-[-0.03em]"
-        >
-          MONTH
-        </text>
-        <text
-          x="248"
-          y="238"
+          y="232"
           textAnchor="middle"
           fill="#FFFFFF"
-          className="font-serif text-[26px] font-semibold italic"
+          className="font-serif text-[30px] font-semibold italic"
         >
-          in a
+          of the
         </text>
 
-        {/* Arched red ribbon for NUTSHELL */}
+        {/* Arched red ribbon for MONTH */}
         <path
           d="M112 254 Q248 228 384 254 L374 316 Q248 292 122 316 Z"
           fill="#E11D38"
@@ -180,7 +171,7 @@ export function NutshellEditionArtwork({
           fill="#FDE047"
           className="font-display text-[44px] font-extrabold tracking-[-0.02em]"
         >
-          NUTSHELL
+          MONTH
         </text>
 
         {/* Yellow angled edition ribbon */}
@@ -210,7 +201,7 @@ export function NutshellEditionArtwork({
         fill="none"
         className={className}
         role="img"
-        aria-label={`Month In A Nutshell ${editionLabel} poster artwork`}
+        aria-label={`Wings of the Month ${editionLabel} poster artwork`}
       >
         <defs>
           {walnutDef}
@@ -246,7 +237,7 @@ export function NutshellEditionArtwork({
             fill="#473E1C"
             className="font-display text-[64px] font-extrabold tracking-[-0.03em]"
           >
-            OUR MONTH
+            WINGS OF
           </text>
           <text
             x="232"
@@ -254,7 +245,7 @@ export function NutshellEditionArtwork({
             fill="#473E1C"
             className="font-display text-[62px] font-extrabold tracking-[-0.03em]"
           >
-            IN A NUTSHELL
+            THE MONTH
           </text>
         </g>
 
@@ -294,7 +285,7 @@ export function NutshellEditionArtwork({
         fill="none"
         className={className}
         role="img"
-        aria-label={`Month In A Nutshell ${editionLabel} poster artwork`}
+        aria-label={`Wings of the Month ${editionLabel} poster artwork`}
       >
         <defs>{walnutDef}</defs>
 
@@ -330,7 +321,7 @@ export function NutshellEditionArtwork({
           fill="#FFF4E6"
           className="font-display text-[56px] font-extrabold tracking-[-0.03em]"
         >
-          OUR
+          WINGS
         </text>
         <text
           x="148"
@@ -338,11 +329,11 @@ export function NutshellEditionArtwork({
           fill="#FFF4E6"
           className="font-display text-[56px] font-extrabold tracking-[-0.03em]"
         >
-          MONTH IN A
+          OF THE
         </text>
 
-        {/* Navy highlight strip behind "nutshell" */}
-        <rect x="196" y="232" width="286" height="72" rx="4" fill="#1738A5" />
+        {/* Navy highlight strip behind "month" */}
+        <rect x="229" y="232" width="220" height="72" rx="4" fill="#1738A5" />
         <text
           x="339"
           y="286"
@@ -350,7 +341,7 @@ export function NutshellEditionArtwork({
           fill="#FFFFFF"
           className="font-serif text-[62px] font-bold italic"
         >
-          nutshell
+          month
         </text>
 
         {/* Warm gold ribbon sticker */}
@@ -380,7 +371,7 @@ export function NutshellEditionArtwork({
         fill="none"
         className={className}
         role="img"
-        aria-label={`Month In A Nutshell ${editionLabel} poster artwork`}
+        aria-label={`Wings of the Month ${editionLabel} poster artwork`}
       >
         <defs>
           {walnutDef}
@@ -403,15 +394,15 @@ export function NutshellEditionArtwork({
           fill="#FFFFFF"
           className="font-serif text-[68px] font-semibold italic"
         >
-          Our
+          Wings
         </text>
         <text
-          x="236"
+          x="282"
           y="214"
           fill="#FFFFFF"
           className="font-display text-[66px] font-extrabold tracking-[-0.03em]"
         >
-          MONTH
+          OF
         </text>
         <text
           x="232"
@@ -419,7 +410,7 @@ export function NutshellEditionArtwork({
           fill="#FFFFFF"
           className="font-display text-[64px] font-extrabold tracking-[-0.03em]"
         >
-          IN A NUTSHELL
+          THE MONTH
         </text>
 
         {/* Pink tilted August Edition ribbon */}
@@ -448,7 +439,7 @@ export function NutshellEditionArtwork({
         fill="none"
         className={className}
         role="img"
-        aria-label={`Month In A Nutshell ${editionLabel} poster artwork`}
+        aria-label={`Wings of the Month ${editionLabel} poster artwork`}
       >
         <defs>
           {walnutDef}
@@ -481,32 +472,22 @@ export function NutshellEditionArtwork({
         {/* Cream rounded editorial card */}
         <rect x="52" y="84" width="696" height="252" rx="16" fill="#FDF9B8" stroke="#E2E8F0" strokeWidth="2" />
 
-        {/* OUR + cobalt MONTH block + July Edition */}
-        <text
-          x="104"
-          y="188"
-          fill="#E15EA8"
-          stroke="#1E3A8A"
-          strokeWidth="2"
-          className="font-display text-[58px] font-extrabold tracking-[-0.03em]"
-        >
-          OUR
-        </text>
-        <g transform="rotate(-2.5 384 166)">
-          <rect x="248" y="128" width="268" height="72" rx="4" fill="#1C469E" />
+        {/* Cobalt WINGS block + July Edition */}
+        <g transform="rotate(-2.5 238 166)">
+          <rect x="104" y="128" width="268" height="72" rx="4" fill="#1C469E" />
           <text
-            x="382"
+            x="238"
             y="184"
             textAnchor="middle"
             fill="#FFFFFF"
             className="font-display text-[56px] font-extrabold tracking-[-0.03em]"
           >
-            MONTH
+            WINGS
           </text>
         </g>
 
         <text
-          x="546"
+          x="402"
           y="182"
           fill="#1E3A8A"
           className="font-serif text-[26px] font-semibold italic"
@@ -522,7 +503,7 @@ export function NutshellEditionArtwork({
           strokeWidth="1.8"
           className="font-display text-[58px] font-extrabold tracking-[-0.03em]"
         >
-          IN A NUTSHELL
+          OF THE MONTH
         </text>
 
         <WalnutGraphic gradId={walnutId} x={118} y={196} scale={0.96} rotate={-4} />
@@ -537,7 +518,7 @@ export function NutshellEditionArtwork({
       fill="none"
       className={className}
       role="img"
-      aria-label={`Month In A Nutshell ${editionLabel} poster artwork`}
+      aria-label={`Wings of the Month ${editionLabel} poster artwork`}
     >
       <defs>{walnutDef}</defs>
 
@@ -552,30 +533,21 @@ export function NutshellEditionArtwork({
         <line x1="660" y1="284" x2="690" y2="450" />
       </g>
 
-      <text
-        x="72"
-        y="176"
-        fill="#111111"
-        className="font-display text-[60px] font-extrabold tracking-[-0.03em]"
-      >
-        OUR
-      </text>
-
-      <g transform="rotate(-2 368 154)">
-        <rect x="228" y="114" width="276" height="72" rx="3" fill="#E8573F" />
+      <g transform="rotate(-2 210 154)">
+        <rect x="72" y="114" width="276" height="72" rx="3" fill="#E8573F" />
         <text
-          x="366"
+          x="210"
           y="170"
           textAnchor="middle"
           fill="#111111"
           className="font-display text-[58px] font-extrabold tracking-[-0.03em]"
         >
-          MONTH
+          WINGS
         </text>
       </g>
 
       <text
-        x="534"
+        x="378"
         y="170"
         fill="#111111"
         className="font-serif text-[28px] font-semibold italic"
@@ -589,7 +561,7 @@ export function NutshellEditionArtwork({
         fill="#111111"
         className="font-display text-[62px] font-extrabold tracking-[-0.03em]"
       >
-        IN A NUTSHELL
+        OF THE MONTH
       </text>
 
       <WalnutGraphic gradId={walnutId} x={106} y={178} scale={0.94} rotate={-6} />

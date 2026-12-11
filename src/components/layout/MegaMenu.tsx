@@ -34,7 +34,7 @@ const ABOUT_LINKS = [
 
 const RESOURCE_LINKS = [
   { label: "Blog", href: "/journal" },
-  { label: "Month In A Nutshell", href: "/month-in-a-nutshell", liveDot: true },
+  { label: "Wings of the Month", href: "/wings-of-the-month", liveDot: true },
   { label: "Free Brand Audit", href: "/audit" },
 ];
 
@@ -227,7 +227,7 @@ export function MegaMenu({
                     <Link
                       key={edition.slug}
                       data-mega-item
-                      href={`/month-in-a-nutshell/${edition.slug}`}
+                      href={`/wings-of-the-month/${edition.slug}`}
                       onClick={onClose}
                       className="block"
                     >

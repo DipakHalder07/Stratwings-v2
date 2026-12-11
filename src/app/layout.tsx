@@ -86,7 +86,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             announcement={
               <AnnouncementBar
                 monthLabel={latestMonthly.displayMonth}
-                href="/month-in-a-nutshell/november-edition"
+                href="/wings-of-the-month/november-edition"
               />
             }
             header={

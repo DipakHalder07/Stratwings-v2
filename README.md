@@ -48,7 +48,7 @@ All placeholder metrics, sample team names, video URLs, and stock/placeholder vi
    - Add one typed entry to `data/clients.ts`. Next.js automatically generates `/work/[slug]`, its metadata, sitemap entry, and dynamic OG image.
 3. **Publish a New Monthly Spotlight (`This Month at Stratwings`):**
    - Add `data/monthly/YYYY-MM.json` and prepend it in `src/lib/cms/monthly.ts`. This updates the Announcement Bar, Home spotlight, and `/culture` Employee of the Month archive simultaneously.
-4. **Publish a New Journal Post or `Month in a Nutshell`:**
+4. **Publish a New Journal Post or `Wings of the Month`:**
    - Drop a new `.mdx` file into `content/journal/`. Reading time, Table of Contents, related posts, sitemap, and OG cards generate automatically.
 5. **Verify Team, Offices, Stats & Pricing:**
    - Confirm real entries in `data/team.ts`, `data/site.ts`, `data/stats.ts`, `data/pricing.ts`, and `data/careers.ts`.

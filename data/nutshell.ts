@@ -45,7 +45,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
     month: "2026-11",
     editionLabel: "November Edition",
     displayMonth: "November 2026",
-    title: "Month In A Nutshell November Edition",
+    title: "Wings of the Month November Edition",
     excerpt:
       "4.8M+ combined reels views across hospitality and nightlife, our flagship bridal storytelling carousel, Chalsa twilight cinema film, and studio highlights.",
     publishedAt: "2026-11-30",
@@ -144,7 +144,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
     month: "2026-10",
     editionLabel: "October Edition",
     displayMonth: "October 2026",
-    title: "Month In A Nutshell October Edition",
+    title: "Wings of the Month October Edition",
     excerpt:
       "332K-view 3D CGI toy portal ad, Kolkata Odyssey 28-day concert sell-out, Sunburn Reload citywide CGI, and festive flagship campaigns.",
     publishedAt: "2026-10-31",
@@ -210,7 +210,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
     month: "2026-09",
     editionLabel: "September Edition",
     displayMonth: "September 2026",
-    title: "Month In A Nutshell September Edition",
+    title: "Wings of the Month September Edition",
     excerpt:
       "Relay Automation's 114K-view Sonos 5.1 audio film, Banyan Bistro's Siliguri launch, Nidhi Tea Durga Puja storytelling, and Trinity vertical shoots.",
     publishedAt: "2026-09-30",
@@ -279,7 +279,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
     month: "2026-08",
     editionLabel: "August Edition",
     displayMonth: "August 2026",
-    title: "Month In A Nutshell August Edition",
+    title: "Wings of the Month August Edition",
     excerpt:
       "Monsoon mountain escapes for Summit Hotels, CP Real Estate luxury residence campaigns, Ray-Ban Meta launch reels, and studio celebrations.",
     publishedAt: "2026-08-31",
@@ -336,7 +336,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
     month: "2026-07",
     editionLabel: "July Edition",
     displayMonth: "July 2026",
-    title: "Month In A Nutshell July Edition",
+    title: "Wings of the Month July Edition",
     excerpt:
       "Kari Leaf storefront CGI, Tiffins by Sagar Freedom Run storytelling, Veda's Events Qawwali recap, and Next.js website conversion builds.",
     publishedAt: "2026-07-31",
@@ -393,7 +393,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
     month: "2026-06",
     editionLabel: "June Edition",
     displayMonth: "June 2026",
-    title: "Month In A Nutshell June Edition",
+    title: "Wings of the Month June Edition",
     excerpt:
       "Istana Resort wellness film, Grand Casa summer dining reels, Siliguri Premier League VFX promos, and Alphabots fintech motion.",
     publishedAt: "2026-06-30",

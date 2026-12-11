@@ -116,7 +116,7 @@ function ArticleSkeleton() {
 async function JournalArticleContent({ params }: JournalArticleProps) {
   const { slug } = await params;
   if (slug.includes("month-in-a-nutshell")) {
-    redirect("/month-in-a-nutshell/november-edition");
+    redirect("/wings-of-the-month/november-edition");
   }
   const post = await getJournalPostBySlug(slug);
 

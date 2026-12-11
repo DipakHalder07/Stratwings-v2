@@ -16,7 +16,7 @@ const STATIC_ROUTES = [
   "/culture",
   "/team",
   "/journal",
-  "/month-in-a-nutshell",
+  "/wings-of-the-month",
   "/pricing",
   "/audit",
   "/careers",
@@ -66,7 +66,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const nutshellEntries: MetadataRoute.Sitemap = getAllNutshellEditions().map(
     (edition) => ({
-      url: `${siteUrl}/month-in-a-nutshell/${edition.slug}`,
+      url: `${siteUrl}/wings-of-the-month/${edition.slug}`,
       lastModified: edition.publishedAt,
       changeFrequency: "monthly",
       priority: 0.8,

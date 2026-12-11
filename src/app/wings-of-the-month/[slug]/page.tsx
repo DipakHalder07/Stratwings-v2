@@ -35,8 +35,8 @@ export async function generateMetadata({
   if (!edition) {
     return createPageMetadata({
       title: "Edition Not Found",
-      description: "Requested Month In A Nutshell edition could not be found.",
-      path: `/month-in-a-nutshell/${slug}`,
+      description: "Requested Wings of the Month edition could not be found.",
+      path: `/wings-of-the-month/${slug}`,
       noIndex: true,
     });
   }
@@ -44,7 +44,7 @@ export async function generateMetadata({
   return createPageMetadata({
     title: edition.title,
     description: edition.excerpt,
-    path: `/month-in-a-nutshell/${edition.slug}`,
+    path: `/wings-of-the-month/${edition.slug}`,
   });
 }
 
@@ -71,7 +71,7 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
   const moreEditions = allEditions
     .filter((item) => item.slug !== edition.slug)
     .slice(0, 3);
-  const fullUrl = `${getSiteUrl()}/month-in-a-nutshell/${edition.slug}`;
+  const fullUrl = `${getSiteUrl()}/wings-of-the-month/${edition.slug}`;
 
   return (
     <GsapPageReveal className="bg-white text-black">
@@ -79,8 +79,8 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Month In A Nutshell", path: "/month-in-a-nutshell" },
-          { name: edition.title, path: `/month-in-a-nutshell/${edition.slug}` },
+          { name: "Wings of the Month", path: "/wings-of-the-month" },
+          { name: edition.title, path: `/wings-of-the-month/${edition.slug}` },
         ])}
       />
 
@@ -89,11 +89,11 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
           {/* Clean back link */}
           <div className="mb-6">
             <Link
-              href="/month-in-a-nutshell"
+              href="/wings-of-the-month"
               className="inline-flex items-center gap-2 text-sm font-medium text-[#555555] hover:text-black"
             >
               <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>All Month In A Nutshell Editions</span>
+              <span>All Wings of the Month Editions</span>
             </Link>
           </div>
 
@@ -237,7 +237,7 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
 
       {/* More Editions Strip */}
       <section
-        aria-label="More Month In A Nutshell editions"
+        aria-label="More Wings of the Month editions"
         className="border-t border-black/10 bg-white px-[5%] py-16 md:py-20"
       >
         <div className="mx-auto max-w-[80rem]">
@@ -246,7 +246,7 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
               More Editions
             </h2>
             <Link
-              href="/month-in-a-nutshell"
+              href="/wings-of-the-month"
               className="inline-flex shrink-0 items-center gap-1.5 border-b border-black/50 pb-0.5 font-display text-sm font-medium text-black hover:border-black"
             >
               <span>View All Editions</span>
@@ -258,7 +258,7 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
             {moreEditions.map((other) => (
               <li key={other.slug}>
                 <Link
-                  href={`/month-in-a-nutshell/${other.slug}`}
+                  href={`/wings-of-the-month/${other.slug}`}
                   data-cursor-text="Read Edition"
                   className="block w-full text-black"
                 >

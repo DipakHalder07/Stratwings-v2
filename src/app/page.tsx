@@ -43,7 +43,7 @@ export default async function HomePage() {
         {/* 7. The Minds Behind The Work — Staggered 7-Column Team Mosaic */}
         <TeamMindsSection className="mt-8 md:mt-14" />
 
-        {/* 8. Trending Now ("Month In A Nutshell" + Blog Rows) */}
+        {/* 8. Trending Now ("Wings of the Month" + Blog Rows) */}
         <JournalPreviewSection posts={homeData.journalPreview} />
 
         {/* 9. Unboxed Partner Spotlight */}

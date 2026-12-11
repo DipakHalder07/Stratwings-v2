@@ -102,12 +102,12 @@ export default async function CulturePage() {
                     <Link
                       href={
                         entry.month === "2026-11"
-                          ? "/month-in-a-nutshell/november-edition"
+                          ? "/wings-of-the-month/november-edition"
                           : entry.month === "2026-10"
-                            ? "/month-in-a-nutshell/october-edition"
+                            ? "/wings-of-the-month/october-edition"
                             : entry.month === "2026-09"
-                              ? "/month-in-a-nutshell/september-edition"
-                              : "/month-in-a-nutshell"
+                              ? "/wings-of-the-month/september-edition"
+                              : "/wings-of-the-month"
                       }
                       className="font-semibold text-ink hover:text-accent-ink"
                     >
