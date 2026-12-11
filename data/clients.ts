@@ -588,10 +588,10 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "LUXURY HOTEL",
     accentHex: "#D97706",
     coverImage: {
-      src: "/images/real/grand-casa-rooftop.jpg",
-      alt: "Sunlit minimalist rooftop architectural terrace at Grand Casa luxury hotel",
-      width: 1400,
-      height: 934,
+      src: "/images/cases/grand-casa-cover.jpg",
+      alt: "The Grand Casa luxury hotel exterior and hospitality brand case study",
+      width: 1024,
+      height: 576,
     },
     headlineResult: "Grand Casa: Direct bookings up 64% in peak season",
     keyStat: {
