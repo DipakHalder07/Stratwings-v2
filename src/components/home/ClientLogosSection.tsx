@@ -26,6 +26,7 @@ const OPTICAL_BOX_CLASSES: Record<string, string> = {
   "grand-casa": "h-[52px] w-[82px] lg:h-[64px] lg:w-[98px]",
   specsbunker: "h-[44px] w-[96px] lg:h-[54px] lg:w-[116px]",
   anuraaga: "h-[32px] w-[124px] lg:h-[40px] lg:w-[154px]",
+  nouri: "h-[36px] w-[108px] lg:h-[44px] lg:w-[132px]",
   summit: "h-[40px] w-[108px] lg:h-[50px] lg:w-[132px]",
   "shree-shyam-sweets": "h-[42px] w-[134px] lg:h-[52px] lg:w-[164px]",
   trinity: "h-[52px] w-[80px] lg:h-[64px] lg:w-[96px]",
@@ -40,7 +41,6 @@ const OPTICAL_BOX_CLASSES: Record<string, string> = {
   vedas: "h-[34px] w-[130px] lg:h-[42px] lg:w-[160px]",
   zoctor: "h-[30px] w-[118px] lg:h-[36px] lg:w-[146px]",
   engineerdekho: "h-[24px] w-[142px] lg:h-[30px] lg:w-[176px]",
-  wikilifepedia: "h-[36px] w-[122px] lg:h-[44px] lg:w-[150px]",
   alphabots: "h-[23px] w-[132px] lg:h-[28px] lg:w-[162px]",
 };
 

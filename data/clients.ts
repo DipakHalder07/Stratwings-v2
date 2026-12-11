@@ -13,6 +13,190 @@ import type { ClientCaseStudy } from "@/types/client";
  */
 export const CLIENTS: ClientCaseStudy[] = [
   {
+    slug: "nouri",
+    name: "Nouri",
+    location: "Siliguri, West Bengal",
+    industry: "restaurants-cafes",
+    industryLabel: "Restaurants & Cafes",
+    services: [
+      "branding-identity",
+      "social-media-marketing",
+      "content-marketing",
+      "paid-ads-ppc",
+    ],
+    featuredOnHome: true,
+    isSampleData: false,
+    logoText: "nouri",
+    logoSubtext: "RESTAURANT · SILIGURI",
+    accentHex: "#D95114",
+    coverImage: {
+      src: "/images/cases/nouri-cover.jpg",
+      alt: "Nouri Restaurant Siliguri storefront, fresh plates, and brand identity case study",
+      width: 1024,
+      height: 576,
+    },
+    headlineResult: "Nouri: Fresh brand identity & Siliguri launch films",
+    keyStat: {
+      value: "360°",
+      label: "Brand identity, launch TVC & Reels campaign",
+    },
+    brief:
+      "Nouri partnered with Stratwings to craft a warm, memorable restaurant brand identity and launch film ecosystem in the heart of Siliguri — turning everyday fresh bowls, cafe plates, and warm architecture into instant neighborhood recall.",
+    challenge:
+      "Launching a fresh-forward dining concept in Siliguri meant standing apart from generic takeaway outlets while connecting with commuters, fitness regulars, and families looking for joyful, wholesome meals.",
+    approach:
+      "We built Nouri's bespoke burnt-orange wordmark with leaf counters and rounded facade curves, produced a 90-second Siliguri launch commercial with CGI city storytelling ('Something fresh finds you'), and rolled out high-retention vertical Reels led by the 'Joy Of Eating!' series.",
+    bestPosts: [
+      {
+        id: "nouri-post-1",
+        title: "Nouri Restaurant: A Fresh Brand Identity",
+        image: {
+          src: "/images/cases/nouri-cover.jpg",
+          alt: "Nouri Restaurant brand case study showcasing warm cafe architecture and dishes",
+          width: 1024,
+          height: 576,
+        },
+        reach: "145K",
+        likes: "6.8K",
+        saves: "2.1K",
+        instagramUrl: "https://www.instagram.com/stratwings/",
+        format: "static",
+      },
+      {
+        id: "nouri-post-2",
+        title: "Wordmark & Burnt-Orange Visual Identity",
+        image: {
+          src: "/images/cases/nouri-film-poster.jpg",
+          alt: "Minimalist burnt-orange Nouri wordmark on warm cream brand canvas",
+          width: 1920,
+          height: 1080,
+        },
+        reach: "92K",
+        likes: "4.1K",
+        saves: "1.4K",
+        instagramUrl: "https://www.instagram.com/stratwings/",
+        format: "graphic",
+      },
+    ],
+    reels: [
+      {
+        id: "nouri-reel-1",
+        title: "Nouri: Don't Let It Take The Joy Of Eating!",
+        url: "/videos/nouri/nouri-man-to-boy-reel.mp4",
+        provider: "mp4",
+        poster: {
+          src: "/images/cases/nouri-reel-poster.jpg",
+          alt: "Boy enjoying a fresh wrap on the Nouri storefront steps — Joy Of Eating reel",
+          width: 1080,
+          height: 1920,
+        },
+        duration: "0:17",
+        viewsLabel: "Brand Launch Reel",
+        instagramUrl: "https://www.instagram.com/stratwings/",
+      },
+    ],
+    documentaryVideo: {
+      id: "nouri-brand-film",
+      title: "Nouri Launch Film: Something Fresh Finds You in Siliguri",
+      url: "/videos/nouri/nouri-brand-film.mp4",
+      provider: "mp4",
+      poster: {
+        src: "/images/cases/nouri-still-2.jpg",
+        alt: "Nouri Restaurant Siliguri storefront launch commercial frame with Fresh emblem",
+        width: 1920,
+        height: 1080,
+      },
+      duration: "01:29",
+      viewsLabel: "Launch Film",
+    },
+    stories: [
+      {
+        id: "nouri-story-1",
+        label: "Brand Identity Reveal",
+        media: {
+          src: "/images/cases/nouri-cover.jpg",
+          alt: "Nouri Restaurant storefront and dining presentation",
+          width: 1024,
+          height: 576,
+        },
+        kind: "highlight",
+      },
+    ],
+    photoshootGallery: [
+      {
+        src: "/images/cases/nouri-still-2.jpg",
+        alt: "Nouri curved cream cafe facade and amber wood window frames in Siliguri",
+        width: 1920,
+        height: 1080,
+        caption: "Flagship Siliguri storefront & signage",
+      },
+      {
+        src: "/images/cases/nouri-film-poster.jpg",
+        alt: "Nouri Restaurant burnt-orange leaf wordmark lockup on warm stone background",
+        width: 1920,
+        height: 1080,
+        caption: "Bespoke wordmark & color system",
+      },
+    ],
+    brandingWork: {
+      summary:
+        "Warm cream cafe architecture paired with a playful burnt-orange geometric wordmark embedding leaf motifs inside lowercase letterforms.",
+      palette: ["#D95114", "#FFF8F0", "#2A2421", "#3D7A47"],
+      typographyNote:
+        "Custom rounded display wordmark with leaf counters balanced by clean geometric sans metadata.",
+      deliverables: [
+        {
+          src: "/images/cases/nouri-cover.jpg",
+          alt: "Nouri Restaurant storefront signage and brand identity overview",
+          width: 1024,
+          height: 576,
+          caption: "Brand identity showcase plate",
+        },
+        {
+          src: "/images/cases/nouri-film-poster.jpg",
+          alt: "Nouri primary brand mark lockup",
+          width: 1920,
+          height: 1080,
+          caption: "Primary logo & end-card system",
+        },
+      ],
+    },
+    campaigns: [
+      {
+        title: "Siliguri Citywide Launch Film & CGI Reveal",
+        period: "Launch Sprint",
+        objective:
+          "Introduce Nouri across Siliguri neighborhoods with a hyper-local narrative and architectural storefront reveal.",
+        outcome: "Delivered flagship 16:9 launch commercial connecting everyday Siliguri routines to fresh dining.",
+      },
+      {
+        title: "'Joy Of Eating!' Short-Form Reel Series",
+        period: "Launch Sprint",
+        objective:
+          "Capture playful, all-ages emotional storytelling designed for organic shares and saves.",
+        outcome: "High-retention 9:16 social cut driving local footfall and menu curiosity.",
+      },
+    ],
+    results: {
+      counters: [
+        { value: 1, suffix: "", label: "Cohesive Brand Identity System" },
+        { value: 90, suffix: "s", label: "Flagship Launch Commercial" },
+        { value: 9, suffix: ":16", label: "Story-Driven Launch Reel Cut" },
+        { value: 100, suffix: "%", label: "In-House Siliguri Production" },
+      ],
+      beforeAfter: [
+        {
+          label: "Storefront & Brand Presence",
+          beforeValue: 1,
+          afterValue: 5,
+          unit: "touchpoints",
+          beforeDisplay: "Pre-launch concept",
+          afterDisplay: "Logo, Facade, Film, Reels & Menu",
+        },
+      ],
+    },
+  },
+  {
     slug: "raag",
     name: "Raag",
     location: "Siliguri, West Bengal",

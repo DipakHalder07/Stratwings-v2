@@ -175,6 +175,26 @@ export const WEBSITE_PORTFOLIO: WebsitePortfolioItem[] = [
 
 export const COMMERCIAL_VIDEOS: CommercialVideoItem[] = [
   {
+    id: "film-nouri-launch",
+    client: "Nouri Restaurant",
+    title: "Something Fresh Finds You in Siliguri",
+    category: "Brand Launch Film · 16:9",
+    summary:
+      "Hyper-local Siliguri launch commercial blending everyday commuter moments, CGI leaf transitions, and Nouri's warm flagship storefront reveal.",
+    video: {
+      id: "portfolio-nouri-film",
+      title: "Nouri Launch Film: Something Fresh Finds You in Siliguri",
+      url: "/videos/nouri/nouri-brand-film.mp4",
+      provider: "mp4",
+      poster: {
+        src: "/images/cases/nouri-still-2.jpg",
+        alt: "Nouri Restaurant Siliguri storefront launch commercial frame",
+        width: 1920,
+        height: 1080,
+      },
+    },
+  },
+  {
     id: "film-chalsa-resort",
     client: "Grand Casa & Chalsa Hospitality",
     title: "Hospitality Crafted in North Bengal",
@@ -259,6 +279,18 @@ export const COMMERCIAL_VIDEOS: CommercialVideoItem[] = [
 ];
 
 export const VERTICAL_REELS_PORTFOLIO: VideoAsset[] = [
+  {
+    id: "reel-portfolio-nouri",
+    title: "Nouri: Don't Let It Take The Joy Of Eating!",
+    url: "/videos/nouri/nouri-man-to-boy-reel.mp4",
+    provider: "mp4",
+    poster: {
+      src: "/images/cases/nouri-reel-poster.jpg",
+      alt: "Nouri Joy Of Eating vertical restaurant reel frame",
+      width: 1080,
+      height: 1920,
+    },
+  },
   {
     id: "reel-portfolio-raag",
     title: "Raag After-Dark Cocktail Reel",
@@ -358,6 +390,18 @@ export const VERTICAL_REELS_PORTFOLIO: VideoAsset[] = [
 ];
 
 export const BRAND_POST_PORTFOLIO: BrandPostPortfolioItem[] = [
+  {
+    id: "bp-nouri-identity",
+    client: "Nouri Restaurant",
+    title: "Fresh Brand Identity & Storefront System",
+    category: "Brand Identity",
+    formatLabel: "Wordmark, Signage & Campaign",
+    caseStudyHref: "/work/nouri",
+    src: "/images/cases/nouri-cover.jpg",
+    alt: "Nouri Restaurant Siliguri brand identity and storefront showcase",
+    width: 1024,
+    height: 576,
+  },
   {
     id: "bp-anuraaga-feature",
     client: "Anuraaga Bridal",

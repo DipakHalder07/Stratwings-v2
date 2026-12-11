@@ -10,6 +10,8 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { VideoPlayer } from "@/components/shared/VideoPlayer";
+import { PhoneMockup } from "@/components/shared/PhoneMockup";
+import { CosmicBlueBackdrop } from "@/components/shared/CosmicBlueBackdrop";
 
 interface ClientPageProps {
   params: Promise<{ slug: string }>;
@@ -238,6 +240,25 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
               />
             </div>
           </div>
+        ) : null}
+
+        {/* 4b. Vertical Reels Showcase inside Clean Titanium iPhones */}
+        {client.reels.length > 0 ? (
+          <section
+            aria-label={`${client.name} vertical reels`}
+            className="relative z-[1] mt-12 overflow-hidden bg-[#070B1E] px-[5%] py-14 text-white sm:py-16 md:mt-14 md:py-20"
+          >
+            <CosmicBlueBackdrop />
+            <div className="relative z-10 mx-auto max-w-6xl">
+              <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-10">
+                {client.reels.slice(0, 3).map((reel) => (
+                  <div key={reel.id} className="w-[248px] shrink-0 sm:w-[268px]">
+                    <PhoneMockup video={reel} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
         ) : null}
 
         {/* 5. Closing Full-Width Showcase Plate Flowing Into Curved Footer */}

@@ -5,7 +5,7 @@ export const INDUSTRIES: IndustryItem[] = [
     slug: "restaurants-cafes",
     name: "Restaurants & Cafes",
     shortTagline: "Weekend table bookings, menu reels & local Google Maps dominance.",
-    sampleClientCount: 1,
+    sampleClientCount: 2,
   },
   {
     slug: "hotels-resorts",
