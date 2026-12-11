@@ -7,11 +7,13 @@ import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
 import { EditorialPageHero } from "@/components/shared/EditorialPageHero";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 
 export const metadata = createPageMetadata({
-  title: "Services & Growth Capabilities",
+  title: "Video Production & Creative Services",
   description:
-    "Full-funnel digital marketing services from Stratwings: Social Media Marketing, Website Design & Development, SEO, Paid Ads (PPC), Branding, Content Marketing, Email Automation, and Analytics.",
+    "Commercial films, 3D CGI launches, high-retention Reels, brand systems, and performance distribution run in-house from Stratwings's Siliguri studio.",
   path: "/services",
 });
 
@@ -20,9 +22,15 @@ export default async function ServicesOverviewPage() {
 
   return (
     <GsapPageReveal className="bg-canvas">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+        ])}
+      />
       <EditorialPageHero
         lines={["Eight specialized disciplines.", "Zero siloed hand-offs."]}
-        subtitle="Creative works harder when your Reels director sits beside your performance media buyer and web engineer. Explore every capability we run in-house from our Siliguri studio."
+        subtitle="Campaigns hit harder when your film director, editor, motion designer, and media strategist work under one roof at our Siliguri studio."
         actions={
           <>
             <Button asChild variant="primary" size="md">

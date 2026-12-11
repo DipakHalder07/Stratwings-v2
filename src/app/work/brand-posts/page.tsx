@@ -4,6 +4,8 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { WorkSubNav } from "@/components/work/WorkSubNav";
 import { BrandPostPortfolioView } from "@/components/work/BrandPostPortfolioView";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 
 export const metadata = createPageMetadata({
   title: "Brand Identity & Social Posts Portfolio",
@@ -15,6 +17,13 @@ export const metadata = createPageMetadata({
 export default function BrandPostsPortfolioPage() {
   return (
     <GsapPageReveal className="bg-white text-black">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Work", path: "/work" },
+          { name: "Brand Identity & Social Posts", path: "/work/brand-posts" },
+        ])}
+      />
       <section className="relative z-[1] flex flex-col items-start bg-white p-[5%]">
         <div className="overflow-hidden">
           <h1

@@ -8,21 +8,29 @@ import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
 import { EditorialPageHero } from "@/components/shared/EditorialPageHero";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { QuoteCalculator } from "@/components/pricing/QuoteCalculator";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 import { cn } from "@/lib/utils";
 
 export const metadata = createPageMetadata({
-  title: "Pricing & Quote Calculator",
+  title: "Production Retainers & Quote Calculator",
   description:
-    "Transparent digital marketing retainer packages and an interactive quote calculator from Stratwings. Estimate your social media, website, SEO, and paid ads investment.",
+    "Explore Stratwings video production, Reels, brand film, and creative retainer packages, or estimate a custom shoot and campaign scope online.",
   path: "/pricing",
 });
 
 export default function PricingPage() {
   return (
     <GsapPageReveal className="bg-canvas">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Pricing", path: "/pricing" },
+        ])}
+      />
       <EditorialPageHero
         lines={["Clear investment tiers,", "zero hidden agency fees."]}
-        subtitle="Pick a proven retainer tier or build a custom mix of Reels, websites, SEO, and performance ads using our instant Quote Calculator below."
+        subtitle="Pick a proven monthly production retainer or build a custom mix of brand films, Reels shoots, websites, and paid media using our Quote Calculator below."
       />
 
       {/* 3 Package Cards */}

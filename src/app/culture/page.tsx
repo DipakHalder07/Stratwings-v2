@@ -13,7 +13,7 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 import { ClientGallerySection } from "@/components/work/ClientGallerySection";
 
 export const metadata = createPageMetadata({
-  title: "Culture & Life at Stratwings",
+  title: "Culture & Studio Life",
   description:
     "Explore Stratwings studio culture in Siliguri: Employee of the Month archive, new joiners, work anniversaries, and shoot behind-the-scenes.",
   path: "/culture",

@@ -9,7 +9,7 @@ import { Marquee } from "@/components/shared/Marquee";
 export const metadata = createPageMetadata({
   title: "Careers at Stratwings | Siliguri Studio",
   description:
-    "Join Stratwings's creative, Reels production, performance marketing, and Next.js engineering squads in Siliguri. Apply online with your resume.",
+    "Join Stratwings's film directors, cinematographers, Reels editors, 3D CGI artists, and creative strategists in Siliguri. Apply online with your portfolio.",
   path: "/careers",
 });
 

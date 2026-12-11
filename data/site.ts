@@ -6,7 +6,7 @@ export const SITE_CONFIG = {
   tagline: "Every brand has a story. We film it to be remembered.",
   playfulFooterTagline: "Shot and cut in Siliguri. Built to make audiences stop scrolling and show up.",
   description:
-    "Stratwings is a cinema-grade video production and creative film studio in Siliguri, West Bengal, producing commercials, brand films, and Reels for ambitious Indian brands.",
+    "Stratwings is a cinema-grade video production studio in Siliguri, producing brand films, commercials, 3D CGI, and high-retention Reels across India.",
   email: "contact@stratwings.com",
   phoneDisplay: "+91 89189 26359",
   phoneRaw: "+918918926359",

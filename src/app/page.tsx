@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { SITE_CONFIG } from "@data/site";
 import { getFeaturedReels } from "@/lib/cms/clients";
 import { getHomePageData } from "@/lib/cms/home";
 import { HeroSection } from "@/components/home/HeroSection";
@@ -9,6 +11,38 @@ import { ClientLogosSection } from "@/components/home/ClientLogosSection";
 import { JournalPreviewSection } from "@/components/home/JournalPreviewSection";
 import { PartnersSection } from "@/components/home/PartnersSection";
 import { TeamMindsSection } from "@/components/shared/TeamMindsSection";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: `${SITE_CONFIG.name} | Video Production & Brand Film Studio`,
+  },
+  description: SITE_CONFIG.description,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: `${SITE_CONFIG.name} | Video Production & Brand Film Studio`,
+    description: SITE_CONFIG.description,
+    url: "/",
+    type: "website",
+    locale: "en_IN",
+    siteName: SITE_CONFIG.name,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${SITE_CONFIG.name} | Video Production & Brand Film Studio`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_CONFIG.name} | Video Production & Brand Film Studio`,
+    description: SITE_CONFIG.description,
+    images: ["/opengraph-image"],
+  },
+};
 
 export default async function HomePage() {
   const [homeData, featuredReels] = await Promise.all([

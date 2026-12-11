@@ -7,9 +7,9 @@ import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { ContactForm } from "@/components/forms/ContactForm";
 
 export const metadata = createPageMetadata({
-  title: "Contact Stratwings | Siliguri Studio",
+  title: "Contact Our Siliguri Production Studio",
   description:
-    "Start a digital marketing, Reels production, SEO, or website project with Stratwings. Reach our Siliguri studio via form, WhatsApp, phone, or discovery call.",
+    "Start a brand film, commercial shoot, 3D CGI reel, or creative project with Stratwings. Reach our Siliguri studio via form, WhatsApp, phone, or discovery call.",
   path: "/contact",
 });
 

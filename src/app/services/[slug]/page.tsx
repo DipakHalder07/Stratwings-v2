@@ -105,7 +105,7 @@ const SOLUTION_DISPLAY_META: Record<
       },
       {
         id: "nextjs",
-        title: "Next.js & React Web Engineering",
+        title: "Website Design & Next.js Builds",
         description:
           "Strict TypeScript, App Router, sub-second page transitions, and 90+ Lighthouse Core Web Vitals engineered for organic visibility and reliability.",
       },
@@ -214,7 +214,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
 
   const display = SOLUTION_DISPLAY_META[service.slug];
   return createPageMetadata({
-    title: display ? `${display.headline} Agency` : `${service.title} Agency in Siliguri`,
+    title: display ? display.headline : `${service.title} in Siliguri`,
     description: display ? display.intro : service.shortSummary,
     path: `/services/${service.slug}`,
   });

@@ -99,6 +99,7 @@ export async function generateMetadata({
     title: post.title,
     description: post.excerpt,
     path: `/journal/${post.slug}`,
+    ogImagePath: `/journal/${post.slug}/opengraph-image`,
   });
 }
 

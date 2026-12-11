@@ -34,7 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getAllJournalPosts(),
   ]);
 
-  const lastMod = "2026-12-01";
+  const lastMod = "2026-12-11";
 
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
     url: `${siteUrl}${route}`,

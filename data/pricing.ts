@@ -59,7 +59,7 @@ export const PRICING_PACKAGES: PricingPackage[] = [
   {
     id: "flagship-partner",
     name: "Flagship Partner",
-    tagline: "Dedicated creative, web engineering, SEO & lifecycle automation squad.",
+    tagline: "Dedicated brand film, Reels production, 3D CGI & full-stack growth squad.",
     monthlyInrLabel: "₹1,10,000+ / mo",
     idealFor: "Luxury resorts, D2C brands, funded startups & regional leaders",
     features: [

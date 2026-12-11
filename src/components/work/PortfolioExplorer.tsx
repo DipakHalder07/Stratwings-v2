@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
+import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import type { ClientCaseStudy } from "@/types/client";
 import type { IndustryItem } from "@/types/home";
 import type { ServiceDetail } from "@/types/service";
@@ -112,7 +113,7 @@ export function PortfolioExplorer({
   const isDaily = activeTab === "daily-creativity";
 
   return (
-    <div className="bg-white text-black">
+    <GsapPageReveal className="bg-white text-black">
       {/* Minimal Editorial Title Matching Live Reference */}
       <section className="relative z-[1] flex flex-col items-start bg-white p-[5%]">
         <div className="overflow-hidden">
@@ -299,7 +300,7 @@ export function PortfolioExplorer({
           <EmptyWorkState onReset={resetAllFilters} />
         )}
       </section>
-    </div>
+    </GsapPageReveal>
   );
 }
 

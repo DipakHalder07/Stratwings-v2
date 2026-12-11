@@ -14,7 +14,7 @@ const ABOUT_TEAM_PHOTOS: TeamStackPhoto[] = [
   {
     id: "siliguri-team-group",
     src: "/images/team/stratwings-team-group.jpg",
-    alt: "The Stratwings creative, media, and engineering team together at our Siliguri studio",
+    alt: "The Stratwings film production, creative direction, and studio team in Siliguri",
     caption: "Stratwings Team · Siliguri",
     objectPosition: "top",
   },
@@ -42,9 +42,9 @@ const ABOUT_TEAM_PHOTOS: TeamStackPhoto[] = [
 ];
 
 export const metadata = createPageMetadata({
-  title: "About Us & Our Values",
+  title: "About Our Studio & Story",
   description:
-    "Founded in 2023 in Siliguri, West Bengal, Stratwings unites creative storytelling, video production, paid media, SEO, and web engineering under one roof.",
+    "Founded in 2023 in Siliguri, Stratwings is a video production and creative film studio uniting directors, editors, 3D artists, and strategists.",
   path: "/about",
 });
 
@@ -120,9 +120,9 @@ export default function AboutPage() {
               deserve world-class creative taste and commercial accountability under one roof.
             </p>
             <p>
-              At Stratwings, we deliver integrated creative, short-form video production, paid media,
-              search, and modern web engineering, uniting every interdependent craft inside lean,
-              senior-led teams operating from our Siliguri studio.
+              At Stratwings, we lead with story-driven commercials, 3D CGI, and short-form
+              video production, backed by brand design, custom websites, and targeted media inside
+              lean, senior-led teams at our Siliguri studio.
             </p>
             <p>
               Our aim is to simplify growth by acting as one cohesive partner across your entire

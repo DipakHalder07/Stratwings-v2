@@ -62,7 +62,7 @@ export default function RootOpenGraphImage() {
             maxWidth: "980px",
           }}
         >
-          Results-oriented digital marketing for brands that want to soar.
+          Story-driven video production for brands that want to soar.
         </div>
 
         <div
@@ -76,7 +76,7 @@ export default function RootOpenGraphImage() {
             color: "#A9A7B2",
           }}
         >
-          <span>Social Media · Reels · Websites · SEO · Paid Ads · Branding</span>
+          <span>Brand Films · Commercials · 3D CGI · Reels · Websites</span>
           <span style={{ color: "#5B87FF", fontWeight: 700 }}>stratwings.com</span>
         </div>
       </div>

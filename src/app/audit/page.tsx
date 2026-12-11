@@ -2,11 +2,13 @@ import { CheckCircle2 } from "lucide-react";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { AuditForm } from "@/components/forms/AuditForm";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 
 export const metadata = createPageMetadata({
-  title: "Free Digital Marketing & Instagram Audit",
+  title: "Free Brand Film, Reels & Growth Audit",
   description:
-    "Drop your website URL or Instagram handle for a complimentary 15-point Reels, SEO, conversion, and paid-media teardown delivered by Stratwings within 48 hours.",
+    "Submit your Instagram handle or website for a free 15-point Reels hook, video retention, brand positioning, and conversion teardown within 48 hours.",
   path: "/audit",
 });
 
@@ -20,6 +22,12 @@ const AUDIT_CHECKLIST = [
 export default function AuditPage() {
   return (
     <GsapPageReveal className="bg-white">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Free Audit", path: "/audit" },
+        ])}
+      />
       <section className="py-14 md:py-22">
         <div className="container-editorial grid gap-12 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
@@ -36,9 +44,9 @@ export default function AuditPage() {
               </span>
             </h1>
             <p data-gsap-hero-fade className="type-lead mt-4 text-ink-secondary">
-              No automated PDF spam. A senior strategist from our Siliguri
-              studio personally reviews your website or Instagram and sends a plain-English
-              action sheet within 48 hours.
+              No automated PDF spam. A senior producer and strategist from our Siliguri studio
+              personally reviews your Reels, visual identity, and website and sends an actionable
+              teardown within 48 hours.
             </p>
 
             <div

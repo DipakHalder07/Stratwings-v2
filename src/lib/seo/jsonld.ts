@@ -11,6 +11,8 @@ export function buildOrganizationJsonLd() {
     name: SITE_CONFIG.name,
     legalName: SITE_CONFIG.legalName,
     url: siteUrl,
+    logo: `${siteUrl}/opengraph-image`,
+    image: `${siteUrl}/opengraph-image`,
     email: SITE_CONFIG.email,
     telephone: SITE_CONFIG.phoneRaw,
     description: SITE_CONFIG.description,
@@ -28,6 +30,9 @@ export function buildLocalBusinessJsonLd() {
     "@type": "LocalBusiness",
     name: `${SITE_CONFIG.name} (${office.label})`,
     url: siteUrl,
+    image: `${siteUrl}/opengraph-image`,
+    description: SITE_CONFIG.description,
+    priceRange: "₹₹",
     email: SITE_CONFIG.email,
     telephone: SITE_CONFIG.phoneRaw,
     address: {

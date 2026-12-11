@@ -38,6 +38,7 @@ export async function generateMetadata({ params }: ClientPageProps): Promise<Met
     title: `${client.name} Case Study | ${client.industryLabel}`,
     description: `${client.headlineResult}. ${client.brief}`,
     path: `/work/${client.slug}`,
+    ogImagePath: `/work/${client.slug}/opengraph-image`,
   });
 }
 

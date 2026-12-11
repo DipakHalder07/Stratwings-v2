@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/shared/JsonLd";
 export const metadata = createPageMetadata({
   title: "Frequently Asked Questions (FAQ)",
   description:
-    "Answers to common questions about Stratwings retainers, on-location Reels shoots in Siliguri and across India, pricing, ad spend transparency, and website builds.",
+    "Answers to common questions about Stratwings retainers, on-location Reels shoots across India, pricing, ad spend transparency, and website builds.",
   path: "/faq",
 });
 
