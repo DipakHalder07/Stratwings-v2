@@ -126,15 +126,15 @@ export function BrandStatementSection() {
         {/* Right column: two-tier manifesto copy + static pill CTA matching Schbang layout */}
         <div data-brand-reveal className="flex flex-col items-start gap-8 lg:gap-10">
           <h3 className="type-display-3 font-semibold leading-[1.5] text-[#121212]">
-            We’re brand builders at heart, creators by design, engineers in
-            practice, and integrated at our core.
+            We’re filmmakers at heart, storytellers by craft, directors on set,
+            and growth-focused at our core.
           </h3>
 
           <p className="text-base font-medium leading-[1.4] text-[#838383]">
-            We unite Reels directors, brand designers, Next.js engineers, and
-            performance media buyers under one roof in Siliguri, partnering with
-            ambitious hospitality, bridal, nightlife, and consumer brands across
-            India to drive bookings, footfall, and measurable growth.
+            We unite commercial directors, cinematographers, Reels editors, CGI
+            artists, and creative strategists under one roof in Siliguri —
+            producing ad films, short-form video, and launch campaigns that turn
+            attention into bookings across India.
           </p>
 
           <Link

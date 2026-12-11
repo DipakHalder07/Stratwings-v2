@@ -10,7 +10,7 @@ interface HeroSectionProps {
 
 const TICKER_PHRASES = [
   "IT'S TIME TO SOAR WITH STRATWINGS",
-  "CREATIVE · MEDIA · TECHNOLOGY",
+  "COMMERCIAL FILMS · REELS · 3D CGI",
   "SILIGURI · WEST BENGAL · INDIA",
 ];
 
@@ -75,7 +75,7 @@ export function HeroSection({ summaryLine }: HeroSectionProps) {
         <h1 className="type-hero font-bold tracking-[0.01em] text-black">
           <span className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
             <span data-hero-line className="block">
-              Results-oriented digital marketing
+              Story-driven video production
             </span>
           </span>
           <span className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">

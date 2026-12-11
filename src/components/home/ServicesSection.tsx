@@ -28,15 +28,85 @@ interface SolutionPillar {
 const SOLUTION_PILLARS: SolutionPillar[] = [
   {
     index: "01",
-    slug: "brand-solutions",
-    headline: "Brand Solutions built for lasting recall",
+    slug: "commercial-films",
+    headline: "Brand films crafted to move audiences",
+    href: "/services/content-marketing",
+    summary:
+      "Ad commercials, property launches, and founder stories directed and color-graded in-house for lasting recall.",
+    thumbs: [
+      {
+        src: "/images/cases/nouri-still-2.jpg",
+        videoSrc: "/videos/nouri/nouri-brand-film.mp4",
+        alt: "Nouri Siliguri storefront launch commercial",
+        href: "/work/nouri",
+        objectPositionClass: "object-left",
+      },
+      {
+        src: "/images/real/summit-enigma-poster.jpg",
+        videoSrc: "https://www.stratwings.com/assets/video/hotel-resort/summit-enigma/summit-enigma-adfilm.mp4",
+        alt: "Summit Hotels aerial launch commercial",
+        href: "/work/videos",
+      },
+      {
+        src: "/images/real/grand-casa-lobby.jpg",
+        videoSrc: "https://www.stratwings.com/assets/video/hotel-resort/chalsa-resort-tvc.mp4",
+        alt: "Grand Casa hospitality commercial film",
+        href: "/work/grand-casa",
+      },
+      {
+        src: "/images/real/grand-casa-rooftop.jpg",
+        videoSrc: "https://www.stratwings.com/assets/video/hotel-resort/istana.mp4",
+        alt: "Istana resort destination production film",
+        href: "/work/videos",
+      },
+    ],
+  },
+  {
+    index: "02",
+    slug: "reels-short-form",
+    headline: "Reels engineered for retention & reach",
     href: "/services/social-media-marketing",
     summary:
-      "Visual identities, lookbooks, and social storytelling engineered to capture attention and earn lasting loyalty.",
+      "Fast-paced vertical storytelling, hospitality shoots, and hook-driven edits built to dominate feeds.",
+    thumbs: [
+      {
+        src: "/images/cases/nouri-reel-poster.jpg",
+        videoSrc: "/videos/nouri/nouri-man-to-boy-reel.mp4",
+        alt: "Nouri Joy Of Eating launch reel",
+        href: "/work/nouri",
+        objectPositionClass: "object-[50%_24%]",
+      },
+      {
+        src: "/images/real/grand-casa-reel1.jpg",
+        videoSrc: "https://www.stratwings.com/assets/video/hotel-resort/grand-casa/reel1.mp4",
+        alt: "Grand Casa signature vertical reel",
+        href: "/work/grand-casa",
+      },
+      {
+        src: "/images/real/trinity-reel1.jpg",
+        videoSrc: "https://www.stratwings.com/assets/video/Reel-03.mp4",
+        alt: "Raag after-dark cocktail vertical reel",
+        href: "/work/raag",
+      },
+      {
+        src: "/images/real/summit-reel1.jpg",
+        videoSrc: "https://www.stratwings.com/assets/video/hotel-resort/summit-enigma/reel1.mp4",
+        alt: "Summit Hills mountain escape reel",
+        href: "/work/videos",
+      },
+    ],
+  },
+  {
+    index: "03",
+    slug: "cgi-and-distribution",
+    headline: "CGI, identity & ads built to convert",
+    href: "/services/paid-ads-ppc",
+    summary:
+      "Mixed-reality 3D reveals, crisp sound design, and Meta & YouTube distribution scaling real demand.",
     thumbs: [
       {
         src: "/images/cases/nouri-film-poster.jpg",
-        alt: "Nouri Restaurant brand identity showcase",
+        alt: "Nouri Restaurant brand identity lockup",
         href: "/work/nouri",
       },
       {
@@ -46,79 +116,13 @@ const SOLUTION_PILLARS: SolutionPillar[] = [
       },
       {
         src: "/images/real/anuraaga-feature.jpg",
-        alt: "Anuraaga bridal editorial campaign",
+        alt: "Anuraaga bridal editorial shoot",
         href: "/work/anuraaga",
       },
       {
         src: "/images/real/grand-casa-post.jpg",
-        alt: "The Grand Casa branded social post",
+        alt: "The Grand Casa launch campaign visual",
         href: "/work/grand-casa",
-      },
-    ],
-  },
-  {
-    index: "02",
-    slug: "tech-solutions",
-    headline: "Tech Solutions built for instant speed",
-    href: "/services/website-design-development",
-    summary:
-      "Next.js and Shopify flagships, mobile UI systems, and WhatsApp funnels engineered to turn visits into bookings.",
-    thumbs: [
-      {
-        src: "/images/real/grand-casa-rooftop.jpg",
-        alt: "The Grand Casa direct booking web showcase",
-        href: "/work/grand-casa",
-      },
-      {
-        src: "/images/cases/nouri-still-2.jpg",
-        alt: "Nouri Restaurant digital brand and storefront",
-        href: "/work/nouri",
-        objectPositionClass: "object-left",
-      },
-      {
-        src: "/images/real/grand-casa-lobby.jpg",
-        alt: "Hospitality web flagship showcase",
-        href: "/work/websites",
-      },
-      {
-        src: "/images/careers/careers-studio-daylight.jpg",
-        alt: "Stratwings web engineering studio team",
-        href: "/work/websites",
-      },
-    ],
-  },
-  {
-    index: "03",
-    slug: "media-solutions",
-    headline: "Media Solutions that scale real demand",
-    href: "/services/paid-ads-ppc",
-    summary:
-      "Launch commercials, vertical Reels, and Meta & Google ad systems focused on measurable ROAS and footfall.",
-    thumbs: [
-      {
-        src: "/images/cases/nouri-reel-poster.jpg",
-        videoSrc: "/videos/nouri/nouri-man-to-boy-reel.mp4",
-        alt: "Nouri Joy Of Eating launch film & reel",
-        href: "/work/nouri",
-        objectPositionClass: "object-[50%_24%]",
-      },
-      {
-        src: "/images/cases/nouri-still-2.jpg",
-        videoSrc: "/videos/nouri/nouri-brand-film.mp4",
-        alt: "Nouri Siliguri storefront launch commercial",
-        href: "/work/nouri",
-      },
-      {
-        src: "/images/real/grand-casa-reel1.jpg",
-        videoSrc: "https://www.stratwings.com/assets/video/hotel-resort/grand-casa/reel1.mp4",
-        alt: "Grand Casa hospitality commercial reel",
-        href: "/work/grand-casa",
-      },
-      {
-        src: "/images/real/summit-reel1.jpg",
-        videoSrc: "https://www.stratwings.com/assets/video/hotel-resort/summit-enigma/reel1.mp4",
-        alt: "Summit Enigma mountain escape launch reel",
-        href: "/work/videos",
       },
     ],
   },

@@ -2,17 +2,17 @@ import type { NavLinkItem, OfficeLocation, SocialLinkItem } from "@/types/common
 
 export const SITE_CONFIG = {
   name: "Stratwings",
-  legalName: "Stratwings Digital Marketing Agency",
-  tagline: "Every brand has a story. We help you tell it right.",
-  playfulFooterTagline: "Built in Siliguri. Designed to make your competitors check their analytics twice.",
+  legalName: "Stratwings Video Production & Creative Studio",
+  tagline: "Every brand has a story. We film it to be remembered.",
+  playfulFooterTagline: "Shot and cut in Siliguri. Built to make audiences stop scrolling and show up.",
   description:
-    "Stratwings is a results-oriented digital marketing and creative agency in Siliguri, West Bengal, partnering with hospitality, bridal, nightlife, and growth-focused brands across India.",
+    "Stratwings is a cinema-grade video production and creative film studio in Siliguri, West Bengal, producing commercials, brand films, and Reels for ambitious Indian brands.",
   email: "contact@stratwings.com",
   phoneDisplay: "+91 89189 26359",
   phoneRaw: "+918918926359",
   whatsappNumber: "918918926359",
   whatsappDefaultMessage:
-    "Hi Stratwings team! I'd love to discuss a digital marketing project for my brand.",
+    "Hi Stratwings team! I'd love to discuss a video production project for my brand.",
   foundedYear: 2023,
   copyrightYear: 2026,
   // Cal.com booking URL (override via NEXT_PUBLIC_BOOKING_URL)

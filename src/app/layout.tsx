@@ -43,7 +43,7 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: `${SITE_CONFIG.name} | Results-Oriented Digital Marketing Agency`,
+    default: `${SITE_CONFIG.name} | Video Production & Brand Film Studio`,
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.description,
@@ -51,12 +51,12 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     siteName: SITE_CONFIG.name,
-    title: `${SITE_CONFIG.name} | Results-Oriented Digital Marketing Agency`,
+    title: `${SITE_CONFIG.name} | Video Production & Brand Film Studio`,
     description: SITE_CONFIG.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_CONFIG.name} | Results-Oriented Digital Marketing Agency`,
+    title: `${SITE_CONFIG.name} | Video Production & Brand Film Studio`,
     description: SITE_CONFIG.description,
   },
 };

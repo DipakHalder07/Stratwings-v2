@@ -436,8 +436,8 @@ export function TeamMindsSection({
             the work
           </Heading>
           <p className="mt-4 max-w-[490px] text-[16px] leading-[1.55] text-[#71717A] xl:text-[17px]">
-            A team of strategists, creators, designers and developers working together
-            from the first ideas to measurable growth.
+            A crew of directors, cinematographers, editors and strategists bringing
+            brand stories from first concept to final cut.
           </p>
           <a
             href={SITE_CONFIG.bookingUrl}
@@ -493,8 +493,8 @@ export function TeamMindsSection({
             the work
           </Heading>
           <p className="mt-3.5 text-[15px] leading-[1.55] text-[#71717A]">
-            A team of strategists, creators, designers and developers working together
-            from the first ideas to measurable growth.
+            A crew of directors, cinematographers, editors and strategists bringing
+            brand stories from first concept to final cut.
           </p>
           <a
             href={SITE_CONFIG.bookingUrl}
@@ -534,8 +534,8 @@ export function TeamMindsSection({
             the work
           </Heading>
           <p className="mt-3 text-[14.5px] leading-[1.55] text-[#71717A]">
-            A team of strategists, creators, designers and developers working together
-            from the first ideas to measurable growth.
+            A crew of directors, cinematographers, editors and strategists bringing
+            brand stories from first concept to final cut.
           </p>
           <a
             href={SITE_CONFIG.bookingUrl}
