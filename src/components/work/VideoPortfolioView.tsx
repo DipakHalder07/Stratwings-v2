@@ -1,13 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { Play } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import type { CommercialVideoItem } from "@data/portfolios";
 import type { VideoAsset } from "@/types/common";
 import { PhoneMockup } from "@/components/shared/PhoneMockup";
 import { CosmicBlueBackdrop } from "@/components/shared/CosmicBlueBackdrop";
-import { FilmTheatreModal } from "@/components/work/FilmTheatreModal";
+import {
+  FilmTheatreModal,
+  type SourceRect,
+} from "@/components/work/FilmTheatreModal";
 import { getGsap } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 
@@ -36,7 +38,7 @@ function BentoVideoPreviewCard({
 }: {
   item: CommercialVideoItem;
   spanClass: string;
-  onSelect: () => void;
+  onSelect: (rect: SourceRect) => void;
 }) {
   const cardRef = React.useRef<HTMLButtonElement>(null);
   const videoRef = React.useRef<HTMLVideoElement>(null);
@@ -63,14 +65,23 @@ function BentoVideoPreviewCard({
     return () => observer.disconnect();
   }, [prefersReducedMotion]);
 
+  const handleClick = () => {
+    const r = cardRef.current?.getBoundingClientRect();
+    onSelect(
+      r
+        ? { top: r.top, left: r.left, width: r.width, height: r.height }
+        : { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight }
+    );
+  };
+
   return (
     <li className={cn("list-none", spanClass)}>
       <button
         ref={cardRef}
         type="button"
-        onClick={onSelect}
+        onClick={handleClick}
         aria-label={`Play ${item.title} by ${item.client}`}
-        className="group relative block h-full min-h-[240px] w-full cursor-pointer overflow-hidden rounded-[12px] bg-[#0E0E11] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black sm:min-h-[280px] lg:min-h-0"
+        className="relative block h-full min-h-[240px] w-full cursor-pointer overflow-hidden rounded-[12px] bg-[#0E0E11] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black sm:min-h-[280px] lg:min-h-0"
       >
         <video
           ref={videoRef}
@@ -83,24 +94,19 @@ function BentoVideoPreviewCard({
           className="absolute inset-0 h-full w-full object-cover"
         />
 
-        {/* Subtle bottom scrim for readable Cuetone-style lowercase/uppercase metadata */}
+        {/* Subtle bottom scrim for clean title */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/75 via-black/25 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/75 via-black/20 to-transparent"
         />
 
         <div className="relative z-10 flex h-full flex-col justify-end p-5 sm:p-6">
           <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-white/75">
             {item.client}
           </p>
-          <div className="mt-1 flex items-center justify-between gap-3">
-            <h3 className="text-base font-bold leading-snug text-white sm:text-lg lg:text-xl">
-              {item.title}
-            </h3>
-            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/90 text-black">
-              <Play className="ml-0.5 h-4 w-4 fill-current" aria-hidden="true" />
-            </span>
-          </div>
+          <h3 className="mt-1 text-base font-bold leading-snug text-white sm:text-lg lg:text-xl">
+            {item.title}
+          </h3>
         </div>
       </button>
     </li>
@@ -115,6 +121,7 @@ export function VideoPortfolioView({
   const [activeFilm, setActiveFilm] = React.useState<{
     video: VideoAsset;
     clientName: string;
+    originRect: SourceRect;
   } | null>(null);
 
   React.useEffect(() => {
@@ -157,8 +164,12 @@ export function VideoPortfolioView({
               key={item.id}
               item={item}
               spanClass={BENTO_PATTERN[idx % BENTO_PATTERN.length] ?? "lg:col-span-6 lg:row-span-2"}
-              onSelect={() =>
-                setActiveFilm({ video: item.video, clientName: item.client })
+              onSelect={(rect) =>
+                setActiveFilm({
+                  video: item.video,
+                  clientName: item.client,
+                  originRect: rect,
+                })
               }
             />
           ))}
@@ -204,6 +215,7 @@ export function VideoPortfolioView({
       <FilmTheatreModal
         video={activeFilm?.video ?? null}
         clientName={activeFilm?.clientName}
+        originRect={activeFilm?.originRect ?? null}
         onClose={() => setActiveFilm(null)}
       />
     </div>

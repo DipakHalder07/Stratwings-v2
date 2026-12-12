@@ -1,11 +1,20 @@
 "use client";
 
 import * as React from "react";
+import { getGsap } from "@/lib/gsap";
 import type { VideoAsset } from "@/types/common";
+
+export interface SourceRect {
+  top: number;
+  left: number;
+  width: number;
+  height: number;
+}
 
 interface FilmTheatreModalProps {
   video: VideoAsset | null;
   clientName?: string;
+  originRect?: SourceRect | null;
   onClose: () => void;
 }
 
@@ -18,16 +27,23 @@ function formatSeconds(sec: number): string {
 }
 
 /**
- * Fullscreen black cinema theatre player matching Cuetone's minimal `.ft` player chrome:
- * Top bar (title + Close ×), bottom bar (Play/Pause, tabular time, scrubber, Sound toggle).
+ * Fullscreen black cinema theatre player matching Cuetone's `.ft` player:
+ * FLIP-expands `.ft__box` smoothly from clicked preview card rect to full viewport,
+ * with top bar (title + Close ×) and bottom bar (Play/Pause, tabular time, scrubber, Sound toggle).
  */
 export function FilmTheatreModal({
   video,
   clientName,
+  originRect,
   onClose,
 }: FilmTheatreModalProps) {
+  const backdropRef = React.useRef<HTMLDivElement>(null);
+  const boxRef = React.useRef<HTMLDivElement>(null);
+  const chromeTopRef = React.useRef<HTMLDivElement>(null);
+  const chromeBottomRef = React.useRef<HTMLDivElement>(null);
   const videoRef = React.useRef<HTMLVideoElement>(null);
   const scrubRef = React.useRef<HTMLDivElement>(null);
+  const isClosingRef = React.useRef(false);
 
   const [isPlaying, setIsPlaying] = React.useState(true);
   const [isMuted, setIsMuted] = React.useState(false);
@@ -35,15 +51,55 @@ export function FilmTheatreModal({
   const [duration, setDuration] = React.useState(0);
   const [isSeeking, setIsSeeking] = React.useState(false);
 
-  // Lock page scroll & close on Escape key while open
+  const handleAnimatedClose = React.useCallback(() => {
+    if (isClosingRef.current) return;
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const box = boxRef.current;
+    const backdrop = backdropRef.current;
+
+    if (prefersReduced || !box || !originRect) {
+      onClose();
+      return;
+    }
+
+    isClosingRef.current = true;
+    const { gsap } = getGsap();
+    const chromeEls = [chromeTopRef.current, chromeBottomRef.current].filter(Boolean);
+
+    if (chromeEls.length > 0) {
+      gsap.to(chromeEls, { opacity: 0, duration: 0.18, ease: "power2.out" });
+    }
+    if (backdrop) {
+      gsap.to(backdrop, { opacity: 0, duration: 0.42, ease: "power2.inOut" });
+    }
+    gsap.to(box, {
+      top: originRect.top,
+      left: originRect.left,
+      width: originRect.width,
+      height: originRect.height,
+      borderRadius: 12,
+      duration: 0.48,
+      ease: "power3.inOut",
+      onComplete: () => {
+        isClosingRef.current = false;
+        onClose();
+      },
+    });
+  }, [onClose, originRect]);
+
+  // Cuetone FLIP entrance from clicked card rect + keyboard controls
   React.useEffect(() => {
     if (!video) return;
+    isClosingRef.current = false;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        onClose();
+        handleAnimatedClose();
       } else if (e.key === " ") {
         e.preventDefault();
         const vid = videoRef.current;
@@ -55,13 +111,56 @@ export function FilmTheatreModal({
         }
       }
     };
-
     window.addEventListener("keydown", onKeyDown);
+
+    const { gsap } = getGsap();
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const box = boxRef.current;
+      const backdrop = backdropRef.current;
+      const chromeEls = [chromeTopRef.current, chromeBottomRef.current].filter(Boolean);
+
+      if (box && originRect) {
+        gsap.fromTo(
+          box,
+          {
+            top: originRect.top,
+            left: originRect.left,
+            width: originRect.width,
+            height: originRect.height,
+            borderRadius: 12,
+          },
+          {
+            top: 0,
+            left: 0,
+            width: window.innerWidth,
+            height: window.innerHeight,
+            borderRadius: 0,
+            duration: 0.58,
+            ease: "power4.inOut",
+            clearProps: "top,left,width,height,borderRadius",
+          }
+        );
+      }
+      if (backdrop) {
+        gsap.fromTo(backdrop, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" });
+      }
+      if (chromeEls.length > 0) {
+        gsap.fromTo(
+          chromeEls,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.35, delay: 0.3, ease: "power2.out" }
+        );
+      }
+    });
+
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
+      mm.revert();
     };
-  }, [video, onClose]);
+  }, [video, originRect, handleAnimatedClose]);
 
   if (!video) return null;
 
@@ -101,12 +200,20 @@ export function FilmTheatreModal({
       role="dialog"
       aria-modal="true"
       aria-label={label}
-      className="fixed inset-0 z-[1300] flex flex-col justify-between bg-black text-white select-none"
+      className="fixed inset-0 z-[1300] flex flex-col justify-between text-white select-none"
     >
-      {/* Fullscreen video container */}
+      {/* Pure black theatre backdrop */}
       <div
+        ref={backdropRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 bg-black"
+      />
+
+      {/* Expanding .ft__box film container */}
+      <div
+        ref={boxRef}
         onClick={togglePlay}
-        className="absolute inset-0 flex cursor-pointer items-center justify-center bg-black"
+        className="fixed inset-0 flex cursor-pointer items-center justify-center overflow-hidden bg-black"
       >
         <video
           ref={videoRef}
@@ -140,13 +247,16 @@ export function FilmTheatreModal({
       </div>
 
       {/* Top Chrome Bar */}
-      <div className="relative z-10 flex items-center justify-between gap-4 px-5 pt-5 mix-blend-difference sm:px-10 sm:pt-7">
+      <div
+        ref={chromeTopRef}
+        className="relative z-10 flex items-center justify-between gap-4 px-5 pt-5 mix-blend-difference sm:px-10 sm:pt-7"
+      >
         <span className="truncate text-xs font-medium uppercase tracking-[0.04em] text-white">
           {label}
         </span>
         <button
           type="button"
-          onClick={onClose}
+          onClick={handleAnimatedClose}
           className="shrink-0 cursor-pointer py-1 text-xs font-medium uppercase tracking-[0.04em] text-white underline-offset-4 hover:underline"
         >
           Close ×
@@ -154,7 +264,10 @@ export function FilmTheatreModal({
       </div>
 
       {/* Bottom Chrome Bar */}
-      <div className="relative z-10 flex items-center gap-4 px-5 pb-6 mix-blend-difference sm:gap-8 sm:px-10 sm:pb-8">
+      <div
+        ref={chromeBottomRef}
+        className="relative z-10 flex items-center gap-4 px-5 pb-6 mix-blend-difference sm:gap-8 sm:px-10 sm:pb-8"
+      >
         <button
           type="button"
           onClick={togglePlay}
@@ -184,7 +297,7 @@ export function FilmTheatreModal({
             if (isSeeking) seekToPointer(e.clientX);
           }}
           onPointerUp={() => setIsSeeking(false)}
-          className="group relative flex h-8 flex-1 cursor-pointer items-center"
+          className="relative flex h-8 flex-1 cursor-pointer items-center"
         >
           <span className="relative block h-[2px] w-full bg-white/35">
             <span
@@ -205,4 +318,3 @@ export function FilmTheatreModal({
     </div>
   );
 }
-
