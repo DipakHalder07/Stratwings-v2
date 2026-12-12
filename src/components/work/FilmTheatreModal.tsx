@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { createPortal } from "react-dom";
 import { getGsap } from "@/lib/gsap";
 import type { VideoAsset } from "@/types/common";
 
@@ -162,7 +163,7 @@ export function FilmTheatreModal({
     };
   }, [video, originRect, handleAnimatedClose]);
 
-  if (!video) return null;
+  if (!video || typeof document === "undefined") return null;
 
   const progress = duration > 0 ? Math.min(1, Math.max(0, currentTime / duration)) : 0;
 
@@ -195,7 +196,7 @@ export function FilmTheatreModal({
 
   const label = clientName ? `${clientName} — ${video.title}` : video.title;
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -315,6 +316,7 @@ export function FilmTheatreModal({
           {isMuted ? "Sound off" : "Sound on"}
         </button>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

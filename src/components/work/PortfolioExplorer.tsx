@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
+import { useWorkRouteTransition } from "@/components/motion/WorkRouteTransition";
 import type { ClientCaseStudy } from "@/types/client";
 import type { IndustryItem } from "@/types/home";
 import type { ServiceDetail } from "@/types/service";
@@ -47,6 +48,7 @@ export function PortfolioExplorer({
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const transition = useWorkRouteTransition();
 
   const activeTab: WorkTab =
     searchParams.get("type") === "daily-creativity" ? "daily-creativity" : "casestudy";
@@ -157,18 +159,12 @@ export function PortfolioExplorer({
 
           <ul className="flex flex-wrap items-center gap-2 sm:ml-auto sm:gap-2.5">
             <li>
-              <button
-                type="button"
-                aria-pressed={!isDaily}
-                onClick={() => updateWorkTab("casestudy")}
-                className={
-                  !isDaily
-                    ? "inline-flex items-center justify-center rounded-full bg-black px-5 py-2 text-xs font-medium leading-[1.4] text-white cursor-pointer sm:text-sm"
-                    : "inline-flex items-center justify-center rounded-full bg-[#F4F4F6] px-5 py-2 text-xs font-medium leading-[1.4] text-[#3F3F46] hover:bg-[#EAEAEF] hover:text-black cursor-pointer sm:text-sm"
-                }
+              <Link
+                href="/work/videos"
+                className="inline-flex items-center justify-center rounded-full bg-[#F4F4F6] px-5 py-2 text-xs font-medium leading-[1.4] text-[#3F3F46] hover:bg-[#EAEAEF] hover:text-black sm:text-sm"
               >
-                Casestudy
-              </button>
+                Videos
+              </Link>
             </li>
             <li>
               <button
@@ -194,19 +190,25 @@ export function PortfolioExplorer({
             </li>
             <li>
               <Link
-                href="/work/videos"
-                className="inline-flex items-center justify-center rounded-full bg-[#F4F4F6] px-5 py-2 text-xs font-medium leading-[1.4] text-[#3F3F46] hover:bg-[#EAEAEF] hover:text-black sm:text-sm"
-              >
-                Videos
-              </Link>
-            </li>
-            <li>
-              <Link
                 href="/work/brand-posts"
                 className="inline-flex items-center justify-center rounded-full bg-[#F4F4F6] px-5 py-2 text-xs font-medium leading-[1.4] text-[#3F3F46] hover:bg-[#EAEAEF] hover:text-black sm:text-sm"
               >
                 Brand &amp; Posts
               </Link>
+            </li>
+            <li>
+              <button
+                type="button"
+                aria-pressed={!isDaily}
+                onClick={() => updateWorkTab("casestudy")}
+                className={
+                  !isDaily
+                    ? "inline-flex items-center justify-center rounded-full bg-black px-5 py-2 text-xs font-medium leading-[1.4] text-white cursor-pointer sm:text-sm"
+                    : "inline-flex items-center justify-center rounded-full bg-[#F4F4F6] px-5 py-2 text-xs font-medium leading-[1.4] text-[#3F3F46] hover:bg-[#EAEAEF] hover:text-black cursor-pointer sm:text-sm"
+                }
+              >
+                Casestudy
+              </button>
             </li>
           </ul>
         </nav>
@@ -271,9 +273,24 @@ export function PortfolioExplorer({
                 <Link
                   href={`/work/${client.slug}`}
                   data-cursor-text="View Casestudy"
+                  onClick={(e) => {
+                    if (!transition || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    const box = e.currentTarget.querySelector("[data-work-card-media]");
+                    const r = box?.getBoundingClientRect();
+                    if (!r) return;
+                    e.preventDefault();
+                    transition.startWorkTransition({
+                      href: `/work/${client.slug}`,
+                      posterSrc: client.coverImage.src,
+                      rect: { top: r.top, left: r.left, width: r.width, height: r.height },
+                    });
+                  }}
                   className="block text-black"
                 >
-                  <span className="relative block overflow-hidden rounded-[10px] bg-[#e6e5e5]">
+                  <span
+                    data-work-card-media
+                    className="relative block overflow-hidden rounded-[10px] bg-[#e6e5e5]"
+                  >
                     <SkeletonImage
                       src={client.coverImage.src}
                       alt={client.coverImage.alt}

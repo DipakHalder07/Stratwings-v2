@@ -23,6 +23,7 @@ export interface WebsitePortfolioItem {
 export interface CommercialVideoItem {
   id: string;
   client: string;
+  caseStudySlug?: string;
   title: string;
   category: string;
   summary: string;
@@ -177,6 +178,7 @@ export const COMMERCIAL_VIDEOS: CommercialVideoItem[] = [
   {
     id: "film-shree-shyam-1",
     client: "Shree Shyam Sweets",
+    caseStudySlug: "shree-shyam-sweets",
     title: "Heritage Mithai Brand Commercial",
     category: "Brand Commercial · 16:9",
     summary:
@@ -198,6 +200,7 @@ export const COMMERCIAL_VIDEOS: CommercialVideoItem[] = [
   {
     id: "film-shree-shyam-2",
     client: "Shree Shyam Sweets",
+    caseStudySlug: "shree-shyam-sweets",
     title: "Kitchen Craft & Festive Gifting",
     category: "Brand Film · 16:9",
     summary:
@@ -219,6 +222,7 @@ export const COMMERCIAL_VIDEOS: CommercialVideoItem[] = [
   {
     id: "film-nouri-launch",
     client: "Nouri Restaurant",
+    caseStudySlug: "nouri",
     title: "Something Fresh Finds You in Siliguri",
     category: "Brand Launch Film · 16:9",
     summary:
@@ -239,6 +243,7 @@ export const COMMERCIAL_VIDEOS: CommercialVideoItem[] = [
   {
     id: "film-chalsa-resort",
     client: "Grand Casa & Chalsa Hospitality",
+    caseStudySlug: "grand-casa",
     title: "Hospitality Crafted in North Bengal",
     category: "Brand Commercial Film · 16:9",
     summary:
@@ -300,6 +305,7 @@ export const COMMERCIAL_VIDEOS: CommercialVideoItem[] = [
   {
     id: "film-odyssey-aftermovie",
     client: "Kolkata Odyssey (B Praak Live)",
+    caseStudySlug: "kolkata-odyssey",
     title: "Live Open-Stage Campaign Aftermovie",
     category: "Event Documentary · 16:9",
     summary:

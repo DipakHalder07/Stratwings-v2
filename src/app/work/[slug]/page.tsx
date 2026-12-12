@@ -9,9 +9,9 @@ import { buildBreadcrumbJsonLd, buildVideoObjectJsonLd } from "@/lib/seo/jsonld"
 import { JsonLd } from "@/components/shared/JsonLd";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
-import { VideoPlayer } from "@/components/shared/VideoPlayer";
 import { PhoneMockup } from "@/components/shared/PhoneMockup";
 import { CosmicBlueBackdrop } from "@/components/shared/CosmicBlueBackdrop";
+import { CaseStudyHeroVideo } from "@/components/work/CaseStudyHeroVideo";
 
 interface ClientPageProps {
   params: Promise<{ slug: string }>;
@@ -44,11 +44,9 @@ export async function generateMetadata({ params }: ClientPageProps): Promise<Met
 
 function ClientShowcaseSkeleton() {
   return (
-    <div className="bg-white p-[5%]">
-      <div className="space-y-8">
-        <div className="h-14 max-w-3xl rounded bg-[#e6e5e5]" />
-        <div className="aspect-video w-full rounded-[20px] bg-[#e6e5e5]" />
-      </div>
+    <div className="bg-white px-[5%] pt-4 pb-12 sm:pt-6">
+      <div className="aspect-video w-full rounded-[20px] bg-[#f4f4f6]" />
+      <div className="mt-5 h-12 max-w-3xl rounded bg-[#f4f4f6]" />
     </div>
   );
 }
@@ -120,141 +118,115 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
       ))}
 
       <article className="bg-white text-black">
-        {/* 1. Editorial Hero Headline Matching Live Reference */}
-        <section className="relative z-[1] flex flex-col items-start bg-white p-[5%]">
-          <h1 className="text-[24px] font-bold capitalize leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]">
-            {client.headlineResult}
-          </h1>
-        </section>
+        {/* 1 & 2. Cuetone-Style Rounded Hero Film/Visual Stage + Display Headline */}
+        <CaseStudyHeroVideo
+          clientName={client.name}
+          headline={client.headlineResult}
+          coverImage={client.coverImage}
+          showcaseVideo={showcaseVideo}
+        />
 
-        {/* 2. Full-Width Rounded Cover Visual */}
-        <div className="relative z-[1] bg-white px-[5%]">
-          <span className="relative block overflow-hidden rounded-[20px] bg-[#e6e5e5]">
-            <SkeletonImage
-              src={client.coverImage.src}
-              alt={client.coverImage.alt}
-              width={client.coverImage.width}
-              height={client.coverImage.height}
-              priority
-              loading="eager"
-              skeletonTone="light"
-              skeletonSize="lg"
-              sizes="90vw"
-              className="aspect-video h-auto w-full rounded-[20px] object-cover"
-            />
-          </span>
-        </div>
-
-        {/* 3. Two-Column 30% Metadata Sidebar + 70% Editorial Story Split */}
-        <section className="relative z-[1] flex flex-col bg-white px-[5%] pt-[5%] max-[479px]:mb-[5%] sm:flex-row">
-          {/* Left Metadata Column (Services & Industry) */}
-          <div className="flex w-full flex-col items-start gap-5 max-[479px]:mb-5 sm:w-[30%] sm:gap-[30px]">
-            <div>
-              <h2 className="pb-[5px] text-[32px] font-bold leading-[36px] text-black xl:pb-0 xl:text-[24px] xl:leading-[1.4]">
-                Services
-              </h2>
-              <ul className="space-y-1">
-                {client.services.map((svcSlug) => {
-                  const svc = serviceMap.get(svcSlug);
-                  return (
-                    <li
-                      key={svcSlug}
-                      className="min-h-10 pt-[5px] text-[15px] leading-[1.6] text-black"
-                    >
-                      <Link
-                        href={`/services/${svcSlug}`}
-                        className="text-black hover:underline underline-offset-4"
+        {/* 3. Two-Column Services/Brief + Cuetone 3-Column Challenge / Solution / Results */}
+        <section className="relative z-[1] bg-white px-[5%] pt-6 pb-8">
+          <div className="flex flex-col gap-8 sm:flex-row">
+            {/* Left Metadata Column (Services & Industry) */}
+            <div className="flex w-full flex-col items-start gap-6 sm:w-[30%]">
+              <div>
+                <h2 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#66666E]">
+                  Services
+                </h2>
+                <ul className="mt-2 space-y-1">
+                  {client.services.map((svcSlug) => {
+                    const svc = serviceMap.get(svcSlug);
+                    return (
+                      <li
+                        key={svcSlug}
+                        className="text-[15px] leading-[1.6] text-black"
                       >
-                        {svc?.title ?? svcSlug}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
+                        <Link
+                          href={`/services/${svcSlug}`}
+                          className="text-black hover:underline underline-offset-4"
+                        >
+                          {svc?.title ?? svcSlug}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+
+              <div>
+                <h2 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#66666E]">
+                  Industry
+                </h2>
+                <p className="mt-2 text-[15px] leading-[1.6] text-black">
+                  {client.industryLabel}
+                </p>
+              </div>
+            </div>
+
+            {/* Right Project Brief */}
+            <div className="w-full sm:w-[70%]">
+              <h2 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#66666E]">
+                Project brief
+              </h2>
+              <p className="mt-2 max-w-3xl text-lg leading-[1.55] text-black sm:text-[22px]">
+                {client.brief}
+              </p>
+
+              {client.testimonial ? (
+                <p className="mt-6 text-[15px] italic leading-[1.6] text-[#444444]">
+                  &ldquo;{client.testimonial.quote}&rdquo; — {client.testimonial.author},{" "}
+                  {client.testimonial.role}
+                </p>
+              ) : null}
+            </div>
+          </div>
+
+          {/* Cuetone 3-Column Editorial Breakdown: Challenge · Solution · Results */}
+          <div className="mt-12 grid grid-cols-1 gap-8 border-t border-black/10 pt-10 md:grid-cols-3 md:gap-10">
+            <div>
+              <h2 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#66666E]">
+                Challenge
+              </h2>
+              <p className="mt-3 text-[15px] leading-[1.65] text-black">
+                {client.challenge}
+              </p>
             </div>
 
             <div>
-              <h2 className="pb-[5px] text-[32px] font-bold leading-[36px] text-black xl:pb-0 xl:text-[24px] xl:leading-[1.4]">
-                Industry
+              <h2 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#66666E]">
+                Solution
               </h2>
-              <ul>
-                <li className="min-h-10 pt-[5px] text-[15px] leading-[1.6] text-black">
-                  {client.industryLabel}
-                </li>
+              <p className="mt-3 text-[15px] leading-[1.65] text-black">
+                {client.approach}
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#66666E]">
+                Results
+              </h2>
+              <ul className="mt-3 space-y-2 text-[15px] leading-[1.6] text-black">
+                {client.results.counters.map((counter) => (
+                  <li key={counter.label}>
+                    <strong className="font-semibold">
+                      {counter.prefix ?? ""}
+                      {counter.value}
+                      {counter.suffix}
+                    </strong>{" "}
+                    {counter.label.toLowerCase()}
+                  </li>
+                ))}
+                {client.campaigns.map((campaign) => (
+                  <li key={campaign.title} className="text-[#444444]">
+                    {campaign.outcome}
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
-
-          {/* Right Editorial Rich-Text Narrative Matching Live Reference */}
-          <div className="w-full text-[15px] leading-[1.5] text-black max-[639px]:mt-2.5 max-[639px]:border-t max-[639px]:border-[#bfbfbf] max-[639px]:py-[5%] sm:w-[70%]">
-            <p>{client.brief}</p>
-            <p>{client.challenge}</p>
-            <p>{client.approach}</p>
-
-            {client.campaigns.length > 0 ? (
-              <>
-                <p>Our execution included:</p>
-                <ul className="mb-2.5 list-disc pl-10 text-[15px] leading-[1.5] text-[#333333] sm:text-[18px]">
-                  {client.campaigns.map((campaign) => (
-                    <li key={campaign.title}>
-                      {campaign.title}: {campaign.objective} ({campaign.outcome})
-                    </li>
-                  ))}
-                </ul>
-              </>
-            ) : null}
-
-            <p className="mt-5">The campaign didn&apos;t just perform. It converted:</p>
-            <ul className="mb-2.5 list-disc pl-10 text-[15px] leading-[1.5] text-[#333333] sm:text-[18px]">
-              {client.results.counters.map((counter) => (
-                <li key={counter.label}>
-                  {counter.prefix ?? ""}
-                  {counter.value}
-                  {counter.suffix} {counter.label.toLowerCase()}
-                </li>
-              ))}
-              {client.results.beforeAfter.map((metric) => (
-                <li key={metric.label}>
-                  {metric.label}: {metric.beforeDisplay} to {metric.afterDisplay}
-                </li>
-              ))}
-            </ul>
-
-            {client.testimonial ? (
-              <p className="mt-5">
-                &ldquo;{client.testimonial.quote}&rdquo; ({client.testimonial.author},{" "}
-                {client.testimonial.role}
-              </p>
-            ) : null}
-
-            <p className="mt-5">The Key Takeaway</p>
-            <p>
-              If you want your {client.industryLabel.toLowerCase()} brand to lead conversations
-              and drive measurable demand like {client.name},{" "}
-              <Link
-                href={`/contact?industry=${client.industry}&ref=${client.slug}`}
-                className="text-black underline underline-offset-4"
-              >
-                reach out to StratWings
-              </Link>
-              .
-            </p>
-          </div>
         </section>
-
-        {/* 4. Full-Width Campaign Film (when available) */}
-        {showcaseVideo ? (
-          <div className="relative z-[1] mt-10 bg-white px-[5%]">
-            <div className="relative aspect-video w-full overflow-hidden rounded-[20px] bg-black">
-              <VideoPlayer
-                video={showcaseVideo}
-                aspectRatio="16/9"
-                cleanPhoneFrame
-                showCaption={false}
-              />
-            </div>
-          </div>
-        ) : null}
 
         {/* 4b. Vertical Reels Showcase inside Clean Titanium iPhones */}
         {client.reels.length > 0 ? (

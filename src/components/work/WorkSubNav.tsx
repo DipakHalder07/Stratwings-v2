@@ -17,11 +17,11 @@ const PORTFOLIO_LINKS: Array<{
   label: string;
   href: string;
 }> = [
-  { key: "casestudy", label: "Casestudy", href: "/work" },
+  { key: "videos", label: "Videos", href: "/work/videos" },
   { key: "daily-creativity", label: "Daily Creativity", href: "/work?type=daily-creativity" },
   { key: "websites", label: "Websites", href: "/work/websites" },
-  { key: "videos", label: "Videos", href: "/work/videos" },
   { key: "brand-posts", label: "Brand & Posts", href: "/work/brand-posts" },
+  { key: "casestudy", label: "Casestudy", href: "/work" },
 ];
 
 export function WorkSubNav({ active }: WorkSubNavProps) {

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { Clapperboard, Heart, Send } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import type { CommercialVideoItem } from "@data/portfolios";
 import type { VideoAsset } from "@/types/common";
@@ -40,13 +41,13 @@ function BentoVideoPreviewCard({
   spanClass: string;
   onSelect: (rect: SourceRect) => void;
 }) {
-  const cardRef = React.useRef<HTMLButtonElement>(null);
+  const containerRef = React.useRef<HTMLButtonElement>(null);
   const videoRef = React.useRef<HTMLVideoElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
   React.useEffect(() => {
     if (prefersReducedMotion) return;
-    const card = cardRef.current;
+    const card = containerRef.current;
     const vid = videoRef.current;
     if (!card || !vid) return;
 
@@ -66,7 +67,7 @@ function BentoVideoPreviewCard({
   }, [prefersReducedMotion]);
 
   const handleClick = () => {
-    const r = cardRef.current?.getBoundingClientRect();
+    const r = containerRef.current?.getBoundingClientRect();
     onSelect(
       r
         ? { top: r.top, left: r.left, width: r.width, height: r.height }
@@ -74,14 +75,16 @@ function BentoVideoPreviewCard({
     );
   };
 
+  const [isLiked, setIsLiked] = React.useState(false);
+
   return (
-    <li className={cn("list-none", spanClass)}>
+    <li className={cn("group relative list-none min-h-[240px] overflow-hidden rounded-[12px] bg-[#0E0E11] sm:min-h-[280px] lg:min-h-0", spanClass)}>
       <button
-        ref={cardRef}
+        ref={containerRef}
         type="button"
         onClick={handleClick}
         aria-label={`Play ${item.title} by ${item.client}`}
-        className="relative block h-full min-h-[240px] w-full cursor-pointer overflow-hidden rounded-[12px] bg-[#0E0E11] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black sm:min-h-[280px] lg:min-h-0"
+        className="relative block h-full w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
       >
         <video
           ref={videoRef}
@@ -94,21 +97,78 @@ function BentoVideoPreviewCard({
           className="absolute inset-0 h-full w-full object-cover"
         />
 
-        {/* Subtle bottom scrim for clean title */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/75 via-black/20 to-transparent"
-        />
+        {/* Instant Cuetone `.feed` overlay (visible cleanly on hover/focus desktop, and on touch devices) */}
+        <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between p-4 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 sm:p-5">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,14,15,0.45)_0%,rgba(14,14,15,0)_34%,rgba(14,14,15,0)_52%,rgba(14,14,15,0.72)_100%)]"
+          />
 
-        <div className="relative z-10 flex h-full flex-col justify-end p-5 sm:p-6">
-          <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-white/75">
-            {item.client}
-          </p>
-          <h3 className="mt-1 text-base font-bold leading-snug text-white sm:text-lg lg:text-xl">
-            {item.title}
-          </h3>
+          {/* `.feed__top`: Top horizontal story progress bar + `@stratwings` row */}
+          <div className="relative z-10 grid gap-2.5">
+            <div aria-hidden="true" className="flex h-[3px] gap-1">
+              <span className="flex-1 overflow-hidden rounded-full bg-white/35">
+                <span className="block h-full w-full origin-left bg-white/85" />
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <span
+                aria-hidden="true"
+                className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#2257EB] ring-2 ring-white"
+              >
+                <svg viewBox="0 0 24 24" className="h-4 w-4 fill-white" aria-hidden="true">
+                  <path d="M5 17.5L11.5 6h3.2L8.2 17.5H5zm6.5 0L18 6h3.2l-6.5 11.5h-3.2z" />
+                </svg>
+              </span>
+              <span className="text-[15px] font-medium tracking-[0.01em] text-white [text-shadow:0_1px_6px_rgba(14,14,15,0.4)]">
+                stratwings
+              </span>
+              <span className="ml-auto text-white [filter:drop-shadow(0_1px_4px_rgba(14,14,15,0.4))]">
+                <Clapperboard className="h-[22px] w-[22px]" aria-hidden="true" />
+              </span>
+            </div>
+          </div>
+
+          {/* `.feed__cap`: Bold uppercase title + hashtag + pill CTA */}
+          <div className="relative z-10 grid max-w-[calc(100%-3.8rem)] justify-items-start gap-1">
+            <h3 className="text-lg font-extrabold uppercase leading-[1.05] tracking-[-0.01em] text-white sm:text-xl lg:text-[22px]">
+              {item.title}
+            </h3>
+            <p className="text-[15px] font-medium text-white/85">
+              #{item.client.toLowerCase().replace(/[^a-z0-9]+/g, "")}
+            </p>
+            <span className="mt-1 hidden items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[12.5px] font-bold uppercase tracking-[0.05em] text-[#0E0E11] sm:inline-flex">
+              <span>Watch Film</span>
+              <span aria-hidden="true">→</span>
+            </span>
+          </div>
         </div>
       </button>
+
+      {/* Sibling `.feed__rail` bottom-right actions (avoids nested button accessibility issue) */}
+      <div className="pointer-events-none absolute right-4 bottom-4 z-20 flex flex-col gap-2.5 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 sm:right-5 sm:bottom-5">
+        <button
+          type="button"
+          aria-pressed={isLiked}
+          aria-label={isLiked ? "Unlike film" : "Like film"}
+          onClick={() => setIsLiked((v) => !v)}
+          className="pointer-events-auto flex h-[46px] w-[46px] cursor-pointer items-center justify-center rounded-full bg-[#0E0E0F]/35 text-white backdrop-blur-[10px]"
+        >
+          <Heart
+            className={cn(
+              "h-[22px] w-[22px]",
+              isLiked ? "fill-[#FF3B6B] stroke-[#FF3B6B]" : ""
+            )}
+          />
+        </button>
+        <span
+          aria-hidden="true"
+          className="flex h-[46px] w-[46px] items-center justify-center rounded-full bg-[#0E0E0F]/35 text-white backdrop-blur-[10px]"
+        >
+          <Send className="h-[22px] w-[22px]" />
+        </span>
+      </div>
     </li>
   );
 }
