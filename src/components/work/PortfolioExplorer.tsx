@@ -126,11 +126,11 @@ export function PortfolioExplorer({
         </div>
       </section>
 
-      {/* Top Hairline Divider + Right-Aligned Work Type Pills */}
+      {/* Minimal Right-Aligned Work Type Switcher */}
       <div className="relative z-[1] bg-white px-[5%]">
         <nav
           aria-label="Work type"
-          className="flex flex-col gap-3 border-t border-[#bdbdbd] py-2.5 sm:flex-row sm:items-center sm:justify-between sm:py-5"
+          className="flex flex-col gap-3 py-2 sm:flex-row sm:items-center sm:justify-between sm:py-4"
         >
           {hasActiveFacet ? (
             <div className="flex flex-wrap items-center gap-3 text-sm text-[#3F3F46]">
@@ -163,8 +163,8 @@ export function PortfolioExplorer({
                 onClick={() => updateWorkTab("casestudy")}
                 className={
                   !isDaily
-                    ? "inline-flex items-center justify-center rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-5 py-2.5 text-xs font-medium leading-[1.4] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] cursor-pointer sm:px-6 sm:text-sm"
-                    : "inline-flex items-center justify-center rounded-[10px] border border-black/20 bg-white px-5 py-2.5 text-xs font-medium leading-[1.4] text-black shadow-[0_2px_6px_-2px_rgba(0,0,0,0.06)] hover:border-black cursor-pointer sm:px-6 sm:text-sm"
+                    ? "inline-flex items-center justify-center rounded-full bg-black px-5 py-2 text-xs font-medium leading-[1.4] text-white cursor-pointer sm:text-sm"
+                    : "inline-flex items-center justify-center rounded-full bg-[#F4F4F6] px-5 py-2 text-xs font-medium leading-[1.4] text-[#3F3F46] hover:bg-[#EAEAEF] hover:text-black cursor-pointer sm:text-sm"
                 }
               >
                 Casestudy
@@ -177,8 +177,8 @@ export function PortfolioExplorer({
                 onClick={() => updateWorkTab("daily-creativity")}
                 className={
                   isDaily
-                    ? "inline-flex items-center justify-center rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-5 py-2.5 text-xs font-medium leading-[1.4] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] cursor-pointer sm:px-6 sm:text-sm"
-                    : "inline-flex items-center justify-center rounded-[10px] border border-black/20 bg-white px-5 py-2.5 text-xs font-medium leading-[1.4] text-black shadow-[0_2px_6px_-2px_rgba(0,0,0,0.06)] hover:border-black cursor-pointer sm:px-6 sm:text-sm"
+                    ? "inline-flex items-center justify-center rounded-full bg-black px-5 py-2 text-xs font-medium leading-[1.4] text-white cursor-pointer sm:text-sm"
+                    : "inline-flex items-center justify-center rounded-full bg-[#F4F4F6] px-5 py-2 text-xs font-medium leading-[1.4] text-[#3F3F46] hover:bg-[#EAEAEF] hover:text-black cursor-pointer sm:text-sm"
                 }
               >
                 Daily Creativity
@@ -187,7 +187,7 @@ export function PortfolioExplorer({
             <li>
               <Link
                 href="/work/websites"
-                className="inline-flex items-center justify-center rounded-[10px] border border-black/20 bg-white px-5 py-2.5 text-xs font-medium leading-[1.4] text-black shadow-[0_2px_6px_-2px_rgba(0,0,0,0.06)] hover:border-black sm:px-6 sm:text-sm"
+                className="inline-flex items-center justify-center rounded-full bg-[#F4F4F6] px-5 py-2 text-xs font-medium leading-[1.4] text-[#3F3F46] hover:bg-[#EAEAEF] hover:text-black sm:text-sm"
               >
                 Websites
               </Link>
@@ -195,7 +195,7 @@ export function PortfolioExplorer({
             <li>
               <Link
                 href="/work/videos"
-                className="inline-flex items-center justify-center rounded-[10px] border border-black/20 bg-white px-5 py-2.5 text-xs font-medium leading-[1.4] text-black shadow-[0_2px_6px_-2px_rgba(0,0,0,0.06)] hover:border-black sm:px-6 sm:text-sm"
+                className="inline-flex items-center justify-center rounded-full bg-[#F4F4F6] px-5 py-2 text-xs font-medium leading-[1.4] text-[#3F3F46] hover:bg-[#EAEAEF] hover:text-black sm:text-sm"
               >
                 Videos
               </Link>
@@ -203,7 +203,7 @@ export function PortfolioExplorer({
             <li>
               <Link
                 href="/work/brand-posts"
-                className="inline-flex items-center justify-center rounded-[10px] border border-black/20 bg-white px-5 py-2.5 text-xs font-medium leading-[1.4] text-black shadow-[0_2px_6px_-2px_rgba(0,0,0,0.06)] hover:border-black sm:px-6 sm:text-sm"
+                className="inline-flex items-center justify-center rounded-full bg-[#F4F4F6] px-5 py-2 text-xs font-medium leading-[1.4] text-[#3F3F46] hover:bg-[#EAEAEF] hover:text-black sm:text-sm"
               >
                 Brand &amp; Posts
               </Link>

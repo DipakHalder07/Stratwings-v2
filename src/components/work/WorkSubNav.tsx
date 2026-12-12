@@ -29,7 +29,7 @@ export function WorkSubNav({ active }: WorkSubNavProps) {
     <div className="relative z-[1] bg-white px-[5%]">
       <nav
         aria-label="Work type"
-        className="flex flex-col gap-3 border-t border-[#bdbdbd] py-3 sm:flex-row sm:items-center sm:justify-end sm:py-5"
+        className="flex flex-col gap-3 py-2 sm:flex-row sm:items-center sm:justify-end sm:py-4"
       >
         <ul className="flex flex-wrap items-center gap-2 sm:gap-2.5">
           {PORTFOLIO_LINKS.map((item) => {
@@ -40,10 +40,10 @@ export function WorkSubNav({ active }: WorkSubNavProps) {
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "inline-flex items-center justify-center rounded-[10px] border px-5 py-2.5 text-xs font-medium leading-[1.4] sm:px-6 sm:text-sm",
+                    "inline-flex items-center justify-center rounded-full px-5 py-2 text-xs font-medium leading-[1.4] sm:px-5 sm:text-sm",
                     isActive
-                      ? "border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)]"
-                      : "border-black/20 bg-white text-black shadow-[0_2px_6px_-2px_rgba(0,0,0,0.06)] hover:border-black"
+                      ? "bg-black text-white"
+                      : "bg-[#F4F4F6] text-[#3F3F46] hover:bg-[#EAEAEF] hover:text-black"
                   )}
                 >
                   {item.label}
