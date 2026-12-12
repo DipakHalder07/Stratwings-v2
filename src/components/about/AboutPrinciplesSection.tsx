@@ -154,7 +154,7 @@ export function AboutPrinciplesSection({
               <li
                 key={item.id}
                 data-principle-card
-                className="flex flex-col rounded-[20px] border border-black/10 bg-white p-7"
+                className="flex flex-col rounded-[20px] bg-[#FAFAFB] p-7"
               >
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F2F3F5] text-black">
                   <Icon className="h-5 w-5" aria-hidden={true} />
