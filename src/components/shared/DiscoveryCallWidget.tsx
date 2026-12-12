@@ -71,6 +71,7 @@ export function DiscoveryCallWidget() {
   const [selectedSlot, setSelectedSlot] = React.useState<string>("12:00 PM");
   const [settings, setSettings] = React.useState<WidgetSettings>(FALLBACK_SETTINGS);
   const [bookedSlots, setBookedSlots] = React.useState<string[]>([]);
+  const [isOverFooter, setIsOverFooter] = React.useState(false);
 
   const [name, setName] = React.useState("");
   const [email, setEmail] = React.useState("");
@@ -108,6 +109,22 @@ export function DiscoveryCallWidget() {
       // Fall back gracefully
     }
   }, []);
+
+  // Hide floating booking launcher whenever the page footer enters view
+  React.useEffect(() => {
+    if (isDashboard) return;
+    const footer = document.querySelector("footer");
+    if (!footer) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setIsOverFooter(Boolean(entries[0]?.isIntersecting));
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, [isDashboard, pathname]);
 
   // Load initial settings & upcoming dates
   React.useEffect(() => {
@@ -407,7 +424,13 @@ export function DiscoveryCallWidget() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end">
+    <div
+      className={
+        isOverFooter && !isOpen && !isClosing
+          ? "fixed bottom-5 right-5 z-40 hidden flex-col items-end"
+          : "fixed bottom-5 right-5 z-40 flex flex-col items-end"
+      }
+    >
       {/* Expanding White Booking Card (stays mounted during GSAP close exit) */}
       {isOpen || isClosing ? (
         <div
