@@ -2,11 +2,12 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 export type ActivePortfolioSection =
-  | "casestudy"
+  | "all"
+  | "videos"
   | "daily-creativity"
   | "websites"
-  | "videos"
-  | "brand-posts";
+  | "brand-posts"
+  | "casestudy";
 
 interface WorkSubNavProps {
   active: ActivePortfolioSection;
@@ -17,11 +18,12 @@ const PORTFOLIO_LINKS: Array<{
   label: string;
   href: string;
 }> = [
+  { key: "all", label: "All", href: "/work" },
   { key: "videos", label: "Videos", href: "/work/videos" },
   { key: "daily-creativity", label: "Daily Creativity", href: "/work?type=daily-creativity" },
   { key: "websites", label: "Websites", href: "/work/websites" },
   { key: "brand-posts", label: "Brand & Posts", href: "/work/brand-posts" },
-  { key: "casestudy", label: "Casestudy", href: "/work" },
+  { key: "casestudy", label: "Casestudy", href: "/work?type=casestudy" },
 ];
 
 export function WorkSubNav({ active }: WorkSubNavProps) {
@@ -29,7 +31,7 @@ export function WorkSubNav({ active }: WorkSubNavProps) {
     <div className="relative z-[1] bg-white px-[5%]">
       <nav
         aria-label="Work type"
-        className="flex flex-col gap-3 py-2 sm:flex-row sm:items-center sm:justify-end sm:py-4"
+        className="flex flex-col gap-3 py-2 sm:flex-row sm:items-center sm:justify-between sm:py-4"
       >
         <ul className="flex flex-wrap items-center gap-2 sm:gap-2.5">
           {PORTFOLIO_LINKS.map((item) => {
@@ -40,10 +42,10 @@ export function WorkSubNav({ active }: WorkSubNavProps) {
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "inline-flex items-center justify-center rounded-full px-5 py-2 text-xs font-medium leading-[1.4] sm:px-5 sm:text-sm",
+                    "inline-flex items-center justify-center rounded-full px-5 py-2 text-xs font-medium uppercase tracking-[0.04em] leading-[1.4] sm:px-5 sm:text-[13px]",
                     isActive
-                      ? "bg-black text-white"
-                      : "bg-[#F4F4F6] text-[#3F3F46] hover:bg-[#EAEAEF] hover:text-black"
+                      ? "bg-[#2257EB] text-white"
+                      : "border border-black/12 bg-white text-black hover:border-black/40"
                   )}
                 >
                   {item.label}

@@ -3,15 +3,36 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import {
+  BRAND_POST_PORTFOLIO,
+  COMMERCIAL_VIDEOS,
+  WEBSITE_PORTFOLIO,
+} from "@data/portfolios";
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
+import { Lightbox } from "@/components/shared/Lightbox";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { useWorkRouteTransition } from "@/components/motion/WorkRouteTransition";
+import {
+  CUETONE_BENTO_PATTERN,
+  CuetoneFeedCard,
+  type CuetoneCardSourceRect,
+} from "@/components/work/CuetoneFeedCard";
+import {
+  FilmTheatreModal,
+  type SourceRect,
+} from "@/components/work/FilmTheatreModal";
 import type { ClientCaseStudy } from "@/types/client";
 import type { IndustryItem } from "@/types/home";
 import type { ServiceDetail } from "@/types/service";
-import type { IndustrySlug, ServiceSlug } from "@/types/common";
+import type {
+  IndustrySlug,
+  MediaAsset,
+  ServiceSlug,
+  VideoAsset,
+} from "@/types/common";
+import { cn } from "@/lib/utils";
 
-type WorkTab = "casestudy" | "daily-creativity";
+type WorkTab = "all" | "daily-creativity" | "casestudy";
 
 interface PortfolioExplorerProps {
   clients: ClientCaseStudy[];
@@ -24,13 +45,28 @@ interface DailyCreativeItem {
   clientSlug: string;
   clientName: string;
   title: string;
-  image: {
-    src: string;
-    alt: string;
-    width: number;
-    height: number;
-  };
+  image: MediaAsset;
 }
+
+type MixedWorkItem =
+  | {
+      id: string;
+      kind: "video";
+      title: string;
+      tag: string;
+      ctaLabel: string;
+      video: VideoAsset;
+      clientName: string;
+    }
+  | {
+      id: string;
+      kind: "photo";
+      title: string;
+      tag: string;
+      ctaLabel: string;
+      image: MediaAsset;
+      slides: MediaAsset[];
+    };
 
 /** Strips redundant leading `"Brand Name: "` prefix so the bold brand line isn't repeated. */
 function formatHeadline(headline: string, clientName: string): string {
@@ -50,10 +86,24 @@ export function PortfolioExplorer({
   const searchParams = useSearchParams();
   const transition = useWorkRouteTransition();
 
-  const activeTab: WorkTab =
-    searchParams.get("type") === "daily-creativity" ? "daily-creativity" : "casestudy";
+  const [activeFilm, setActiveFilm] = React.useState<{
+    video: VideoAsset;
+    clientName: string;
+    originRect: SourceRect;
+  } | null>(null);
+  const [lightboxIndex, setLightboxIndex] = React.useState<number | null>(null);
+
   const activeIndustry = (searchParams.get("industry") || "all") as IndustrySlug | "all";
   const activeService = (searchParams.get("service") || "all") as ServiceSlug | "all";
+  const hasActiveFacet = activeIndustry !== "all" || activeService !== "all";
+
+  const typeParam = searchParams.get("type");
+  const activeTab: WorkTab =
+    typeParam === "daily-creativity"
+      ? "daily-creativity"
+      : typeParam === "casestudy" || hasActiveFacet
+        ? "casestudy"
+        : "all";
 
   const serviceTitleMap = React.useMemo(
     () => new Map(services.map((s) => [s.slug, s.shortTitle])),
@@ -68,6 +118,28 @@ export function PortfolioExplorer({
       return matchIndustry && matchService;
     });
   }, [clients, activeIndustry, activeService]);
+
+  // Collect up to 4 clean non-cover stills per client slug for live carousel progress bars
+  const clientStillsBySlug = React.useMemo(() => {
+    const map = new Map<string, MediaAsset[]>();
+    for (const client of clients) {
+      const seen = new Set<string>();
+      const stills: MediaAsset[] = [];
+      const candidates: MediaAsset[] = [
+        ...client.photoshootGallery,
+        ...client.bestPosts.map((p) => p.image),
+        ...client.stories.map((s) => s.media),
+      ];
+      for (const img of candidates) {
+        if (img.src.includes("-cover.") || seen.has(img.src)) continue;
+        seen.add(img.src);
+        stills.push(img);
+        if (stills.length >= 4) break;
+      }
+      map.set(client.slug, stills);
+    }
+    return map;
+  }, [clients]);
 
   const dailyCreatives = React.useMemo<DailyCreativeItem[]>(() => {
     const seenImages = new Set<string>();
@@ -90,16 +162,97 @@ export function PortfolioExplorer({
     return items;
   }, [filteredClients]);
 
-  const updateWorkTab = (nextTab: WorkTab) => {
-    const params = new URLSearchParams(searchParams.toString());
-    if (nextTab === "casestudy") {
-      params.delete("type");
-    } else {
-      params.set("type", "daily-creativity");
+  // "All" tab combines Videos + Brand & Posts + Websites (never includes Case Studies)
+  const allWorkItems = React.useMemo<MixedWorkItem[]>(() => {
+    const seenSrc = new Set<string>();
+
+    const buildSlides = (primary: MediaAsset, caseStudyHref?: string): MediaAsset[] => {
+      const slug = caseStudyHref?.replace("/work/", "");
+      const extras = (slug ? clientStillsBySlug.get(slug) : undefined) ?? [];
+      const merged: MediaAsset[] = [primary];
+      for (const extra of extras) {
+        if (extra.src !== primary.src && merged.length < 4) {
+          merged.push(extra);
+        }
+      }
+      return merged;
+    };
+
+    const videoItems: MixedWorkItem[] = [];
+    for (const item of COMMERCIAL_VIDEOS) {
+      if (seenSrc.has(item.video.poster.src)) continue;
+      seenSrc.add(item.video.poster.src);
+      videoItems.push({
+        id: item.id,
+        kind: "video",
+        title: item.title,
+        tag: item.client.toLowerCase().replace(/[^a-z0-9]+/g, ""),
+        ctaLabel: "Watch Film",
+        video: item.video,
+        clientName: item.client,
+      });
     }
-    const query = params.toString();
-    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
-  };
+
+    const brandPostItems: MixedWorkItem[] = [];
+    for (const post of BRAND_POST_PORTFOLIO) {
+      if (post.src.includes("-cover.") || seenSrc.has(post.src)) continue;
+      seenSrc.add(post.src);
+      const primary: MediaAsset = {
+        src: post.src,
+        alt: post.alt,
+        width: post.width,
+        height: post.height,
+      };
+      brandPostItems.push({
+        id: `all-${post.id}`,
+        kind: "photo",
+        title: post.title,
+        tag: post.client.toLowerCase().replace(/[^a-z0-9]+/g, ""),
+        ctaLabel: "View Creative",
+        image: primary,
+        slides: buildSlides(primary, post.caseStudyHref),
+      });
+      if (brandPostItems.length >= 4) break;
+    }
+
+    const websiteItems: MixedWorkItem[] = [];
+    for (const site of WEBSITE_PORTFOLIO) {
+      if (seenSrc.has(site.image.src)) continue;
+      seenSrc.add(site.image.src);
+      websiteItems.push({
+        id: `all-${site.id}`,
+        kind: "photo",
+        title: site.title,
+        tag: site.brand.toLowerCase().replace(/[^a-z0-9]+/g, ""),
+        ctaLabel: "Preview Build",
+        image: site.image,
+        slides: buildSlides(site.image, site.caseStudyHref),
+      });
+      if (websiteItems.length >= 3) break;
+    }
+
+    const merged: MixedWorkItem[] = [];
+    const maxLen = Math.max(
+      videoItems.length,
+      brandPostItems.length,
+      websiteItems.length
+    );
+    for (let i = 0; i < maxLen; i++) {
+      if (videoItems[i]) merged.push(videoItems[i]!);
+      if (brandPostItems[i]) merged.push(brandPostItems[i]!);
+      if (websiteItems[i]) merged.push(websiteItems[i]!);
+    }
+    return merged;
+  }, [clientStillsBySlug]);
+
+  const allPhotoAssets = React.useMemo<MediaAsset[]>(() => {
+    if (activeTab === "daily-creativity") {
+      return dailyCreatives.map((d) => d.image);
+    }
+    return allWorkItems
+      .filter((item): item is Extract<MixedWorkItem, { kind: "photo" }> => item.kind === "photo")
+      .map((item) => item.image);
+  }, [activeTab, allWorkItems, dailyCreatives]);
 
   const resetAllFilters = () => {
     const params = new URLSearchParams(searchParams.toString());
@@ -109,39 +262,51 @@ export function PortfolioExplorer({
     router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
   };
 
-  const hasActiveFacet = activeIndustry !== "all" || activeService !== "all";
   const activeIndustryName =
     industries.find((i) => i.slug === activeIndustry)?.name ?? activeIndustry;
-  const isDaily = activeTab === "daily-creativity";
+
+  const headingByTab: Record<WorkTab, string> = {
+    all: "Films, Campaigns & Creative Craft",
+    "daily-creativity": "Our Work Is Bringing Ideas To Life",
+    casestudy: "Explore Our Latest Work",
+  };
+
+  const tabButtonClass = (active: boolean) =>
+    cn(
+      "inline-flex items-center justify-center rounded-full px-5 py-2 text-xs font-medium uppercase tracking-[0.04em] leading-[1.4] cursor-pointer sm:text-[13px]",
+      active
+        ? "bg-[#2257EB] text-white"
+        : "border border-black/12 bg-white text-black hover:border-black/40"
+    );
 
   return (
     <GsapPageReveal className="bg-white text-black">
-      {/* Minimal Editorial Title Matching Live Reference */}
+      {/* Minimal Editorial Title */}
       <section className="relative z-[1] flex flex-col items-start bg-white p-[5%]">
         <div className="overflow-hidden">
           <h1
             data-gsap-line
             className="text-[24px] font-bold capitalize leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]"
           >
-            {isDaily ? "Our Work Is Bringing Ideas To Life" : "Explore Our Latest Work"}
+            {headingByTab[activeTab]}
           </h1>
         </div>
       </section>
 
-      {/* Minimal Right-Aligned Work Type Switcher */}
+      {/* Consistent Cuetone Pill Navigation Bar */}
       <div className="relative z-[1] bg-white px-[5%]">
         <nav
           aria-label="Work type"
           className="flex flex-col gap-3 py-2 sm:flex-row sm:items-center sm:justify-between sm:py-4"
         >
-          {hasActiveFacet ? (
+          {hasActiveFacet && activeTab === "casestudy" ? (
             <div className="flex flex-wrap items-center gap-3 text-sm text-[#3F3F46]">
               <span>
                 Showing{" "}
                 <strong className="font-semibold text-black tabular-nums">
-                  {isDaily ? dailyCreatives.length : filteredClients.length}
+                  {filteredClients.length}
                 </strong>{" "}
-                {isDaily ? "creatives" : filteredClients.length === 1 ? "casestudy" : "casestudies"}
+                {filteredClients.length === 1 ? "casestudy" : "casestudies"}
                 {activeIndustry !== "all" ? ` in ${activeIndustryName}` : ""}
                 {activeService !== "all"
                   ? ` · ${serviceTitleMap.get(activeService) ?? activeService}`
@@ -157,33 +322,39 @@ export function PortfolioExplorer({
             </div>
           ) : null}
 
-          <ul className="flex flex-wrap items-center gap-2 sm:ml-auto sm:gap-2.5">
+          <ul className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+            <li>
+              <Link
+                href="/work"
+                scroll={false}
+                aria-current={activeTab === "all" ? "page" : undefined}
+                className={tabButtonClass(activeTab === "all")}
+              >
+                All
+              </Link>
+            </li>
             <li>
               <Link
                 href="/work/videos"
-                className="inline-flex items-center justify-center rounded-full bg-[#F4F4F6] px-5 py-2 text-xs font-medium leading-[1.4] text-[#3F3F46] hover:bg-[#EAEAEF] hover:text-black sm:text-sm"
+                className={tabButtonClass(false)}
               >
                 Videos
               </Link>
             </li>
             <li>
-              <button
-                type="button"
-                aria-pressed={isDaily}
-                onClick={() => updateWorkTab("daily-creativity")}
-                className={
-                  isDaily
-                    ? "inline-flex items-center justify-center rounded-full bg-black px-5 py-2 text-xs font-medium leading-[1.4] text-white cursor-pointer sm:text-sm"
-                    : "inline-flex items-center justify-center rounded-full bg-[#F4F4F6] px-5 py-2 text-xs font-medium leading-[1.4] text-[#3F3F46] hover:bg-[#EAEAEF] hover:text-black cursor-pointer sm:text-sm"
-                }
+              <Link
+                href="/work?type=daily-creativity"
+                scroll={false}
+                aria-current={activeTab === "daily-creativity" ? "page" : undefined}
+                className={tabButtonClass(activeTab === "daily-creativity")}
               >
                 Daily Creativity
-              </button>
+              </Link>
             </li>
             <li>
               <Link
                 href="/work/websites"
-                className="inline-flex items-center justify-center rounded-full bg-[#F4F4F6] px-5 py-2 text-xs font-medium leading-[1.4] text-[#3F3F46] hover:bg-[#EAEAEF] hover:text-black sm:text-sm"
+                className={tabButtonClass(false)}
               >
                 Websites
               </Link>
@@ -191,69 +362,98 @@ export function PortfolioExplorer({
             <li>
               <Link
                 href="/work/brand-posts"
-                className="inline-flex items-center justify-center rounded-full bg-[#F4F4F6] px-5 py-2 text-xs font-medium leading-[1.4] text-[#3F3F46] hover:bg-[#EAEAEF] hover:text-black sm:text-sm"
+                className={tabButtonClass(false)}
               >
                 Brand &amp; Posts
               </Link>
             </li>
             <li>
-              <button
-                type="button"
-                aria-pressed={!isDaily}
-                onClick={() => updateWorkTab("casestudy")}
-                className={
-                  !isDaily
-                    ? "inline-flex items-center justify-center rounded-full bg-black px-5 py-2 text-xs font-medium leading-[1.4] text-white cursor-pointer sm:text-sm"
-                    : "inline-flex items-center justify-center rounded-full bg-[#F4F4F6] px-5 py-2 text-xs font-medium leading-[1.4] text-[#3F3F46] hover:bg-[#EAEAEF] hover:text-black cursor-pointer sm:text-sm"
-                }
+              <Link
+                href="/work?type=casestudy"
+                scroll={false}
+                aria-current={activeTab === "casestudy" ? "page" : undefined}
+                className={tabButtonClass(activeTab === "casestudy")}
               >
                 Casestudy
-              </button>
+              </Link>
             </li>
           </ul>
         </nav>
       </div>
 
-      {/* Borderless 3-Column Portfolio Grid */}
+      {/* Active Work View */}
       <section
-        aria-label={isDaily ? "Daily creativity" : "Case studies"}
+        aria-label={headingByTab[activeTab]}
         className="relative z-[1] bg-white px-[5%] pb-[5%]"
       >
-        {isDaily ? (
+        {activeTab === "all" ? (
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-flow-dense lg:grid-cols-12 lg:auto-rows-[clamp(7rem,9.5vw,12rem)] lg:gap-[clamp(0.75rem,1.2vw,1.25rem)]">
+            {allWorkItems.map((item, idx) => (
+              <CuetoneFeedCard
+                key={item.id}
+                title={item.title}
+                tag={item.tag}
+                kind={item.kind}
+                ctaLabel={item.ctaLabel}
+                slides={item.kind === "photo" ? item.slides : undefined}
+                imageSrc={item.kind === "video" ? item.video.poster.src : item.image.src}
+                imageAlt={item.kind === "video" ? item.video.poster.alt : item.image.alt}
+                imageWidth={
+                  item.kind === "video" ? item.video.poster.width : item.image.width
+                }
+                imageHeight={
+                  item.kind === "video" ? item.video.poster.height : item.image.height
+                }
+                videoUrl={item.kind === "video" ? item.video.url : undefined}
+                spanClass={
+                  CUETONE_BENTO_PATTERN[idx % CUETONE_BENTO_PATTERN.length] ??
+                  "lg:col-span-6 lg:row-span-2"
+                }
+                priority={idx < 2}
+                onSelect={(rect: CuetoneCardSourceRect) => {
+                  if (item.kind === "video") {
+                    setActiveFilm({
+                      video: item.video,
+                      clientName: item.clientName,
+                      originRect: rect,
+                    });
+                  } else {
+                    const photoIdx = allPhotoAssets.findIndex(
+                      (img) => img.src === item.image.src
+                    );
+                    setLightboxIndex(photoIdx >= 0 ? photoIdx : 0);
+                  }
+                }}
+              />
+            ))}
+          </ul>
+        ) : activeTab === "daily-creativity" ? (
           dailyCreatives.length > 0 ? (
-            <ul
-              data-gsap-stagger-group
-              className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
-            >
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-flow-dense lg:grid-cols-12 lg:auto-rows-[clamp(7rem,9.5vw,12rem)] lg:gap-[clamp(0.75rem,1.2vw,1.25rem)]">
               {dailyCreatives.map((item, idx) => (
-                <li
+                <CuetoneFeedCard
                   key={item.id}
-                  data-gsap-stagger-item
-                  className="sm:px-[5px] sm:py-2.5"
-                >
-                  <Link
-                    href={`/work/${item.clientSlug}`}
-                    data-cursor-text="View Now"
-                    className="block text-black"
-                  >
-                    <span className="relative block overflow-hidden rounded-[10px] bg-[#e6e5e5]">
-                      <SkeletonImage
-                        src={item.image.src}
-                        alt={item.image.alt}
-                        width={item.image.width}
-                        height={item.image.height}
-                        loading={idx < 3 ? "eager" : "lazy"}
-                        skeletonTone="light"
-                        skeletonSize="md"
-                        sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-                        className="aspect-square h-auto w-full rounded-[10px] object-cover"
-                      />
-                    </span>
-                    <h2 className="mt-2.5 text-sm font-normal leading-[1.2] text-black sm:leading-[1.4] min-[1440px]:text-base min-[1800px]:text-[22px]">
-                      {item.clientName}: {item.title}
-                    </h2>
-                  </Link>
-                </li>
+                  title={item.title}
+                  tag={item.clientName.toLowerCase().replace(/[^a-z0-9]+/g, "")}
+                  kind="photo"
+                  ctaLabel="View Creative"
+                  slides={[
+                    item.image,
+                    ...((clientStillsBySlug.get(item.clientSlug) ?? [])
+                      .filter((s) => s.src !== item.image.src)
+                      .slice(0, 3)),
+                  ]}
+                  imageSrc={item.image.src}
+                  imageAlt={item.image.alt}
+                  imageWidth={item.image.width}
+                  imageHeight={item.image.height}
+                  spanClass={
+                    CUETONE_BENTO_PATTERN[idx % CUETONE_BENTO_PATTERN.length] ??
+                    "lg:col-span-4 lg:row-span-2"
+                  }
+                  priority={idx < 3}
+                  onSelect={() => setLightboxIndex(idx)}
+                />
               ))}
             </ul>
           ) : (
@@ -317,6 +517,19 @@ export function PortfolioExplorer({
           <EmptyWorkState onReset={resetAllFilters} />
         )}
       </section>
+
+      <FilmTheatreModal
+        video={activeFilm?.video ?? null}
+        clientName={activeFilm?.clientName}
+        originRect={activeFilm?.originRect ?? null}
+        onClose={() => setActiveFilm(null)}
+      />
+
+      <Lightbox
+        images={allPhotoAssets}
+        activeIndex={lightboxIndex}
+        onIndexChange={setLightboxIndex}
+      />
     </GsapPageReveal>
   );
 }
