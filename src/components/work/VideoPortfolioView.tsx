@@ -9,27 +9,19 @@ import { VideoPlayer } from "@/components/shared/VideoPlayer";
 import { PhoneMockup } from "@/components/shared/PhoneMockup";
 import { CosmicBlueBackdrop } from "@/components/shared/CosmicBlueBackdrop";
 import { getGsap } from "@/lib/gsap";
-import { cn } from "@/lib/utils";
 
 interface VideoPortfolioViewProps {
   commercialFilms: CommercialVideoItem[];
   reels: VideoAsset[];
 }
 
-type VideoTab = "all" | "films" | "reels";
-
 export function VideoPortfolioView({
   commercialFilms,
   reels,
 }: VideoPortfolioViewProps) {
   const reelsSectionRef = React.useRef<HTMLElement>(null);
-  const [tab, setTab] = React.useState<VideoTab>("all");
-
-  const showFilms = tab === "all" || tab === "films";
-  const showReels = tab === "all" || tab === "reels";
 
   React.useEffect(() => {
-    if (!showReels) return;
     const { gsap } = getGsap();
     const mm = gsap.matchMedia();
 
@@ -54,52 +46,22 @@ export function VideoPortfolioView({
     });
 
     return () => mm.revert();
-  }, [showReels]);
+  }, []);
 
   return (
     <div className="bg-white text-black">
-      {/* Format Switcher inside px-[5%] */}
-      <div className="px-[5%] pt-4 pb-8">
-        <div className="flex flex-wrap items-center gap-2">
-          {[
-            { key: "all" as const, label: "All Video Formats" },
-            { key: "films" as const, label: "Brand Films (16:9)" },
-            { key: "reels" as const, label: "Vertical Reels (9:16)" },
-          ].map((option) => {
-            const active = tab === option.key;
-            return (
-              <button
-                key={option.key}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setTab(option.key)}
-                className={cn(
-                  "rounded-[10px] border px-4 py-2 text-xs font-medium cursor-pointer sm:text-sm",
-                  active
-                    ? "border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)]"
-                    : "border-black/20 bg-white text-black shadow-[0_2px_6px_-2px_rgba(0,0,0,0.06)] hover:border-black"
-                )}
-              >
-                {option.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
       {/* Band 1: Widescreen 16:9 Commercial Brand Films on White */}
-      {showFilms ? (
-        <section
-          aria-label="Commercial Brand Films"
-          className="bg-white px-[5%] pb-16 md:pb-20"
-        >
+      <section
+        aria-label="Commercial Brand Films"
+        className="bg-white px-[5%] pb-16 md:pb-20"
+      >
           <h2 className="mb-8 text-[24px] font-bold leading-[1.2] text-black sm:text-[32px]">
             Commercials &amp; Brand Films
           </h2>
 
-          <ul className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
+          <ul className="columns-1 gap-8 space-y-10 md:columns-2">
             {commercialFilms.map((item, idx) => (
-              <li key={item.id} className="flex flex-col">
+              <li key={item.id} className="flex break-inside-avoid flex-col">
                 <div className="overflow-hidden rounded-[12px] bg-black">
                   <VideoPlayer
                     video={item.video}
@@ -131,19 +93,14 @@ export function VideoPortfolioView({
                   <p className="mt-1 text-xs font-medium text-[#666666]">
                     {item.client} · {item.category}
                   </p>
-                  <p className="mt-1.5 text-[14px] leading-[1.6] text-[#444444]">
-                    {item.summary}
-                  </p>
                 </div>
               </li>
             ))}
           </ul>
         </section>
-      ) : null}
 
       {/* Band 2: Full-Width Cosmic Blue Stage with 4-Column Titanium iPhone Grid */}
-      {showReels ? (
-        <section
+      <section
           ref={reelsSectionRef}
           aria-label="Vertical 9:16 Reels Showcase"
           className="relative overflow-hidden bg-[#050817] py-18 text-white md:py-24"
@@ -186,7 +143,6 @@ export function VideoPortfolioView({
             </div>
           </div>
         </section>
-      ) : null}
     </div>
   );
 }
