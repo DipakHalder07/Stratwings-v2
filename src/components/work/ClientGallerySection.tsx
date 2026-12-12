@@ -28,7 +28,7 @@ export function ClientGallerySection({
   const useTwoColGrid = images.length === 2 || images.length === 4;
 
   return (
-    <section className={cn("border-b border-line bg-surface py-16 md:py-22", className)}>
+    <section className={cn("bg-surface py-16 md:py-22", className)}>
       <div className="container-editorial">
         <SectionHeading
           title={title}
