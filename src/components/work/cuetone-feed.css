@@ -1,0 +1,211 @@
+/* Scoped Cuetone `.feed` bento card hover, scrim fade, and Like burst choreography */
+.feed-card {
+  container-type: inline-size;
+  --feed-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.feed-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  color: #ffffff;
+}
+
+.feed-overlay::before,
+.feed-overlay::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.feed-overlay::before {
+  top: 0;
+  height: 38%;
+  max-height: 9rem;
+  background: linear-gradient(180deg, rgba(14, 14, 15, 0.5) 0%, rgba(14, 14, 15, 0) 100%);
+}
+
+.feed-overlay::after {
+  bottom: 0;
+  height: 55%;
+  background: linear-gradient(0deg, rgba(14, 14, 15, 0.7) 0%, rgba(14, 14, 15, 0) 100%);
+}
+
+.feed-top {
+  opacity: 0;
+  translate: 0 -0.8rem;
+  transition: opacity 0.35s ease, translate 0.55s var(--feed-ease);
+}
+
+.feed-cap > * {
+  opacity: 0;
+  translate: 0 0.9rem;
+  transition: opacity 0.35s ease, translate 0.55s var(--feed-ease);
+}
+
+.feed-cap > :nth-child(2) {
+  transition-delay: 0.04s;
+}
+
+.feed-cap > :nth-child(3) {
+  transition-delay: 0.08s;
+}
+
+.feed-cap > :nth-child(4) {
+  transition-delay: 0.12s;
+}
+
+.feed-rail > .feed-act {
+  opacity: 0;
+  translate: 1rem 0;
+  transition:
+    opacity 0.35s ease,
+    translate 0.55s var(--feed-ease),
+    background 0.25s ease,
+    scale 0.25s var(--feed-ease);
+}
+
+.feed-rail > .feed-act:nth-child(2) {
+  transition-delay: 0.05s, 0.05s, 0s, 0s;
+}
+
+.feed-act:active {
+  scale: 0.88;
+}
+
+.feed-act svg {
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+@keyframes cuetone-feed-pop {
+  0% {
+    scale: 0.6;
+  }
+  45% {
+    scale: 1.3;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes cuetone-feed-spark {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--a)) translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(-2.1rem) scale(0.4);
+  }
+}
+
+.feed-act.is-liked svg {
+  animation: cuetone-feed-pop 0.5s var(--feed-ease);
+  fill: #ff3b6b;
+  stroke: #ff3b6b;
+}
+
+.feed-spark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border-radius: 50%;
+  background: #ff3b6b;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.feed-spark:nth-child(odd) {
+  background: #ffed00;
+}
+
+.feed-spark.is-go {
+  animation: cuetone-feed-spark 0.6s var(--feed-ease) forwards;
+}
+
+.feed-toast {
+  opacity: 0;
+  translate: 0.5rem 0;
+  transition: opacity 0.25s ease, translate 0.35s var(--feed-ease);
+}
+
+.feed-toast.is-on {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (hover: hover) {
+  .feed-card:hover .feed-overlay::before,
+  .feed-card:hover .feed-overlay::after,
+  .feed-card:focus-within .feed-overlay::before,
+  .feed-card:focus-within .feed-overlay::after {
+    opacity: 1;
+  }
+
+  .feed-card:hover .feed-top,
+  .feed-card:hover .feed-cap > *,
+  .feed-card:hover .feed-rail > .feed-act,
+  .feed-card:focus-within .feed-top,
+  .feed-card:focus-within .feed-cap > *,
+  .feed-card:focus-within .feed-rail > .feed-act {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .feed-act:hover {
+    background: rgba(14, 14, 15, 0.55);
+    scale: 1.08;
+  }
+}
+
+@media (hover: none) {
+  .feed-overlay::before,
+  .feed-overlay::after {
+    opacity: 1;
+  }
+
+  .feed-top,
+  .feed-cap > *,
+  .feed-rail > .feed-act {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .feed-act {
+    backdrop-filter: none;
+    background: rgba(14, 14, 15, 0.45);
+  }
+
+  .feed-cta {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feed-overlay::before,
+  .feed-overlay::after,
+  .feed-top,
+  .feed-cap > *,
+  .feed-rail > .feed-act,
+  .feed-act,
+  .feed-act svg,
+  .feed-toast {
+    transition: none !important;
+    translate: 0 0 !important;
+  }
+
+  .feed-act.is-liked svg,
+  .feed-spark.is-go {
+    animation: none !important;
+  }
+}
+

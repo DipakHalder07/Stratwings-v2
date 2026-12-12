@@ -250,7 +250,7 @@ export function FilmTheatreModal({
       {/* Top Chrome Bar */}
       <div
         ref={chromeTopRef}
-        className="relative z-10 flex items-center justify-between gap-4 px-5 pt-5 mix-blend-difference sm:px-10 sm:pt-7"
+        className="relative z-10 flex items-center justify-between gap-4 px-5 pt-5 sm:px-10 sm:pt-7"
       >
         <span className="truncate text-xs font-medium uppercase tracking-[0.04em] text-white">
           {label}
@@ -267,7 +267,7 @@ export function FilmTheatreModal({
       {/* Bottom Chrome Bar */}
       <div
         ref={chromeBottomRef}
-        className="relative z-10 flex items-center gap-4 px-5 pb-6 mix-blend-difference sm:gap-8 sm:px-10 sm:pb-8"
+        className="relative z-10 flex items-center gap-4 px-5 pb-6 sm:gap-8 sm:px-10 sm:pb-8"
       >
         <button
           type="button"

@@ -21,6 +21,7 @@ import {
   FilmTheatreModal,
   type SourceRect,
 } from "@/components/work/FilmTheatreModal";
+import { workTabButtonClass } from "@/components/work/WorkSubNav";
 import type { ClientCaseStudy } from "@/types/client";
 import type { IndustryItem } from "@/types/home";
 import type { ServiceDetail } from "@/types/service";
@@ -30,7 +31,6 @@ import type {
   ServiceSlug,
   VideoAsset,
 } from "@/types/common";
-import { cn } from "@/lib/utils";
 
 type WorkTab = "all" | "daily-creativity" | "casestudy";
 
@@ -271,14 +271,6 @@ export function PortfolioExplorer({
     casestudy: "Explore Our Latest Work",
   };
 
-  const tabButtonClass = (active: boolean) =>
-    cn(
-      "inline-flex items-center justify-center rounded-full px-5 py-2 text-xs font-medium uppercase tracking-[0.04em] leading-[1.4] cursor-pointer sm:text-[13px]",
-      active
-        ? "bg-[#2257EB] text-white"
-        : "border border-black/12 bg-white text-black hover:border-black/40"
-    );
-
   return (
     <GsapPageReveal className="bg-white text-black">
       {/* Minimal Editorial Title */}
@@ -293,12 +285,69 @@ export function PortfolioExplorer({
         </div>
       </section>
 
-      {/* Consistent Cuetone Pill Navigation Bar */}
+      {/* Consistent Left-Aligned Work Navigation Bar */}
       <div className="relative z-[1] bg-white px-[5%]">
         <nav
           aria-label="Work type"
           className="flex flex-col gap-3 py-2 sm:flex-row sm:items-center sm:justify-between sm:py-4"
         >
+          <ul className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+            <li>
+              <Link
+                href="/work"
+                scroll={false}
+                aria-current={activeTab === "all" ? "page" : undefined}
+                className={workTabButtonClass(activeTab === "all")}
+              >
+                All
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/work/videos"
+                className={workTabButtonClass(false)}
+              >
+                Videos
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/work?type=daily-creativity"
+                scroll={false}
+                aria-current={activeTab === "daily-creativity" ? "page" : undefined}
+                className={workTabButtonClass(activeTab === "daily-creativity")}
+              >
+                Daily Creativity
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/work/websites"
+                className={workTabButtonClass(false)}
+              >
+                Websites
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/work/brand-posts"
+                className={workTabButtonClass(false)}
+              >
+                Brand &amp; Posts
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/work?type=casestudy"
+                scroll={false}
+                aria-current={activeTab === "casestudy" ? "page" : undefined}
+                className={workTabButtonClass(activeTab === "casestudy")}
+              >
+                Casestudy
+              </Link>
+            </li>
+          </ul>
+
           {hasActiveFacet && activeTab === "casestudy" ? (
             <div className="flex flex-wrap items-center gap-3 text-sm text-[#3F3F46]">
               <span>
@@ -321,63 +370,6 @@ export function PortfolioExplorer({
               </button>
             </div>
           ) : null}
-
-          <ul className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-            <li>
-              <Link
-                href="/work"
-                scroll={false}
-                aria-current={activeTab === "all" ? "page" : undefined}
-                className={tabButtonClass(activeTab === "all")}
-              >
-                All
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/work/videos"
-                className={tabButtonClass(false)}
-              >
-                Videos
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/work?type=daily-creativity"
-                scroll={false}
-                aria-current={activeTab === "daily-creativity" ? "page" : undefined}
-                className={tabButtonClass(activeTab === "daily-creativity")}
-              >
-                Daily Creativity
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/work/websites"
-                className={tabButtonClass(false)}
-              >
-                Websites
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/work/brand-posts"
-                className={tabButtonClass(false)}
-              >
-                Brand &amp; Posts
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/work?type=casestudy"
-                scroll={false}
-                aria-current={activeTab === "casestudy" ? "page" : undefined}
-                className={tabButtonClass(activeTab === "casestudy")}
-              >
-                Casestudy
-              </Link>
-            </li>
-          </ul>
         </nav>
       </div>
 

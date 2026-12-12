@@ -6,6 +6,7 @@ import { useReducedMotion } from "framer-motion";
 import type { MediaAsset } from "@/types/common";
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { cn } from "@/lib/utils";
+import "./cuetone-feed.css";
 
 export const CUETONE_BENTO_PATTERN = [
   "lg:col-span-7 lg:row-span-3",
@@ -74,6 +75,7 @@ export function CuetoneFeedCard({
   const toastTimerRef = React.useRef<number | null>(null);
   const prefersReducedMotion = useReducedMotion();
   const [isLiked, setIsLiked] = React.useState(false);
+  const [likeBurst, setLikeBurst] = React.useState(0);
   const [isInView, setIsInView] = React.useState(false);
   const [slideState, setSlideState] = React.useState<{ prev: number; active: number }>({
     prev: 0,
@@ -226,7 +228,7 @@ export function CuetoneFeedCard({
   return (
     <li
       className={cn(
-        "group relative list-none min-h-[240px] overflow-hidden rounded-[clamp(0.75rem,1.2vw,1.5rem)] bg-[#0E0E11] sm:min-h-[280px] lg:min-h-0",
+        "feed-card relative list-none min-h-[240px] overflow-hidden rounded-[clamp(0.75rem,1.2vw,1.5rem)] bg-[#0E0E11] sm:min-h-[280px] lg:min-h-0",
         spanClass
       )}
     >
@@ -301,20 +303,10 @@ export function CuetoneFeedCard({
           })
         )}
 
-        {/* Cuetone `.feed` overlay (desktop hover/focus-within + visible on touch devices) */}
-        <div className="pointer-events-none absolute inset-0 z-10 text-white opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100">
-          {/* Cuetone `.feed::before` + `.feed::after` dual scrims */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[38%] max-h-[9rem] bg-[linear-gradient(180deg,rgba(14,14,15,0.5)_0%,rgba(14,14,15,0)_100%)]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-[linear-gradient(0deg,rgba(14,14,15,0.7)_0%,rgba(14,14,15,0)_100%)]"
-          />
-
+        {/* Cuetone `.feed` overlay (smooth slide-and-fade on desktop hover/focus; visible on touch) */}
+        <div className="feed-overlay">
           {/* `.feed__top`: Progress bars + crisp white Stratwings badge + exact Reels/Carousel SVG */}
-          <div className="absolute inset-x-0 top-0 z-10 grid gap-[0.7rem] px-4 pt-3 sm:px-[clamp(1.25rem,2.2vw,2rem)]">
+          <div className="feed-top absolute inset-x-0 top-0 z-10 grid gap-[0.7rem] px-4 pt-3 sm:px-[clamp(1.25rem,2.2vw,2rem)]">
             {kind === "video" ? (
               <div aria-hidden="true" className="flex h-[3px] gap-1">
                 <span className="relative flex-1 overflow-hidden rounded-full bg-white/35">
@@ -397,12 +389,12 @@ export function CuetoneFeedCard({
           </div>
 
           {/* `.feed__cap`: Uppercase heavy title + hashtag + crisp white pill CTA */}
-          <div className="absolute bottom-4 left-4 right-[calc(1rem+3.6rem)] z-10 grid justify-items-start gap-[0.35rem] sm:bottom-[clamp(1.25rem,2.2vw,2rem)] sm:left-[clamp(1.25rem,2.2vw,2rem)] sm:right-[calc(clamp(1.25rem,2.2vw,2rem)+3.6rem)]">
+          <div className="feed-cap absolute bottom-4 left-4 right-[calc(1rem+3.6rem)] z-10 grid justify-items-start gap-[0.35rem] sm:bottom-[clamp(1.25rem,2.2vw,2rem)] sm:left-[clamp(1.25rem,2.2vw,2rem)] sm:right-[calc(clamp(1.25rem,2.2vw,2rem)+3.6rem)]">
             <h3 className="text-[clamp(1.1rem,1.5vw,1.75rem)] font-black uppercase leading-[1.05] tracking-[-0.02em] text-white [text-wrap:balance]">
               {title}
             </h3>
             <p className="text-[0.95rem] font-medium text-white/85">#{tag}</p>
-            <span className="mt-1 hidden items-center gap-1 rounded-full bg-white px-[0.85em] py-[0.4em] text-[0.8rem] font-bold uppercase leading-none tracking-[0.06em] text-[#0E0E0F] sm:inline-flex">
+            <span className="feed-cta mt-1 hidden items-center gap-1 rounded-full bg-white px-[0.85em] py-[0.4em] text-[0.8rem] font-bold uppercase leading-none tracking-[0.06em] text-[#0E0E0F] sm:inline-flex">
               <span>{ctaLabel}</span>
               <span aria-hidden="true">→</span>
             </span>
@@ -411,37 +403,55 @@ export function CuetoneFeedCard({
       </button>
 
       {/* Sibling `.feed__rail` bottom-right controls */}
-      <div className="pointer-events-none absolute right-4 bottom-4 z-20 flex flex-col items-center gap-[0.6rem] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 sm:right-[clamp(1.25rem,2.2vw,2rem)] sm:bottom-[clamp(1.25rem,2.2vw,2rem)]">
+      <div className="feed-rail pointer-events-none absolute right-4 bottom-4 z-20 flex flex-col items-center gap-[0.6rem] sm:right-[clamp(1.25rem,2.2vw,2rem)] sm:bottom-[clamp(1.25rem,2.2vw,2rem)]">
         <button
           type="button"
           aria-pressed={isLiked}
           aria-label={isLiked ? "Unlike item" : "Like item"}
-          onClick={() => setIsLiked((v) => !v)}
-          className="pointer-events-auto relative flex h-[2.9rem] w-[2.9rem] cursor-pointer items-center justify-center rounded-full bg-[#0E0E0F]/32 text-white backdrop-blur-[10px]"
+          onClick={() => {
+            setIsLiked((prev) => {
+              const next = !prev;
+              if (next) setLikeBurst((b) => b + 1);
+              return next;
+            });
+          }}
+          className={cn(
+            "feed-act pointer-events-auto relative flex h-[2.9rem] w-[2.9rem] cursor-pointer items-center justify-center rounded-full bg-[#0E0E0F]/32 text-white backdrop-blur-[10px]",
+            isLiked && "is-liked"
+          )}
         >
           <svg
             viewBox="0 0 24 24"
             aria-hidden="true"
-            className={cn(
-              "h-[1.45rem] w-[1.45rem] overflow-visible [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:1.9]",
-              isLiked ? "fill-[#FF3B6B] stroke-[#FF3B6B]" : "fill-none stroke-white"
-            )}
+            className="h-[1.45rem] w-[1.45rem] overflow-visible fill-none stroke-white [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:1.9]"
           >
             <path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.7 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.5 0 5.7 3.5 4.5 6.8-1.8 4.6-9.3 9.2-9.3 9.2Z" />
           </svg>
+          {[1, 2, 3, 4, 5, 6].map((n) => (
+            <span
+              key={`${likeBurst}-${n}`}
+              aria-hidden="true"
+              className={cn("feed-spark", likeBurst > 0 && isLiked && "is-go")}
+              style={{ ["--a" as string]: `${n * 60 - 30}deg` }}
+            />
+          ))}
         </button>
 
         <button
           type="button"
           aria-label={`Share ${title}`}
           onClick={() => void handleShare()}
-          className="pointer-events-auto relative flex h-[2.9rem] w-[2.9rem] cursor-pointer items-center justify-center rounded-full bg-[#0E0E0F]/32 text-white backdrop-blur-[10px]"
+          className="feed-act pointer-events-auto relative flex h-[2.9rem] w-[2.9rem] cursor-pointer items-center justify-center rounded-full bg-[#0E0E0F]/32 text-white backdrop-blur-[10px]"
         >
-          {copiedToast ? (
-            <span className="pointer-events-none absolute right-[calc(100%+0.6rem)] whitespace-nowrap rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#0E0E0F]">
-              Copied!
-            </span>
-          ) : null}
+          <span
+            aria-live="polite"
+            className={cn(
+              "feed-toast pointer-events-none absolute right-[calc(100%+0.6rem)] whitespace-nowrap rounded-full bg-white text-xs font-semibold text-[#0E0E0F]",
+              copiedToast ? "is-on px-3 py-1" : "p-0"
+            )}
+          >
+            {copiedToast ? "Copied!" : ""}
+          </span>
           <svg
             viewBox="0 0 24 24"
             aria-hidden="true"
