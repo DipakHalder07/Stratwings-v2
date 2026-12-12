@@ -13,6 +13,99 @@ import type { ClientCaseStudy } from "@/types/client";
  */
 export const CLIENTS: ClientCaseStudy[] = [
   {
+    slug: "ns-jewellers",
+    name: "NS Jewellers",
+    location: "Siliguri & Delhi",
+    industry: "fashion-bridal",
+    industryLabel: "Fine Jewellery & Bridal",
+    services: [
+      "branding-identity",
+      "social-media-marketing",
+      "content-marketing",
+      "paid-ads-ppc",
+    ],
+    featuredOnHome: true,
+    isSampleData: false,
+    logoText: "NSJ",
+    logoSubtext: "NS JEWELLERS · SILIGURI & DELHI",
+    accentHex: "#6B1D26",
+    coverImage: {
+      src: "/images/cases/nsj-cover.jpg",
+      alt: "NS Jewellers Siliguri and Delhi bridal heritage jewellery brand case study",
+      width: 1024,
+      height: 576,
+    },
+    headlineResult: "NS Jewellers: Crafting a timeless bridal jewellery identity & campaign film",
+    keyStat: {
+      value: "9:16 Film",
+      label: "Bridal heritage film & visual identity system",
+    },
+    brief:
+      "NS Jewellers (Siliguri & Delhi) partnered with Stratwings to craft a timeless bridal heritage identity and vertical campaign film showcasing heirloom polki, kundan, and bridal sets.",
+    challenge:
+      "Elevating regional bridal jewellery storytelling to match luxury heritage houses while resonating with modern brides across Siliguri and Delhi.",
+    approach:
+      "We paired a regal maroon-and-gold visual identity with a 9:16 vertical bridal campaign film highlighting intricate craftsmanship, styling, and architectural warmth.",
+    bestPosts: [
+      {
+        id: "nsj-post-1",
+        title: "NS Jewellers: Crafting a Timeless Bridal Identity",
+        image: {
+          src: "/images/cases/nsj-cover.jpg",
+          alt: "NS Jewellers bridal campaign case study artwork",
+          width: 1024,
+          height: 576,
+        },
+        reach: "120K",
+        likes: "5.8K",
+        saves: "2.1K",
+        instagramUrl: "https://www.instagram.com/stratwings/",
+        format: "static",
+      },
+    ],
+    reels: [
+      {
+        id: "nsj-reel-1",
+        title: "NS Jewellers: Timeless Bridal Heritage Film",
+        url: "/videos/nsj/nsj-brand-film.mp4",
+        provider: "mp4",
+        poster: {
+          src: "/images/cases/nsj-film-poster.jpg",
+          alt: "NS Jewellers 9:16 vertical bridal campaign film frame",
+          width: 1080,
+          height: 1920,
+        },
+        duration: "1:28",
+        viewsLabel: "Bridal Film",
+        instagramUrl: "https://www.instagram.com/stratwings/",
+      },
+    ],
+    stories: [],
+    photoshootGallery: [
+      {
+        src: "/images/cases/nsj-cover.jpg",
+        alt: "NS Jewellers bridal identity showcase",
+        width: 1024,
+        height: 576,
+      },
+    ],
+    campaigns: [
+      {
+        title: "Timeless Bridal Heritage Film & Identity",
+        period: "2026",
+        objective: "Build luxury bridal recall and showroom inquiries across Siliguri and Delhi",
+        outcome: "9:16 bridal campaign film and cohesive royal brand identity system",
+      },
+    ],
+    results: {
+      counters: [
+        { value: 88, suffix: "s", label: "Vertical Bridal Campaign Film" },
+        { value: 100, suffix: "%", label: "In-House Shot & Graded" },
+      ],
+      beforeAfter: [],
+    },
+  },
+  {
     slug: "lod-siliguri",
     name: "LOD Siliguri",
     location: "Siliguri, West Bengal",

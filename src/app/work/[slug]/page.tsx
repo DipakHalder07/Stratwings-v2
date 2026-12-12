@@ -260,7 +260,7 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
         {client.reels.length > 0 ? (
           <section
             aria-label={`${client.name} vertical reels`}
-            className="relative z-[1] mt-12 overflow-hidden bg-[#070B1E] px-[5%] py-14 text-white sm:py-16 md:mt-14 md:py-20"
+            className="relative z-[1] mt-12 overflow-hidden bg-black px-[5%] py-14 text-white sm:py-16 md:mt-14 md:py-20"
           >
             <CosmicBlueBackdrop />
             <div className="relative z-10 mx-auto max-w-6xl">

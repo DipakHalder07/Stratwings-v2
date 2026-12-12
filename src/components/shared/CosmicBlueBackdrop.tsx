@@ -9,39 +9,38 @@ const GRAIN_SVG_DATA_URI = `url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220'
 export function CosmicBlueBackdrop() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      {/* Deep midnight-indigo base wash */}
+      {/* Pure black base wash */}
       <div
         className="absolute inset-0"
         style={{
-          background:
-            "linear-gradient(135deg, #070B20 0%, #050817 50%, #09102C 100%)",
+          background: "#000000",
         }}
       />
 
-      {/* Primary luminous cobalt aura sweeping in from top-right */}
+      {/* Light blue ambient aura sweeping in from top-right */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 68% 78% at 92% 20%, rgba(59, 114, 255, 0.54) 0%, rgba(34, 87, 235, 0.28) 40%, rgba(20, 48, 148, 0.08) 68%, transparent 84%)",
+            "radial-gradient(ellipse 65% 75% at 92% 18%, rgba(96, 165, 250, 0.28) 0%, rgba(59, 130, 246, 0.14) 42%, rgba(34, 87, 235, 0.04) 68%, transparent 84%)",
         }}
       />
 
-      {/* Bright inner core highlight near right rim */}
+      {/* Soft light-blue inner highlight near right rim */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle 460px at 96% 16%, rgba(120, 168, 255, 0.34), rgba(34, 87, 235, 0.12) 48%, transparent 74%)",
+            "radial-gradient(circle 440px at 95% 16%, rgba(147, 197, 253, 0.22), rgba(96, 165, 250, 0.08) 48%, transparent 74%)",
         }}
       />
 
-      {/* Subtle centered stage glow behind hardware frames + upper-left & bottom-left blooms */}
+      {/* Subtle centered stage glow behind hardware frames + upper-left & bottom-left light-blue blooms */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 52% 48% at 50% 56%, rgba(34, 87, 235, 0.16), transparent 72%), radial-gradient(ellipse 52% 56% at 6% 14%, rgba(34, 87, 235, 0.24), transparent 72%), radial-gradient(ellipse 60% 62% at 14% 88%, rgba(34, 87, 235, 0.3), transparent 72%)",
+            "radial-gradient(ellipse 52% 48% at 50% 56%, rgba(96, 165, 250, 0.10), transparent 72%), radial-gradient(ellipse 52% 56% at 6% 14%, rgba(96, 165, 250, 0.14), transparent 72%), radial-gradient(ellipse 60% 62% at 14% 88%, rgba(96, 165, 250, 0.16), transparent 72%)",
         }}
       />
 
