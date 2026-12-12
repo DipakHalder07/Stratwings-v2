@@ -1,10 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Award, Sparkles, UserPlus } from "lucide-react";
 import { OFFICE_AND_EVENT_GALLERY, PEOPLE_MILESTONES } from "@data/culture";
 import { getAllMonthlyUpdates } from "@/lib/cms/monthly";
 import { createPageMetadata } from "@/lib/seo/metadata";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
 import { EditorialPageHero } from "@/components/shared/EditorialPageHero";
@@ -49,6 +47,7 @@ export default async function CulturePage() {
 
         <EditorialPageHero
           className="relative z-[1] bg-transparent"
+          showHairline={false}
           lines={["High craft, fast feedback,", "and celebrating our people."]}
           subtitle="Great work only comes from curious teams who enjoy building together. Here is how we recognize standout sprints, welcome new talent, and celebrate milestones at our Siliguri studio."
           actions={
@@ -71,7 +70,7 @@ export default async function CulturePage() {
       </div>
 
       {/* Employee of the Month Multi-Month Archive (live from /data/monthly/*.json) */}
-      <section className="border-b border-line bg-white py-16 md:py-24">
+      <section className="bg-white py-16 md:py-24">
         <div className="container-editorial">
           <SectionHeading
             title="Employee of the Month Archive"
@@ -114,31 +113,26 @@ export default async function CulturePage() {
       </section>
 
       {/* New Joiners & Work Anniversaries */}
-      <section className="border-b border-line bg-canvas py-16 md:py-24">
-        <div className="container-editorial grid gap-10 lg:grid-cols-2">
+      <section className="bg-white py-14 md:py-20">
+        <div className="container-editorial grid gap-12 lg:grid-cols-2 lg:gap-16">
           {/* New Joiners */}
           <div>
-            <div className="mb-6 flex items-center gap-2">
-              <UserPlus className="h-5 w-5 text-accent-ink" aria-hidden="true" />
-              <h2 className="type-display-3 text-ink">Welcome Aboard · New Joiners</h2>
-            </div>
-            <div className="space-y-4">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-black sm:text-[26px]">
+              New Joiners
+            </h2>
+            <div className="mt-6 divide-y divide-black/10 border-t border-black/10">
               {newJoiners.map((person) => (
-                <div
-                  key={person.id}
-                  className="rounded-2xl border border-line bg-surface p-6"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <Badge variant="accentSoft">{person.dateLabel}</Badge>
-                    <span className="text-xs font-semibold text-ink-muted">
-                      {person.office}
+                <div key={person.id} className="py-5">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h3 className="font-display text-lg font-bold text-black">
+                      {person.name}
+                    </h3>
+                    <span className="shrink-0 text-xs font-medium text-[#6B6B76]">
+                      {person.dateLabel} · {person.office}
                     </span>
                   </div>
-                  <h3 className="mt-3 font-display text-lg font-bold text-ink">
-                    {person.name}
-                  </h3>
-                  <p className="text-xs font-medium text-accent-ink">{person.role}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                  <p className="mt-0.5 text-sm font-medium text-[#3F3F46]">{person.role}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
                     {person.note}
                   </p>
                 </div>
@@ -148,30 +142,22 @@ export default async function CulturePage() {
 
           {/* Work Anniversaries */}
           <div>
-            <div className="mb-6 flex items-center gap-2">
-              <Award className="h-5 w-5 text-accent-ink" aria-hidden="true" />
-              <h2 className="type-display-3 text-ink">Work Anniversaries</h2>
-            </div>
-            <div className="space-y-4">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-black sm:text-[26px]">
+              Work Anniversaries
+            </h2>
+            <div className="mt-6 divide-y divide-black/10 border-t border-black/10">
               {anniversaries.map((person) => (
-                <div
-                  key={person.id}
-                  className="rounded-2xl border border-line bg-dark p-6 text-on-dark"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <Badge variant="accent">
-                      <Sparkles className="h-3 w-3" aria-hidden="true" />
-                      {person.dateLabel}
-                    </Badge>
-                    <span className="text-xs font-semibold text-on-dark-muted">
-                      {person.office}
+                <div key={person.id} className="py-5">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h3 className="font-display text-lg font-bold text-black">
+                      {person.name}
+                    </h3>
+                    <span className="shrink-0 text-xs font-medium text-[#6B6B76]">
+                      {person.dateLabel} · {person.office}
                     </span>
                   </div>
-                  <h3 className="mt-3 font-display text-lg font-bold text-on-dark">
-                    {person.name}
-                  </h3>
-                  <p className="text-xs font-medium text-accent-on-dark">{person.role}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-on-dark-muted">
+                  <p className="mt-0.5 text-sm font-medium text-[#3F3F46]">{person.role}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
                     {person.note}
                   </p>
                 </div>
