@@ -175,6 +175,48 @@ export const WEBSITE_PORTFOLIO: WebsitePortfolioItem[] = [
 
 export const COMMERCIAL_VIDEOS: CommercialVideoItem[] = [
   {
+    id: "film-shree-shyam-1",
+    client: "Shree Shyam Sweets",
+    title: "Heritage Mithai Brand Commercial",
+    category: "Brand Commercial · 16:9",
+    summary:
+      "Warm storytelling commercial spotlighting handcrafted festive sweets and family celebration traditions.",
+    video: {
+      id: "portfolio-shree-shyam-1",
+      title: "Heritage Mithai Brand Commercial",
+      url: "/videos/shree-shyam/reel-1.mp4",
+      provider: "mp4",
+      poster: {
+        src: "/images/cases/shree-shyam-reel-1.jpg",
+        alt: "Shree Shyam Sweets brand commercial frame",
+        width: 1280,
+        height: 720,
+      },
+      duration: "0:59",
+    },
+  },
+  {
+    id: "film-shree-shyam-2",
+    client: "Shree Shyam Sweets",
+    title: "Kitchen Craft & Festive Gifting",
+    category: "Brand Film · 16:9",
+    summary:
+      "Close-up artisan sweet making and luxury festive hamper film produced in Siliguri.",
+    video: {
+      id: "portfolio-shree-shyam-2",
+      title: "Kitchen Craft & Festive Gifting",
+      url: "/videos/shree-shyam/reel-2.mp4",
+      provider: "mp4",
+      poster: {
+        src: "/images/cases/shree-shyam-reel-2.jpg",
+        alt: "Shree Shyam Sweets kitchen craft film still",
+        width: 1280,
+        height: 720,
+      },
+      duration: "0:48",
+    },
+  },
+  {
     id: "film-nouri-launch",
     client: "Nouri Restaurant",
     title: "Something Fresh Finds You in Siliguri",
@@ -279,6 +321,45 @@ export const COMMERCIAL_VIDEOS: CommercialVideoItem[] = [
 ];
 
 export const VERTICAL_REELS_PORTFOLIO: VideoAsset[] = [
+  {
+    id: "reel-portfolio-nsj",
+    title: "NS Jewellers: Timeless Bridal Heritage Film",
+    url: "/videos/nsj/nsj-brand-film.mp4",
+    provider: "mp4",
+    poster: {
+      src: "/images/cases/nsj-film-poster.jpg",
+      alt: "NS Jewellers 9:16 vertical bridal campaign film frame",
+      width: 1080,
+      height: 1920,
+    },
+    duration: "1:28",
+  },
+  {
+    id: "reel-portfolio-shree-shyam-3",
+    title: "Shree Shyam Sweets: Handcrafted Festive Mithai",
+    url: "/videos/shree-shyam/reel-3.mp4",
+    provider: "mp4",
+    poster: {
+      src: "/images/cases/shree-shyam-reel-3.jpg",
+      alt: "Shree Shyam Sweets vertical festive mithai reel frame",
+      width: 720,
+      height: 1280,
+    },
+    duration: "0:33",
+  },
+  {
+    id: "reel-portfolio-shree-shyam-5",
+    title: "Shree Shyam Sweets: Signature Savories Story",
+    url: "/videos/shree-shyam/reel-5.mp4",
+    provider: "mp4",
+    poster: {
+      src: "/images/cases/shree-shyam-reel-5.jpg",
+      alt: "Shree Shyam Sweets vertical gifting story frame",
+      width: 720,
+      height: 1280,
+    },
+    duration: "0:40",
+  },
   {
     id: "reel-portfolio-nouri",
     title: "Nouri: Don't Let It Take The Joy Of Eating!",
