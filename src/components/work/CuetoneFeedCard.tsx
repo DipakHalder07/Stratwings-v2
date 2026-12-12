@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { useReducedMotion } from "framer-motion";
 import type { MediaAsset } from "@/types/common";
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
@@ -69,11 +70,15 @@ export function CuetoneFeedCard({
   const videoRef = React.useRef<HTMLVideoElement>(null);
   const videoFillRef = React.useRef<HTMLSpanElement>(null);
   const slideFillRefs = React.useRef<Array<HTMLSpanElement | null>>([]);
+  const activeSlideRef = React.useRef(0);
   const toastTimerRef = React.useRef<number | null>(null);
   const prefersReducedMotion = useReducedMotion();
   const [isLiked, setIsLiked] = React.useState(false);
   const [isInView, setIsInView] = React.useState(false);
-  const [activeSlideIndex, setActiveSlideIndex] = React.useState(0);
+  const [slideState, setSlideState] = React.useState<{ prev: number; active: number }>({
+    prev: 0,
+    active: 0,
+  });
   const [copiedToast, setCopiedToast] = React.useState(false);
 
   const photoSlides = React.useMemo<MediaAsset[]>(() => {
@@ -161,15 +166,17 @@ export function CuetoneFeedCard({
     }
 
     let rafId = 0;
-    let currentSlide = 0;
+    let currentSlide = activeSlideRef.current % photoSlides.length;
     let segmentStartedAt = performance.now();
 
     const tick = (now: number) => {
       const elapsed = now - segmentStartedAt;
       if (elapsed >= STORY_SEGMENT_MS) {
+        const prevSlide = currentSlide;
         currentSlide = (currentSlide + 1) % photoSlides.length;
+        activeSlideRef.current = currentSlide;
         segmentStartedAt = now;
-        setActiveSlideIndex(currentSlide);
+        setSlideState({ prev: prevSlide, active: currentSlide });
         applySlideTransforms(currentSlide, 0);
       } else {
         applySlideTransforms(currentSlide, Math.min(1, Math.max(0, elapsed / STORY_SEGMENT_MS)));
@@ -243,23 +250,55 @@ export function CuetoneFeedCard({
             className="absolute inset-0 h-full w-full object-cover"
           />
         ) : (
-          photoSlides.map((slide, idx) => (
-            <SkeletonImage
-              key={`${slide.src}-${idx}`}
-              src={slide.src}
-              alt={idx === 0 ? slide.alt || imageAlt : ""}
-              width={slide.width}
-              height={slide.height}
-              loading={priority && idx === 0 ? "eager" : "lazy"}
-              skeletonTone="dark"
-              skeletonSize="md"
-              sizes="(min-width: 1024px) 50vw, (min-width: 640px) 48vw, 94vw"
-              className={cn(
-                "absolute inset-0 h-full w-full object-cover",
-                idx === activeSlideIndex ? "opacity-100 z-[1]" : "opacity-0 z-0 pointer-events-none"
-              )}
-            />
-          ))
+          photoSlides.map((slide, idx) => {
+            const isActive = idx === slideState.active;
+            const isLeaving = idx === slideState.prev && slideState.prev !== slideState.active;
+            const transitionStyle = prefersReducedMotion
+              ? undefined
+              : isLeaving
+                ? "opacity 0.9s ease 0.85s"
+                : "opacity 0.9s ease";
+            const slideClassName = cn(
+              "absolute inset-0 h-full w-full object-cover",
+              isActive
+                ? "z-[2] opacity-100"
+                : isLeaving
+                  ? "z-[1] opacity-0 pointer-events-none"
+                  : "z-0 opacity-0 pointer-events-none"
+            );
+
+            if (idx === 0) {
+              return (
+                <SkeletonImage
+                  key={`${slide.src}-${idx}`}
+                  src={slide.src}
+                  alt={slide.alt || imageAlt}
+                  width={slide.width}
+                  height={slide.height}
+                  loading={priority ? "eager" : "lazy"}
+                  skeletonTone="dark"
+                  skeletonSize="md"
+                  sizes="(min-width: 1024px) 50vw, (min-width: 640px) 48vw, 94vw"
+                  style={{ transition: transitionStyle }}
+                  className={slideClassName}
+                />
+              );
+            }
+
+            return (
+              <Image
+                key={`${slide.src}-${idx}`}
+                src={slide.src}
+                alt=""
+                width={slide.width}
+                height={slide.height}
+                loading="eager"
+                sizes="(min-width: 1024px) 50vw, (min-width: 640px) 48vw, 94vw"
+                style={{ transition: transitionStyle }}
+                className={slideClassName}
+              />
+            );
+          })
         )}
 
         {/* Cuetone `.feed` overlay (desktop hover/focus-within + visible on touch devices) */}
