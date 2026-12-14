@@ -6,6 +6,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   BRAND_POST_PORTFOLIO,
   COMMERCIAL_VIDEOS,
+  VERTICAL_REELS_PORTFOLIO,
   WEBSITE_PORTFOLIO,
 } from "@data/portfolios";
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
@@ -17,6 +18,11 @@ import {
   CuetoneFeedCard,
   type CuetoneCardSourceRect,
 } from "@/components/work/CuetoneFeedCard";
+import {
+  getReelFeedMeta,
+  packCuetoneBento,
+  type BentoOrientation,
+} from "@/components/work/cuetone-bento";
 import {
   FilmTheatreModal,
   type SourceRect,
@@ -52,6 +58,7 @@ type MixedWorkItem =
   | {
       id: string;
       kind: "video";
+      orientation: BentoOrientation;
       title: string;
       tag: string;
       ctaLabel: string;
@@ -61,6 +68,7 @@ type MixedWorkItem =
   | {
       id: string;
       kind: "photo";
+      orientation: BentoOrientation;
       title: string;
       tag: string;
       ctaLabel: string;
@@ -162,9 +170,10 @@ export function PortfolioExplorer({
     return items;
   }, [filteredClients]);
 
-  // "All" tab combines Videos + Brand & Posts + Websites (never includes Case Studies)
-  const allWorkItems = React.useMemo<MixedWorkItem[]>(() => {
+  // "All" tab combines Commercial Films + Vertical Reels + Brand & Posts + Websites in one unified top bento grid
+  const packedAllWork = React.useMemo(() => {
     const seenSrc = new Set<string>();
+    const seenVideoUrl = new Set<string>();
 
     const buildSlides = (primary: MediaAsset, caseStudyHref?: string): MediaAsset[] => {
       const slug = caseStudyHref?.replace("/work/", "");
@@ -178,18 +187,38 @@ export function PortfolioExplorer({
       return merged;
     };
 
-    const videoItems: MixedWorkItem[] = [];
+    const filmItems: MixedWorkItem[] = [];
     for (const item of COMMERCIAL_VIDEOS) {
-      if (seenSrc.has(item.video.poster.src)) continue;
+      if (seenSrc.has(item.video.poster.src) || seenVideoUrl.has(item.video.url)) continue;
       seenSrc.add(item.video.poster.src);
-      videoItems.push({
+      seenVideoUrl.add(item.video.url);
+      filmItems.push({
         id: item.id,
         kind: "video",
+        orientation: "landscape",
         title: item.title,
         tag: item.client.toLowerCase().replace(/[^a-z0-9]+/g, ""),
         ctaLabel: "Watch Film",
         video: item.video,
         clientName: item.client,
+      });
+    }
+
+    const reelItems: MixedWorkItem[] = [];
+    for (const reel of VERTICAL_REELS_PORTFOLIO) {
+      if (seenSrc.has(reel.poster.src) || seenVideoUrl.has(reel.url)) continue;
+      seenSrc.add(reel.poster.src);
+      seenVideoUrl.add(reel.url);
+      const meta = getReelFeedMeta(reel);
+      reelItems.push({
+        id: `all-${reel.id}`,
+        kind: "video",
+        orientation: "portrait",
+        title: meta.title,
+        tag: meta.tag,
+        ctaLabel: "Watch Reel",
+        video: reel,
+        clientName: meta.clientName,
       });
     }
 
@@ -206,6 +235,7 @@ export function PortfolioExplorer({
       brandPostItems.push({
         id: `all-${post.id}`,
         kind: "photo",
+        orientation: post.height > post.width ? "portrait" : "landscape",
         title: post.title,
         tag: post.client.toLowerCase().replace(/[^a-z0-9]+/g, ""),
         ctaLabel: "View Creative",
@@ -222,6 +252,7 @@ export function PortfolioExplorer({
       websiteItems.push({
         id: `all-${site.id}`,
         kind: "photo",
+        orientation: "landscape",
         title: site.title,
         tag: site.brand.toLowerCase().replace(/[^a-z0-9]+/g, ""),
         ctaLabel: "Preview Build",
@@ -231,28 +262,33 @@ export function PortfolioExplorer({
       if (websiteItems.length >= 3) break;
     }
 
-    const merged: MixedWorkItem[] = [];
+    // Round-robin media types before packing into balanced landscape + portrait 12-col bento rows
+    const interleaved: MixedWorkItem[] = [];
     const maxLen = Math.max(
-      videoItems.length,
+      filmItems.length,
+      reelItems.length,
       brandPostItems.length,
       websiteItems.length
     );
     for (let i = 0; i < maxLen; i++) {
-      if (videoItems[i]) merged.push(videoItems[i]!);
-      if (brandPostItems[i]) merged.push(brandPostItems[i]!);
-      if (websiteItems[i]) merged.push(websiteItems[i]!);
+      if (filmItems[i]) interleaved.push(filmItems[i]!);
+      if (reelItems[i]) interleaved.push(reelItems[i]!);
+      if (brandPostItems[i]) interleaved.push(brandPostItems[i]!);
+      if (websiteItems[i]) interleaved.push(websiteItems[i]!);
     }
-    return merged;
+
+    return packCuetoneBento(interleaved, { includeFourPortraitRow: true });
   }, [clientStillsBySlug]);
 
   const allPhotoAssets = React.useMemo<MediaAsset[]>(() => {
     if (activeTab === "daily-creativity") {
       return dailyCreatives.map((d) => d.image);
     }
-    return allWorkItems
+    return packedAllWork
+      .map((entry) => entry.item)
       .filter((item): item is Extract<MixedWorkItem, { kind: "photo" }> => item.kind === "photo")
       .map((item) => item.image);
-  }, [activeTab, allWorkItems, dailyCreatives]);
+  }, [activeTab, dailyCreatives, packedAllWork]);
 
   const resetAllFilters = () => {
     const params = new URLSearchParams(searchParams.toString());
@@ -380,13 +416,14 @@ export function PortfolioExplorer({
       >
         {activeTab === "all" ? (
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-flow-dense lg:grid-cols-12 lg:auto-rows-[clamp(7rem,9.5vw,12rem)] lg:gap-[clamp(0.75rem,1.2vw,1.25rem)]">
-            {allWorkItems.map((item, idx) => (
+            {packedAllWork.map(({ item, spanClass }, idx) => (
               <CuetoneFeedCard
                 key={item.id}
                 title={item.title}
                 tag={item.tag}
                 kind={item.kind}
                 ctaLabel={item.ctaLabel}
+                orientation={item.orientation}
                 slides={item.kind === "photo" ? item.slides : undefined}
                 imageSrc={item.kind === "video" ? item.video.poster.src : item.image.src}
                 imageAlt={item.kind === "video" ? item.video.poster.alt : item.image.alt}
@@ -397,11 +434,8 @@ export function PortfolioExplorer({
                   item.kind === "video" ? item.video.poster.height : item.image.height
                 }
                 videoUrl={item.kind === "video" ? item.video.url : undefined}
-                spanClass={
-                  CUETONE_BENTO_PATTERN[idx % CUETONE_BENTO_PATTERN.length] ??
-                  "lg:col-span-6 lg:row-span-2"
-                }
-                priority={idx < 2}
+                spanClass={spanClass}
+                priority={idx < 4}
                 onSelect={(rect: CuetoneCardSourceRect) => {
                   if (item.kind === "video") {
                     setActiveFilm({

@@ -40,6 +40,7 @@ interface CuetoneFeedCardProps {
   /** Optional carousel stills for multi-segment story bar playback on photo cards */
   slides?: MediaAsset[];
   videoUrl?: string;
+  orientation?: "landscape" | "portrait";
   spanClass?: string;
   priority?: boolean;
   onSelect: (rect: CuetoneCardSourceRect) => void;
@@ -64,6 +65,7 @@ export function CuetoneFeedCard({
   imageHeight,
   slides,
   videoUrl,
+  orientation = "landscape",
   spanClass = "lg:col-span-6 lg:row-span-2",
   priority = false,
   onSelect,
@@ -229,7 +231,10 @@ export function CuetoneFeedCard({
   return (
     <li
       className={cn(
-        "feed-card relative list-none min-h-[240px] overflow-hidden rounded-[clamp(0.75rem,1.2vw,1.5rem)] bg-[#0E0E11] sm:min-h-[280px] lg:min-h-0",
+        "feed-card relative list-none overflow-hidden rounded-[clamp(0.75rem,1.2vw,1.5rem)] bg-[#0E0E11]",
+        orientation === "portrait"
+          ? "min-h-[430px] sm:min-h-[380px] lg:min-h-0"
+          : "min-h-[240px] sm:min-h-[280px] lg:min-h-0",
         spanClass
       )}
     >
@@ -245,11 +250,11 @@ export function CuetoneFeedCard({
             ref={videoRef}
             src={videoUrl}
             poster={imageSrc}
-            autoPlay={!prefersReducedMotion}
+            autoPlay={!prefersReducedMotion && priority}
             muted
             loop
             playsInline
-            preload="auto"
+            preload={priority ? "auto" : "metadata"}
             className="absolute inset-0 h-full w-full object-cover"
           />
         ) : (
@@ -307,7 +312,7 @@ export function CuetoneFeedCard({
         {/* Cuetone `.feed` overlay (smooth slide-and-fade on desktop hover/focus; visible on touch) */}
         <div className="feed-overlay">
           {/* `.feed__top`: Progress bars + crisp white Stratwings badge + exact Reels/Carousel SVG */}
-          <div className="feed-top absolute inset-x-0 top-0 z-10 grid gap-[0.7rem] px-4 pt-3 sm:px-[clamp(1.25rem,2.2vw,2rem)]">
+          <div className="feed-top absolute inset-x-0 top-0 z-10 grid gap-[0.7rem] px-3.5 pt-3 sm:px-[clamp(1rem,1.9vw,2rem)]">
             {kind === "video" ? (
               <div aria-hidden="true" className="flex h-[3px] gap-1">
                 <span className="relative flex-1 overflow-hidden rounded-full bg-white/35">
@@ -372,11 +377,11 @@ export function CuetoneFeedCard({
           </div>
 
           {/* `.feed__cap`: Uppercase heavy title + hashtag + crisp white pill CTA */}
-          <div className="feed-cap absolute bottom-4 left-4 right-[calc(1rem+3.6rem)] z-10 grid justify-items-start gap-[0.35rem] sm:bottom-[clamp(1.25rem,2.2vw,2rem)] sm:left-[clamp(1.25rem,2.2vw,2rem)] sm:right-[calc(clamp(1.25rem,2.2vw,2rem)+3.6rem)]">
-            <h3 className="text-[clamp(1.1rem,1.5vw,1.75rem)] font-black uppercase leading-[1.05] tracking-[-0.02em] text-white [text-wrap:balance]">
+          <div className="feed-cap absolute bottom-4 left-3.5 right-[calc(0.875rem+3.4rem)] z-10 grid justify-items-start gap-[0.35rem] sm:bottom-[clamp(1.1rem,2vw,2rem)] sm:left-[clamp(1rem,1.9vw,2rem)] sm:right-[calc(clamp(1rem,1.9vw,2rem)+3.4rem)]">
+            <h3 className="text-[clamp(0.95rem,5.2cqw,1.7rem)] font-black uppercase leading-[1.05] tracking-[-0.02em] text-white [text-wrap:balance]">
               {title}
             </h3>
-            <p className="text-[0.95rem] font-medium text-white/85">#{tag}</p>
+            <p className="text-[clamp(0.8rem,3.4cqw,0.95rem)] font-medium text-white/85">#{tag}</p>
             <span className="feed-cta mt-1 hidden items-center gap-1 rounded-full bg-white px-[0.85em] py-[0.4em] text-[0.8rem] font-bold uppercase leading-none tracking-[0.06em] text-[#0E0E0F] sm:inline-flex">
               <span>{ctaLabel}</span>
               <span aria-hidden="true">→</span>
