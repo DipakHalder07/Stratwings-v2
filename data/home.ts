@@ -79,6 +79,15 @@ export const CLIENT_LOGOS: ClientLogoItem[] = [
     styleVariant: "serif",
   },
   {
+    id: "cosmos-preschool",
+    name: "Cosmos Global Pre-School",
+    subtitle: "PRE-SCHOOL · SILIGURI",
+    slug: "cosmos-preschool",
+    logoSrc: "/images/brands/cosmos-preschool.png",
+    logoTone: "paper-jpg",
+    styleVariant: "editorial",
+  },
+  {
     id: "trinity",
     name: "Trinity Hotel & Banquet",
     subtitle: "HOTEL · BANQUET · SPA",

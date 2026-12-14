@@ -17,6 +17,8 @@ const REEL_CLIENT_BY_ID: Record<string, string> = {
   "reel-portfolio-nsj": "NS Jewellers",
   "reel-portfolio-shree-shyam-3": "Shree Shyam Sweets",
   "reel-portfolio-shree-shyam-5": "Shree Shyam Sweets",
+  "reel-portfolio-cosmos-1": "Cosmos Preschool",
+  "reel-portfolio-cosmos-2": "Cosmos Preschool",
   "reel-portfolio-nouri": "Nouri",
   "reel-portfolio-raag": "Raag",
   "reel-portfolio-gc-1": "Grand Casa",

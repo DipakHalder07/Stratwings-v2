@@ -1347,5 +1347,167 @@ export const CLIENTS: ClientCaseStudy[] = [
       ],
     },
   },
+  {
+    slug: "cosmos-preschool",
+    name: "Cosmos Global Pre-School",
+    location: "Siliguri, West Bengal",
+    industry: "education",
+    industryLabel: "Early Childhood Education",
+    services: [
+      "branding-identity",
+      "social-media-marketing",
+      "content-marketing",
+      "paid-ads-ppc",
+    ],
+    featuredOnHome: true,
+    isSampleData: false,
+    logoText: "COSMOS",
+    logoSubtext: "GLOBAL PRE-SCHOOL · SILIGURI",
+    accentHex: "#0D1838",
+    coverImage: {
+      src: "/images/cases/cosmos-preschool-cover.jpg",
+      alt: "Cosmos Global Pre-School brand case study banner",
+      width: 1280,
+      height: 720,
+    },
+    headlineResult:
+      "Cosmos Global Pre-School: Multi-campus parent trust films & admissions Reels",
+    keyStat: {
+      value: "5 Films",
+      label: "Brand stories & admissions Reels across 3 Siliguri campuses",
+    },
+    brief:
+      "Cosmos Global Pre-School (cosmospreschool.com) partnered with Stratwings across its Salugara, Salbari, and Punjabi Para campuses in Siliguri to produce heartfelt parent-trust brand films, campus walkthrough commercials, and vertical admissions Reels.",
+    challenge:
+      "Helping Siliguri families feel immediate emotional assurance when choosing their toddler's first school environment across three growing neighbourhood campuses.",
+    approach:
+      "We combined authentic first-day gate handoffs, joyful Montessori and abacus classroom scenes, and aerial campus coverage across Salugara, Salbari, and Punjabi Para—pairing story-driven 16:9 films with fast-paced 9:16 admissions Reels.",
+    bestPosts: [
+      {
+        id: "cosmos-post-1",
+        title: "Outdoor Campus Play & Discovery Series",
+        image: {
+          src: "/images/cases/cosmos-campus-play.jpg",
+          alt: "Cosmos Global Pre-School students enjoying outdoor slide and play area in Siliguri",
+          width: 1280,
+          height: 720,
+        },
+        reach: "74K",
+        likes: "3.1K",
+        saves: "940",
+        instagramUrl: "https://www.instagram.com/cosmospreschool/",
+        format: "carousel",
+      },
+      {
+        id: "cosmos-post-2",
+        title: "Three Siliguri Campuses Spotlight",
+        image: {
+          src: "/images/cases/cosmos-campuses.jpg",
+          alt: "Cosmos Global Pre-School Punjabi Para, Salugara, and Salbari campus locations",
+          width: 1280,
+          height: 720,
+        },
+        reach: "62K",
+        likes: "2.6K",
+        saves: "820",
+        instagramUrl: "https://www.instagram.com/cosmospreschool/",
+        format: "static",
+      },
+    ],
+    reels: [
+      {
+        id: "cosmos-reel-1",
+        title: "Cosmos Global Pre-School: Admissions & Play-Based Learning",
+        url: "/videos/cosmos-preschool/reel-1.mp4",
+        provider: "mp4",
+        poster: {
+          src: "/images/cases/cosmos-reel-1.jpg",
+          alt: "Cosmos Global Pre-School admissions vertical reel frame",
+          width: 720,
+          height: 1280,
+        },
+        duration: "0:47",
+        viewsLabel: "Admissions Reel",
+        instagramUrl: "https://www.instagram.com/cosmospreschool/",
+      },
+      {
+        id: "cosmos-reel-2",
+        title: "Cosmos Global Pre-School: Morning Welcome & Campus Play",
+        url: "/videos/cosmos-preschool/reel-2.mp4",
+        provider: "mp4",
+        poster: {
+          src: "/images/cases/cosmos-reel-2.jpg",
+          alt: "Cosmos Global Pre-School morning welcome vertical reel frame",
+          width: 720,
+          height: 1280,
+        },
+        duration: "0:37",
+        viewsLabel: "Campus Reel",
+        instagramUrl: "https://www.instagram.com/cosmospreschool/",
+      },
+    ],
+    documentaryVideo: {
+      id: "cosmos-brand-film-1",
+      title: "Cosmos Global Pre-School: First Steps & Parent Trust Film",
+      url: "/videos/cosmos-preschool/film-1.mp4",
+      provider: "mp4",
+      poster: {
+        src: "/images/cases/cosmos-film-1.jpg",
+        alt: "Mother holding child's hand on first day at Cosmos Global Pre-School",
+        width: 1280,
+        height: 720,
+      },
+      duration: "0:34",
+      viewsLabel: "Brand Film",
+    },
+    stories: [],
+    photoshootGallery: [
+      {
+        src: "/images/cases/cosmos-film-3.jpg",
+        alt: "Cosmos Global Pre-School students smiling with colorful wooden abacus",
+        width: 1276,
+        height: 718,
+        caption: "Play-based classroom abacus & group learning",
+      },
+      {
+        src: "/images/cases/cosmos-film-2.jpg",
+        alt: "Guided smart learning lab at Cosmos Global Pre-School",
+        width: 1280,
+        height: 720,
+        caption: "Smart classroom & digital learning sessions",
+      },
+      {
+        src: "/images/cases/cosmos-campus-play.jpg",
+        alt: "Students playing on slide and seesaw in yellow-and-navy CGPS uniforms",
+        width: 1280,
+        height: 720,
+        caption: "Safe outdoor play area across Siliguri campuses",
+      },
+      {
+        src: "/images/cases/cosmos-campuses.jpg",
+        alt: "Cosmos Global Pre-School Punjabi Para, Salugara, and Salbari campus overview",
+        width: 1280,
+        height: 720,
+        caption: "Punjabi Para, Salugara & Salbari campus network",
+      },
+    ],
+    campaigns: [
+      {
+        title: "Siliguri Multi-Campus Admissions Film Suite",
+        period: "2026",
+        objective:
+          "Build parent trust and drive campus visit inquiries across Salugara, Salbari, and Punjabi Para",
+        outcome: "5 production films delivered across 16:9 commercials and 9:16 Reels",
+      },
+    ],
+    results: {
+      counters: [
+        { value: 3, suffix: "", label: "Siliguri Campuses Featured" },
+        { value: 5, suffix: "", label: "Commercial Films & Reels" },
+        { value: 100, suffix: "%", label: "In-House Shot & Graded" },
+      ],
+      beforeAfter: [],
+    },
+  },
 ];
 
