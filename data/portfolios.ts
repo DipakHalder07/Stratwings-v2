@@ -202,6 +202,72 @@ export const COMMERCIAL_VIDEOS: CommercialVideoItem[] = [
     },
   },
   {
+    id: "film-shree-shyam-4",
+    client: "Shree Shyam Sweets",
+    caseStudySlug: "shree-shyam-sweets",
+    title: "Signature Festive Hampers Film",
+    category: "Festive Commercial · 16:9",
+    summary:
+      "Warm celebration film showcasing bespoke corporate and family mithai hampers across Siliguri.",
+    video: {
+      id: "portfolio-shree-shyam-4",
+      title: "Signature Festive Hampers Film",
+      url: "/videos/shree-shyam/reel-4.mp4",
+      provider: "mp4",
+      poster: {
+        src: "/images/cases/shree-shyam-reel-4.jpg",
+        alt: "Shree Shyam Sweets festive film frame",
+        width: 1280,
+        height: 720,
+      },
+      duration: "1:06",
+    },
+  },
+  {
+    id: "film-shree-shyam-6",
+    client: "Shree Shyam Sweets",
+    caseStudySlug: "shree-shyam-sweets",
+    title: "Royal Celebration Gifting Showcase",
+    category: "Brand Showcase · 16:9",
+    summary:
+      "Extended storytelling cut highlighting hospitality, heritage recipes, and festive counter displays.",
+    video: {
+      id: "portfolio-shree-shyam-6",
+      title: "Royal Celebration Gifting Showcase",
+      url: "/videos/shree-shyam/reel-6.mp4",
+      provider: "mp4",
+      poster: {
+        src: "/images/cases/shree-shyam-reel-6.jpg",
+        alt: "Shree Shyam Sweets gifting showcase still",
+        width: 1276,
+        height: 720,
+      },
+      duration: "1:34",
+    },
+  },
+  {
+    id: "film-shree-shyam-7",
+    client: "Shree Shyam Sweets",
+    caseStudySlug: "shree-shyam-sweets",
+    title: "Traditional Craft & Savories Commercial",
+    category: "Brand Commercial · 16:9",
+    summary:
+      "Cinema-grade production capturing signature namkeen preparation, packaging craft, and store experience.",
+    video: {
+      id: "portfolio-shree-shyam-7",
+      title: "Traditional Craft & Savories Commercial",
+      url: "/videos/shree-shyam/reel-7.mp4",
+      provider: "mp4",
+      poster: {
+        src: "/images/cases/shree-shyam-reel-7.jpg",
+        alt: "Shree Shyam Sweets savories commercial frame",
+        width: 1280,
+        height: 720,
+      },
+      duration: "1:20",
+    },
+  },
+  {
     id: "film-cosmos-1",
     client: "Cosmos Global Pre-School",
     caseStudySlug: "cosmos-preschool",

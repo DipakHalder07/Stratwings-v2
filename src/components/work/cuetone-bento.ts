@@ -103,6 +103,11 @@ export function packCuetoneBento<T extends { orientation: BentoOrientation }>(
     } else if (l === 1 && p === 1) {
       push(landscapes.shift(), "lg:col-span-8 lg:row-span-3");
       push(portraits.shift(), "lg:col-span-4 lg:row-span-3");
+    } else if (l === 4 && p === 0) {
+      push(landscapes.shift(), "lg:col-span-7 lg:row-span-3");
+      push(landscapes.shift(), "lg:col-span-5 lg:row-span-3");
+      push(landscapes.shift(), "lg:col-span-5 lg:row-span-3");
+      push(landscapes.shift(), "lg:col-span-7 lg:row-span-3");
     } else if (l >= 3 && p === 0) {
       push(landscapes.shift(), "lg:col-span-4 lg:row-span-2");
       push(landscapes.shift(), "lg:col-span-4 lg:row-span-2");

@@ -60,6 +60,8 @@ export interface ClientCaseStudy {
   approach: string;
   bestPosts: ClientPost[];
   reels: VideoAsset[];
+  /** Additional 16:9 commercial films produced beyond the primary hero documentaryVideo */
+  commercialFilms?: VideoAsset[];
   documentaryVideo?: VideoAsset;
   stories: ClientStory[];
   photoshootGallery: MediaAsset[];

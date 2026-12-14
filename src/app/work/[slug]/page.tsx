@@ -2,16 +2,15 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getAllClients, getClientBySlug } from "@/lib/cms/clients";
+import { getAllClients, getClientAllVideos, getClientBySlug } from "@/lib/cms/clients";
 import { getAllServices } from "@/lib/cms/services";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd, buildVideoObjectJsonLd } from "@/lib/seo/jsonld";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
-import { PhoneMockup } from "@/components/shared/PhoneMockup";
-import { CosmicBlueBackdrop } from "@/components/shared/CosmicBlueBackdrop";
 import { CaseStudyHeroVideo } from "@/components/work/CaseStudyHeroVideo";
+import { CaseStudyAllVideosSection } from "@/components/work/CaseStudyAllVideosSection";
 
 interface ClientPageProps {
   params: Promise<{ slug: string }>;
@@ -77,12 +76,11 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
 
   const videoPosterOverride = needsPosterSwap ? landscapeExtra : null;
 
-  const showcaseVideo = client.documentaryVideo
-    ? {
-        ...client.documentaryVideo,
-        poster: videoPosterOverride ?? client.documentaryVideo.poster,
-      }
-    : null;
+  const { films, reels, allVideos } = getClientAllVideos(
+    client,
+    videoPosterOverride
+  );
+  const showcaseVideo = films[0] ?? null;
 
   const closingPlate =
     extraGallery.find((img) => img.src !== showcaseVideo?.poster.src) ??
@@ -103,10 +101,7 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
           { name: client.name, path: `/work/${client.slug}` },
         ])}
       />
-      {[
-        ...(showcaseVideo ? [showcaseVideo] : []),
-        ...client.reels,
-      ].map((video) => (
+      {allVideos.map((video) => (
         <JsonLd
           key={video.id}
           data={buildVideoObjectJsonLd({
@@ -228,23 +223,13 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
           </div>
         </section>
 
-        {/* 4b. Vertical Reels Showcase inside Clean Titanium iPhones */}
-        {client.reels.length > 0 ? (
-          <section
-            aria-label={`${client.name} vertical reels`}
-            className="relative z-[1] mt-12 overflow-hidden bg-black px-[5%] py-14 text-white sm:py-16 md:mt-14 md:py-20"
-          >
-            <CosmicBlueBackdrop />
-            <div className="relative z-10 mx-auto max-w-6xl">
-              <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-10">
-                {client.reels.slice(0, 3).map((reel) => (
-                  <div key={reel.id} className="w-[248px] shrink-0 sm:w-[268px]">
-                    <PhoneMockup video={reel} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
+        {/* 4b. Unified Brand Films & Vertical Reels Showcase (all videos for this brand) */}
+        {allVideos.length > 0 ? (
+          <CaseStudyAllVideosSection
+            clientName={client.name}
+            films={films}
+            reels={reels}
+          />
         ) : null}
 
         {/* 5. Closing Full-Width Showcase Plate Flowing Into Curved Footer */}

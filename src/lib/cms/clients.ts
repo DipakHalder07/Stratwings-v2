@@ -1,4 +1,5 @@
 import { CLIENTS } from "@data/clients";
+import { COMMERCIAL_VIDEOS } from "@data/portfolios";
 import type { ClientCaseStudy } from "@/types/client";
 import type { VideoAsset } from "@/types/common";
 
@@ -7,6 +8,12 @@ export interface FeaturedReelItem {
   clientSlug: string;
   industryLabel: string;
   video: VideoAsset;
+}
+
+export interface ClientAllVideos {
+  films: VideoAsset[];
+  reels: VideoAsset[];
+  allVideos: VideoAsset[];
 }
 
 /**
@@ -35,4 +42,52 @@ export async function getFeaturedReels(): Promise<FeaturedReelItem[]> {
       video,
     }))
   );
+}
+
+/**
+ * Collects every commercial film and vertical reel associated with a brand case study,
+ * merging client records with any matching `COMMERCIAL_VIDEOS` entries deduplicated by URL.
+ */
+export function getClientAllVideos(
+  client: ClientCaseStudy,
+  heroPosterOverride?: VideoAsset["poster"] | null
+): ClientAllVideos {
+  const seenUrls = new Set<string>();
+  const films: VideoAsset[] = [];
+  const reels: VideoAsset[] = [];
+
+  const primaryFilm = client.documentaryVideo
+    ? {
+        ...client.documentaryVideo,
+        poster: heroPosterOverride ?? client.documentaryVideo.poster,
+      }
+    : null;
+
+  const candidateFilms: VideoAsset[] = [
+    ...(primaryFilm ? [primaryFilm] : []),
+    ...(client.commercialFilms ?? []),
+    ...COMMERCIAL_VIDEOS.filter(
+      (item) => item.caseStudySlug === client.slug
+    ).map((item) => item.video),
+  ];
+
+  for (const film of candidateFilms) {
+    if (!seenUrls.has(film.url)) {
+      seenUrls.add(film.url);
+      films.push(film);
+    }
+  }
+
+  for (const reel of client.reels) {
+    if (!seenUrls.has(reel.url)) {
+      seenUrls.add(reel.url);
+      reels.push(reel);
+    }
+  }
+
+  return {
+    films,
+    reels,
+    allVideos: [...films, ...reels],
+  };
 }

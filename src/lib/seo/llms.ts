@@ -175,9 +175,15 @@ export async function buildLlmsFullMarkdown(): Promise<string> {
     lines.push(`- Brief: ${client.brief}`);
     lines.push(`- Challenge: ${client.challenge}`);
     lines.push(`- Approach: ${client.approach}`);
-    if (client.documentaryVideo) {
+    const brandFilms = [
+      ...(client.documentaryVideo ? [client.documentaryVideo] : []),
+      ...(client.commercialFilms ?? []),
+    ];
+    if (brandFilms.length > 0) {
       lines.push(
-        `- Brand Film: "${client.documentaryVideo.title}" (${resolveAbsolute(client.documentaryVideo.url, siteUrl)})`
+        `- Brand Films (${brandFilms.length}): ${brandFilms
+          .map((film) => `"${film.title}" (${resolveAbsolute(film.url, siteUrl)})`)
+          .join("; ")}`
       );
     }
     if (client.reels.length > 0) {
