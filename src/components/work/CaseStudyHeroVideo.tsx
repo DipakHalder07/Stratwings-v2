@@ -58,7 +58,6 @@ export function CaseStudyHeroVideo({
       {/* Full-width rounded media stage */}
       <div
         ref={heroBoxRef}
-        data-case-hero-box
         className="relative aspect-video w-full overflow-hidden rounded-[20px] bg-black"
       >
         {showcaseVideo ? (

@@ -3,10 +3,6 @@
 import * as React from "react";
 import { usePathname } from "next/navigation";
 import { getGsap } from "@/lib/gsap";
-import {
-  WorkRouteTransitionProvider,
-  useWorkRouteTransition,
-} from "@/components/motion/WorkRouteTransition";
 
 interface SiteChromeProps {
   announcement: React.ReactNode;
@@ -19,7 +15,6 @@ interface SiteChromeProps {
 function PageContentShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const mainRef = React.useRef<HTMLElement>(null);
-  const transition = useWorkRouteTransition();
   const isFirstRenderRef = React.useRef(true);
 
   React.useEffect(() => {
@@ -28,8 +23,6 @@ function PageContentShell({ children }: { children: React.ReactNode }) {
       isFirstRenderRef.current = false;
       return;
     }
-    // Skip opacity fade when shared-image FLIP morph is carrying the transition
-    if (transition?.hasActiveMorph()) return;
 
     const main = mainRef.current;
     if (!main) return;
@@ -54,7 +47,7 @@ function PageContentShell({ children }: { children: React.ReactNode }) {
     });
 
     return () => mm.revert();
-  }, [pathname, transition]);
+  }, [pathname]);
 
   return (
     <main ref={mainRef} id="main-content" className="flex-1 bg-white">
@@ -82,12 +75,12 @@ export function SiteChrome({
   }
 
   return (
-    <WorkRouteTransitionProvider>
+    <>
       {announcement}
       {header}
       <PageContentShell>{children}</PageContentShell>
       {footer}
       {floatingWidget}
-    </WorkRouteTransitionProvider>
+    </>
   );
 }

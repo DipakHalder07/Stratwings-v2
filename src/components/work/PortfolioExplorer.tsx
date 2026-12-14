@@ -12,7 +12,6 @@ import {
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { Lightbox } from "@/components/shared/Lightbox";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
-import { useWorkRouteTransition } from "@/components/motion/WorkRouteTransition";
 import {
   CUETONE_BENTO_PATTERN,
   CuetoneFeedCard,
@@ -92,7 +91,6 @@ export function PortfolioExplorer({
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const transition = useWorkRouteTransition();
 
   const [activeFilm, setActiveFilm] = React.useState<{
     video: VideoAsset;
@@ -499,24 +497,9 @@ export function PortfolioExplorer({
                 <Link
                   href={`/work/${client.slug}`}
                   data-cursor-text="View Casestudy"
-                  onClick={(e) => {
-                    if (!transition || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-                    const box = e.currentTarget.querySelector("[data-work-card-media]");
-                    const r = box?.getBoundingClientRect();
-                    if (!r) return;
-                    e.preventDefault();
-                    transition.startWorkTransition({
-                      href: `/work/${client.slug}`,
-                      posterSrc: client.coverImage.src,
-                      rect: { top: r.top, left: r.left, width: r.width, height: r.height },
-                    });
-                  }}
                   className="block text-black"
                 >
-                  <span
-                    data-work-card-media
-                    className="relative block overflow-hidden rounded-[10px] bg-[#e6e5e5]"
-                  >
+                  <span className="relative block overflow-hidden rounded-[10px] bg-[#e6e5e5]">
                     <SkeletonImage
                       src={client.coverImage.src}
                       alt={client.coverImage.alt}
