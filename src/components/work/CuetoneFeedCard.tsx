@@ -4,6 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import { useReducedMotion } from "framer-motion";
 import type { MediaAsset } from "@/types/common";
+import { StratwingsMark } from "@/components/brand/StratwingsLogo";
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { cn } from "@/lib/utils";
 import "./cuetone-feed.css";
@@ -341,25 +342,7 @@ export function CuetoneFeedCard({
                 aria-hidden="true"
                 className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#2257EB] ring-2 ring-white"
               >
-                <svg
-                  viewBox="36 -4 44 62"
-                  fill="none"
-                  className="h-[18px] w-[15px]"
-                  aria-hidden="true"
-                >
-                  <g transform="translate(0, -3)">
-                    <path
-                      d="M 39.542969 22.253906 C 39.015625 20.710938 38.671875 18.945312 38.671875 17.21875 C 38.671875 15.496094 38.964844 13.832031 39.492188 12.304688 C 39.507812 12.269531 39.507812 12.238281 39.523438 12.207031 C 41.628906 6.457031 47.183594 2.222656 53.679688 2.140625 L 75.804688 2.140625 L 75.804688 32.316406 L 53.695312 32.316406 C 47.152344 32.234375 41.597656 28.066406 39.542969 22.253906 Z"
-                      fill="#FFFFFF"
-                    />
-                  </g>
-                  <g transform="translate(38, 27)">
-                    <path
-                      d="M 37.105469 10.613281 C 37.660156 12.144531 38.035156 13.902344 38.066406 15.628906 C 38.097656 17.355469 37.832031 19.019531 37.332031 20.558594 C 37.316406 20.59375 37.316406 20.625 37.300781 20.65625 C 35.300781 26.441406 29.820312 30.773438 23.328125 30.972656 L 1.203125 31.367188 L 0.667969 1.199219 L 22.773438 0.804688 C 29.316406 0.769531 34.949219 4.835938 37.105469 10.613281 Z"
-                      fill="#FFFFFF"
-                    />
-                  </g>
-                </svg>
+                <StratwingsMark tone="on-accent" className="h-[18px] w-[15px]" />
               </span>
               <span className="text-[0.95rem] font-medium tracking-[0.01em] text-white [text-shadow:0_1px_6px_rgba(14,14,15,0.35)]">
                 stratwings
