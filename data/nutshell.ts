@@ -129,8 +129,8 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
         heading: "6. STUDIO SPOTLIGHT: Celebrating Riya Sen (Employee of the Month)",
         body: "November's studio honour goes to Riya Sen, Lead Reels Director and Creative Strategist in Siliguri, for directing three back-to-back hospitality shoots and unlocking a 3.4x lift in average 3-second hook retention across Q4 retainers.",
         image: {
-          src: "/images/team/riya-sen.jpg",
-          alt: "Riya Sen, Lead Reels Director at Stratwings Siliguri",
+          src: "/images/team/team-member-blazer.jpg",
+          alt: "Stratwings studio spotlight portrait",
           aspect: "4/3",
           objectPosition: "top",
         },
@@ -195,8 +195,8 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
         heading: "5. STUDIO SPOTLIGHT: Celebrating Devansh Kulkarni (Employee of the Month)",
         body: "October honours go to Devansh Kulkarni, Head of Performance Media & Analytics in Siliguri, for scaling Kolkata Odyssey's ticket funnels to 6.1x ROAS while maintaining profitable acquisition across festive hospitality accounts.",
         image: {
-          src: "/images/team/devansh-kulkarni.jpg",
-          alt: "Devansh Kulkarni, Head of Performance Media at Stratwings Siliguri",
+          src: "/images/team/team-member-tshirt.jpg",
+          alt: "Stratwings studio spotlight portrait",
           aspect: "4/3",
           objectPosition: "top",
         },
@@ -264,8 +264,8 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
         heading: "5. STUDIO SPOTLIGHT: Celebrating Ananya Bose (Employee of the Month)",
         body: "Ananya Bose, Brand & Editorial Design Lead in Siliguri, delivered complete visual identities, print menu systems, and modular carousel templates across two flagship hospitality launches back-to-back.",
         image: {
-          src: "/images/team/ananya-bose.jpg",
-          alt: "Ananya Bose, Brand & Editorial Design Lead at Stratwings",
+          src: "/images/team/team-member-glasses.jpg",
+          alt: "Stratwings studio spotlight portrait",
           aspect: "4/3",
           objectPosition: "top",
         },
