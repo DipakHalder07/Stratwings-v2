@@ -39,6 +39,7 @@ export const CLIENT_LOGOS: ClientLogoItem[] = [
     id: "specsbunker",
     name: "SpecsBunker",
     subtitle: "EYEWEAR RETAIL",
+    slug: "specsbunker",
     logoSrc: "/images/brands/specsbunker-official.png",
     logoTone: "light-png",
     styleVariant: "bold",

@@ -31,6 +31,8 @@ const REEL_CLIENT_BY_ID: Record<string, string> = {
   "reel-portfolio-hirs-4": "HIRS Siliguri",
   "reel-portfolio-gokul-fresh-1": "Gokul Fresh",
   "reel-portfolio-gokul-fresh-2": "Gokul Fresh",
+  "reel-portfolio-specsbunker-1": "SpecsBunker",
+  "reel-portfolio-specsbunker-2": "SpecsBunker",
   "reel-portfolio-nouri": "Nouri",
   "reel-portfolio-raag": "Raag",
   "reel-portfolio-gc-1": "Grand Casa",
