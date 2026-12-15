@@ -88,6 +88,15 @@ export const CLIENT_LOGOS: ClientLogoItem[] = [
     styleVariant: "editorial",
   },
   {
+    id: "hirs-siliguri",
+    name: "HIRS Siliguri",
+    subtitle: "RESIDENTIAL SCHOOL",
+    slug: "hirs-siliguri",
+    logoSrc: "/images/brands/hirs-siliguri.png",
+    logoTone: "paper-jpg",
+    styleVariant: "serif",
+  },
+  {
     id: "hashtag-siliguri",
     name: "Hashtag Siliguri",
     subtitle: "LOUNGE & MIXOLOGY",

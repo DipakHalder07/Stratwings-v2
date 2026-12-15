@@ -118,6 +118,23 @@ export function CaseStudyAllVideosSection({
       };
     }
 
+    if (l === 1 && p === 4) {
+      return {
+        gridClassName:
+          "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-flow-dense lg:grid-cols-12 lg:auto-rows-[clamp(7rem,9.5vw,12rem)] lg:gap-[clamp(0.75rem,1.2vw,1.25rem)]",
+        packed: [
+          {
+            item: filmItems[0],
+            spanClass: "sm:col-span-2 lg:col-span-12 lg:row-span-5",
+          },
+          ...reelItems.map((item) => ({
+            item,
+            spanClass: "lg:col-span-3 lg:row-span-4",
+          })),
+        ],
+      };
+    }
+
     return {
       gridClassName:
         "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-flow-dense lg:grid-cols-12 lg:auto-rows-[clamp(7rem,9.5vw,12rem)] lg:gap-[clamp(0.75rem,1.2vw,1.25rem)]",

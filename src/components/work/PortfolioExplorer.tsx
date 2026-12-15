@@ -236,11 +236,11 @@ export function PortfolioExplorer({
         orientation: post.height > post.width ? "portrait" : "landscape",
         title: post.title,
         tag: post.client.toLowerCase().replace(/[^a-z0-9]+/g, ""),
-        ctaLabel: "View Creative",
+        ctaLabel: post.slides ? `View ${post.slides.length} Slides` : "View Creative",
         image: primary,
-        slides: buildSlides(primary, post.caseStudyHref),
+        slides: post.slides && post.slides.length > 0 ? post.slides : buildSlides(primary, post.caseStudyHref),
       });
-      if (brandPostItems.length >= 4) break;
+      if (brandPostItems.length >= 6) break;
     }
 
     const websiteItems: MixedWorkItem[] = [];

@@ -39,6 +39,10 @@ export function BrandPostPortfolioView({
 }: BrandPostPortfolioViewProps) {
   const [filter, setFilter] = React.useState<"All" | BrandPostFilter>("All");
   const [lightboxIndex, setLightboxIndex] = React.useState<number | null>(null);
+  const [activeCarousel, setActiveCarousel] = React.useState<{
+    slides: MediaAsset[];
+    index: number | null;
+  } | null>(null);
 
   const filteredPosts = React.useMemo(() => {
     if (filter === "All") return posts;
@@ -134,6 +138,7 @@ export function BrandPostPortfolioView({
                   onClick={() => {
                     setFilter(tab);
                     setLightboxIndex(null);
+                    setActiveCarousel(null);
                   }}
                   className={cn(
                     "rounded-[10px] border px-4 py-2 text-xs font-medium cursor-pointer sm:text-sm",
@@ -154,8 +159,16 @@ export function BrandPostPortfolioView({
             <li key={post.id} className="flex flex-col">
               <button
                 type="button"
-                data-cursor-text="View Now"
-                onClick={() => setLightboxIndex(idx)}
+                data-cursor-text={post.slides ? "View Carousel" : "View Now"}
+                onClick={() => {
+                  if (post.slides && post.slides.length > 0) {
+                    setLightboxIndex(null);
+                    setActiveCarousel({ slides: post.slides, index: 0 });
+                  } else {
+                    setActiveCarousel(null);
+                    setLightboxIndex(idx);
+                  }
+                }}
                 className="group relative block aspect-square w-full overflow-hidden rounded-[10px] bg-[#e6e5e5] text-left cursor-pointer"
               >
                 <SkeletonImage
@@ -204,9 +217,19 @@ export function BrandPostPortfolioView({
       </section>
 
       <Lightbox
-        images={lightboxImages}
-        activeIndex={lightboxIndex}
-        onIndexChange={setLightboxIndex}
+        images={activeCarousel ? activeCarousel.slides : lightboxImages}
+        activeIndex={activeCarousel ? activeCarousel.index : lightboxIndex}
+        onIndexChange={(nextIdx) => {
+          if (activeCarousel) {
+            if (nextIdx === null) {
+              setActiveCarousel(null);
+            } else {
+              setActiveCarousel({ slides: activeCarousel.slides, index: nextIdx });
+            }
+          } else {
+            setLightboxIndex(nextIdx);
+          }
+        }}
       />
     </div>
   );

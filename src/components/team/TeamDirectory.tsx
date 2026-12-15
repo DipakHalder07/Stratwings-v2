@@ -47,16 +47,16 @@ export function TeamDirectory({ members }: TeamDirectoryProps) {
           People behind creating the pixels
         </h1>
 
-        <ul className="mt-10 grid grid-cols-1 gap-5 sm:mt-12 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 xl:gap-6">
+        <ul className="mt-10 grid grid-cols-1 gap-x-5 gap-y-8 sm:mt-12 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-y-10 xl:gap-x-6">
           {members.map((member, index) => (
             <li key={member.id}>
-              <article className="relative aspect-square w-full overflow-hidden rounded-[10px] bg-[#E8E4DC]">
+              <article className="flex flex-col">
                 <button
                   type="button"
                   aria-haspopup="dialog"
                   aria-label={`View bio for ${member.name}, ${member.role}`}
                   onClick={() => setSelected(member)}
-                  className="absolute inset-0 z-0 block h-full w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2257EB]"
+                  className="relative aspect-square w-full cursor-pointer overflow-hidden rounded-[16px] bg-[#E8E4DC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E11]"
                 >
                   {member.photo ? (
                     <SkeletonImage
@@ -70,10 +70,10 @@ export function TeamDirectory({ members }: TeamDirectoryProps) {
                       className="object-cover object-top"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center border border-black/10 bg-[#F2F3F5] pb-16">
+                    <div className="flex h-full w-full items-center justify-center border border-black/10 bg-[#F2F3F5]">
                       <span
                         aria-hidden="true"
-                        className="select-none font-display text-[84px] font-bold leading-none tracking-[-0.04em] text-[#0E0E11] sm:text-[96px]"
+                        className="select-none font-display text-[88px] font-bold leading-none tracking-[-0.04em] text-[#0E0E11] sm:text-[96px]"
                       >
                         {member.initialPlaceholder ?? member.name.charAt(0)}
                       </span>
@@ -81,26 +81,20 @@ export function TeamDirectory({ members }: TeamDirectoryProps) {
                   )}
                 </button>
 
-                {/* Frosted Bottom Identity Card (clicks pass through to card dialog button except LinkedIn link) */}
-                <div
-                  style={{
-                    left: "10px",
-                    right: "10px",
-                    bottom: "10px",
-                    backgroundColor: "rgba(24, 24, 28, 0.62)",
-                    backdropFilter: "blur(12px)",
-                    WebkitBackdropFilter: "blur(12px)",
-                  }}
-                  className="pointer-events-none absolute z-10 flex items-center justify-between gap-3 rounded-[8px] border border-white/10 px-4 py-3 text-left"
-                >
-                  <div className="min-w-0">
-                    <h2 className="truncate font-display text-[15px] font-medium leading-[1.3] text-white sm:text-[16px]">
+                {/* Clean Nameplate Below Image matching /about Founders Layout */}
+                <div className="mt-4 flex items-start justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setSelected(member)}
+                    className="min-w-0 cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E11]"
+                  >
+                    <h2 className="truncate font-display text-[18px] font-bold leading-snug text-black sm:text-[19px]">
                       {member.name}
                     </h2>
-                    <p className="mt-0.5 truncate text-[12px] font-normal leading-[1.35] text-white/80 sm:text-[13px]">
+                    <p className="mt-0.5 truncate text-sm text-[#66666E]">
                       {member.role}
                     </p>
-                  </div>
+                  </button>
 
                   {member.linkedinUrl ? (
                     <a
@@ -108,7 +102,7 @@ export function TeamDirectory({ members }: TeamDirectoryProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${member.name} on LinkedIn`}
-                      className="pointer-events-auto inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] text-white/95 hover:text-white focus-visible:outline-2 focus-visible:outline-white"
+                      className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] text-[#0E0E11]/70 hover:text-black focus-visible:outline-2 focus-visible:outline-[#0E0E11]"
                     >
                       <LinkedInBadgeIcon />
                     </a>

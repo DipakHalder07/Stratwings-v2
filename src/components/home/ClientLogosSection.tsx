@@ -30,6 +30,7 @@ const OPTICAL_BOX_CLASSES: Record<string, string> = {
   summit: "h-[40px] w-[108px] lg:h-[50px] lg:w-[132px]",
   "shree-shyam-sweets": "h-[42px] w-[134px] lg:h-[52px] lg:w-[164px]",
   "cosmos-preschool": "h-[46px] w-[112px] lg:h-[56px] lg:w-[136px]",
+  "hirs-siliguri": "h-[42px] w-[110px] lg:h-[50px] lg:w-[132px]",
   "hashtag-siliguri": "h-[52px] w-[56px] lg:h-[64px] lg:w-[68px]",
   trinity: "h-[52px] w-[80px] lg:h-[64px] lg:w-[96px]",
   istana: "h-[46px] w-[46px] lg:h-[56px] lg:w-[56px]",

@@ -1,4 +1,4 @@
-import type { VideoAsset } from "@/types/common";
+import type { MediaAsset, VideoAsset } from "@/types/common";
 
 export type WebsiteCategory = "Hospitality" | "Bridal & D2C" | "Nightlife & Events" | "Tech & Platforms";
 
@@ -44,6 +44,7 @@ export interface BrandPostPortfolioItem {
   alt: string;
   width: number;
   height: number;
+  slides?: MediaAsset[];
 }
 
 export const WEBSITE_PORTFOLIO: WebsitePortfolioItem[] = [
@@ -466,6 +467,28 @@ export const COMMERCIAL_VIDEOS: CommercialVideoItem[] = [
     },
   },
   {
+    id: "film-hirs-1",
+    client: "HIRS Siliguri",
+    caseStudySlug: "hirs-siliguri",
+    title: "Student Campus Life & Character Film",
+    category: "Brand Commercial · 16:9",
+    summary:
+      "Campus storytelling commercial capturing residential student confidence, discipline, and everyday belonging at Himalayan International Residential School.",
+    video: {
+      id: "portfolio-hirs-1",
+      title: "Student Campus Life & Character Film",
+      url: "/videos/hirs-siliguri/film-1.mp4",
+      provider: "mp4",
+      poster: {
+        src: "/images/cases/hirs-film-1.jpg",
+        alt: "Himalayan International Residential School student in uniform on Siliguri campus",
+        width: 1280,
+        height: 720,
+      },
+      duration: "0:37",
+    },
+  },
+  {
     id: "film-nouri-launch",
     client: "Nouri Restaurant",
     caseStudySlug: "nouri",
@@ -715,6 +738,58 @@ export const VERTICAL_REELS_PORTFOLIO: VideoAsset[] = [
       height: 1280,
     },
     duration: "0:30",
+  },
+  {
+    id: "reel-portfolio-hirs-1",
+    title: "HIRS Siliguri: Boarding Campus, Sports & Daily Routines",
+    url: "/videos/hirs-siliguri/reel-1.mp4",
+    provider: "mp4",
+    poster: {
+      src: "/images/cases/hirs-reel-1.jpg",
+      alt: "Residential student playing indoor carrom inside HIRS Siliguri hostel recreation hall",
+      width: 720,
+      height: 1280,
+    },
+    duration: "1:26",
+  },
+  {
+    id: "reel-portfolio-hirs-2",
+    title: "HIRS Siliguri: Heartfelt Grandpa & Family Assembly",
+    url: "/videos/hirs-siliguri/reel-2.mp4",
+    provider: "mp4",
+    poster: {
+      src: "/images/cases/hirs-reel-2.jpg",
+      alt: "HIRS Siliguri student forming heart gesture during outdoor microphone performance",
+      width: 720,
+      height: 1280,
+    },
+    duration: "0:54",
+  },
+  {
+    id: "reel-portfolio-hirs-3",
+    title: "HIRS Siliguri: Finding Her Own Voice Showcase",
+    url: "/videos/hirs-siliguri/reel-3.mp4",
+    provider: "mp4",
+    poster: {
+      src: "/images/cases/hirs-reel-3.jpg",
+      alt: "HIRS Siliguri student playing acoustic guitar in Finding Her Own Voice film",
+      width: 720,
+      height: 1280,
+    },
+    duration: "0:29",
+  },
+  {
+    id: "reel-portfolio-hirs-4",
+    title: "HIRS Siliguri: Playground Joy & Active Childhood Reel",
+    url: "/videos/hirs-siliguri/reel-4.mp4",
+    provider: "mp4",
+    poster: {
+      src: "/images/cases/hirs-reel-4.jpg",
+      alt: "Junior student swinging outdoors beneath shaded campus trees at HIRS Siliguri",
+      width: 720,
+      height: 1280,
+    },
+    duration: "0:52",
   },
   {
     id: "reel-portfolio-nouri",
@@ -1012,6 +1087,69 @@ export const BRAND_POST_PORTFOLIO: BrandPostPortfolioItem[] = [
     alt: "Warm contemporary Indian living room with fluted oak paneling and sage green cane console",
     width: 1280,
     height: 720,
+  },
+  {
+    id: "bp-hirs-carousel",
+    client: "HIRS Siliguri",
+    title: "Imagine Who Your Child Could Be! (5-Slide Carousel)",
+    category: "Social Posts",
+    formatLabel: "5-Slide Instagram Carousel · 4:5",
+    caseStudyHref: "/work/hirs-siliguri",
+    instagramUrl: "https://www.instagram.com/hirssiliguri/",
+    src: "/images/cases/hirs-carousel/slide-1.jpg",
+    alt: "Imagine who your child could be carousel slide featuring HIRS Siliguri students",
+    width: 1080,
+    height: 1350,
+    slides: [
+      {
+        src: "/images/cases/hirs-carousel/slide-1.jpg",
+        alt: "Imagine who your child could be cover slide with HIRS Siliguri students",
+        width: 1080,
+        height: 1350,
+        caption: "Slide 1 · Imagine who your child could be!",
+      },
+      {
+        src: "/images/cases/hirs-carousel/slide-2.jpg",
+        alt: "Maybe a DOCTOR carousel slide featuring HIRS student at microscope",
+        width: 1080,
+        height: 1350,
+        caption: "Slide 2 · Maybe a Doctor",
+      },
+      {
+        src: "/images/cases/hirs-carousel/slide-3.jpg",
+        alt: "Maybe an ENGINEER carousel slide featuring HIRS student building robotics",
+        width: 1080,
+        height: 1350,
+        caption: "Slide 3 · Maybe an Engineer",
+      },
+      {
+        src: "/images/cases/hirs-carousel/slide-4.jpg",
+        alt: "Maybe a SCIENTIST carousel slide featuring HIRS student in chemistry lab",
+        width: 1080,
+        height: 1350,
+        caption: "Slide 4 · Maybe a Scientist",
+      },
+      {
+        src: "/images/cases/hirs-carousel/slide-5.jpg",
+        alt: "Maybe a SPEAKER carousel slide featuring HIRS student at podium",
+        width: 1080,
+        height: 1350,
+        caption: "Slide 5 · Maybe a Speaker",
+      },
+    ],
+  },
+  {
+    id: "bp-hirs-admissions",
+    client: "HIRS Siliguri",
+    title: "Admissions Open — Independent, Confident, Active",
+    category: "Social Posts",
+    formatLabel: "Admission Campaign Poster · 4:5",
+    caseStudyHref: "/work/hirs-siliguri",
+    instagramUrl: "https://www.instagram.com/hirssiliguri/",
+    src: "/images/cases/hirs-admissions-post.jpg",
+    alt: "HIRS Siliguri Admissions Open graphic featuring smiling student and key pillars",
+    width: 1080,
+    height: 1350,
   },
 ];
 

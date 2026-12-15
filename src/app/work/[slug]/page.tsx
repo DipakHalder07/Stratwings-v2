@@ -11,6 +11,7 @@ import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { CaseStudyHeroVideo } from "@/components/work/CaseStudyHeroVideo";
 import { CaseStudyAllVideosSection } from "@/components/work/CaseStudyAllVideosSection";
+import { CaseStudyCarouselSection } from "@/components/work/CaseStudyCarouselSection";
 
 interface ClientPageProps {
   params: Promise<{ slug: string }>;
@@ -229,6 +230,14 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
             clientName={client.name}
             films={films}
             reels={reels}
+          />
+        ) : null}
+
+        {/* 4c. Optional Instagram Campaign Carousel Showcase */}
+        {client.campaignCarousel ? (
+          <CaseStudyCarouselSection
+            clientName={client.name}
+            carousel={client.campaignCarousel}
           />
         ) : null}
 

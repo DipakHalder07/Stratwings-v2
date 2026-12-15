@@ -63,6 +63,13 @@ export interface ClientCaseStudy {
   /** Additional 16:9 commercial films produced beyond the primary hero documentaryVideo */
   commercialFilms?: VideoAsset[];
   documentaryVideo?: VideoAsset;
+  /** Optional multi-slide Instagram campaign carousel featured on the client case study page */
+  campaignCarousel?: {
+    title: string;
+    subtitle?: string;
+    instagramUrl?: string;
+    slides: MediaAsset[];
+  };
   stories: ClientStory[];
   photoshootGallery: MediaAsset[];
   brandingWork?: {
