@@ -216,7 +216,7 @@ export function FounderLetterSection() {
               <p className="mt-1.5 font-display text-[12.5px] font-bold leading-snug text-black">
                 Naman Agarwal
               </p>
-              <p className="text-[11.5px] text-[#66666E]">Co-Founder, Stratwings</p>
+              <p className="text-[11.5px] text-[#66666E]">Founder, Stratwings</p>
             </div>
           </article>
         </div>

@@ -43,7 +43,7 @@ interface CuetoneFeedCardProps {
   orientation?: "landscape" | "portrait";
   spanClass?: string;
   priority?: boolean;
-  onSelect: (rect: CuetoneCardSourceRect) => void;
+  onSelect: (rect: CuetoneCardSourceRect, slideIndex: number) => void;
 }
 
 const STORY_SEGMENT_MS = 2600;
@@ -206,7 +206,8 @@ export function CuetoneFeedCard({
     onSelect(
       r
         ? { top: r.top, left: r.left, width: r.width, height: r.height }
-        : { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight }
+        : { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight },
+      activeSlideRef.current
     );
   };
 

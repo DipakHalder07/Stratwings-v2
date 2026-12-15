@@ -1,11 +1,13 @@
 "use client";
 
 import * as React from "react";
-import type { VideoAsset } from "@/types/common";
+import type { MediaAsset, VideoAsset } from "@/types/common";
+import { Lightbox } from "@/components/shared/Lightbox";
 import {
   CuetoneFeedCard,
   type CuetoneCardSourceRect,
 } from "@/components/work/CuetoneFeedCard";
+import type { CaseStudyCarouselItem } from "@/components/work/CaseStudyCarouselSection";
 import {
   getReelFeedMeta,
   packCuetoneBento,
@@ -20,16 +22,28 @@ interface CaseStudyAllVideosSectionProps {
   clientName: string;
   films: VideoAsset[];
   reels: VideoAsset[];
+  carousels?: CaseStudyCarouselItem[];
 }
 
-interface CaseStudyFeedItem {
-  id: string;
-  title: string;
-  tag: string;
-  ctaLabel: string;
-  orientation: BentoOrientation;
-  video: VideoAsset;
-}
+type CaseStudyFeedItem =
+  | {
+      id: string;
+      kind: "video";
+      title: string;
+      tag: string;
+      ctaLabel: string;
+      orientation: BentoOrientation;
+      video: VideoAsset;
+    }
+  | {
+      id: string;
+      kind: "carousel";
+      title: string;
+      tag: string;
+      ctaLabel: string;
+      orientation: "portrait";
+      slides: MediaAsset[];
+    };
 
 function stripBrandPrefix(rawTitle: string): string {
   const sepIndex = rawTitle.indexOf(": ");
@@ -37,17 +51,22 @@ function stripBrandPrefix(rawTitle: string): string {
 }
 
 /**
- * Displays every film and vertical reel associated with a brand case study in one
- * unified Cuetone bento showcase with live looping previews and fullscreen cinema playback.
+ * Displays every film, vertical reel, and campaign carousel associated with a brand case study
+ * in one unified Cuetone bento showcase with live previews, cinema playback, and Lightbox.
  */
 export function CaseStudyAllVideosSection({
   clientName,
   films,
   reels,
+  carousels = [],
 }: CaseStudyAllVideosSectionProps) {
   const [activeFilm, setActiveFilm] = React.useState<{
     video: VideoAsset;
     originRect: SourceRect;
+  } | null>(null);
+  const [activeLightbox, setActiveLightbox] = React.useState<{
+    slides: MediaAsset[];
+    index: number | null;
   } | null>(null);
 
   const brandTag = React.useMemo(
@@ -55,9 +74,15 @@ export function CaseStudyAllVideosSection({
     [clientName]
   );
 
+  const validCarousels = React.useMemo(
+    () => carousels.filter((c) => c.slides.length > 0),
+    [carousels]
+  );
+
   const layout = React.useMemo(() => {
     const filmItems: CaseStudyFeedItem[] = films.map((film) => ({
       id: film.id,
+      kind: "video" as const,
       title: stripBrandPrefix(film.title),
       tag: brandTag,
       ctaLabel: "Watch Film",
@@ -69,6 +94,7 @@ export function CaseStudyAllVideosSection({
       const meta = getReelFeedMeta(reel);
       return {
         id: reel.id,
+        kind: "video" as const,
         title: stripBrandPrefix(meta.title),
         tag: brandTag || meta.tag,
         ctaLabel: "Watch Reel",
@@ -77,13 +103,26 @@ export function CaseStudyAllVideosSection({
       };
     });
 
+    const carouselItems: CaseStudyFeedItem[] = validCarousels.map(
+      (carousel, idx) => ({
+        id: `case-carousel-${idx}-${carousel.title}`,
+        kind: "carousel" as const,
+        title: carousel.title,
+        tag: brandTag,
+        ctaLabel: "View Creative",
+        orientation: "portrait" as const,
+        slides: carousel.slides,
+      })
+    );
+
+    const portraitItems = [...reelItems, ...carouselItems];
     const l = filmItems.length;
-    const p = reelItems.length;
+    const p = portraitItems.length;
 
     if (l === 0 && p === 1) {
       return {
         gridClassName: "mx-auto grid max-w-[360px] grid-cols-1 gap-4",
-        packed: reelItems.map((item) => ({
+        packed: portraitItems.map((item) => ({
           item,
           spanClass: "aspect-[9/16]",
         })),
@@ -94,7 +133,7 @@ export function CaseStudyAllVideosSection({
       return {
         gridClassName:
           "mx-auto grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-5",
-        packed: reelItems.map((item) => ({
+        packed: portraitItems.map((item) => ({
           item,
           spanClass: "aspect-[9/16]",
         })),
@@ -110,7 +149,7 @@ export function CaseStudyAllVideosSection({
             item: filmItems[0],
             spanClass: "sm:col-span-2 lg:col-span-12 lg:row-span-5",
           },
-          ...reelItems.map((item) => ({
+          ...portraitItems.map((item) => ({
             item,
             spanClass: "lg:col-span-4 lg:row-span-4",
           })),
@@ -127,7 +166,7 @@ export function CaseStudyAllVideosSection({
             item: filmItems[0],
             spanClass: "sm:col-span-2 lg:col-span-12 lg:row-span-5",
           },
-          ...reelItems.map((item) => ({
+          ...portraitItems.map((item) => ({
             item,
             spanClass: "lg:col-span-3 lg:row-span-4",
           })),
@@ -138,60 +177,89 @@ export function CaseStudyAllVideosSection({
     return {
       gridClassName:
         "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-flow-dense lg:grid-cols-12 lg:auto-rows-[clamp(7rem,9.5vw,12rem)] lg:gap-[clamp(0.75rem,1.2vw,1.25rem)]",
-      packed: packCuetoneBento([...filmItems, ...reelItems], {
+      packed: packCuetoneBento([...filmItems, ...portraitItems], {
         includeFourPortraitRow: true,
       }),
     };
-  }, [brandTag, films, reels]);
+  }, [brandTag, films, reels, validCarousels]);
 
-  const totalCount = films.length + reels.length;
+  const totalCount = films.length + reels.length + validCarousels.length;
   if (totalCount === 0) return null;
+
+  const countParts = [
+    films.length > 0 ? `${films.length} ${films.length === 1 ? "Film" : "Films"}` : "",
+    reels.length > 0 ? `${reels.length} ${reels.length === 1 ? "Reel" : "Reels"}` : "",
+    validCarousels.length > 0
+      ? `${validCarousels.length} ${validCarousels.length === 1 ? "Carousel" : "Carousels"}`
+      : "",
+  ].filter(Boolean);
 
   return (
     <section
-      aria-label={`${clientName} brand films and vertical reels`}
+      aria-label={`${clientName} brand films, reels, and carousels`}
       className="relative z-[1] bg-white px-[5%] pt-8 pb-12 text-black md:pt-10 md:pb-16"
     >
       <div className="mb-8 flex flex-col gap-2 border-t border-black/10 pt-10 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="type-display-3 font-medium tracking-[-0.02em] text-black">
-            Brand Films &amp; Reels
+            {validCarousels.length > 0
+              ? "Brand Films, Reels & Carousels"
+              : "Brand Films & Reels"}
           </h2>
           <p className="mt-1.5 text-[15px] text-[#55555E]">
-            Every commercial film and vertical reel produced for {clientName}.
+            Every film, vertical reel, and campaign carousel produced for {clientName}.
           </p>
         </div>
         <p className="text-[14px] font-medium text-black/70">
-          {films.length > 0 && reels.length > 0
-            ? `${films.length} ${films.length === 1 ? "Film" : "Films"} · ${reels.length} ${reels.length === 1 ? "Reel" : "Reels"}`
-            : `${totalCount} ${totalCount === 1 ? "Video" : "Videos"}`}
+          {countParts.join(" · ")}
         </p>
       </div>
 
       <ul className={layout.gridClassName}>
-        {layout.packed.map(({ item, spanClass }, idx) => (
-          <CuetoneFeedCard
-            key={item.id}
-            title={item.title}
-            tag={item.tag}
-            kind="video"
-            ctaLabel={item.ctaLabel}
-            orientation={item.orientation}
-            imageSrc={item.video.poster.src}
-            imageAlt={item.video.poster.alt}
-            imageWidth={item.video.poster.width}
-            imageHeight={item.video.poster.height}
-            videoUrl={item.video.url}
-            spanClass={spanClass}
-            priority={idx < 4}
-            onSelect={(rect: CuetoneCardSourceRect) =>
-              setActiveFilm({
-                video: item.video,
-                originRect: rect,
-              })
-            }
-          />
-        ))}
+        {layout.packed.map(({ item, spanClass }, idx) =>
+          item.kind === "video" ? (
+            <CuetoneFeedCard
+              key={item.id}
+              title={item.title}
+              tag={item.tag}
+              kind="video"
+              ctaLabel={item.ctaLabel}
+              orientation={item.orientation}
+              imageSrc={item.video.poster.src}
+              imageAlt={item.video.poster.alt}
+              imageWidth={item.video.poster.width}
+              imageHeight={item.video.poster.height}
+              videoUrl={item.video.url}
+              spanClass={spanClass}
+              priority={idx < 4}
+              onSelect={(rect: CuetoneCardSourceRect) =>
+                setActiveFilm({
+                  video: item.video,
+                  originRect: rect,
+                })
+              }
+            />
+          ) : (
+            <CuetoneFeedCard
+              key={item.id}
+              title={item.title}
+              tag={item.tag}
+              kind="photo"
+              ctaLabel={item.ctaLabel}
+              orientation="portrait"
+              imageSrc={item.slides[0].src}
+              imageAlt={item.slides[0].alt}
+              imageWidth={item.slides[0].width}
+              imageHeight={item.slides[0].height}
+              slides={item.slides}
+              spanClass={spanClass}
+              priority={idx < 4}
+              onSelect={(_rect, slideIndex) =>
+                setActiveLightbox({ slides: item.slides, index: slideIndex })
+              }
+            />
+          )
+        )}
       </ul>
 
       <FilmTheatreModal
@@ -199,6 +267,16 @@ export function CaseStudyAllVideosSection({
         clientName={clientName}
         originRect={activeFilm?.originRect ?? null}
         onClose={() => setActiveFilm(null)}
+      />
+
+      <Lightbox
+        images={activeLightbox?.slides ?? []}
+        activeIndex={activeLightbox?.index ?? null}
+        onIndexChange={(idx) =>
+          setActiveLightbox((prev) =>
+            idx === null || !prev ? null : { slides: prev.slides, index: idx }
+          )
+        }
       />
     </section>
   );

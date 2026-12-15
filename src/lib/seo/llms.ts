@@ -24,7 +24,9 @@ export async function buildLlmsIndexMarkdown(): Promise<string> {
 
   const siteUrl = getSiteUrl();
   const [posts] = await Promise.all([getAllJournalPosts()]);
-  const founders = TEAM_MEMBERS.filter((m) => m.role === "Co-Founder")
+  const founders = TEAM_MEMBERS.filter(
+    (m) => m.role === "Founder" || m.role === "Co-Founder"
+  )
     .map((m) => m.name)
     .join(" and ");
   const studio = SITE_CONFIG.offices[0];
@@ -123,7 +125,9 @@ export async function buildLlmsFullMarkdown(): Promise<string> {
     "",
     "### Leadership",
     "",
-    ...TEAM_MEMBERS.filter((m) => m.role === "Co-Founder").map(
+    ...TEAM_MEMBERS.filter(
+      (m) => m.role === "Founder" || m.role === "Co-Founder"
+    ).map(
       (leader) => `- **${leader.name}** (${leader.role}): ${leader.bio}`
     ),
     "",

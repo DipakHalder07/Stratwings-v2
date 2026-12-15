@@ -79,6 +79,15 @@ export const CLIENT_LOGOS: ClientLogoItem[] = [
     styleVariant: "serif",
   },
   {
+    id: "gokul-fresh",
+    name: "Gokul Fresh",
+    subtitle: "MITHAI · CELEBRATIONS",
+    slug: "gokul-fresh",
+    logoSrc: "/images/brands/gokul-fresh.png",
+    logoTone: "light-png",
+    styleVariant: "editorial",
+  },
+  {
     id: "cosmos-preschool",
     name: "Cosmos Global Pre-School",
     subtitle: "PRE-SCHOOL · SILIGURI",

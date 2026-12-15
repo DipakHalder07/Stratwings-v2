@@ -70,6 +70,12 @@ export interface ClientCaseStudy {
     instagramUrl?: string;
     slides: MediaAsset[];
   };
+  campaignCarousels?: Array<{
+    title: string;
+    subtitle?: string;
+    instagramUrl?: string;
+    slides: MediaAsset[];
+  }>;
   stories: ClientStory[];
   photoshootGallery: MediaAsset[];
   brandingWork?: {

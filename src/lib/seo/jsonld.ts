@@ -53,7 +53,9 @@ export function buildWebSiteJsonLd() {
 
 export function buildOrganizationJsonLd() {
   const siteUrl = getSiteUrl();
-  const founders = TEAM_MEMBERS.filter((m) => m.role === "Co-Founder").map((m) => ({
+  const founders = TEAM_MEMBERS.filter(
+    (m) => m.role === "Founder" || m.role === "Co-Founder"
+  ).map((m) => ({
     "@type": "Person",
     name: m.name,
     jobTitle: m.role,
