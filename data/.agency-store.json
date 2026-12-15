@@ -9,7 +9,7 @@
       "dateLabel": "Fri, 11 Dec",
       "timeSlot": "10:30 AM",
       "notes": "",
-      "status": "scheduled",
+      "status": "cancelled",
       "source": "widget",
       "id": "bk-mxhrnwl3",
       "createdAt": "2026-12-10T16:23:37.143Z"
@@ -24,7 +24,7 @@
       "dateLabel": "Fri, 11 Dec",
       "timeSlot": "12:00 PM",
       "notes": "Looking for winter booking Reels campaign + website refresh.",
-      "status": "scheduled",
+      "status": "cancelled",
       "source": "widget",
       "createdAt": "2026-12-10T10:10:45.838Z"
     },
