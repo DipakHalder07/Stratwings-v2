@@ -26,43 +26,43 @@ const GALLERY_ROW_ONE: GalleryFrame[] = [
     objectTop: true,
   },
   {
-    src: "/images/careers/careers-studio-daylight.jpg",
-    alt: "Stratwings team collaborating around a laptop in our sunlit studio",
+    src: "/images/real/chalsa-showreel-poster.jpg",
+    alt: "Stratwings production crew on location shooting a resort film",
   },
   {
-    src: "/images/placeholders/showreel-poster.jpg",
-    alt: "Stratwings film crew lighting a hospitality commercial set",
+    src: "/images/cases/specsbunker-film-1.jpg",
+    alt: "SpecsBunker festive Diwali commercial production frame",
   },
   {
     src: "/images/real/grand-casa-rooftop.jpg",
     alt: "On-location hospitality rooftop campaign shoot in Siliguri",
   },
   {
-    src: "/images/placeholders/studio-editorial.jpg",
-    alt: "Siliguri brand design and creative strategy workspace",
+    src: "/images/cases/gokul-store-table.jpg",
+    alt: "In-store friend-group commercial shoot at Gokul Fresh Siliguri",
   },
 ];
 
 const GALLERY_ROW_TWO: GalleryFrame[] = [
   {
-    src: "/images/placeholders/case-kolkata-odyssey.jpg",
-    alt: "Live event coverage and festival stage production",
+    src: "/images/cases/designwale-carpentry.jpg",
+    alt: "On-site architectural interior production for Designwale",
   },
   {
     src: "/images/real/grand-casa-lobby.jpg",
     alt: "Architectural hotel campaign shoot produced by Stratwings",
   },
   {
-    src: "/images/placeholders/case-grand-casa.jpg",
-    alt: "Blue-hour twilight hospitality shoot in North Bengal",
+    src: "/images/real/summit-enigma-poster.jpg",
+    alt: "Mountain resort commercial storytelling shoot in North Bengal",
   },
   {
     src: "/images/cases/raag-minimal.jpg",
     alt: "Art-directed cocktail bar brand photography",
   },
   {
-    src: "/images/placeholders/case-anuraaga.jpg",
-    alt: "Bridal couture editorial campaign production",
+    src: "/images/cases/hirs-film-1.jpg",
+    alt: "Student campus film production at HIRS Siliguri",
   },
 ];
 

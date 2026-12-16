@@ -21,7 +21,7 @@
     "clientSlug": "kolkata-odyssey",
     "title": "Open Stage Lineup Reveal Poster Series",
     "image": {
-      "src": "/images/placeholders/case-kolkata-odyssey.jpg",
+      "src": "/images/real/summit-enigma-poster.jpg",
       "alt": "Kolkata Odyssey festival poster and live crowd atmosphere",
       "width": 1600,
       "height": 900
@@ -38,7 +38,7 @@
       "url": "https://www.stratwings.com/assets/video/hotel-resort/summit-enigma/reel1.mp4",
       "provider": "mp4",
       "poster": {
-        "src": "/images/placeholders/case-kolkata-odyssey.jpg",
+        "src": "/images/real/summit-enigma-poster.jpg",
         "alt": "Kolkata Odyssey concert reel frame",
         "width": 1600,
         "height": 900
@@ -54,7 +54,7 @@
     "slug": "anuraaga",
     "industry": "fashion-bridal",
     "cover": {
-      "src": "/images/placeholders/case-anuraaga.jpg",
+      "src": "/images/real/anuraaga-feature.jpg",
       "alt": "Anuraaga bridal couture lookbook",
       "width": 1600,
       "height": 900

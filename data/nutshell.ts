@@ -76,7 +76,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
         body: "Our top-performing feed creative for November was The Heritage Zari Bridal Carousel for Anuraaga. Slide one opened on a golden-hour frame of handwoven craftsmanship with one clear headline, guiding brides directly from Instagram saves into confirmed studio fittings.",
         metric: "148K reach · 6.2K saves · 4.6x bridal appointment lift",
         image: {
-          src: "/images/placeholders/case-anuraaga.jpg",
+          src: "/images/real/anuraaga-feature.jpg",
           alt: "Anuraaga heritage bridal couture editorial campaign",
           aspect: "16/9",
         },
@@ -105,7 +105,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
           id: "nutshell-nov-raag",
           title: "Saturday Night Drop: Raag After-Dark Cut",
           src: "https://www.stratwings.com/assets/video/Reel-03.mp4",
-          poster: "/images/placeholders/reel-hospitality.jpg",
+          poster: "/images/real/grand-casa-lobby.jpg",
           aspect: "9/16",
         },
         caseStudyHref: "/work/raag",
@@ -168,7 +168,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
         body: "By unifying countdown Reels, creator POV teasers, and segmented Meta retargeting across Kolkata's cultural pockets, Kolkata Odyssey sold out 3,200+ passes five days ahead of doors opening at a 6.1x ROAS.",
         metric: "6.1x ROAS · 6,000+ live crowd · Sold out 5 days early",
         image: {
-          src: "/images/placeholders/case-kolkata-odyssey.jpg",
+          src: "/images/real/summit-enigma-poster.jpg",
           alt: "Kolkata Odyssey live open-stage music festival crowd and lighting",
           aspect: "16/9",
         },
@@ -234,7 +234,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
         body: "By pairing tactile sourdough and pour-over Reels with structured Google Maps optimization and mobile-first menu UX, Banyan Bistro scaled weekend brunch covers 3.1x inside 45 days.",
         metric: "3.1x weekend covers · #1 local Maps discovery",
         image: {
-          src: "/images/placeholders/studio-editorial.jpg",
+          src: "/images/cases/designwale-living.jpg",
           alt: "Banyan Bistro editorial branding and menu identity system",
           aspect: "3/2",
         },
@@ -436,7 +436,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
         heading: "4. BEHIND THE SCENES: Expanding Siliguri Studio Production",
         body: "We expanded our in-house edit suites, sound design pipeline, and creative strategy pods to handle faster weekly turnaround across retainers.",
         image: {
-          src: "/images/careers/careers-studio-daylight.jpg",
+          src: "/images/team/stratwings-team-group.jpg",
           alt: "Stratwings creative studio collaboration in natural daylight",
           aspect: "16/9",
         },

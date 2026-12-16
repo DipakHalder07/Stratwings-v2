@@ -17,18 +17,18 @@ export const metadata = createPageMetadata({
 
 const STUDIO_SHOWCASE_FRAMES = [
   {
-    src: "/images/placeholders/case-raag.jpg",
+    src: "/images/cases/raag-minimal.jpg",
     alt: "Moody bar cinematography shot by Stratwings Studio",
     credit: "Shot by Stratwings Motion Studio",
   },
   {
-    src: "/images/placeholders/case-anuraaga.jpg",
+    src: "/images/real/anuraaga-feature.jpg",
     alt: "Editorial bridal couture lookbook produced by Stratwings",
     credit: "Produced by Stratwings Editorial",
   },
   {
-    src: "/images/placeholders/case-grand-casa.jpg",
-    alt: "Twilight resort campaign photography by Stratwings",
+    src: "/images/real/grand-casa-lobby.jpg",
+    alt: "Hospitality architectural photography by Stratwings",
     credit: "Directed by Stratwings Hospitality Pod",
   },
 ];
@@ -122,7 +122,7 @@ export default function ContactPage() {
         <div className="divide-y divide-black/15 border-t border-black/15">
           {SITE_CONFIG.offices.map((office) => {
             const media = OFFICE_IMAGES[office.id] ?? {
-              src: "/images/placeholders/studio-editorial.jpg",
+              src: "/images/real/grand-casa-rooftop.jpg",
               alt: `${office.city} office studio visual`,
             };
 
@@ -184,7 +184,7 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 gap-6 py-10 md:grid-cols-12 md:items-center md:gap-8 lg:py-14">
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#e6e5e5] md:col-span-3">
               <Image
-                src="/images/placeholders/showreel-poster.jpg"
+                src="/images/real/chalsa-showreel-poster.jpg"
                 alt="Stratwings production camera crew on set"
                 fill
                 loading="lazy"

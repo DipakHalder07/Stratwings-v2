@@ -21,7 +21,7 @@
     "clientSlug": "anuraaga",
     "title": "The Heritage Zari Bridal Carousel",
     "image": {
-      "src": "/images/placeholders/case-anuraaga.jpg",
+      "src": "/images/real/anuraaga-feature.jpg",
       "alt": "Anuraaga bridal campaign editorial carousel showcase",
       "width": 1600,
       "height": 900
@@ -38,7 +38,7 @@
       "url": "https://www.stratwings.com/assets/video/Reel-03.mp4",
       "provider": "mp4",
       "poster": {
-        "src": "/images/placeholders/reel-hospitality.jpg",
+        "src": "/images/real/grand-casa-lobby.jpg",
         "alt": "Vertical reel still from Raag nightlife campaign",
         "width": 900,
         "height": 1600
@@ -54,7 +54,7 @@
     "slug": "grand-casa",
     "industry": "hotels-resorts",
     "cover": {
-      "src": "/images/placeholders/case-grand-casa.jpg",
+      "src": "/images/real/grand-casa-rooftop.jpg",
       "alt": "Grand Casa luxury hospitality suite campaign",
       "width": 1600,
       "height": 900

@@ -21,7 +21,7 @@
     "clientSlug": "banyan-bistro",
     "title": "Sunday Sourdough & Pour-Over Carousel",
     "image": {
-      "src": "/images/placeholders/studio-editorial.jpg",
+      "src": "/images/cases/designwale-living.jpg",
       "alt": "Artisan cafe sunlit editorial post",
       "width": 1200,
       "height": 900
@@ -38,7 +38,7 @@
       "url": "https://www.stratwings.com/assets/video/hotel-resort/grand-casa/reel1.mp4",
       "provider": "mp4",
       "poster": {
-        "src": "/images/placeholders/case-grand-casa.jpg",
+        "src": "/images/real/grand-casa-rooftop.jpg",
         "alt": "Grand Casa twilight pool reel frame",
         "width": 1600,
         "height": 900
@@ -54,7 +54,7 @@
     "slug": "banyan-bistro",
     "industry": "restaurants-cafes",
     "cover": {
-      "src": "/images/placeholders/studio-editorial.jpg",
+      "src": "/images/cases/designwale-living.jpg",
       "alt": "Banyan Bistro Siliguri campaign showcase",
       "width": 1200,
       "height": 900

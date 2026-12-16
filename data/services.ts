@@ -55,7 +55,7 @@ export const SERVICES: ServiceDetail[] = [
     ],
     relatedClientSlugs: ["grand-casa", "raag", "anuraaga"],
     coverImage: {
-      src: "/images/placeholders/case-grand-casa.jpg",
+      src: "/images/real/grand-casa-rooftop.jpg",
       alt: "Editorial hospitality campaign photography and short-form social production set",
       width: 1376,
       height: 768,
@@ -114,7 +114,7 @@ export const SERVICES: ServiceDetail[] = [
     ],
     relatedClientSlugs: ["grand-casa", "banyan-bistro"],
     coverImage: {
-      src: "/images/placeholders/studio-editorial.jpg",
+      src: "/images/cases/designwale-living.jpg",
       alt: "Modern digital design studio desk showing clean web architecture and layout direction",
       width: 1200,
       height: 896,
@@ -222,7 +222,7 @@ export const SERVICES: ServiceDetail[] = [
     ],
     relatedClientSlugs: ["raag", "kolkata-odyssey", "anuraaga"],
     coverImage: {
-      src: "/images/placeholders/case-raag.jpg",
+      src: "/images/cases/raag-minimal.jpg",
       alt: "Live nightlife entertainment lighting captured for high-ROAS Meta and Search ad creative",
       width: 1376,
       height: 768,
@@ -276,7 +276,7 @@ export const SERVICES: ServiceDetail[] = [
     ],
     relatedClientSlugs: ["anuraaga", "banyan-bistro"],
     coverImage: {
-      src: "/images/placeholders/case-anuraaga.jpg",
+      src: "/images/real/anuraaga-feature.jpg",
       alt: "Bespoke bridal identity, fabric tones, and tactile packaging showcase",
       width: 1376,
       height: 768,
@@ -329,7 +329,7 @@ export const SERVICES: ServiceDetail[] = [
     ],
     relatedClientSlugs: ["anuraaga", "kolkata-odyssey", "grand-casa"],
     coverImage: {
-      src: "/images/placeholders/case-kolkata-odyssey.jpg",
+      src: "/images/real/summit-enigma-poster.jpg",
       alt: "Cultural stage performance filmed for documentary storytelling and content campaigns",
       width: 1376,
       height: 768,

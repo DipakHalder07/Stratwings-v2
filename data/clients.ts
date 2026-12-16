@@ -597,7 +597,7 @@ export const CLIENTS: ClientCaseStudy[] = [
         id: "raag-post-1",
         title: "Signature Smoked Negroni Pour Carousel",
         image: {
-          src: "/images/placeholders/case-raag.jpg",
+          src: "/images/cases/raag-minimal.jpg",
           alt: "Amber lit bar counter showcasing signature cocktails at Raag",
           width: 1600,
           height: 900,
@@ -627,7 +627,7 @@ export const CLIENTS: ClientCaseStudy[] = [
         id: "raag-post-3",
         title: "After-Dark Table Experience Editorial",
         image: {
-          src: "/images/placeholders/showreel-poster.jpg",
+          src: "/images/real/chalsa-showreel-poster.jpg",
           alt: "Behind-the-scenes lighting setup for Raag night film",
           width: 1600,
           height: 900,
@@ -646,7 +646,7 @@ export const CLIENTS: ClientCaseStudy[] = [
         url: "https://www.stratwings.com/assets/video/Reel-03.mp4",
         provider: "mp4",
         poster: {
-          src: "/images/placeholders/reel-hospitality.jpg",
+          src: "/images/real/grand-casa-lobby.jpg",
           alt: "Vertical cocktail pour reel frame for Raag",
           width: 900,
           height: 1600,
@@ -677,7 +677,7 @@ export const CLIENTS: ClientCaseStudy[] = [
       url: "https://www.stratwings.com/assets/video/hotel-resort/istana.mp4",
       provider: "mp4",
       poster: {
-        src: "/images/placeholders/case-raag.jpg",
+        src: "/images/cases/raag-minimal.jpg",
         alt: "Widescreen brand film still for Raag lounge",
         width: 1600,
         height: 900,
@@ -690,7 +690,7 @@ export const CLIENTS: ClientCaseStudy[] = [
         id: "raag-story-1",
         label: "Weekend Guestlist",
         media: {
-          src: "/images/placeholders/reel-hospitality.jpg",
+          src: "/images/real/grand-casa-lobby.jpg",
           alt: "Weekend guestlist story creative for Raag",
           width: 900,
           height: 1600,
@@ -702,7 +702,7 @@ export const CLIENTS: ClientCaseStudy[] = [
         id: "raag-story-2",
         label: "Cocktail Lab",
         media: {
-          src: "/images/placeholders/case-raag.jpg",
+          src: "/images/cases/raag-minimal.jpg",
           alt: "Cocktail bar stories highlight for Raag",
           width: 1600,
           height: 900,
@@ -713,21 +713,21 @@ export const CLIENTS: ClientCaseStudy[] = [
     ],
     photoshootGallery: [
       {
-        src: "/images/placeholders/case-raag.jpg",
+        src: "/images/cases/raag-minimal.jpg",
         alt: "Raag cocktail bar shelves photographed with amber rim light",
         width: 1600,
         height: 900,
         caption: "Main lounge bar hero shot",
       },
       {
-        src: "/images/placeholders/reel-hospitality.jpg",
+        src: "/images/real/grand-casa-lobby.jpg",
         alt: "Close-up signature coupe cocktail pour",
         width: 900,
         height: 1600,
         caption: "Signature menu editorial lighting",
       },
       {
-        src: "/images/placeholders/showreel-poster.jpg",
+        src: "/images/real/chalsa-showreel-poster.jpg",
         alt: "Production team capturing moody lounge film",
         width: 1600,
         height: 900,
@@ -1070,7 +1070,7 @@ export const CLIENTS: ClientCaseStudy[] = [
         id: "anu-story-1",
         label: "Trousseau Trials",
         media: {
-          src: "/images/placeholders/case-anuraaga.jpg",
+          src: "/images/real/anuraaga-feature.jpg",
           alt: "Bridal trousseau trial highlight",
           width: 1600,
           height: 900,
@@ -1081,14 +1081,14 @@ export const CLIENTS: ClientCaseStudy[] = [
     ],
     photoshootGallery: [
       {
-        src: "/images/placeholders/case-anuraaga.jpg",
+        src: "/images/real/anuraaga-feature.jpg",
         alt: "Sunlit sandstone courtyard bridal editorial",
         width: 1600,
         height: 900,
         caption: "Autumn/Winter Bridal Lookbook",
       },
       {
-        src: "/images/placeholders/studio-editorial.jpg",
+        src: "/images/cases/designwale-living.jpg",
         alt: "Brand swatch and lookbook collateral on studio desk",
         width: 1200,
         height: 900,
@@ -1103,7 +1103,7 @@ export const CLIENTS: ClientCaseStudy[] = [
         "High-contrast editorial serif paired with crisp geometric metadata for price cards, lookbooks, and digital carousels.",
       deliverables: [
         {
-          src: "/images/placeholders/studio-editorial.jpg",
+          src: "/images/cases/designwale-living.jpg",
           alt: "Anuraaga brand collateral and colour palette samples",
           width: 1200,
           height: 900,
@@ -1187,7 +1187,7 @@ export const CLIENTS: ClientCaseStudy[] = [
         id: "ko-post-1",
         title: "Open Stage Lineup Reveal Poster Series",
         image: {
-          src: "/images/placeholders/case-kolkata-odyssey.jpg",
+          src: "/images/real/summit-enigma-poster.jpg",
           alt: "Stage lighting and crowd energy at Kolkata Odyssey",
           width: 1600,
           height: 900,
@@ -1222,7 +1222,7 @@ export const CLIENTS: ClientCaseStudy[] = [
       url: "https://www.stratwings.com/assets/video/hotel-resort/grand-summit-ad1.mp4",
       provider: "mp4",
       poster: {
-        src: "/images/placeholders/case-kolkata-odyssey.jpg",
+        src: "/images/real/summit-enigma-poster.jpg",
         alt: "Official aftermovie frame of Kolkata Odyssey",
         width: 1600,
         height: 900,
@@ -1235,7 +1235,7 @@ export const CLIENTS: ClientCaseStudy[] = [
         id: "ko-story-1",
         label: "Live Backstage",
         media: {
-          src: "/images/placeholders/case-kolkata-odyssey.jpg",
+          src: "/images/real/summit-enigma-poster.jpg",
           alt: "Backstage artist story frame",
           width: 1600,
           height: 900,
@@ -1246,7 +1246,7 @@ export const CLIENTS: ClientCaseStudy[] = [
     ],
     photoshootGallery: [
       {
-        src: "/images/placeholders/case-kolkata-odyssey.jpg",
+        src: "/images/real/summit-enigma-poster.jpg",
         alt: "Crowd cheering under warm stage spotlights at dusk",
         width: 1600,
         height: 900,
@@ -1315,7 +1315,7 @@ export const CLIENTS: ClientCaseStudy[] = [
         id: "bb-post-1",
         title: "Sunday Sourdough & Pour-Over Carousel",
         image: {
-          src: "/images/placeholders/studio-editorial.jpg",
+          src: "/images/cases/designwale-living.jpg",
           alt: "Sunlit artisan café mood board and photography",
           width: 1200,
           height: 900,
@@ -1349,7 +1349,7 @@ export const CLIENTS: ClientCaseStudy[] = [
         id: "bb-story-1",
         label: "Weekend Specials",
         media: {
-          src: "/images/placeholders/studio-editorial.jpg",
+          src: "/images/cases/designwale-living.jpg",
           alt: "Weekend specials menu highlight",
           width: 1200,
           height: 900,
@@ -1360,7 +1360,7 @@ export const CLIENTS: ClientCaseStudy[] = [
     ],
     photoshootGallery: [
       {
-        src: "/images/placeholders/studio-editorial.jpg",
+        src: "/images/cases/designwale-living.jpg",
         alt: "Warm sunlit artisan interior and collateral",
         width: 1200,
         height: 900,
