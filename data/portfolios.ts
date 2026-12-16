@@ -149,10 +149,10 @@ export const WEBSITE_PORTFOLIO: WebsitePortfolioItem[] = [
     outcome: "98 mobile Lighthouse performance",
     stack: "Next.js · TypeScript · Tailwind CSS",
     image: {
-      src: "/images/team/stratwings-team-group.jpg",
-      alt: "Zoctor digital platform web showcase built by Stratwings",
-      width: 1376,
-      height: 768,
+      src: "/images/cases/specsbunker-showroom.jpg",
+      alt: "Luxury retail showroom and conversion platform showcase built by Stratwings",
+      width: 1280,
+      height: 720,
     },
   },
 ];

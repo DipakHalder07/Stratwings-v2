@@ -279,7 +279,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     department: "Creative & Reels",
     office: "Siliguri",
     photo: {
-      src: "/images/team/team-member-black-ribbed.jpg",
+      src: "/images/team/team-member-embroidered-kurti.jpg",
       alt: "Stratwings studio team member portrait",
       width: 1500,
       height: 1796,
