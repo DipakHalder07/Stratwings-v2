@@ -63,7 +63,7 @@ export function AboutFoundersSection() {
             <div className="relative aspect-square w-full overflow-hidden rounded-[16px] bg-[#0B2239]">
               <Image
                 src="/images/team/naman-agarwal.jpg"
-                alt="Naman Agarwal, Founder of Stratwings"
+                alt="Naman Agarwal, Co-Founder of Stratwings"
                 fill
                 loading="eager"
                 sizes="(min-width: 1024px) 30vw, (min-width: 640px) 32vw, 92vw"
@@ -74,7 +74,7 @@ export function AboutFoundersSection() {
               <h3 className="font-display text-[18px] font-bold leading-snug text-black sm:text-[19px]">
                 Naman Agarwal
               </h3>
-              <p className="mt-0.5 text-sm text-[#66666E]">Founder</p>
+              <p className="mt-0.5 text-sm text-[#66666E]">Co-Founder</p>
             </div>
           </article>
 

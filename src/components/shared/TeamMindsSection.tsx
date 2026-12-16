@@ -25,7 +25,7 @@ interface MosaicColumn {
 }
 
 const P: Record<string, MosaicPhoto> = {
-  m01: { src: "/images/team/naman-agarwal.jpg", alt: "Naman Agarwal, Founder of Stratwings" },
+  m01: { src: "/images/team/naman-agarwal.jpg", alt: "Naman Agarwal, Co-Founder of Stratwings" },
   m02: { src: "/images/team/team-member-tshirt.jpg", alt: "Salas Barman, Editor & Motion Designer at Stratwings" },
   m03: { src: "/images/team/team-member-maroon-zip.jpg", alt: "Stratwings creative and studio team portrait" },
   m04: { src: "/images/team/team-member-black-shirt.jpg", alt: "Stratwings creative and studio team portrait" },
@@ -42,7 +42,7 @@ const P: Record<string, MosaicPhoto> = {
   t03: { src: "/images/team/team-member-black-buttonup.jpg", alt: "Stratwings creative and studio team portrait" },
   t04: { src: "/images/team/team-member-overshirt.jpg", alt: "Stratwings creative and studio team portrait" },
   t05: { src: "/images/team/team-member-tshirt.jpg", alt: "Salas Barman, Editor & Motion Designer at Stratwings" },
-  t06: { src: "/images/team/naman-agarwal.jpg", alt: "Naman Agarwal, Founder of Stratwings" },
+  t06: { src: "/images/team/naman-agarwal.jpg", alt: "Naman Agarwal, Co-Founder of Stratwings" },
 };
 
 /**

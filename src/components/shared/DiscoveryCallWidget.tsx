@@ -28,7 +28,7 @@ const AUTO_OPENED_KEY = "sw_widget_auto_opened";
 const FALLBACK_SETTINGS: WidgetSettings = {
   enabled: true,
   hostName: "Naman Agarwal",
-  hostRole: "Founder, Stratwings",
+  hostRole: "Co-Founder, Stratwings",
   headline: "Book your 1-1 Discovery call",
   subtitle:
     "Book a 25-min session to see how we can scale your brand, content, and conversions!",
