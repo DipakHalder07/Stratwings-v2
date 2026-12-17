@@ -2,10 +2,14 @@
 
 import * as React from "react";
 import { Marquee } from "@/components/shared/Marquee";
+import { HeroReelStage } from "@/components/home/HeroReelStage";
 import { getGsap } from "@/lib/gsap";
+
+import type { VideoAsset } from "@/types/common";
 
 interface HeroSectionProps {
   summaryLine: string;
+  showreel?: VideoAsset;
 }
 
 const TICKER_PHRASES = [
@@ -33,7 +37,7 @@ function StarburstIcon() {
   );
 }
 
-export function HeroSection({ summaryLine }: HeroSectionProps) {
+export function HeroSection({ summaryLine, showreel }: HeroSectionProps) {
   const sectionRef = React.useRef<HTMLElement>(null);
 
   React.useEffect(() => {
@@ -69,32 +73,66 @@ export function HeroSection({ summaryLine }: HeroSectionProps) {
   return (
     <section
       ref={sectionRef}
-      className="relative z-0 rounded-b-[1.25rem] bg-white md:rounded-b-[3rem] lg:sticky lg:top-10"
+      className="relative z-0 rounded-b-[1.25rem] bg-white md:rounded-b-[3rem]"
     >
-      <div className="container-editorial flex flex-col items-start gap-3 pt-12 pb-12 md:pt-16 md:pb-10 lg:pt-[8%] lg:pb-[3%]">
-        <h1 className="type-hero font-bold tracking-[0.01em] text-black">
-          <span className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
-            <span data-hero-line className="block">
-              Story-driven video production
-            </span>
-          </span>
-          <span className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
-            <span data-hero-line className="block">
-              for brands that want to soar.
-            </span>
-          </span>
-        </h1>
+      <div className="container-editorial pt-10 pb-10 md:pt-14 md:pb-12 lg:pt-16 lg:pb-14">
+        <div className="grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-10">
+          {/* Left Editorial Statement + Rainbow Gradient Rule */}
+          <div className="flex flex-col justify-between gap-10 lg:col-span-6 lg:self-stretch lg:pt-6">
+            <div className="space-y-6">
+              <h1 className="font-display text-[32px] font-medium leading-[1.16] tracking-[-0.025em] text-[#71717A] sm:text-[40px] lg:text-[44px]">
+                <span data-hero-line className="block">
+                  Stratwings is a story-driven
+                </span>
+                <span data-hero-line className="block">
+                  production studio in Siliguri.
+                </span>
+              </h1>
 
-        <p
-          data-hero-fade
-          className="type-lead max-w-[1090px] text-black"
-        >
-          {summaryLine}
-        </p>
+              <p
+                data-hero-fade
+                className="font-display text-[26px] font-medium leading-[1.2] tracking-[-0.02em] text-[#71717A] sm:text-[32px] lg:text-[36px]"
+              >
+                <span className="text-[#0E0E11]">
+                  We craft commercial films, Reels &amp; brand stories
+                </span>{" "}
+                for founders ready to soar.
+              </p>
+
+              <p className="sr-only">{summaryLine}</p>
+            </div>
+
+            <div
+              aria-hidden="true"
+              className="h-[2px] w-full rounded-full bg-gradient-to-r from-[#FF4D1C] via-[#FACC15] to-[#84CC16]"
+            />
+          </div>
+
+          {/* Center-Right Vertical Reel Frame + Floating Production Gear Stickers */}
+          {showreel ? (
+            <div
+              data-hero-fade
+              className="flex justify-center px-6 sm:px-0 lg:col-span-4"
+            >
+              <HeroReelStage showreel={showreel} />
+            </div>
+          ) : null}
+
+          {/* Far-Right Bottom Tagline + Violet Gradient Rule */}
+          <div className="flex flex-col gap-3 lg:col-span-2 lg:pb-1">
+            <div
+              aria-hidden="true"
+              className="h-[2px] w-full rounded-full bg-gradient-to-r from-[#3B82F6] to-[#9333EA]"
+            />
+            <p className="text-[13.5px] leading-[1.45] text-[#18181B]">
+              We find what matters, then make it worth watching.
+            </p>
+          </div>
+        </div>
       </div>
 
-      {/* Outlined kinetic ticker tucked directly above the 0.9-scaled Showreel edge */}
-      <div className="flex overflow-clip py-4 md:py-6 lg:translate-y-[5.625vw]">
+      {/* Outlined kinetic ticker below the hero split */}
+      <div className="flex overflow-clip border-t border-black/8 py-4 md:py-6">
         <Marquee
           ariaLabel="Stratwings brand manifesto ticker"
           reverse

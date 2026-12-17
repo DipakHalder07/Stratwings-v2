@@ -3,16 +3,16 @@ import type { VideoAsset } from "@/types/common";
 
 export const AGENCY_SHOWREEL: VideoAsset = {
   id: "stratwings-2026-showreel",
-  title: "StratWings Agency Showreel: Hospitality, Luxury & Brand Film Production",
-  url: "https://www.stratwings.com/assets/video/hotel-resort/chalsa-resort-tvc.mp4",
+  title: "StratWings Studio Production Reel: Brand Storytelling & Founder Voices",
+  url: "/videos/hero-showreel-reel.mp4",
   provider: "mp4",
   poster: {
-    src: "/images/real/chalsa-showreel-poster.jpg",
-    alt: "StratWings commercial hospitality production film frame",
-    width: 1600,
-    height: 900,
+    src: "/images/cases/hero-showreel-reel.jpg",
+    alt: "StratWings studio production vertical reel frame",
+    width: 720,
+    height: 1280,
   },
-  duration: "01:12",
+  duration: "01:59",
   viewsLabel: "Showreel",
 };
 

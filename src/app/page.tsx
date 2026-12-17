@@ -6,7 +6,6 @@ import { getSiteUrl } from "@/lib/utils";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { buildVideoObjectJsonLd } from "@/lib/seo/jsonld";
 import { HeroSection } from "@/components/home/HeroSection";
-import { ShowreelBand } from "@/components/home/ShowreelBand";
 import { BrandStatementSection } from "@/components/home/BrandStatementSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { ReelsShowcaseSection } from "@/components/home/ReelsShowcaseSection";
@@ -84,13 +83,11 @@ export default async function HomePage() {
           pagePath: "/",
         })}
       />
-      {/* 1 & 2. Sticky Hero + Cinema Showreel scoped to upper stage so Hero releases cleanly before lower sections */}
-      <div className="relative">
-        <HeroSection summaryLine={homeData.heroStatsSummary} />
-        <div className="relative z-10">
-          <ShowreelBand showreel={homeData.showreel} />
-        </div>
-      </div>
+      {/* 1. Split Hero with Right-Side 9:16 Showreel */}
+      <HeroSection
+        summaryLine={homeData.heroStatsSummary}
+        showreel={homeData.showreel}
+      />
 
       {/* 3..8. Foreground Editorial Stack */}
       <div className="relative z-10 bg-white">

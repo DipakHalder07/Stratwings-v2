@@ -249,6 +249,8 @@ export function ServicesSection() {
         cards.forEach((card, idx) => {
           const inner = card.querySelector<HTMLElement>("[data-stack-inner]");
           const media = card.querySelector<HTMLElement>("[data-stack-thumbs]");
+          const depthWrap = card.querySelector<HTMLElement>("[data-stack-depth]");
+          const nextCard = cards[idx + 1];
 
           // 2. Incoming card brightens cleanly from muted peek to full spotlight as it stacks up
           if (idx > 0 && inner) {
@@ -285,23 +287,7 @@ export function ServicesSection() {
               }
             );
           }
-        });
-      }, section);
 
-      const refreshId = window.setTimeout(() => ScrollTrigger.refresh(), 250);
-
-      return () => {
-        window.clearTimeout(refreshId);
-        ctx.revert();
-      };
-    });
-
-    mm.add("(prefers-reduced-motion: no-preference) and (min-width: 768px)", () => {
-      const ctx = gsap.context(() => {
-        const cards = gsap.utils.toArray<HTMLElement>("[data-stack-card]");
-        cards.forEach((card, idx) => {
-          const depthWrap = card.querySelector<HTMLElement>("[data-stack-depth]");
-          const nextCard = cards[idx + 1];
           // 3. Separate depth wrapper scales & dims outgoing card behind the next sticky card
           if (nextCard && depthWrap) {
             gsap.to(depthWrap, {
@@ -319,7 +305,12 @@ export function ServicesSection() {
         });
       }, section);
 
-      return () => ctx.revert();
+      const refreshId = window.setTimeout(() => ScrollTrigger.refresh(), 250);
+
+      return () => {
+        window.clearTimeout(refreshId);
+        ctx.revert();
+      };
     });
 
     return () => mm.revert();
@@ -357,9 +348,9 @@ export function ServicesSection() {
             data-stack-card
             style={{ zIndex: idx + 1 }}
             className={cn(
-              "relative w-full bg-[#141418] md:sticky md:top-0",
+              "sticky top-0 w-full bg-[#141418]",
               // Leave ~20dvh below earlier cards so the incoming next card headline peeks dimmed underneath cleanly
-              isLast ? "md:min-h-[92dvh]" : "md:min-h-[78dvh]",
+              isLast ? "min-h-[92dvh]" : "min-h-[80dvh] md:min-h-[78dvh]",
               idx > 0
                 ? "border-t border-white/[0.06] shadow-[0_-24px_64px_rgba(0,0,0,0.65)]"
                 : ""
@@ -368,7 +359,7 @@ export function ServicesSection() {
             <div data-stack-depth className="w-full will-change-transform">
               <div
                 data-stack-inner
-                className="container-editorial relative flex flex-col items-center px-5 py-16 text-center sm:py-20 md:pt-24 md:pb-14"
+                className="container-editorial relative flex flex-col items-center px-5 pt-20 pb-14 text-center sm:py-20 md:pt-24 md:pb-14"
               >
               <div className="mx-auto flex max-w-[680px] items-start justify-center gap-2.5 sm:gap-3.5">
                 <span className="mt-2 shrink-0 font-display text-[11px] font-medium tracking-[0.04em] text-[#5B87FF] tabular-nums sm:mt-3 sm:text-[13px]">

@@ -14,6 +14,7 @@ import { LogoSkeleton } from "@/components/shared/LogoSkeleton";
 
 interface ShowreelBandProps {
   showreel: VideoAsset;
+  variant?: "full" | "hero-reel";
 }
 
 function formatClock(seconds: number): string {
@@ -140,7 +141,7 @@ interface ShowreelModalProps {
   onClose: () => void;
 }
 
-function ShowreelModal({ video, hasFinePointer, onClose }: ShowreelModalProps) {
+export function ShowreelModal({ video, hasFinePointer, onClose }: ShowreelModalProps) {
   const modalVideoRef = React.useRef<HTMLVideoElement>(null);
   const idleTimerRef = React.useRef<number>(0);
   const userPausedRef = React.useRef(false);
@@ -424,7 +425,10 @@ function ShowreelModal({ video, hasFinePointer, onClose }: ShowreelModalProps) {
   );
 }
 
-export function ShowreelBand({ showreel }: ShowreelBandProps) {
+export function ShowreelBand({
+  showreel,
+  variant = "full",
+}: ShowreelBandProps) {
   const sectionRef = React.useRef<HTMLElement>(null);
   const frameRef = React.useRef<HTMLDivElement>(null);
   const inlineVideoRef = React.useRef<HTMLVideoElement>(null);
@@ -434,9 +438,11 @@ export function ShowreelBand({ showreel }: ShowreelBandProps) {
   const [inView, setInView] = React.useState(true);
   const [modalOpen, setModalOpen] = React.useState(false);
   const [posterReady, setPosterReady] = React.useState(false);
+  const isHeroReel = variant === "hero-reel";
 
-  // Scroll-scrubbed 0.9 -> 1.0 cinema scale on desktop
+  // Scroll-scrubbed 0.9 -> 1.0 cinema scale on desktop (full-bleed band only)
   React.useEffect(() => {
+    if (isHeroReel) return;
     const { gsap } = getGsap();
     const mm = gsap.matchMedia();
 
@@ -465,7 +471,7 @@ export function ShowreelBand({ showreel }: ShowreelBandProps) {
     );
 
     return () => mm.revert();
-  }, []);
+  }, [isHeroReel]);
 
   // Viewport visibility check for battery-friendly ambient reel loop
   React.useEffect(() => {
@@ -510,16 +516,34 @@ export function ShowreelBand({ showreel }: ShowreelBandProps) {
   }, []);
 
   return (
-    <section ref={sectionRef} aria-label="Showreel" className="relative z-[1]">
+    <section
+      ref={sectionRef}
+      aria-label="Showreel"
+      className={
+        isHeroReel
+          ? "relative z-[1] w-full max-w-[300px] sm:max-w-[330px] lg:max-w-[350px]"
+          : "relative z-[1]"
+      }
+    >
       <div
         ref={frameRef}
-        className="w-full origin-bottom lg:scale-90 will-change-transform"
+        className={
+          isHeroReel
+            ? "w-full"
+            : "w-full origin-bottom lg:scale-90 will-change-transform"
+        }
       >
-        <div className="relative aspect-[4/5] w-full overflow-hidden bg-black md:aspect-video">
+        <div
+          className={
+            isHeroReel
+              ? "relative aspect-[9/16] w-full overflow-hidden rounded-[24px] bg-black ring-1 ring-black/10 shadow-[0_24px_60px_-16px_rgba(14,14,17,0.22)]"
+              : "relative aspect-[4/5] w-full overflow-hidden bg-black md:aspect-video"
+          }
+        >
           {!posterReady ? (
             <LogoSkeleton
               tone="dark"
-              size="lg"
+              size={isHeroReel ? "md" : "lg"}
               label="Loading showreel preview"
             />
           ) : null}
@@ -529,7 +553,7 @@ export function ShowreelBand({ showreel }: ShowreelBandProps) {
             fill
             priority
             loading="eager"
-            sizes="100vw"
+            sizes={isHeroReel ? "(min-width: 1024px) 350px, 330px" : "100vw"}
             onLoad={() => setPosterReady(true)}
             onError={() => setPosterReady(true)}
             className="object-cover scale-[1.36]"
@@ -564,9 +588,13 @@ export function ShowreelBand({ showreel }: ShowreelBandProps) {
           >
             <span
               aria-hidden="true"
-              className="flex size-16 items-center justify-center rounded-full border border-white/15 bg-white/15 text-white backdrop-blur-md absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 md:hidden"
+              className={
+                isHeroReel
+                  ? "flex size-14 items-center justify-center rounded-full border border-white/25 bg-black/35 text-white backdrop-blur-md absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+                  : "flex size-16 items-center justify-center rounded-full border border-white/15 bg-white/15 text-white backdrop-blur-md absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 md:hidden"
+              }
             >
-              <Play className="ml-0.5 size-6 fill-current" />
+              <Play className="ml-0.5 size-5 fill-current" />
             </span>
           </button>
         </div>
