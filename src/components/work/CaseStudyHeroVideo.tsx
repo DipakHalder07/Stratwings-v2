@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useReducedMotion } from "framer-motion";
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
+import { GENERATED_BANNER_MAP } from "@/components/work/CaseStudyBanner";
 import {
   FilmTheatreModal,
   type SourceRect,
@@ -11,6 +12,7 @@ import {
 import type { MediaAsset, VideoAsset } from "@/types/common";
 
 interface CaseStudyHeroVideoProps {
+  clientSlug?: string;
   clientName: string;
   headline: string;
   coverImage: MediaAsset;
@@ -24,6 +26,7 @@ interface CaseStudyHeroVideoProps {
  * and bold uppercase display H1 + `(SCROLL ↓)` indicator cleanly below.
  */
 export function CaseStudyHeroVideo({
+  clientSlug,
   clientName,
   headline,
   coverImage,
@@ -73,10 +76,11 @@ export function CaseStudyHeroVideo({
           />
         ) : (
           <SkeletonImage
-            src={coverImage.src}
+            src={(clientSlug && GENERATED_BANNER_MAP[clientSlug]) || coverImage.src}
             alt={coverImage.alt}
-            width={coverImage.width}
-            height={coverImage.height}
+            width={1280}
+            height={720}
+            unoptimized={Boolean(clientSlug && GENERATED_BANNER_MAP[clientSlug])}
             priority
             loading="eager"
             skeletonTone="light"

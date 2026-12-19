@@ -115,6 +115,7 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
       <article className="bg-white text-black">
         {/* 1 & 2. Cuetone-Style Rounded Hero Film/Visual Stage + Display Headline */}
         <CaseStudyHeroVideo
+          clientSlug={client.slug}
           clientName={client.name}
           headline={client.headlineResult}
           coverImage={client.coverImage}

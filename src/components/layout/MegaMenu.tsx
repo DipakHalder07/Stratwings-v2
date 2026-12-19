@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { getAllNutshellEditions } from "@data/nutshell";
 import type { ClientCaseStudy } from "@/types/client";
 import { NutshellEditionArtwork } from "@/components/monthly/NutshellEditionArtwork";
+import { CaseStudyBanner } from "@/components/work/CaseStudyBanner";
 import { getGsap } from "@/lib/gsap";
 
 export type DesktopMenuKey = "solutions" | "about" | "resources" | null;
@@ -114,17 +115,7 @@ export function MegaMenu({
                       onClick={onClose}
                       className="block"
                     >
-                      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-dark">
-                        <Image
-                          src={client.coverImage.src}
-                          alt=""
-                          width={client.coverImage.width}
-                          height={client.coverImage.height}
-                          loading="eager"
-                          sizes="480px"
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
+                      <CaseStudyBanner client={client} priority />
                       <p className="mt-2 text-[15px] font-normal leading-snug text-[#333333]">
                         {client.headlineResult}
                       </p>

@@ -45,7 +45,8 @@ export function ReelsShowcaseSection({ reels }: ReelsShowcaseSectionProps) {
   const nudgeRail = (direction: -1 | 1) => {
     const rail = railRef.current;
     if (!rail) return;
-    rail.scrollBy({ left: direction * 340, behavior: "smooth" });
+    const step = window.innerWidth < 640 ? 272 : 340;
+    rail.scrollBy({ left: direction * step, behavior: "smooth" });
   };
 
   return (
@@ -64,7 +65,7 @@ export function ReelsShowcaseSection({ reels }: ReelsShowcaseSectionProps) {
                 <span>All Reels &amp; Shoots</span>
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </Link>
-              <div className="flex items-center gap-2.5">
+              <div className="hidden items-center gap-2.5 md:flex">
                 <button
                   type="button"
                   onClick={() => nudgeRail(-1)}
@@ -92,17 +93,37 @@ export function ReelsShowcaseSection({ reels }: ReelsShowcaseSectionProps) {
       <div className="relative z-10">
         <div
           ref={railRef}
-          className="flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 py-2 pb-5 [scrollbar-width:none] sm:px-9 sm:[mask-image:linear-gradient(to_right,transparent_0%,black_3.5%,black_90%,transparent_100%)] lg:px-[max(4.5rem,calc((100vw-1440px)/2+4.5rem))] [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory gap-6 overflow-x-auto px-[calc(50%-124px)] py-2 pb-4 [scrollbar-width:none] sm:px-9 sm:[mask-image:linear-gradient(to_right,transparent_0%,black_3.5%,black_90%,transparent_100%)] lg:px-[max(4.5rem,calc((100vw-1440px)/2+4.5rem))] [&::-webkit-scrollbar]:hidden"
         >
           {reels.map((item) => (
             <div
               key={item.video.id}
               data-reel-card
-              className="flex w-[248px] shrink-0 snap-start flex-col items-center sm:w-[272px]"
+              className="flex w-[248px] shrink-0 snap-center flex-col items-center sm:w-[272px] sm:snap-start"
             >
               <PhoneMockup video={item.video} />
             </div>
           ))}
+        </div>
+
+        {/* Mobile-only centered slider arrows below the phone rail */}
+        <div className="mt-2 flex items-center justify-center gap-3 md:hidden">
+          <button
+            type="button"
+            onClick={() => nudgeRail(-1)}
+            aria-label="Scroll reels left"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-black/15 bg-white text-ink shadow-sm"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => nudgeRail(1)}
+            aria-label="Scroll reels right"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-black/15 bg-white text-ink shadow-sm"
+          >
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </section>

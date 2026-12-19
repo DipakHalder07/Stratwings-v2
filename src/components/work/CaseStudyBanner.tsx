@@ -18,10 +18,31 @@ const BRAND_LOGO_MAP: Record<string, { src: string; darkBg?: boolean }> = {
   "tea-cartel": { src: "/images/brands/tea-cartel.png" },
 };
 
-const CLEAN_PHOTO_OVERRIDE: Record<string, { src: string; alt: string }> = {
-  nsj: {
+export const GENERATED_BANNER_MAP: Record<string, string> = {
+  "ns-jewellers": "/images/cases/banners/ns-jewellers-banner.jpg",
+  "lod-siliguri": "/images/cases/banners/lod-siliguri-banner.jpg",
+  "shree-shyam-sweets": "/images/cases/banners/shree-shyam-sweets-banner.jpg",
+  nouri: "/images/cases/banners/nouri-banner.jpg",
+  raag: "/images/cases/banners/raag-banner.jpg",
+  "grand-casa": "/images/cases/banners/grand-casa-banner.jpg",
+  anuraaga: "/images/cases/banners/anuraaga-banner.jpg",
+  "kolkata-odyssey": "/images/cases/banners/kolkata-odyssey-banner.jpg",
+  "banyan-bistro": "/images/cases/banners/banyan-bistro-banner.jpg",
+  "cosmos-preschool": "/images/cases/banners/cosmos-preschool-banner.jpg",
+  "hashtag-siliguri": "/images/cases/banners/hashtag-siliguri-banner.jpg",
+  "tea-cartel": "/images/cases/banners/tea-cartel-banner.jpg",
+  "bagan-bari": "/images/cases/banners/bagan-bari-banner.jpg",
+  designwale: "/images/cases/banners/designwale-banner.jpg",
+  "hirs-siliguri": "/images/cases/banners/hirs-siliguri-banner.jpg",
+  "gokul-fresh": "/images/cases/banners/gokul-fresh-banner.jpg",
+  specsbunker: "/images/cases/banners/specsbunker-banner.jpg",
+};
+
+const CLEAN_PHOTO_OVERRIDE: Record<string, { src: string; alt: string; objectPos?: string }> = {
+  "ns-jewellers": {
     src: "/images/cases/nsj-film-poster.jpg",
     alt: "NS Jewellers bridal heritage film frame",
+    objectPos: "object-left",
   },
   "lod-siliguri": {
     src: "/images/cases/hashtag-bar-silhouette.jpg",
@@ -45,10 +66,44 @@ export function CaseStudyBanner({
   priority = false,
   variantIndex = 0,
 }: CaseStudyBannerProps) {
-  const brandLogo = BRAND_LOGO_MAP[client.slug];
+  const generatedBanner = GENERATED_BANNER_MAP[client.slug];
+  if (generatedBanner) {
+    return (
+      <div className="relative aspect-video w-full overflow-hidden rounded-[12px] bg-[#080D1A]">
+        <Image
+          src={generatedBanner}
+          alt={`${client.name} — ${client.headlineResult}`}
+          fill
+          unoptimized
+          priority={priority}
+          loading={priority ? "eager" : "lazy"}
+          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+          className="object-cover"
+        />
+        {/* Cleanly mask top-left wireframe watermark text */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 h-[25%] w-[38%]"
+          style={{
+            backgroundColor: "#080D1A",
+            backgroundImage:
+              "linear-gradient(to right, rgba(255,255,255,0.065) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.065) 1px, transparent 1px)",
+            backgroundSize: "22px 22px",
+            maskImage:
+              "radial-gradient(ellipse 98% 95% at 15% 15%, black 75%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 98% 95% at 15% 15%, black 75%, transparent 100%)",
+          }}
+        />
+      </div>
+    );
+  }
+
+  const brandLogo = BRAND_LOGO_MAP[client.slug] ?? (client.slug === "ns-jewellers" ? BRAND_LOGO_MAP.nsj : undefined);
   const useBluePill = variantIndex % 2 === 1;
+  const override = CLEAN_PHOTO_OVERRIDE[client.slug];
   const cleanPhoto =
-    CLEAN_PHOTO_OVERRIDE[client.slug] ??
+    override ??
     client.photoshootGallery.find(
       (img) => !img.src.endsWith("-cover.jpg")
     ) ??
@@ -103,7 +158,7 @@ export function CaseStudyBanner({
           priority={priority}
           loading={priority ? "eager" : "lazy"}
           sizes="(min-width: 1024px) 22vw, (min-width: 640px) 32vw, 60vw"
-          className="object-cover object-center contrast-[1.06] saturate-[1.08]"
+          className={`object-cover contrast-[1.06] saturate-[1.08] ${override?.objectPos ?? "object-center"}`}
         />
         {/* Smooth fade into left wireframe grid */}
         <div
@@ -159,17 +214,7 @@ export function CaseStudyBanner({
       ) : null}
 
       {/* Left Editorial Typography */}
-      <div className="relative z-10 flex h-full w-[52%] flex-col justify-between p-4 sm:p-5">
-        {/* Top Micro Lockup */}
-        <div className="flex flex-col leading-none">
-          <span className="font-sans text-[8px] font-semibold tracking-[0.14em] text-white/75 uppercase sm:text-[9px]">
-            StratWings
-          </span>
-          <span className="mt-0.5 font-display text-[11px] font-extrabold tracking-[0.04em] text-white uppercase sm:text-[13px]">
-            CASE STUDY
-          </span>
-        </div>
-
+      <div className="relative z-10 flex h-full w-[52%] flex-col justify-end p-4 sm:p-5">
         {/* Bold Impact Headline */}
         <div className="space-y-1.5">
           <p className="font-display text-[22px] font-extrabold leading-[1.02] tracking-[-0.03em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-[26px] xl:text-[28px]">
