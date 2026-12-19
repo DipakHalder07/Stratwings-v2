@@ -51,7 +51,7 @@ export function PhoneMockup({
       />
 
       {/* Machined Titanium Chassis */}
-      <div className="relative rounded-[3rem] bg-gradient-to-b from-[#4a4a54] via-[#27272e] to-[#1a1a20] p-[2.5px] shadow-2xl">
+      <div className="relative rounded-[3rem] bg-gradient-to-b from-[#4a4a54] via-[#27272e] to-[#1a1a20] p-[2.5px]">
         {/* Glossy Obsidian Inner Display Gasket */}
         <div className="relative rounded-[2.82rem] bg-[#050507] p-[7px] ring-1 ring-white/10">
           {/* Active Edge-to-Edge OLED Screen */}

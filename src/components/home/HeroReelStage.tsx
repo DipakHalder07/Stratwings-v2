@@ -20,7 +20,7 @@ function DroneSticker() {
     <svg
       viewBox="0 0 140 90"
       aria-hidden="true"
-      className="pointer-events-none absolute -top-6 -right-8 z-20 w-[104px] rotate-[6deg] drop-shadow-[0_10px_18px_rgba(14,14,17,0.18)] sm:-top-7 sm:-right-10 sm:w-[126px]"
+      className="pointer-events-none absolute -top-7 -left-8 z-20 w-[100px] -rotate-[8deg] drop-shadow-[0_10px_18px_rgba(14,14,17,0.18)] sm:-top-8 sm:-left-10 sm:w-[120px]"
     >
       {/* Crisp white die-cut sticker outline */}
       <g
@@ -74,7 +74,7 @@ function CameraSticker() {
     <svg
       viewBox="0 0 136 116"
       aria-hidden="true"
-      className="pointer-events-none absolute -bottom-5 -left-10 z-20 w-[98px] -rotate-[8deg] drop-shadow-[0_12px_20px_rgba(14,14,17,0.2)] sm:-bottom-6 sm:-left-12 sm:w-[116px]"
+      className="pointer-events-none absolute -bottom-5 -right-8 z-20 w-[96px] rotate-[6deg] drop-shadow-[0_12px_20px_rgba(14,14,17,0.2)] sm:-bottom-6 sm:-right-10 sm:w-[114px]"
     >
       {/* Crisp white die-cut sticker outline */}
       <g
@@ -145,7 +145,7 @@ export function HeroReelStage({ showreel }: HeroReelStageProps) {
       <DroneSticker />
       <CameraSticker />
 
-      <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[22px] bg-[#EFECE6] shadow-[0_24px_56px_-18px_rgba(14,14,17,0.18)]">
+      <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[24px] bg-[#EFECE6] ring-1 ring-black/8 shadow-[0_28px_64px_-20px_rgba(14,14,17,0.22)]">
         {!posterReady ? (
           <LogoSkeleton
             tone="dark"
@@ -178,7 +178,7 @@ export function HeroReelStage({ showreel }: HeroReelStageProps) {
           />
         ) : null}
 
-        {/* Centered pure white Play triangle matching Cuetone */}
+        {/* Centered frosted glass Play trigger */}
         <button
           type="button"
           onClick={() => setModalOpen(true)}
@@ -186,13 +186,15 @@ export function HeroReelStage({ showreel }: HeroReelStageProps) {
           aria-label="Play showreel"
           className="absolute inset-0 z-10 flex size-full cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-black"
         >
-          <svg
-            viewBox="0 0 36 42"
-            aria-hidden="true"
-            className="h-11 w-10 fill-white drop-shadow-[0_4px_14px_rgba(0,0,0,0.35)]"
-          >
-            <path d="M4 2.5C4 0.8 5.9 -0.2 7.3 0.7L33.3 19.2C34.5 20.1 34.5 21.9 33.3 22.8L7.3 41.3C5.9 42.2 4 41.2 4 39.5V2.5Z" />
-          </svg>
+          <span className="flex size-16 items-center justify-center rounded-full border border-white/40 bg-black/25 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.28)]">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              className="ml-0.5 size-6 fill-white"
+            >
+              <path d="M6 4.75a1.25 1.25 0 0 1 1.9-.1l.08.07 11.25 7.25a1.25 1.25 0 0 1 0 2.1L7.98 21.32A1.25 1.25 0 0 1 6 20.25V4.75Z" />
+            </svg>
+          </span>
         </button>
       </div>
 

@@ -37,12 +37,14 @@ const P: Record<string, MosaicPhoto> = {
   m10: { src: "/images/team/team-member-blazer.jpg", alt: "Stratwings creative and studio team portrait" },
   m11: { src: "/images/team/team-member-black-collar.jpg", alt: "Stratwings creative and studio team portrait" },
   m12: { src: "/images/team/team-member-folded-tee.jpg", alt: "Stratwings creative and studio team portrait" },
-  t01: { src: "/images/team/team-member-blazer.jpg", alt: "Stratwings creative and studio team portrait" },
-  t02: { src: "/images/team/team-member-glasses.jpg", alt: "Stratwings creative and studio team portrait" },
-  t03: { src: "/images/team/team-member-black-buttonup.jpg", alt: "Stratwings creative and studio team portrait" },
-  t04: { src: "/images/team/team-member-overshirt.jpg", alt: "Stratwings creative and studio team portrait" },
-  t05: { src: "/images/team/team-member-tshirt.jpg", alt: "Salas Barman, Editor & Motion Designer at Stratwings" },
-  t06: { src: "/images/team/naman-agarwal.jpg", alt: "Naman Agarwal, Co-Founder of Stratwings" },
+  m13: { src: "/images/team/team-member-embroidered-kurti.jpg", alt: "Stratwings creative and studio team portrait" },
+  m14: { src: "/images/team/team-member-olive-hoodie.jpg", alt: "Stratwings creative and studio team portrait" },
+  m15: { src: "/images/team/team-member-charcoal-blazer.jpg", alt: "Stratwings creative and studio team portrait" },
+  m16: { src: "/images/team/team-member-striped-kurta.jpg", alt: "Stratwings creative and studio team portrait" },
+  m17: { src: "/images/team/team-member-performance-ai.jpg", alt: "Stratwings creative and studio team portrait" },
+  m18: { src: "/images/team/team-member-dark-blazer.jpg", alt: "Stratwings creative and studio team portrait" },
+  m19: { src: "/images/team/team-member-knit-polo.jpg", alt: "Stratwings creative and studio team portrait" },
+  m20: { src: "/images/team/team-member-collared-shirt.jpg", alt: "Stratwings creative and studio team portrait" },
 };
 
 /**
@@ -50,7 +52,7 @@ const P: Record<string, MosaicPhoto> = {
  * - Top edge: Col 1 & 7 open with full rounded top portraits; Col 2..6 open with staggered upward-fading ghost tiles.
  * - Mid arch: Cradles centered "The minds behind the work" + subtitle + "Schedule a call" CTA.
  * - Bottom wings: Col 1, Col 2, Col 6, and Col 7 extend smoothly below the CTA before feathering to white.
- * - Every portrait tile autonomously runs staggered 3D Y-axis flips cycling cleanly through team faces.
+ * - Every portrait tile autonomously runs staggered 3D Y-axis flips cycling cleanly through all 20 team faces.
  */
 const DESKTOP_COLUMNS: MosaicColumn[] = [
   {
@@ -58,11 +60,11 @@ const DESKTOP_COLUMNS: MosaicColumn[] = [
     offsetClass: "mt-[24px]",
     parity: "odd",
     tiles: [
-      { kind: "photo", sequence: [P.m12, P.t02, P.m08], flipDelayMs: 2600, flipIntervalMs: 6400 },
+      { kind: "photo", sequence: [P.m13, P.m09, P.m19], flipDelayMs: 2600, flipIntervalMs: 6400 },
       { kind: "ghost", direction: "down" },
-      { kind: "photo", sequence: [P.m01, P.t04, P.m10], flipDelayMs: 1400, flipIntervalMs: 5600 },
+      { kind: "photo", sequence: [P.m01, P.m14, P.m10], flipDelayMs: 1400, flipIntervalMs: 5600 },
       { kind: "ghost", direction: "down" },
-      { kind: "photo", sequence: [P.m08, P.t06, P.m12], flipDelayMs: 3900, flipIntervalMs: 6200 },
+      { kind: "photo", sequence: [P.m15, P.m08, P.m12], flipDelayMs: 3900, flipIntervalMs: 6200 },
     ],
   },
   {
@@ -71,9 +73,9 @@ const DESKTOP_COLUMNS: MosaicColumn[] = [
     parity: "even",
     tiles: [
       { kind: "ghost", direction: "up" },
-      { kind: "photo", sequence: [P.m02, P.t01, P.m05], flipDelayMs: 1900, flipIntervalMs: 5800 },
+      { kind: "photo", sequence: [P.m02, P.m16, P.m05], flipDelayMs: 1900, flipIntervalMs: 5800 },
       { kind: "ghost", direction: "down" },
-      { kind: "photo", sequence: [P.m03, P.t05, P.m11], flipDelayMs: 4200, flipIntervalMs: 6600 },
+      { kind: "photo", sequence: [P.m17, P.m03, P.m11], flipDelayMs: 4200, flipIntervalMs: 6600 },
       { kind: "ghost", direction: "down", subtle: true },
     ],
   },
@@ -83,7 +85,7 @@ const DESKTOP_COLUMNS: MosaicColumn[] = [
     parity: "odd",
     tiles: [
       { kind: "ghost", direction: "up" },
-      { kind: "photo", sequence: [P.m04, P.t03, P.m02], flipDelayMs: 3100, flipIntervalMs: 6100 },
+      { kind: "photo", sequence: [P.m18, P.m04, P.m20], flipDelayMs: 3100, flipIntervalMs: 6100 },
       { kind: "ghost", direction: "down", subtle: true },
     ],
   },
@@ -93,7 +95,7 @@ const DESKTOP_COLUMNS: MosaicColumn[] = [
     parity: "even",
     tiles: [
       { kind: "ghost", direction: "up" },
-      { kind: "photo", sequence: [P.m05, P.t01, P.m09], flipDelayMs: 1100, flipIntervalMs: 5400 },
+      { kind: "photo", sequence: [P.m19, P.m13, P.m06], flipDelayMs: 1100, flipIntervalMs: 5400 },
       { kind: "ghost", direction: "down", subtle: true },
     ],
   },
@@ -103,7 +105,7 @@ const DESKTOP_COLUMNS: MosaicColumn[] = [
     parity: "odd",
     tiles: [
       { kind: "ghost", direction: "up" },
-      { kind: "photo", sequence: [P.m06, P.m11, P.t05], flipDelayMs: 2200, flipIntervalMs: 5200 },
+      { kind: "photo", sequence: [P.m20, P.m11, P.m14], flipDelayMs: 2200, flipIntervalMs: 5200 },
       { kind: "ghost", direction: "down", subtle: true },
     ],
   },
@@ -113,9 +115,9 @@ const DESKTOP_COLUMNS: MosaicColumn[] = [
     parity: "even",
     tiles: [
       { kind: "ghost", direction: "up" },
-      { kind: "photo", sequence: [P.m07, P.m04, P.t02], flipDelayMs: 3500, flipIntervalMs: 5900 },
+      { kind: "photo", sequence: [P.m14, P.m07, P.m15], flipDelayMs: 3500, flipIntervalMs: 5900 },
       { kind: "ghost", direction: "down" },
-      { kind: "photo", sequence: [P.m09, P.t06, P.m01], flipDelayMs: 2450, flipIntervalMs: 5500 },
+      { kind: "photo", sequence: [P.m16, P.m09, P.m01], flipDelayMs: 2450, flipIntervalMs: 5500 },
       { kind: "ghost", direction: "down", subtle: true },
     ],
   },
@@ -124,11 +126,11 @@ const DESKTOP_COLUMNS: MosaicColumn[] = [
     offsetClass: "mt-[24px]",
     parity: "odd",
     tiles: [
-      { kind: "photo", sequence: [P.t03, P.m05, P.m04], flipDelayMs: 3700, flipIntervalMs: 6300 },
+      { kind: "photo", sequence: [P.m12, P.m18, P.m04], flipDelayMs: 3700, flipIntervalMs: 6300 },
       { kind: "ghost", direction: "down" },
-      { kind: "photo", sequence: [P.m11, P.m03, P.t05], flipDelayMs: 1300, flipIntervalMs: 5600 },
+      { kind: "photo", sequence: [P.m06, P.m17, P.m03], flipDelayMs: 1300, flipIntervalMs: 5600 },
       { kind: "ghost", direction: "down" },
-      { kind: "photo", sequence: [P.m10, P.m06, P.t01], flipDelayMs: 2950, flipIntervalMs: 6100 },
+      { kind: "photo", sequence: [P.m10, P.m15, P.m02], flipDelayMs: 2950, flipIntervalMs: 6100 },
     ],
   },
 ];
@@ -139,9 +141,9 @@ const TABLET_COLUMNS: MosaicColumn[] = [
     offsetClass: "mt-6",
     parity: "odd",
     tiles: [
-      { kind: "photo", sequence: [P.m12, P.t02, P.m01], flipDelayMs: 1800, flipIntervalMs: 5800 },
+      { kind: "photo", sequence: [P.m13, P.m09, P.m01], flipDelayMs: 1800, flipIntervalMs: 5800 },
       { kind: "ghost", direction: "down" },
-      { kind: "photo", sequence: [P.m03, P.m11, P.t05], flipDelayMs: 3400, flipIntervalMs: 6200 },
+      { kind: "photo", sequence: [P.m14, P.m11, P.m03], flipDelayMs: 3400, flipIntervalMs: 6200 },
       { kind: "ghost", direction: "down", subtle: true },
     ],
   },
@@ -151,7 +153,7 @@ const TABLET_COLUMNS: MosaicColumn[] = [
     parity: "even",
     tiles: [
       { kind: "ghost", direction: "up" },
-      { kind: "photo", sequence: [P.m04, P.m02, P.t03], flipDelayMs: 2400, flipIntervalMs: 5600 },
+      { kind: "photo", sequence: [P.m15, P.m02, P.m18], flipDelayMs: 2400, flipIntervalMs: 5600 },
       { kind: "ghost", direction: "down", subtle: true },
     ],
   },
@@ -161,7 +163,7 @@ const TABLET_COLUMNS: MosaicColumn[] = [
     parity: "odd",
     tiles: [
       { kind: "ghost", direction: "up" },
-      { kind: "photo", sequence: [P.m06, P.m09, P.t01], flipDelayMs: 1300, flipIntervalMs: 5200 },
+      { kind: "photo", sequence: [P.m16, P.m06, P.m19], flipDelayMs: 1300, flipIntervalMs: 5200 },
       { kind: "ghost", direction: "down", subtle: true },
     ],
   },
@@ -171,7 +173,7 @@ const TABLET_COLUMNS: MosaicColumn[] = [
     parity: "even",
     tiles: [
       { kind: "ghost", direction: "up" },
-      { kind: "photo", sequence: [P.m08, P.t06, P.m10], flipDelayMs: 2900, flipIntervalMs: 5900 },
+      { kind: "photo", sequence: [P.m17, P.m08, P.m20], flipDelayMs: 2900, flipIntervalMs: 5900 },
       { kind: "ghost", direction: "down", subtle: true },
     ],
   },
@@ -180,21 +182,21 @@ const TABLET_COLUMNS: MosaicColumn[] = [
     offsetClass: "mt-6",
     parity: "odd",
     tiles: [
-      { kind: "photo", sequence: [P.t03, P.m05, P.m07], flipDelayMs: 2100, flipIntervalMs: 6000 },
+      { kind: "photo", sequence: [P.m12, P.m05, P.m07], flipDelayMs: 2100, flipIntervalMs: 6000 },
       { kind: "ghost", direction: "down" },
-      { kind: "photo", sequence: [P.m10, P.t04, P.m08], flipDelayMs: 3800, flipIntervalMs: 6400 },
+      { kind: "photo", sequence: [P.m10, P.m04, P.m13], flipDelayMs: 3800, flipIntervalMs: 6400 },
       { kind: "ghost", direction: "down", subtle: true },
     ],
   },
 ];
 
 const MOBILE_TILES: Array<{ sequence: MosaicPhoto[]; flipDelayMs: number; flipIntervalMs: number }> = [
-  { sequence: [P.m02, P.m05, P.t01], flipDelayMs: 1600, flipIntervalMs: 5400 },
-  { sequence: [P.m06, P.m11, P.t05], flipDelayMs: 2600, flipIntervalMs: 5800 },
-  { sequence: [P.m08, P.m12, P.t02], flipDelayMs: 3600, flipIntervalMs: 6100 },
-  { sequence: [P.m01, P.t04, P.m10], flipDelayMs: 2100, flipIntervalMs: 5600 },
-  { sequence: [P.m04, P.m07, P.t03], flipDelayMs: 3100, flipIntervalMs: 5900 },
-  { sequence: [P.m10, P.t06, P.m08], flipDelayMs: 4100, flipIntervalMs: 6200 },
+  { sequence: [P.m13, P.m02, P.m17], flipDelayMs: 1600, flipIntervalMs: 5400 },
+  { sequence: [P.m14, P.m06, P.m18], flipDelayMs: 2600, flipIntervalMs: 5800 },
+  { sequence: [P.m15, P.m08, P.m19], flipDelayMs: 3600, flipIntervalMs: 6100 },
+  { sequence: [P.m01, P.m16, P.m10], flipDelayMs: 2100, flipIntervalMs: 5600 },
+  { sequence: [P.m04, P.m20, P.m07], flipDelayMs: 3100, flipIntervalMs: 5900 },
+  { sequence: [P.m11, P.m12, P.m03], flipDelayMs: 4100, flipIntervalMs: 6200 },
 ];
 
 interface TeamMindsSectionProps {
