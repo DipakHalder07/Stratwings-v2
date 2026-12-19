@@ -9,7 +9,6 @@ import {
   VERTICAL_REELS_PORTFOLIO,
   WEBSITE_PORTFOLIO,
 } from "@data/portfolios";
-import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { Lightbox } from "@/components/shared/Lightbox";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import {
@@ -26,6 +25,7 @@ import {
   FilmTheatreModal,
   type SourceRect,
 } from "@/components/work/FilmTheatreModal";
+import { CaseStudyBanner } from "@/components/work/CaseStudyBanner";
 import { workTabButtonClass } from "@/components/work/WorkSubNav";
 import type { ClientCaseStudy } from "@/types/client";
 import type { IndustryItem } from "@/types/home";
@@ -499,19 +499,11 @@ export function PortfolioExplorer({
                   data-cursor-text="View Casestudy"
                   className="block text-black"
                 >
-                  <span className="relative block overflow-hidden rounded-[10px] bg-[#e6e5e5]">
-                    <SkeletonImage
-                      src={client.coverImage.src}
-                      alt={client.coverImage.alt}
-                      width={client.coverImage.width}
-                      height={client.coverImage.height}
-                      loading={idx < 3 ? "eager" : "lazy"}
-                      skeletonTone="light"
-                      skeletonSize="md"
-                      sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-                      className="aspect-video h-auto w-full rounded-[10px] object-cover"
-                    />
-                  </span>
+                  <CaseStudyBanner
+                    client={client}
+                    priority={idx < 3}
+                    variantIndex={idx}
+                  />
                   <p className="mt-2.5 text-sm font-bold leading-[1.2] text-black sm:text-base sm:leading-[1.6]">
                     {client.name}
                   </p>
