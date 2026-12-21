@@ -35,8 +35,8 @@ const SOLUTION_PILLARS: SolutionPillar[] = [
       "Ad commercials, property launches, and founder stories directed and color-graded in-house for lasting recall.",
     thumbs: [
       {
-        src: "/images/cases/grand-casa-cover.jpg",
-        alt: "The Grand Casa luxury hospitality commercial film frame",
+        src: "/images/services/film-pillar-1.jpg",
+        alt: "Minimalist luxury architectural courtyard commercial film frame",
         href: "/work/grand-casa",
       },
       {
@@ -45,13 +45,13 @@ const SOLUTION_PILLARS: SolutionPillar[] = [
         href: "/work/designwale",
       },
       {
-        src: "/images/cases/anuraaga-cover.jpg",
-        alt: "Anuraaga bridal couture campaign film",
+        src: "/images/services/film-pillar-3.jpg",
+        alt: "Minimalist bridal couture editorial film frame",
         href: "/work/anuraaga",
       },
       {
-        src: "/images/cases/nouri-film-poster.jpg",
-        alt: "Nouri dining and hospitality brand film",
+        src: "/images/services/film-pillar-4.jpg",
+        alt: "Minimalist in-house cinema lens and studio production frame",
         href: "/work/nouri",
       },
     ],
