@@ -6,41 +6,13 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { FeaturedReelItem } from "@/lib/cms/clients";
 import { PhoneMockup } from "@/components/shared/PhoneMockup";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import { getGsap } from "@/lib/gsap";
 
 interface ReelsShowcaseSectionProps {
   reels: FeaturedReelItem[];
 }
 
 export function ReelsShowcaseSection({ reels }: ReelsShowcaseSectionProps) {
-  const sectionRef = React.useRef<HTMLElement>(null);
   const railRef = React.useRef<HTMLDivElement>(null);
-
-  React.useEffect(() => {
-    const { gsap } = getGsap();
-    const mm = gsap.matchMedia();
-
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const ctx = gsap.context(() => {
-        gsap.from("[data-reel-card]", {
-          y: 24,
-          duration: 0.65,
-          stagger: 0.06,
-          ease: "power3.out",
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 86%",
-            once: true,
-          },
-        });
-      }, sectionRef);
-
-      return () => ctx.revert();
-    });
-
-    return () => mm.revert();
-  }, []);
 
   const nudgeRail = (direction: -1 | 1) => {
     const rail = railRef.current;
@@ -50,7 +22,7 @@ export function ReelsShowcaseSection({ reels }: ReelsShowcaseSectionProps) {
   };
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden bg-white py-18 text-ink md:py-24">
+    <section className="relative overflow-x-clip bg-white py-18 text-ink scroll-mt-20 md:py-24">
       <div className="container-editorial relative z-10">
         <SectionHeading
           title="Reels built for retention, saves & bookings."
@@ -93,7 +65,7 @@ export function ReelsShowcaseSection({ reels }: ReelsShowcaseSectionProps) {
       <div className="relative z-10">
         <div
           ref={railRef}
-          className="flex snap-x snap-mandatory gap-6 overflow-x-auto px-[calc(50%-124px)] py-2 pb-4 [scrollbar-width:none] sm:px-9 sm:[mask-image:linear-gradient(to_right,transparent_0%,black_3.5%,black_90%,transparent_100%)] lg:px-[max(4.5rem,calc((100vw-1440px)/2+4.5rem))] [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-proximity gap-6 overflow-x-auto overscroll-x-contain px-[calc(50%-124px)] py-2 pb-4 [scrollbar-width:none] sm:px-9 sm:[mask-image:linear-gradient(to_right,transparent_0%,black_3.5%,black_90%,transparent_100%)] md:snap-none lg:px-[max(4.5rem,calc((100vw-1440px)/2+4.5rem))] [&::-webkit-scrollbar]:hidden"
         >
           {reels.map((item) => (
             <div
