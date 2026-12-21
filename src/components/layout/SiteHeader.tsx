@@ -157,7 +157,6 @@ export function SiteHeader({
     <header
       ref={headerRef}
       onMouseLeave={scheduleClose}
-      onMouseEnter={cancelClose}
       className={cn(
         "sticky top-0 z-50 w-full motion-safe:transition-[background-color,border-color,box-shadow] motion-safe:duration-300",
         hasOpenMenu || mobileOpen
@@ -177,14 +176,14 @@ export function SiteHeader({
           <StratwingsLogo tone="dark" size="md" showDot={false} />
         </Link>
 
-        {/* Desktop Nav — pixel-exact Schbang spacing: px-6, h-[67.6px], 14px font-medium */}
+        {/* Desktop Nav — tight text-only hover targets with clean gap-10 spacing */}
         <div className="hidden items-center lg:flex">
-          <nav aria-label="Primary navigation" className="flex h-[67.6px] items-center">
+          <nav aria-label="Primary navigation" className="flex items-center gap-10">
             <Link
               href="/work"
               onMouseEnter={() => setActiveMenu(null)}
               className={cn(
-                "flex h-full items-center px-6 text-[14px] font-medium",
+                "inline-flex items-center py-1.5 text-[14px] font-medium",
                 hasOpenMenu
                   ? "text-black/35 hover:text-black"
                   : pathname.startsWith("/work")
@@ -200,9 +199,10 @@ export function SiteHeader({
               aria-expanded={activeMenu === "solutions"}
               aria-controls="header-mega-panel"
               onMouseEnter={() => handleHoverOpen("solutions")}
+              onMouseLeave={scheduleClose}
               onClick={() => handleTriggerClick("solutions")}
               className={cn(
-                "inline-flex h-full items-center gap-2 px-6 text-[14px] font-medium cursor-pointer",
+                "inline-flex items-center gap-2 py-1.5 text-[14px] font-medium cursor-pointer",
                 hasOpenMenu && activeMenu !== "solutions"
                   ? "text-black/35 hover:text-black"
                   : "text-black"
@@ -217,9 +217,10 @@ export function SiteHeader({
               aria-expanded={activeMenu === "about"}
               aria-controls="header-mega-panel"
               onMouseEnter={() => handleHoverOpen("about")}
+              onMouseLeave={scheduleClose}
               onClick={() => handleTriggerClick("about")}
               className={cn(
-                "inline-flex h-full items-center gap-2 px-6 text-[14px] font-medium cursor-pointer",
+                "inline-flex items-center gap-2 py-1.5 text-[14px] font-medium cursor-pointer",
                 hasOpenMenu && activeMenu !== "about"
                   ? "text-black/35 hover:text-black"
                   : "text-black"
@@ -234,9 +235,10 @@ export function SiteHeader({
               aria-expanded={activeMenu === "resources"}
               aria-controls="header-mega-panel"
               onMouseEnter={() => handleHoverOpen("resources")}
+              onMouseLeave={scheduleClose}
               onClick={() => handleTriggerClick("resources")}
               className={cn(
-                "inline-flex h-full items-center gap-2 px-6 text-[14px] font-medium cursor-pointer",
+                "inline-flex items-center gap-2 py-1.5 text-[14px] font-medium cursor-pointer",
                 hasOpenMenu && activeMenu !== "resources"
                   ? "text-black/35 hover:text-black"
                   : "text-black"
@@ -250,7 +252,7 @@ export function SiteHeader({
               href="/careers"
               onMouseEnter={() => setActiveMenu(null)}
               className={cn(
-                "flex h-full items-center px-6 text-[14px] font-medium",
+                "inline-flex items-center py-1.5 text-[14px] font-medium",
                 hasOpenMenu
                   ? "text-black/35 hover:text-black"
                   : pathname.startsWith("/careers")
@@ -268,7 +270,7 @@ export function SiteHeader({
             target="_blank"
             rel="noopener noreferrer"
             onMouseEnter={() => setActiveMenu(null)}
-            className="ml-4 inline-flex h-[44px] items-center justify-center gap-2.5 rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-6 font-display text-[14px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D]"
+            className="ml-8 inline-flex h-[44px] items-center justify-center gap-2.5 rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-6 font-display text-[14px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D]"
           >
             <span>Book a Call</span>
             <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -314,11 +316,13 @@ export function SiteHeader({
       </div>
 
       {/* Unified Seamless Full-Width Visual Mega Menu Panel */}
-      <MegaMenu
-        activeMenu={activeMenu}
-        featuredClients={featuredClients}
-        onClose={() => setActiveMenu(null)}
-      />
+      <div onMouseEnter={cancelClose} onMouseLeave={scheduleClose}>
+        <MegaMenu
+          activeMenu={activeMenu}
+          featuredClients={featuredClients}
+          onClose={() => setActiveMenu(null)}
+        />
+      </div>
 
       {/* Full-screen Mobile Navigation */}
       <MobileMenu
