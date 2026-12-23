@@ -166,7 +166,7 @@ export function SiteHeader({
             : "border-b border-transparent bg-transparent"
       )}
     >
-      <div className="mx-auto flex h-16 w-full items-center justify-between px-5 sm:px-9 lg:h-[67.6px] lg:px-[72px]">
+      <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between px-5 sm:px-9 lg:h-[67.6px] lg:px-[72px]">
         {/* Left Wordmark */}
         <Link
           href="/"

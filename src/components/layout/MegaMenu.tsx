@@ -88,7 +88,7 @@ export function MegaMenu({
           className="absolute inset-x-0 top-full z-40 hidden border-b border-line bg-white lg:block"
         >
           {/* Exact Schbang alignment: px-[72px], pt-4 (16px), pb-10 (40px), left column w-[288px] + gap-8 */}
-          <div className="mx-auto w-full px-6 pt-4 pb-10 lg:px-[72px]">
+          <div className="mx-auto w-full max-w-[1440px] px-6 pt-4 pb-10 lg:px-[72px]">
             {/* 1. SOLUTIONS PANEL */}
             {activeMenu === "solutions" ? (
               <div className="flex items-start gap-8">

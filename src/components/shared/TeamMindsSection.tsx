@@ -448,7 +448,7 @@ export function TeamMindsSection({
       className={cn("relative overflow-hidden bg-white py-14 md:py-0", className)}
     >
       {/* Desktop (>=1024px): 7-Column Staggered Mosaic with Bottom Wings */}
-      <div className="relative mx-auto hidden max-w-[1640px] px-3 lg:block lg:pb-12 xl:px-4 xl:pb-16">
+      <div className="relative mx-auto hidden max-w-[1440px] px-3 lg:block lg:pb-12 xl:px-4 xl:pb-16">
         <div
           style={{ gridTemplateColumns: "repeat(7, minmax(0, 1fr))" }}
           className="grid gap-3 xl:gap-3.5"

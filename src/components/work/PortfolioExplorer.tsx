@@ -308,7 +308,7 @@ export function PortfolioExplorer({
   return (
     <GsapPageReveal className="bg-white text-black">
       {/* Minimal Editorial Title */}
-      <section className="relative z-[1] flex flex-col items-start bg-white p-[5%]">
+      <section className="relative z-[1] mx-auto flex w-full max-w-[1440px] flex-col items-start bg-white p-[5%]">
         <div className="overflow-hidden">
           <h1
             data-gsap-line
