@@ -3,6 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { SITE_CONFIG } from "@data/site";
 import { buttonVariants } from "@/components/ui/button";
 import { getGsap } from "@/lib/gsap";
@@ -201,6 +202,9 @@ const MOBILE_TILES: Array<{ sequence: MosaicPhoto[]; flipDelayMs: number; flipIn
   { sequence: [P.m01, P.m16, P.m10], flipDelayMs: 2100, flipIntervalMs: 5600 },
   { sequence: [P.m04, P.m20, P.m07], flipDelayMs: 3100, flipIntervalMs: 5900 },
   { sequence: [P.m11, P.m12, P.m03], flipDelayMs: 4100, flipIntervalMs: 6200 },
+  { sequence: [P.m05, P.m09, P.m13], flipDelayMs: 1900, flipIntervalMs: 5500 },
+  { sequence: [P.m06, P.m15, P.m21], flipDelayMs: 2900, flipIntervalMs: 6000 },
+  { sequence: [P.m13, P.m01, P.m14], flipDelayMs: 3900, flipIntervalMs: 6300 },
 ];
 
 interface TeamMindsSectionProps {
@@ -344,6 +348,7 @@ export function TeamMindsSection({
 }: TeamMindsSectionProps) {
   const sectionRef = React.useRef<HTMLElement>(null);
   const Heading = headingTag;
+  const prefersReducedMotion = Boolean(useReducedMotion());
 
   // Tracks active portrait src per tileId (scoped by d:/t:/m:) so no face appears twice at once
   const activePortraitsRef = React.useRef<Map<string, string> | null>(null);
@@ -402,7 +407,7 @@ export function TeamMindsSection({
     const { gsap } = getGsap();
     const mm = gsap.matchMedia();
 
-    mm.add("(prefers-reduced-motion: no-preference) and (min-width: 1024px)", () => {
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
       const ctx = gsap.context(() => {
         gsap.fromTo(
           "[data-minds-col='odd']",
@@ -579,40 +584,78 @@ export function TeamMindsSection({
         </div>
       </div>
 
-      {/* Mobile (<768px): Staggered 3-Column 3D Flip Portrait Arch + Centered Copy Below */}
-      <div className="px-4 md:hidden">
-        <div className="relative mx-auto max-w-[420px]">
-          <div className="grid grid-cols-3 gap-2.5">
-            <div className="flex flex-col gap-2.5">
-              <FlipPortraitTile tileId="m:mob-0" {...MOBILE_TILES[0]} sizes="33vw" claimNextPortrait={claimNextPortrait} />
-              <FlipPortraitTile tileId="m:mob-3" {...MOBILE_TILES[3]} sizes="33vw" claimNextPortrait={claimNextPortrait} />
-            </div>
-            <div className="mt-5 flex flex-col gap-2.5">
-              <FlipPortraitTile tileId="m:mob-1" {...MOBILE_TILES[1]} sizes="33vw" claimNextPortrait={claimNextPortrait} />
-              <FlipPortraitTile tileId="m:mob-4" {...MOBILE_TILES[4]} sizes="33vw" claimNextPortrait={claimNextPortrait} />
-            </div>
-            <div className="flex flex-col gap-2.5">
-              <FlipPortraitTile tileId="m:mob-2" {...MOBILE_TILES[2]} sizes="33vw" claimNextPortrait={claimNextPortrait} />
-              <FlipPortraitTile tileId="m:mob-5" {...MOBILE_TILES[5]} sizes="33vw" claimNextPortrait={claimNextPortrait} />
-            </div>
-          </div>
-        </div>
-
-        <div className="relative z-10 mx-auto mt-8 flex max-w-[340px] flex-col items-center text-center">
-          <Heading className="font-display text-[32px] font-bold leading-[1.1] tracking-[-0.03em] text-[#0B0B0E]">
+      {/* Mobile (<768px): Flowtrix Pixel-Matched Top Copy + 3-Col Staggered Portrait Wall */}
+      <div className="px-5 md:hidden">
+        <div className="mx-auto max-w-[420px]">
+          <Heading className="font-display text-[32px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0B0B0E]">
             The minds behind
             <br />
             the work
           </Heading>
-          <p className="mt-3 text-[14.5px] leading-[1.55] text-[#71717A]">
+          <p className="mt-3 text-[14.5px] leading-[1.5] text-[#71717A]">
             A crew of directors, cinematographers, editors and strategists bringing
             brand stories from first concept to final cut.
           </p>
+        </div>
+
+        <div className="relative mx-auto mt-6 h-[430px] max-w-[420px] overflow-hidden">
+          <div className="grid grid-cols-3 gap-2.5">
+            {[
+              { dir: "down" as const, items: [P.m01, P.m04, P.m07, P.m10, P.m13] },
+              { dir: "up" as const, items: [P.m02, P.m05, P.m08, P.m11, P.m14] },
+              { dir: "down" as const, items: [P.m03, P.m06, P.m09, P.m12, P.m15] },
+            ].map((col, colIdx) => (
+              <div key={colIdx} className="overflow-hidden">
+                <motion.div
+                  animate={
+                    prefersReducedMotion
+                      ? undefined
+                      : { y: col.dir === "down" ? ["-50%", "0%"] : ["0%", "-50%"] }
+                  }
+                  transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
+                  className="flex flex-col will-change-transform"
+                >
+                  {[0, 1].map((dup) => (
+                    <div key={dup} className="flex flex-col gap-2.5 pb-2.5">
+                      {col.items.map((photo, pIdx) => (
+                        <div
+                          key={`${colIdx}-${dup}-${pIdx}`}
+                          className="relative aspect-[3/3.55] w-full overflow-hidden rounded-[10px] bg-[#F4F4F6]"
+                        >
+                          <Image
+                            src={photo.src}
+                            alt={dup === 0 ? photo.alt : ""}
+                            fill
+                            loading="eager"
+                            sizes="33vw"
+                            className="object-cover object-top"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </motion.div>
+              </div>
+            ))}
+          </div>
+
+          {/* Seamless top & bottom white feathering with -1px overlap to prevent 1px seams */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-px inset-x-0 z-10 h-20 bg-gradient-to-b from-white via-white/85 to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-px inset-x-0 z-10 h-20 bg-gradient-to-t from-white via-white/90 to-transparent"
+          />
+        </div>
+
+        <div className="relative z-10 mx-auto mt-6 flex max-w-[340px] justify-center">
           <a
             href={SITE_CONFIG.bookingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={cn(buttonVariants({ variant: "primary", size: "md" }), "mt-6")}
+            className={cn(buttonVariants({ variant: "primary", size: "md" }))}
           >
             <span>Schedule a call</span>
             <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />

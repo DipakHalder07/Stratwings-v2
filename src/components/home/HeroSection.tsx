@@ -58,7 +58,7 @@ export function HeroSection({ summaryLine, showreel }: HeroSectionProps) {
   return (
     <section
       ref={sectionRef}
-      className="relative z-0 rounded-b-[1.25rem] bg-white md:rounded-b-[3rem]"
+      className="relative z-0 overflow-x-clip rounded-b-[1.25rem] bg-white md:rounded-b-[3rem]"
     >
       <div className="container-editorial pt-8 pb-10 md:pt-12 md:pb-14 lg:pt-14 lg:pb-16">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -87,16 +87,26 @@ export function HeroSection({ summaryLine, showreel }: HeroSectionProps) {
 
             <div
               data-hero-fade
-              className="flex flex-wrap items-center gap-4 pt-1"
+              className="grid grid-cols-2 gap-2.5 pt-1 sm:flex sm:flex-wrap sm:items-center sm:gap-4"
             >
-              <Button asChild variant="primary" size="lg">
+              <Button
+                asChild
+                variant="primary"
+                size="lg"
+                className="w-full px-3 text-[13px] sm:w-auto sm:px-7 sm:text-[14.5px]"
+              >
                 <Link href="/work">
                   Explore Our Work
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                  <ArrowUpRight className="size-3.5 sm:size-4" aria-hidden="true" />
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="lg">
-                <Link href="/contact">Book a Discovery Call</Link>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="w-full px-3 text-[13px] sm:w-auto sm:px-7 sm:text-[14.5px]"
+              >
+                <Link href="/contact">Book a Call</Link>
               </Button>
             </div>
 
@@ -112,7 +122,7 @@ export function HeroSection({ summaryLine, showreel }: HeroSectionProps) {
           {showreel ? (
             <div
               data-hero-fade
-              className="flex justify-center px-6 sm:px-0 lg:col-span-5 lg:justify-end lg:pr-6"
+              className="flex justify-center px-1 sm:px-0 lg:col-span-5 lg:justify-end lg:pr-6"
             >
               <HeroReelStage showreel={showreel} />
             </div>

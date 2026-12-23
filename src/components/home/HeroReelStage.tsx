@@ -142,7 +142,7 @@ export function HeroReelStage({ showreel }: HeroReelStageProps) {
   }, [modalOpen, prefersReducedMotion]);
 
   return (
-    <div className="relative mx-auto w-full max-w-[300px] sm:max-w-[330px] lg:mx-0 lg:max-w-[360px]">
+    <div className="relative mx-auto w-full max-w-[348px] sm:max-w-[350px] lg:mx-0 lg:max-w-[360px]">
       {/* Animated radial-masked StratWings monogram pattern behind the reel */}
       <div
         aria-hidden="true"
