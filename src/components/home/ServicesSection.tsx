@@ -2,19 +2,9 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { getGsap } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
-
-interface ServiceThumb {
-  src: string;
-  videoSrc?: string;
-  alt: string;
-  href: string;
-  objectPositionClass?: string;
-}
 
 interface SolutionPillar {
   index: string;
@@ -22,7 +12,6 @@ interface SolutionPillar {
   headline: string;
   href: string;
   summary: string;
-  thumbs: ServiceThumb[];
 }
 
 const SOLUTION_PILLARS: SolutionPillar[] = [
@@ -33,28 +22,6 @@ const SOLUTION_PILLARS: SolutionPillar[] = [
     href: "/services/content-marketing",
     summary:
       "Ad commercials, property launches, and founder stories directed and color-graded in-house for lasting recall.",
-    thumbs: [
-      {
-        src: "/images/services/film-pillar-1.jpg",
-        alt: "Minimalist luxury architectural courtyard commercial film frame",
-        href: "/work/grand-casa",
-      },
-      {
-        src: "/images/cases/designwale-living.jpg",
-        alt: "Designwale bespoke interior architecture film",
-        href: "/work/designwale",
-      },
-      {
-        src: "/images/services/film-pillar-3.jpg",
-        alt: "Minimalist bridal couture editorial film frame",
-        href: "/work/anuraaga",
-      },
-      {
-        src: "/images/services/film-pillar-4.jpg",
-        alt: "Minimalist in-house cinema lens and studio production frame",
-        href: "/work/nouri",
-      },
-    ],
   },
   {
     index: "02",
@@ -63,28 +30,6 @@ const SOLUTION_PILLARS: SolutionPillar[] = [
     href: "/services/social-media-marketing",
     summary:
       "Fast-paced vertical storytelling, hospitality shoots, and hook-driven edits built to dominate feeds.",
-    thumbs: [
-      {
-        src: "/images/cases/hashtag-sushi-cocktail.jpg",
-        alt: "Hashtag Siliguri culinary and cocktail reel frame",
-        href: "/work/hashtag-siliguri",
-      },
-      {
-        src: "/images/cases/specsbunker-diwali-frame.jpg",
-        alt: "SpecsBunker eyewear festive campaign reel",
-        href: "/work/specsbunker",
-      },
-      {
-        src: "/images/cases/tea-cartel-brew.jpg",
-        alt: "The Tea Cartel craft tea pour reel",
-        href: "/work/tea-cartel",
-      },
-      {
-        src: "/images/cases/bagan-bari-kitchen.jpg",
-        alt: "Bagan Bari kitchen storytelling reel",
-        href: "/work/bagan-bari",
-      },
-    ],
   },
   {
     index: "03",
@@ -93,28 +38,6 @@ const SOLUTION_PILLARS: SolutionPillar[] = [
     href: "/services/paid-ads-ppc",
     summary:
       "Mixed-reality 3D reveals, crisp sound design, and Meta & YouTube distribution scaling real demand.",
-    thumbs: [
-      {
-        src: "/images/cases/gokul-mithai-showcase.jpg",
-        alt: "Gokul Fresh festive mithai campaign creative",
-        href: "/work/gokul-fresh",
-      },
-      {
-        src: "/images/cases/cosmos-campus-play.jpg",
-        alt: "Cosmos Preschool admissions campaign visual",
-        href: "/work/cosmos-preschool",
-      },
-      {
-        src: "/images/cases/hirs-campus-greens.jpg",
-        alt: "HIRS Siliguri campus story and admissions creative",
-        href: "/work/hirs-siliguri",
-      },
-      {
-        src: "/images/cases/tea-cartel-pouch.jpg",
-        alt: "The Tea Cartel product packaging ad creative",
-        href: "/work/tea-cartel",
-      },
-    ],
   },
 ];
 
@@ -136,79 +59,9 @@ function CornerSparkle({ className }: { className?: string }) {
   );
 }
 
-function ServiceMediaCard({ thumb }: { thumb: ServiceThumb }) {
-  const cardRef = React.useRef<HTMLAnchorElement>(null);
-  const videoRef = React.useRef<HTMLVideoElement>(null);
-  const prefersReducedMotion = useReducedMotion();
-
-  React.useEffect(() => {
-    if (!thumb.videoSrc || prefersReducedMotion) return;
-
-    const el = cardRef.current;
-    const vid = videoRef.current;
-    if (!el || !vid) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          void vid.play().catch(() => {});
-        } else {
-          vid.pause();
-        }
-      },
-      { threshold: 0.1 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [thumb.videoSrc, prefersReducedMotion]);
-
-  return (
-    <Link
-      ref={cardRef}
-      href={thumb.href}
-      aria-label={thumb.alt}
-      className="relative block aspect-square w-full overflow-hidden rounded-[8px] border border-white/10 bg-[#1D1D22] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5B87FF]"
-    >
-      <SkeletonImage
-        src={thumb.src}
-        alt={thumb.alt}
-        fill
-        loading="eager"
-        skeletonTone="dark"
-        skeletonSize="sm"
-        sizes="(min-width: 640px) 170px, 45vw"
-        className={cn(
-          "object-cover",
-          thumb.objectPositionClass ?? "object-center"
-        )}
-      />
-      {thumb.videoSrc && !prefersReducedMotion ? (
-        <video
-          ref={videoRef}
-          src={thumb.videoSrc}
-          poster={thumb.src}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-          className={cn(
-            "pointer-events-none absolute inset-0 h-full w-full object-cover",
-            thumb.objectPositionClass ?? "object-center"
-          )}
-        />
-      ) : null}
-    </Link>
-  );
-}
-
 /**
  * Sticky section-on-section scroll stack for Services ([01] -> [02] -> [03]):
- * - Each service pillar acts as its own sticky dark section (`md:sticky md:top-0`).
- * - As you scroll down, the next service section slides smoothly upward and stacks
- *   directly over the previous one while the prior card scales/dims gently behind it
- *   and the incoming section brightens into full spotlight.
+ * Clean editorial typography + index count without image grids.
  */
 export function ServicesSection() {
   const sectionRef = React.useRef<HTMLElement>(null);
@@ -224,7 +77,6 @@ export function ServicesSection() {
       const ctx = gsap.context(() => {
         const cards = gsap.utils.toArray<HTMLElement>("[data-stack-card]");
 
-        // 1. Rotate pinned edge sparkles gently across total stack scroll
         gsap.to("[data-service-sparkle-left]", {
           rotation: 180,
           ease: "none",
@@ -248,11 +100,9 @@ export function ServicesSection() {
 
         cards.forEach((card, idx) => {
           const inner = card.querySelector<HTMLElement>("[data-stack-inner]");
-          const media = card.querySelector<HTMLElement>("[data-stack-thumbs]");
           const depthWrap = card.querySelector<HTMLElement>("[data-stack-depth]");
           const nextCard = cards[idx + 1];
 
-          // 2. Incoming card brightens cleanly from muted peek to full spotlight as it stacks up
           if (idx > 0 && inner) {
             gsap.fromTo(
               inner,
@@ -270,25 +120,6 @@ export function ServicesSection() {
             );
           }
 
-          if (media) {
-            gsap.fromTo(
-              media,
-              { y: 24, opacity: 0.2 },
-              {
-                y: 0,
-                opacity: 1,
-                ease: "power2.out",
-                scrollTrigger: {
-                  trigger: card,
-                  start: "top 78%",
-                  end: "top 28%",
-                  scrub: true,
-                },
-              }
-            );
-          }
-
-          // 3. Separate depth wrapper scales & dims outgoing card behind the next sticky card
           if (nextCard && depthWrap) {
             gsap.to(depthWrap, {
               scale: 0.94,
@@ -326,19 +157,19 @@ export function ServicesSection() {
       <div className="pointer-events-none hidden md:sticky md:top-0 md:z-40 md:block md:h-0">
         <div
           data-service-sparkle-left
-          className="absolute top-32 left-6 text-white/80 will-change-transform lg:left-12 xl:left-20"
+          className="absolute top-24 left-6 text-white/80 will-change-transform lg:left-12 xl:left-20"
         >
           <CornerSparkle />
         </div>
         <div
           data-service-sparkle-right
-          className="absolute top-32 right-6 text-white/80 will-change-transform lg:right-12 xl:right-20"
+          className="absolute top-24 right-6 text-white/80 will-change-transform lg:right-12 xl:right-20"
         >
           <CornerSparkle />
         </div>
       </div>
 
-      {/* Sequential Sticky Stacking Service Sections */}
+      {/* Sequential Sticky Stacking Service Pillars */}
       {SOLUTION_PILLARS.map((pillar, idx) => {
         const isLast = idx === SOLUTION_PILLARS.length - 1;
 
@@ -349,8 +180,7 @@ export function ServicesSection() {
             style={{ zIndex: idx + 1 }}
             className={cn(
               "sticky top-0 w-full bg-[#141418]",
-              // Leave ~20dvh below earlier cards so the incoming next card headline peeks dimmed underneath cleanly
-              isLast ? "min-h-[92dvh]" : "min-h-[80dvh] md:min-h-[78dvh]",
+              isLast ? "min-h-[46dvh]" : "min-h-[42dvh] md:min-h-[44dvh]",
               idx > 0
                 ? "border-t border-white/[0.06] shadow-[0_-24px_64px_rgba(0,0,0,0.65)]"
                 : ""
@@ -359,41 +189,29 @@ export function ServicesSection() {
             <div data-stack-depth className="w-full will-change-transform">
               <div
                 data-stack-inner
-                className="container-editorial relative flex flex-col items-center px-5 pt-20 pb-14 text-center sm:py-20 md:pt-24 md:pb-14"
+                className="container-editorial relative flex flex-col items-center px-5 py-20 text-center sm:py-24 md:py-28"
               >
-              <div className="mx-auto flex max-w-[680px] items-start justify-center gap-2.5 sm:gap-3.5">
-                <span className="mt-2 shrink-0 font-display text-[11px] font-medium tracking-[0.04em] text-[#5B87FF] tabular-nums sm:mt-3 sm:text-[13px]">
-                  [ {pillar.index} ]
-                </span>
+                <div className="mx-auto flex max-w-[680px] items-start justify-center gap-2.5 sm:gap-3.5">
+                  <span className="mt-2 shrink-0 font-display text-[11px] font-medium tracking-[0.04em] text-[#5B87FF] tabular-nums sm:mt-3 sm:text-[13px]">
+                    [ {pillar.index} ]
+                  </span>
 
-                <h2 className="font-display text-[30px] font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-[42px] lg:text-[48px]">
-                  <span>{pillar.headline}</span>
-                  <Link
-                    href={pillar.href}
-                    aria-label={`Explore ${pillar.headline}`}
-                    className="ml-2.5 inline-flex h-7 items-center justify-center rounded-full bg-white px-2.5 text-[#0E0E11] align-middle hover:bg-[#DCE6FF] sm:ml-3 sm:h-8 sm:px-3.5"
-                  >
-                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  </Link>
-                </h2>
+                  <h2 className="font-display text-[30px] font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-[42px] lg:text-[48px]">
+                    <span>{pillar.headline}</span>
+                    <Link
+                      href={pillar.href}
+                      aria-label={`Explore ${pillar.headline}`}
+                      className="ml-2.5 inline-flex h-7 items-center justify-center rounded-full bg-white px-2.5 text-[#0E0E11] align-middle hover:bg-[#DCE6FF] sm:ml-3 sm:h-8 sm:px-3.5"
+                    >
+                      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    </Link>
+                  </h2>
+                </div>
+
+                <p className="mx-auto mt-3.5 max-w-[460px] text-[13.5px] leading-[1.6] text-white/70 sm:mt-4 sm:text-[14.5px]">
+                  {pillar.summary}
+                </p>
               </div>
-
-              <p className="mx-auto mt-3.5 max-w-[460px] text-[13.5px] leading-[1.6] text-white/70 sm:mt-4 sm:text-[14.5px]">
-                {pillar.summary}
-              </p>
-
-              <div
-                data-stack-thumbs
-                className="mx-auto mt-7 grid w-full max-w-[690px] grid-cols-2 gap-3 sm:mt-9 sm:grid-cols-4 sm:gap-3.5"
-              >
-                {pillar.thumbs.map((thumb) => (
-                  <ServiceMediaCard
-                    key={`${pillar.slug}-${thumb.src}`}
-                    thumb={thumb}
-                  />
-                ))}
-              </div>
-            </div>
             </div>
           </article>
         );

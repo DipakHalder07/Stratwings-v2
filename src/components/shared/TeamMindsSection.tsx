@@ -448,7 +448,7 @@ export function TeamMindsSection({
       className={cn("relative overflow-hidden bg-white py-14 md:py-0", className)}
     >
       {/* Desktop (>=1024px): 7-Column Staggered Mosaic with Bottom Wings */}
-      <div className="relative mx-auto hidden max-w-[1640px] px-3 lg:block lg:h-[820px] xl:h-[1060px] xl:px-4">
+      <div className="relative mx-auto hidden max-w-[1640px] px-3 lg:block lg:pb-12 xl:px-4 xl:pb-16">
         <div
           style={{ gridTemplateColumns: "repeat(7, minmax(0, 1fr))" }}
           className="grid gap-3 xl:gap-3.5"
@@ -498,7 +498,7 @@ export function TeamMindsSection({
         />
 
         {/* Centered Headline, Subtitle & Primary Schedule CTA cradled between top arch & bottom wings */}
-        <div className="absolute inset-x-0 top-[420px] z-20 mx-auto flex max-w-[560px] flex-col items-center px-6 text-center xl:top-[555px]">
+        <div className="absolute inset-x-0 top-[56%] z-20 mx-auto flex max-w-[560px] -translate-y-1/2 flex-col items-center px-6 text-center xl:top-[55%]">
           <Heading className="font-display text-[48px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0B0B0E] xl:text-[58px]">
             The minds behind
             <br />
