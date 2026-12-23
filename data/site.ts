@@ -8,9 +8,9 @@ export const SITE_CONFIG = {
   description:
     "Stratwings is a cinema-grade video production studio in Siliguri, producing brand films, commercials, 3D CGI, and high-retention Reels across India.",
   email: "contact@stratwings.com",
-  phoneDisplay: "+91 89189 26359",
-  phoneRaw: "+918918926359",
-  whatsappNumber: "918918926359",
+  phoneDisplay: "+91 85830 02501",
+  phoneRaw: "+918583002501",
+  whatsappNumber: "918583002501",
   whatsappDefaultMessage:
     "Hi Stratwings team! I'd love to discuss a video production project for my brand.",
   foundedYear: 2023,
@@ -40,8 +40,8 @@ export const SITE_CONFIG = {
     {
       platform: "whatsapp",
       label: "WhatsApp",
-      handle: "+91 89189 26359",
-      href: "https://wa.me/918918926359?text=Hi%20Stratwings%20team%2C%20I%27d%20love%20to%20talk%20about%20a%20project.",
+      handle: "+91 85830 02501",
+      href: "https://wa.me/918583002501?text=Hi%20Stratwings%20team%2C%20I%27d%20love%20to%20talk%20about%20a%20project.",
     },
   ] satisfies SocialLinkItem[],
   offices: [
@@ -53,7 +53,7 @@ export const SITE_CONFIG = {
       addressLine1: "Guru Nanak Sarani, Ward 13",
       addressLine2: "Punjabi Para",
       cityStateZip: "Siliguri, West Bengal 734001",
-      phone: "+91 89189 26359",
+      phone: "+91 85830 02501",
       mapsQueryUrl:
         "https://www.google.com/maps/search/?api=1&query=Guru+Nanak+Sarani+Punjabi+Para+Siliguri+734001",
       mapsEmbedUrl:

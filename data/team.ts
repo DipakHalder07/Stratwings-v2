@@ -357,5 +357,22 @@ export const TEAM_MEMBERS: TeamMember[] = [
     favoriteCampaign: "Stratwings Studio Productions",
     needsVerification: true,
   },
+  {
+    id: "unknown-team-member-19",
+    name: "Unknown",
+    role: "Creative & Studio Team",
+    department: "Creative & Reels",
+    office: "Siliguri",
+    photo: {
+      src: "/images/team/team-member-lavender-kurti.jpg",
+      alt: "Stratwings studio team member portrait",
+      width: 1500,
+      height: 1796,
+    },
+    bio: "Part of the Stratwings creative and production squad in Siliguri collaborating across shoots, edits, and brand campaigns.",
+    specialties: ["Studio Production", "Creative Execution", "Brand Campaigns"],
+    favoriteCampaign: "Stratwings Studio Productions",
+    needsVerification: true,
+  },
 ];
 

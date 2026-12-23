@@ -46,6 +46,7 @@ const P: Record<string, MosaicPhoto> = {
   m19: { src: "/images/team/team-member-knit-polo.jpg", alt: "Stratwings creative and studio team portrait" },
   m20: { src: "/images/team/team-member-collared-shirt.jpg", alt: "Stratwings creative and studio team portrait" },
   m21: { src: "/images/team/team-member-navy-polo.jpg", alt: "Stratwings creative and studio team portrait" },
+  m22: { src: "/images/team/team-member-lavender-kurti.jpg", alt: "Stratwings creative and studio team portrait" },
 };
 
 const ALL_PORTRAITS: MosaicPhoto[] = Object.values(P);
@@ -67,7 +68,7 @@ const DESKTOP_COLUMNS: MosaicColumn[] = [
       { kind: "ghost", direction: "down" },
       { kind: "photo", sequence: [P.m01, P.m14, P.m10], flipDelayMs: 1400, flipIntervalMs: 5600 },
       { kind: "ghost", direction: "down" },
-      { kind: "photo", sequence: [P.m15, P.m08, P.m12], flipDelayMs: 3900, flipIntervalMs: 6200 },
+      { kind: "photo", sequence: [P.m15, P.m22, P.m12], flipDelayMs: 3900, flipIntervalMs: 6200 },
     ],
   },
   {
@@ -146,7 +147,7 @@ const TABLET_COLUMNS: MosaicColumn[] = [
     tiles: [
       { kind: "photo", sequence: [P.m13, P.m09, P.m01], flipDelayMs: 1800, flipIntervalMs: 5800 },
       { kind: "ghost", direction: "down" },
-      { kind: "photo", sequence: [P.m14, P.m11, P.m03], flipDelayMs: 3400, flipIntervalMs: 6200 },
+      { kind: "photo", sequence: [P.m14, P.m22, P.m03], flipDelayMs: 3400, flipIntervalMs: 6200 },
       { kind: "ghost", direction: "down", subtle: true },
     ],
   },
@@ -195,7 +196,7 @@ const TABLET_COLUMNS: MosaicColumn[] = [
 
 const MOBILE_TILES: Array<{ sequence: MosaicPhoto[]; flipDelayMs: number; flipIntervalMs: number }> = [
   { sequence: [P.m21, P.m02, P.m17], flipDelayMs: 1600, flipIntervalMs: 5400 },
-  { sequence: [P.m14, P.m06, P.m18], flipDelayMs: 2600, flipIntervalMs: 5800 },
+  { sequence: [P.m14, P.m22, P.m18], flipDelayMs: 2600, flipIntervalMs: 5800 },
   { sequence: [P.m15, P.m08, P.m19], flipDelayMs: 3600, flipIntervalMs: 6100 },
   { sequence: [P.m01, P.m16, P.m10], flipDelayMs: 2100, flipIntervalMs: 5600 },
   { sequence: [P.m04, P.m20, P.m07], flipDelayMs: 3100, flipIntervalMs: 5900 },

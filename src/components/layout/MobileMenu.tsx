@@ -320,8 +320,8 @@ export function MobileMenu({
             </a>
             <div className="mt-3 flex items-center justify-between text-xs text-[#6E6D77]">
               <span>Siliguri, West Bengal, India</span>
-              <a href="tel:+918918926359" className="font-medium text-black hover:text-[#2257EB]">
-                +91 89189 26359
+              <a href="tel:+918583002501" className="font-medium text-black hover:text-[#2257EB]">
+                +91 85830 02501
               </a>
             </div>
           </div>
