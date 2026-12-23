@@ -25,7 +25,7 @@ interface MosaicColumn {
 }
 
 const P: Record<string, MosaicPhoto> = {
-  m01: { src: "/images/team/naman-agarwal.jpg", alt: "Naman Agarwal, Co-Founder of Stratwings" },
+  m01: { src: "/images/team/naman-agarwal.jpg", alt: "Naman Agarwal, CEO of Stratwings" },
   m02: { src: "/images/team/team-member-tshirt.jpg", alt: "Salas Barman, Editor & Motion Designer at Stratwings" },
   m03: { src: "/images/team/team-member-maroon-zip.jpg", alt: "Stratwings creative and studio team portrait" },
   m04: { src: "/images/team/team-member-black-shirt.jpg", alt: "Stratwings creative and studio team portrait" },
@@ -45,7 +45,10 @@ const P: Record<string, MosaicPhoto> = {
   m18: { src: "/images/team/team-member-dark-blazer.jpg", alt: "Stratwings creative and studio team portrait" },
   m19: { src: "/images/team/team-member-knit-polo.jpg", alt: "Stratwings creative and studio team portrait" },
   m20: { src: "/images/team/team-member-collared-shirt.jpg", alt: "Stratwings creative and studio team portrait" },
+  m21: { src: "/images/team/team-member-navy-polo.jpg", alt: "Stratwings creative and studio team portrait" },
 };
+
+const ALL_PORTRAITS: MosaicPhoto[] = Object.values(P);
 
 /**
  * 7-column Flowtrix-matched staggered arch top-to-bottom:
@@ -60,7 +63,7 @@ const DESKTOP_COLUMNS: MosaicColumn[] = [
     offsetClass: "mt-[24px]",
     parity: "odd",
     tiles: [
-      { kind: "photo", sequence: [P.m13, P.m09, P.m19], flipDelayMs: 2600, flipIntervalMs: 6400 },
+      { kind: "photo", sequence: [P.m21, P.m09, P.m19], flipDelayMs: 2600, flipIntervalMs: 6400 },
       { kind: "ghost", direction: "down" },
       { kind: "photo", sequence: [P.m01, P.m14, P.m10], flipDelayMs: 1400, flipIntervalMs: 5600 },
       { kind: "ghost", direction: "down" },
@@ -163,7 +166,7 @@ const TABLET_COLUMNS: MosaicColumn[] = [
     parity: "odd",
     tiles: [
       { kind: "ghost", direction: "up" },
-      { kind: "photo", sequence: [P.m16, P.m06, P.m19], flipDelayMs: 1300, flipIntervalMs: 5200 },
+      { kind: "photo", sequence: [P.m21, P.m06, P.m19], flipDelayMs: 1300, flipIntervalMs: 5200 },
       { kind: "ghost", direction: "down", subtle: true },
     ],
   },
@@ -191,7 +194,7 @@ const TABLET_COLUMNS: MosaicColumn[] = [
 ];
 
 const MOBILE_TILES: Array<{ sequence: MosaicPhoto[]; flipDelayMs: number; flipIntervalMs: number }> = [
-  { sequence: [P.m13, P.m02, P.m17], flipDelayMs: 1600, flipIntervalMs: 5400 },
+  { sequence: [P.m21, P.m02, P.m17], flipDelayMs: 1600, flipIntervalMs: 5400 },
   { sequence: [P.m14, P.m06, P.m18], flipDelayMs: 2600, flipIntervalMs: 5800 },
   { sequence: [P.m15, P.m08, P.m19], flipDelayMs: 3600, flipIntervalMs: 6100 },
   { sequence: [P.m01, P.m16, P.m10], flipDelayMs: 2100, flipIntervalMs: 5600 },
@@ -206,23 +209,35 @@ interface TeamMindsSectionProps {
 
 /**
  * Autonomous 3D flip portrait card (perspective + rotateY 180deg increments).
- * Swaps hidden face off-screen after each flip completes for zero flicker.
+ * Coordinates with sibling tiles via `claimNextPortrait` so the same team member
+ * never appears in two places at the same time.
  * Respects prefers-reduced-motion and performs zero movement/scaling on hover.
  */
 function FlipPortraitTile({
+  tileId,
   sequence,
   flipDelayMs,
   flipIntervalMs,
   sizes,
+  claimNextPortrait,
 }: {
+  tileId: string;
   sequence: MosaicPhoto[];
   flipDelayMs: number;
   flipIntervalMs: number;
   sizes: string;
+  claimNextPortrait: (
+    tileId: string,
+    preferred: MosaicPhoto[],
+    currentSrc: string
+  ) => MosaicPhoto;
 }) {
   const [flipStep, setFlipStep] = React.useState(0);
-  const [frontIdx, setFrontIdx] = React.useState(0);
-  const [backIdx, setBackIdx] = React.useState(sequence.length > 1 ? 1 : 0);
+  const [frontPhoto, setFrontPhoto] = React.useState<MosaicPhoto>(sequence[0]);
+  const [backPhoto, setBackPhoto] = React.useState<MosaicPhoto>(
+    sequence[1] ?? sequence[0]
+  );
+  const currentSrcRef = React.useRef(sequence[0].src);
 
   React.useEffect(() => {
     if (sequence.length < 2) return;
@@ -230,26 +245,25 @@ function FlipPortraitTile({
     if (reducedMotion.matches) return;
 
     let step = 0;
-    let swapTimer: ReturnType<typeof setTimeout> | null = null;
+    let rafId: number | null = null;
     let intervalId: ReturnType<typeof setInterval> | null = null;
 
     const triggerFlip = () => {
       if (document.hidden) return;
       step += 1;
       const currentStep = step;
-      setFlipStep(currentStep);
+      const chosen = claimNextPortrait(tileId, sequence, currentSrcRef.current);
+      currentSrcRef.current = chosen.src;
 
-      // Update the now-hidden face right after the 750ms 3D rotation settles
-      swapTimer = setTimeout(() => {
-        const upcomingIdx = (currentStep + 1) % sequence.length;
-        if (currentStep % 2 === 1) {
-          // Back face is visible; pre-load next portrait onto hidden front face
-          setFrontIdx(upcomingIdx);
-        } else {
-          // Front face is visible; pre-load next portrait onto hidden back face
-          setBackIdx(upcomingIdx);
-        }
-      }, 820);
+      if (currentStep % 2 === 1) {
+        setBackPhoto(chosen);
+      } else {
+        setFrontPhoto(chosen);
+      }
+
+      rafId = requestAnimationFrame(() => {
+        setFlipStep(currentStep);
+      });
     };
 
     const startTimeout = setTimeout(() => {
@@ -260,12 +274,9 @@ function FlipPortraitTile({
     return () => {
       clearTimeout(startTimeout);
       if (intervalId) clearInterval(intervalId);
-      if (swapTimer) clearTimeout(swapTimer);
+      if (rafId !== null) cancelAnimationFrame(rafId);
     };
-  }, [sequence.length, flipDelayMs, flipIntervalMs]);
-
-  const frontPhoto = sequence[frontIdx] ?? sequence[0];
-  const backPhoto = sequence[backIdx] ?? sequence[0];
+  }, [tileId, sequence, flipDelayMs, flipIntervalMs, claimNextPortrait]);
 
   return (
     <div
@@ -332,6 +343,59 @@ export function TeamMindsSection({
 }: TeamMindsSectionProps) {
   const sectionRef = React.useRef<HTMLElement>(null);
   const Heading = headingTag;
+
+  // Tracks active portrait src per tileId (scoped by d:/t:/m:) so no face appears twice at once
+  const activePortraitsRef = React.useRef<Map<string, string> | null>(null);
+  if (activePortraitsRef.current === null) {
+    const initial = new Map<string, string>();
+    DESKTOP_COLUMNS.forEach((col) => {
+      col.tiles.forEach((tile, idx) => {
+        if (tile.kind === "photo") {
+          initial.set(`d:${col.id}-${idx}`, tile.sequence[0].src);
+        }
+      });
+    });
+    TABLET_COLUMNS.forEach((col) => {
+      col.tiles.forEach((tile, idx) => {
+        if (tile.kind === "photo") {
+          initial.set(`t:${col.id}-${idx}`, tile.sequence[0].src);
+        }
+      });
+    });
+    MOBILE_TILES.forEach((tile, idx) => {
+      initial.set(`m:mob-${idx}`, tile.sequence[0].src);
+    });
+    activePortraitsRef.current = initial;
+  }
+
+  const claimNextPortrait = React.useCallback(
+    (tileId: string, preferred: MosaicPhoto[], currentSrc: string): MosaicPhoto => {
+      const registry = activePortraitsRef.current!;
+      const scopePrefix = tileId.slice(0, 2);
+      const inUse = new Set<string>();
+      registry.forEach((src, key) => {
+        if (key.startsWith(scopePrefix) && key !== tileId) {
+          inUse.add(src);
+        }
+      });
+
+      const curIdx = preferred.findIndex((p) => p.src === currentSrc);
+      const orderedPreferred =
+        curIdx >= 0
+          ? [...preferred.slice(curIdx + 1), ...preferred.slice(0, curIdx)]
+          : preferred;
+
+      const candidate =
+        orderedPreferred.find((p) => p.src !== currentSrc && !inUse.has(p.src)) ??
+        ALL_PORTRAITS.find((p) => p.src !== currentSrc && !inUse.has(p.src)) ??
+        orderedPreferred[0] ??
+        preferred[0];
+
+      registry.set(tileId, candidate.src);
+      return candidate;
+    },
+    []
+  );
 
   React.useEffect(() => {
     const { gsap } = getGsap();
@@ -401,10 +465,12 @@ export function TeamMindsSection({
                 tile.kind === "photo" ? (
                   <FlipPortraitTile
                     key={`${col.id}-${idx}`}
+                    tileId={`d:${col.id}-${idx}`}
                     sequence={tile.sequence}
                     flipDelayMs={tile.flipDelayMs}
                     flipIntervalMs={tile.flipIntervalMs}
                     sizes="(min-width: 1280px) 15vw, 15vw"
+                    claimNextPortrait={claimNextPortrait}
                   />
                 ) : (
                   <GhostTile
@@ -462,10 +528,12 @@ export function TeamMindsSection({
                 tile.kind === "photo" ? (
                   <FlipPortraitTile
                     key={`${col.id}-${idx}`}
+                    tileId={`t:${col.id}-${idx}`}
                     sequence={tile.sequence}
                     flipDelayMs={tile.flipDelayMs}
                     flipIntervalMs={tile.flipIntervalMs}
                     sizes="20vw"
+                    claimNextPortrait={claimNextPortrait}
                   />
                 ) : (
                   <GhostTile
@@ -515,16 +583,16 @@ export function TeamMindsSection({
         <div className="relative mx-auto max-w-[420px]">
           <div className="grid grid-cols-3 gap-2.5">
             <div className="flex flex-col gap-2.5">
-              <FlipPortraitTile {...MOBILE_TILES[0]} sizes="33vw" />
-              <FlipPortraitTile {...MOBILE_TILES[3]} sizes="33vw" />
+              <FlipPortraitTile tileId="m:mob-0" {...MOBILE_TILES[0]} sizes="33vw" claimNextPortrait={claimNextPortrait} />
+              <FlipPortraitTile tileId="m:mob-3" {...MOBILE_TILES[3]} sizes="33vw" claimNextPortrait={claimNextPortrait} />
             </div>
             <div className="mt-5 flex flex-col gap-2.5">
-              <FlipPortraitTile {...MOBILE_TILES[1]} sizes="33vw" />
-              <FlipPortraitTile {...MOBILE_TILES[4]} sizes="33vw" />
+              <FlipPortraitTile tileId="m:mob-1" {...MOBILE_TILES[1]} sizes="33vw" claimNextPortrait={claimNextPortrait} />
+              <FlipPortraitTile tileId="m:mob-4" {...MOBILE_TILES[4]} sizes="33vw" claimNextPortrait={claimNextPortrait} />
             </div>
             <div className="flex flex-col gap-2.5">
-              <FlipPortraitTile {...MOBILE_TILES[2]} sizes="33vw" />
-              <FlipPortraitTile {...MOBILE_TILES[5]} sizes="33vw" />
+              <FlipPortraitTile tileId="m:mob-2" {...MOBILE_TILES[2]} sizes="33vw" claimNextPortrait={claimNextPortrait} />
+              <FlipPortraitTile tileId="m:mob-5" {...MOBILE_TILES[5]} sizes="33vw" claimNextPortrait={claimNextPortrait} />
             </div>
           </div>
         </div>

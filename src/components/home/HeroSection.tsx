@@ -79,109 +79,62 @@ export function HeroSection({ summaryLine, showreel }: HeroSectionProps) {
       className="relative z-0 rounded-b-[1.25rem] bg-white md:rounded-b-[3rem]"
     >
       <div className="container-editorial pt-8 pb-10 md:pt-12 md:pb-14 lg:pt-14 lg:pb-16">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
-          {/* Left Editorial Statement + CTAs + Studio Proof */}
-          <div className="flex flex-col justify-between gap-8 lg:col-span-6 lg:self-stretch lg:py-2">
-            <div className="space-y-5 md:space-y-6">
-              <h1 className="font-display text-[32px] font-medium leading-[1.12] tracking-[-0.03em] text-[#6B6B76] sm:text-[40px] lg:text-[46px]">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Minimal Editorial Statement + CTAs */}
+          <div className="flex flex-col justify-center gap-7 lg:col-span-7">
+            <div className="space-y-4 md:space-y-5">
+              <h1 className="font-display text-[36px] font-medium leading-[1.08] tracking-[-0.035em] text-[#0E0E11] sm:text-[46px] lg:text-[54px]">
                 <span data-hero-line className="block">
-                  Stratwings is a story-driven
+                  Story-driven films &amp; Reels
                 </span>
-                <span data-hero-line className="block">
-                  production studio in Siliguri.
+                <span data-hero-line className="block text-[#71717A]">
+                  for brands ready to soar.
                 </span>
               </h1>
 
               <p
                 data-hero-fade
-                className="max-w-[560px] font-display text-[22px] font-medium leading-[1.24] tracking-[-0.02em] text-[#6B6B76] sm:text-[26px] lg:text-[30px]"
+                className="max-w-[460px] text-[16px] leading-[1.55] text-[#6B6B76] sm:text-[18px]"
               >
-                <span className="text-[#0E0E11]">
-                  We craft commercial films, Reels &amp; brand stories
-                </span>{" "}
-                for founders ready to soar.
+                An in-house production studio in Siliguri crafting commercials,
+                short-form Reels, and brand stories.
               </p>
-
-              <div
-                data-hero-fade
-                className="flex flex-wrap items-center gap-3 pt-2"
-              >
-                <Button asChild variant="primary" size="lg">
-                  <Link href="/work">
-                    Explore Our Work
-                    <ArrowUpRight className="size-4" aria-hidden="true" />
-                  </Link>
-                </Button>
-                <Button asChild variant="outline" size="lg">
-                  <Link href="/contact">Book a Discovery Call</Link>
-                </Button>
-              </div>
 
               <p className="sr-only">{summaryLine}</p>
             </div>
 
-            <div data-hero-fade className="space-y-5">
-              <div
-                aria-hidden="true"
-                className="h-[1.5px] w-full rounded-full bg-gradient-to-r from-[#FF4D1C] via-[#0E0E11]/25 to-transparent"
-              />
-              <dl className="grid grid-cols-3 gap-4 sm:gap-6">
-                <div>
-                  <dt className="text-[12px] font-medium text-[#6B6B76]">
-                    Brands Scaled
-                  </dt>
-                  <dd className="mt-0.5 font-display text-[20px] font-semibold tracking-[-0.02em] text-[#0E0E11] sm:text-[24px]">
-                    45+
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[12px] font-medium text-[#6B6B76]">
-                    Organic Reach
-                  </dt>
-                  <dd className="mt-0.5 font-display text-[20px] font-semibold tracking-[-0.02em] text-[#0E0E11] sm:text-[24px]">
-                    12M+
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[12px] font-medium text-[#6B6B76]">
-                    Production
-                  </dt>
-                  <dd className="mt-0.5 font-display text-[20px] font-semibold tracking-[-0.02em] text-[#0E0E11] sm:text-[24px]">
-                    In-House
-                  </dd>
-                </div>
-              </dl>
+            <div
+              data-hero-fade
+              className="flex flex-wrap items-center gap-4 pt-1"
+            >
+              <Button asChild variant="primary" size="lg">
+                <Link href="/work">
+                  Explore Our Work
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <Link href="/contact">Book a Discovery Call</Link>
+              </Button>
             </div>
+
+            <p
+              data-hero-fade
+              className="text-[13px] font-medium tracking-[0.01em] text-[#71717A]"
+            >
+              45+ Brands Scaled · 12M+ Organic Views · In-House Studio
+            </p>
           </div>
 
-          {/* Center-Right Vertical Reel Frame + Floating Production Gear Stickers */}
+          {/* Right-Aligned Vertical Reel Frame + Animated Watermark & Stickers */}
           {showreel ? (
             <div
               data-hero-fade
-              className="flex justify-center px-6 sm:px-0 lg:col-span-4"
+              className="flex justify-center px-6 sm:px-0 lg:col-span-5 lg:justify-end lg:pr-6"
             >
               <HeroReelStage showreel={showreel} />
             </div>
           ) : null}
-
-          {/* Far-Right Bottom Editorial Note */}
-          <div
-            data-hero-fade
-            className="flex flex-col gap-3 lg:col-span-2 lg:self-end lg:pb-2"
-          >
-            <div
-              aria-hidden="true"
-              className="h-[1.5px] w-16 rounded-full bg-[#FF4D1C] lg:w-full"
-            />
-            <p className="text-[13.5px] leading-[1.5] text-[#18181B]">
-              We find what matters, then make it worth watching.
-            </p>
-            {showreel?.duration ? (
-              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#6B6B76]">
-                Showreel · {showreel.duration}
-              </p>
-            ) : null}
-          </div>
         </div>
       </div>
 

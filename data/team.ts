@@ -23,12 +23,12 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "naman-agarwal",
     name: "Naman Agarwal",
-    role: "Co-Founder",
+    role: "CEO",
     department: "Leadership",
     office: "Siliguri",
     photo: {
       src: "/images/team/naman-agarwal.jpg",
-      alt: "Naman Agarwal, Co-Founder of Stratwings",
+      alt: "Naman Agarwal, CEO of Stratwings",
       width: 1024,
       height: 1024,
     },
@@ -41,7 +41,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "ayusman-goswami",
     name: "Ayusman Goswami",
-    role: "Co-Founder",
+    role: "CTO",
     department: "Leadership",
     office: "Siliguri",
     initialPlaceholder: "A",
@@ -331,6 +331,23 @@ export const TEAM_MEMBERS: TeamMember[] = [
     office: "Siliguri",
     photo: {
       src: "/images/team/team-member-dark-blazer.jpg",
+      alt: "Stratwings studio team member portrait",
+      width: 1500,
+      height: 1796,
+    },
+    bio: "Part of the Stratwings creative and production squad in Siliguri collaborating across shoots, edits, and brand campaigns.",
+    specialties: ["Studio Production", "Creative Execution", "Brand Campaigns"],
+    favoriteCampaign: "Stratwings Studio Productions",
+    needsVerification: true,
+  },
+  {
+    id: "unknown-team-member-18",
+    name: "Unknown",
+    role: "Creative & Studio Team",
+    department: "Creative & Reels",
+    office: "Siliguri",
+    photo: {
+      src: "/images/team/team-member-navy-polo.jpg",
       alt: "Stratwings studio team member portrait",
       width: 1500,
       height: 1796,

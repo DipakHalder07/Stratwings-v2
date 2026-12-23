@@ -98,7 +98,7 @@ export interface AgencyStoreData {
 const DEFAULT_SETTINGS: WidgetSettings = {
   enabled: true,
   hostName: "Naman Agarwal",
-  hostRole: "Co-Founder, Stratwings",
+  hostRole: "CEO, Stratwings",
   headline: "Book your 1-1 Discovery call",
   subtitle:
     "Book a 25-min session to see how we can scale your brand, content, and conversions!",

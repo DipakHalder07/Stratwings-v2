@@ -2,11 +2,12 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import type { VideoAsset } from "@/types/common";
 import { useHasFinePointer } from "@/components/layout/CustomCursor";
 import { ShowreelModal } from "@/components/home/ShowreelBand";
 import { LogoSkeleton } from "@/components/shared/LogoSkeleton";
+import { StratwingsMark } from "@/components/brand/StratwingsLogo";
 
 interface HeroReelStageProps {
   showreel: VideoAsset;
@@ -141,11 +142,74 @@ export function HeroReelStage({ showreel }: HeroReelStageProps) {
   }, [modalOpen, prefersReducedMotion]);
 
   return (
-    <div className="relative mx-auto w-full max-w-[300px] sm:max-w-[330px] lg:max-w-[350px]">
-      <DroneSticker />
-      <CameraSticker />
+    <div className="relative mx-auto w-full max-w-[300px] sm:max-w-[330px] lg:mx-0 lg:max-w-[360px]">
+      {/* Animated radial-masked StratWings monogram pattern behind the reel */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-x-12 -inset-y-8 z-0 overflow-hidden [mask-image:radial-gradient(ellipse_75%_75%_at_50%_50%,black_55%,transparent_98%)] [-webkit-mask-image:radial-gradient(ellipse_75%_75%_at_50%_50%,black_55%,transparent_98%)] sm:-inset-x-24 sm:-inset-y-12"
+      >
+        <div className="flex h-full w-full -rotate-12 flex-col justify-center gap-7 opacity-[0.18]">
+          {[0, 1, 2, 3, 4].map((row) => (
+            <motion.div
+              key={row}
+              animate={
+                prefersReducedMotion
+                  ? undefined
+                  : {
+                      x: row % 2 === 0 ? [0, -56] : [-56, 0],
+                    }
+              }
+              transition={{
+                duration: 14,
+                repeat: Infinity,
+                ease: "linear",
+              }}
+              className="flex shrink-0 items-center gap-8"
+            >
+              {Array.from({ length: 10 }).map((_, idx) => (
+                <StratwingsMark
+                  key={idx}
+                  tone="dark"
+                  className="h-auto w-8 shrink-0 sm:w-9"
+                />
+              ))}
+            </motion.div>
+          ))}
+        </div>
+      </div>
 
-      <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[24px] bg-[#EFECE6] ring-1 ring-black/8 shadow-[0_28px_64px_-20px_rgba(14,14,17,0.22)]">
+      <motion.div
+        aria-hidden="true"
+        animate={
+          prefersReducedMotion
+            ? undefined
+            : {
+                y: [0, -7, 0],
+                rotate: [0, 3, 0],
+              }
+        }
+        transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute inset-0 z-20"
+      >
+        <DroneSticker />
+      </motion.div>
+      <motion.div
+        aria-hidden="true"
+        animate={
+          prefersReducedMotion
+            ? undefined
+            : {
+                y: [0, 6, 0],
+                rotate: [0, -3, 0],
+              }
+        }
+        transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute inset-0 z-20"
+      >
+        <CameraSticker />
+      </motion.div>
+
+      <div className="relative z-10 aspect-[9/16] w-full overflow-hidden rounded-[24px] bg-[#EFECE6] ring-1 ring-black/8 shadow-[0_28px_64px_-20px_rgba(14,14,17,0.22)]">
         {!posterReady ? (
           <LogoSkeleton
             tone="dark"
