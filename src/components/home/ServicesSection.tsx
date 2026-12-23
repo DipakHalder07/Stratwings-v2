@@ -191,11 +191,7 @@ export function ServicesSection() {
                 data-stack-inner
                 className="container-editorial relative flex flex-col items-center px-5 py-20 text-center sm:py-24 md:py-28"
               >
-                <div className="mx-auto flex max-w-[680px] items-start justify-center gap-2.5 sm:gap-3.5">
-                  <span className="mt-2 shrink-0 font-display text-[11px] font-medium tracking-[0.04em] text-[#5B87FF] tabular-nums sm:mt-3 sm:text-[13px]">
-                    [ {pillar.index} ]
-                  </span>
-
+                <div className="mx-auto max-w-[680px]">
                   <h2 className="font-display text-[30px] font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-[42px] lg:text-[48px]">
                     <span>{pillar.headline}</span>
                     <Link

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Marquee } from "@/components/shared/Marquee";
 import { HeroReelStage } from "@/components/home/HeroReelStage";
+import { StratwingsMark } from "@/components/brand/StratwingsLogo";
 import { Button } from "@/components/ui/button";
 import { getGsap } from "@/lib/gsap";
 
@@ -20,25 +21,6 @@ const TICKER_PHRASES = [
   "COMMERCIAL FILMS · REELS · 3D CGI",
   "SILIGURI · WEST BENGAL · INDIA",
 ];
-
-function StarburstIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 40 40"
-      fill="currentColor"
-      className="size-8 shrink-0 text-black animate-spin-slow md:size-10"
-    >
-      {Array.from({ length: 16 }).map((_, i) => (
-        <polygon
-          key={i}
-          points="19.1,2 20.9,2 20.35,16.5 19.65,16.5"
-          transform={`rotate(${i * 22.5} 20 20)`}
-        />
-      ))}
-    </svg>
-  );
-}
 
 export function HeroSection({ summaryLine, showreel }: HeroSectionProps) {
   const sectionRef = React.useRef<HTMLElement>(null);
@@ -149,7 +131,10 @@ export function HeroSection({ summaryLine, showreel }: HeroSectionProps) {
         >
           {TICKER_PHRASES.map((phrase) => (
             <span key={phrase} className="flex items-center gap-[30px]">
-              <StarburstIcon />
+              <StratwingsMark
+                tone="dark"
+                className="h-auto w-7 shrink-0 animate-spin-slow md:w-9"
+              />
               <span className="type-outline-marquee uppercase whitespace-nowrap">
                 {phrase}
               </span>
