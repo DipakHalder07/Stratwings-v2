@@ -173,10 +173,10 @@ export function MegaMenu({
                   >
                     <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-subtle">
                       <Image
-                        src="/images/culture/best-employee-celebration.png"
-                        alt="Best Month of Employee celebration moment at Stratwings"
-                        width={1672}
-                        height={941}
+                        src="/images/cases/shree-shyam-reel-6.jpg"
+                        alt="First working day of the year at the Stratwings office"
+                        width={1276}
+                        height={720}
                         loading="eager"
                         sizes="480px"
                         className="h-full w-full object-cover object-center"

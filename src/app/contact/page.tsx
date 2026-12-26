@@ -18,8 +18,8 @@ export const metadata = createPageMetadata({
 
 const STUDIO_SHOWCASE_FRAMES = [
   {
-    src: "/images/cases/raag-minimal.jpg",
-    alt: "Moody bar cinematography shot by Stratwings Studio",
+    src: "/images/cases/hashtag-film-1.jpg",
+    alt: "Blue craft cocktail filmed by Stratwings at Hashtag Siliguri",
     credit: "Shot by Stratwings Motion Studio",
   },
   {

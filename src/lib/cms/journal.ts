@@ -58,7 +58,7 @@ export async function getAllJournalPosts(): Promise<JournalPost[]> {
 
       const publishedAt = String(data.publishedAt ?? "2026-11-01");
       const coverSrc = String(
-        data.coverImage ?? "/images/cases/designwale-living.jpg"
+        data.coverImage ?? "/images/cases/designwale-film-1.jpg"
       );
 
       return {

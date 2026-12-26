@@ -57,8 +57,8 @@ const GALLERY_ROW_TWO: GalleryFrame[] = [
     alt: "Mountain resort commercial storytelling shoot in North Bengal",
   },
   {
-    src: "/images/cases/raag-minimal.jpg",
-    alt: "Art-directed cocktail bar brand photography",
+    src: "/images/cases/hashtag-film-2.jpg",
+    alt: "Cocktail and pasta filmed at Hashtag Siliguri",
   },
   {
     src: "/images/cases/hirs-film-1.jpg",

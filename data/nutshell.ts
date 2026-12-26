@@ -233,11 +233,6 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
         heading: "2. BANYAN BISTRO: Siliguri Launch & 3.1x Weekend Covers Lift",
         body: "By pairing tactile sourdough and pour-over Reels with structured Google Maps optimization and mobile-first menu UX, Banyan Bistro scaled weekend brunch covers 3.1x inside 45 days.",
         metric: "3.1x weekend covers · #1 local Maps discovery",
-        image: {
-          src: "/images/cases/designwale-living.jpg",
-          alt: "Banyan Bistro editorial branding and menu identity system",
-          aspect: "3/2",
-        },
         caseStudyHref: "/work/banyan-bistro",
         caseStudyLabel: "Read Banyan Bistro Case Study",
       },
@@ -378,11 +373,6 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
         id: "jul-web-craft",
         heading: "4. WEB & TECH: Launching Mobile-First Conversion Websites",
         body: "Our engineering desk shipped fast Next.js hospitality and partner storefronts engineered around local SEO schema, clean UX hierarchy, and instant WhatsApp inquiry flows.",
-        image: {
-          src: "/images/cases/raag-minimal.jpg",
-          alt: "Minimalist art direction and digital showcase built by Stratwings",
-          aspect: "16/9",
-        },
         caseStudyHref: "/work/websites",
         caseStudyLabel: "Explore Website Showcase",
       },

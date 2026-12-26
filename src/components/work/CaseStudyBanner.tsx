@@ -20,21 +20,13 @@ const BRAND_LOGO_MAP: Record<string, { src: string; darkBg?: boolean }> = {
 
 export const GENERATED_BANNER_MAP: Record<string, string> = {
   "ns-jewellers": "/images/cases/banners/ns-jewellers-banner.jpg",
-  "lod-siliguri": "/images/cases/banners/lod-siliguri-banner.jpg",
   "shree-shyam-sweets": "/images/cases/banners/shree-shyam-sweets-banner.jpg",
-  nouri: "/images/cases/banners/nouri-banner.jpg",
-  raag: "/images/cases/banners/raag-banner.jpg",
   "grand-casa": "/images/cases/banners/grand-casa-banner.jpg",
   anuraaga: "/images/cases/banners/anuraaga-banner.jpg",
-  "kolkata-odyssey": "/images/cases/banners/kolkata-odyssey-banner.jpg",
-  "banyan-bistro": "/images/cases/banners/banyan-bistro-banner.jpg",
   "cosmos-preschool": "/images/cases/banners/cosmos-preschool-banner.jpg",
   "hashtag-siliguri": "/images/cases/banners/hashtag-siliguri-banner.jpg",
-  "tea-cartel": "/images/cases/banners/tea-cartel-banner.jpg",
   "bagan-bari": "/images/cases/banners/bagan-bari-banner.jpg",
-  designwale: "/images/cases/banners/designwale-banner.jpg",
   "hirs-siliguri": "/images/cases/banners/hirs-siliguri-banner.jpg",
-  "gokul-fresh": "/images/cases/banners/gokul-fresh-banner.jpg",
   specsbunker: "/images/cases/banners/specsbunker-banner.jpg",
 };
 
@@ -44,11 +36,14 @@ const CLEAN_PHOTO_OVERRIDE: Record<string, { src: string; alt: string; objectPos
     alt: "NS Jewellers bridal heritage film frame",
     objectPos: "object-left",
   },
-  "lod-siliguri": {
-    src: "/images/cases/hashtag-bar-silhouette.jpg",
-    alt: "LOD Siliguri lounge nightlife atmosphere",
+  raag: {
+    src: "/images/real/raag-post.jpg",
+    alt: "Raag Space Odyssey event poster designed by StratWings",
   },
 };
+
+/** Clients with no real photography yet: the banner stays type-only instead of borrowing a photo. */
+const NO_PHOTO_SLUGS = new Set(["lod-siliguri", "kolkata-odyssey", "banyan-bistro"]);
 
 interface CaseStudyBannerProps {
   client: ClientCaseStudy;
@@ -150,48 +145,52 @@ export function CaseStudyBanner({
       </svg>
 
       {/* Right-Side Dramatic Subject Photo */}
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-[56%]">
-        <Image
-          src={cleanPhoto.src}
-          alt={cleanPhoto.alt}
-          fill
-          priority={priority}
-          loading={priority ? "eager" : "lazy"}
-          sizes="(min-width: 1024px) 22vw, (min-width: 640px) 32vw, 60vw"
-          className={`object-cover contrast-[1.06] saturate-[1.08] ${override?.objectPos ?? "object-center"}`}
-        />
-        {/* Smooth fade into left wireframe grid */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#080D1A] via-[#080D1A]/55 to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#080D1A]/75 via-transparent to-transparent"
-        />
-      </div>
+      {NO_PHOTO_SLUGS.has(client.slug) ? null : (
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-[56%]">
+          <Image
+            src={cleanPhoto.src}
+            alt={cleanPhoto.alt}
+            fill
+            priority={priority}
+            loading={priority ? "eager" : "lazy"}
+            sizes="(min-width: 1024px) 22vw, (min-width: 640px) 32vw, 60vw"
+            className={`object-cover contrast-[1.06] saturate-[1.08] ${override?.objectPos ?? "object-center"}`}
+          />
+          {/* Smooth fade into left wireframe grid */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#080D1A] via-[#080D1A]/55 to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#080D1A]/75 via-transparent to-transparent"
+          />
+        </div>
+      )}
 
       {/* Hand-Drawn Curved White Arrow */}
-      <svg
-        viewBox="0 0 88 52"
-        fill="none"
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[17%] left-[41%] z-20 w-[13%] drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]"
-      >
-        <path
-          d="M6 40 C 20 8, 52 8, 76 26"
-          stroke="#FFFFFF"
-          strokeWidth="4.2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M62 29 L78 27 L72 12"
-          stroke="#FFFFFF"
-          strokeWidth="4.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
+      {NO_PHOTO_SLUGS.has(client.slug) ? null : (
+        <svg
+          viewBox="0 0 88 52"
+          fill="none"
+          aria-hidden="true"
+          className="pointer-events-none absolute top-[17%] left-[41%] z-20 w-[13%] drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]"
+        >
+          <path
+            d="M6 40 C 20 8, 52 8, 76 26"
+            stroke="#FFFFFF"
+            strokeWidth="4.2"
+            strokeLinecap="round"
+          />
+          <path
+            d="M62 29 L78 27 L72 12"
+            stroke="#FFFFFF"
+            strokeWidth="4.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )}
 
       {/* Tilted White-Framed Brand Logo Card */}
       {brandLogo ? (

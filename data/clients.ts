@@ -30,10 +30,10 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "NS JEWELLERS · SILIGURI & DELHI",
     accentHex: "#6B1D26",
     coverImage: {
-      src: "/images/cases/nsj-cover.jpg",
-      alt: "NS Jewellers Siliguri and Delhi bridal heritage jewellery brand case study",
-      width: 1024,
-      height: 576,
+      src: "/images/cases/nsj-film-poster.jpg",
+      alt: "NS Jewellers bridal campaign film frame",
+      width: 1080,
+      height: 1920,
     },
     headlineResult: "NS Jewellers: Crafting a timeless bridal jewellery identity & campaign film",
     keyStat: {
@@ -51,10 +51,10 @@ export const CLIENTS: ClientCaseStudy[] = [
         id: "nsj-post-1",
         title: "NS Jewellers: Crafting a Timeless Bridal Identity",
         image: {
-          src: "/images/cases/nsj-cover.jpg",
-          alt: "NS Jewellers bridal campaign case study artwork",
-          width: 1024,
-          height: 576,
+          src: "/images/cases/nsj-film-poster.jpg",
+          alt: "NS Jewellers bridal campaign film frame",
+          width: 1080,
+          height: 1920,
         },
         reach: "120K",
         likes: "5.8K",
@@ -83,10 +83,10 @@ export const CLIENTS: ClientCaseStudy[] = [
     stories: [],
     photoshootGallery: [
       {
-        src: "/images/cases/nsj-cover.jpg",
-        alt: "NS Jewellers bridal identity showcase",
-        width: 1024,
-        height: 576,
+        src: "/images/cases/nsj-film-poster.jpg",
+        alt: "NS Jewellers bridal campaign film frame",
+        width: 1080,
+        height: 1920,
       },
     ],
     campaigns: [
@@ -123,10 +123,10 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "LOD SILIGURI",
     accentHex: "#EA6A1F",
     coverImage: {
-      src: "/images/cases/lod-siliguri-cover.jpg",
-      alt: "LOD Siliguri elevated lounge interior, signature cocktails, and brand identity case study",
-      width: 1024,
-      height: 576,
+      src: "/images/cases/plates/lod-siliguri-card.jpg",
+      alt: "LOD Siliguri",
+      width: 1280,
+      height: 720,
     },
     headlineResult: "LOD Siliguri: Crafting an elevated lounge identity & nightlife films",
     keyStat: {
@@ -140,31 +140,10 @@ export const CLIENTS: ClientCaseStudy[] = [
     approach:
       "We built a warm amber-and-charcoal visual language, directed atmospheric bar and kitchen Reels, and rolled out targeted local nightlife campaigns.",
     bestPosts: [
-      {
-        id: "lod-post-1",
-        title: "LOD Siliguri: Crafting an Elevated Lounge Identity",
-        image: {
-          src: "/images/cases/lod-siliguri-cover.jpg",
-          alt: "LOD Siliguri lounge interior and brand case study artwork",
-          width: 1024,
-          height: 576,
-        },
-        reach: "110K",
-        likes: "5.2K",
-        saves: "1.8K",
-        instagramUrl: "https://www.instagram.com/stratwings/",
-        format: "static",
-      },
     ],
     reels: [],
     stories: [],
     photoshootGallery: [
-      {
-        src: "/images/cases/lod-siliguri-cover.jpg",
-        alt: "LOD Siliguri elevated lounge interior and cocktail showcase",
-        width: 1024,
-        height: 576,
-      },
     ],
     campaigns: [
       {
@@ -200,10 +179,10 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "SWEETS & SAVORIES",
     accentHex: "#2A3E52",
     coverImage: {
-      src: "/images/cases/shree-shyam-cover.jpg",
-      alt: "Shree Shyam Sweets & Savories storefront, mithai plates, and royal brand case study",
-      width: 1024,
-      height: 576,
+      src: "/images/cases/shree-shyam-reel-7.jpg",
+      alt: "Mother and daughter walking to the Shree Shyam Sweets storefront",
+      width: 1280,
+      height: 720,
     },
     headlineResult: "Shree Shyam Sweets: Heritage mithai storytelling & festive gifting films",
     keyStat: {
@@ -221,10 +200,10 @@ export const CLIENTS: ClientCaseStudy[] = [
         id: "shree-shyam-post-1",
         title: "Shree Shyam Sweets & Savories Brand Identity",
         image: {
-          src: "/images/cases/shree-shyam-cover.jpg",
-          alt: "Shree Shyam Sweets navy and gold heritage brand crest",
-          width: 1024,
-          height: 1024,
+          src: "/images/cases/shree-shyam-reel-7.jpg",
+          alt: "Mother and daughter walking to the Shree Shyam Sweets storefront",
+          width: 1280,
+          height: 720,
         },
         reach: "96K",
         likes: "4.4K",
@@ -396,10 +375,10 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "RESTAURANT · SILIGURI",
     accentHex: "#D95114",
     coverImage: {
-      src: "/images/cases/nouri-cover.jpg",
-      alt: "Nouri Restaurant Siliguri storefront, fresh plates, and brand identity case study",
-      width: 1024,
-      height: 576,
+      src: "/images/cases/nouri-still-2.jpg",
+      alt: "Nouri Restaurant storefront in Siliguri",
+      width: 1920,
+      height: 1080,
     },
     headlineResult: "Nouri: Fresh brand identity & Siliguri launch films",
     keyStat: {
@@ -417,10 +396,10 @@ export const CLIENTS: ClientCaseStudy[] = [
         id: "nouri-post-1",
         title: "Nouri Restaurant: A Fresh Brand Identity",
         image: {
-          src: "/images/cases/nouri-cover.jpg",
-          alt: "Nouri Restaurant brand case study showcasing warm cafe architecture and dishes",
-          width: 1024,
-          height: 576,
+          src: "/images/cases/nouri-still-2.jpg",
+          alt: "Nouri Restaurant storefront in Siliguri",
+          width: 1920,
+          height: 1080,
         },
         reach: "145K",
         likes: "6.8K",
@@ -480,10 +459,10 @@ export const CLIENTS: ClientCaseStudy[] = [
         id: "nouri-story-1",
         label: "Brand Identity Reveal",
         media: {
-          src: "/images/cases/nouri-cover.jpg",
-          alt: "Nouri Restaurant storefront and dining presentation",
-          width: 1024,
-          height: 576,
+          src: "/images/cases/nouri-still-2.jpg",
+          alt: "Nouri Restaurant storefront in Siliguri",
+          width: 1920,
+          height: 1080,
         },
         kind: "highlight",
       },
@@ -512,10 +491,10 @@ export const CLIENTS: ClientCaseStudy[] = [
         "Custom rounded display wordmark with leaf counters balanced by clean geometric sans metadata.",
       deliverables: [
         {
-          src: "/images/cases/nouri-cover.jpg",
-          alt: "Nouri Restaurant storefront signage and brand identity overview",
-          width: 1024,
-          height: 576,
+          src: "/images/cases/nouri-still-2.jpg",
+          alt: "Nouri Restaurant storefront in Siliguri",
+          width: 1920,
+          height: 1080,
           caption: "Brand identity showcase plate",
         },
         {
@@ -575,10 +554,10 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "DANCE BAR & PUB",
     accentHex: "#2257EB",
     coverImage: {
-      src: "/images/cases/raag-cover.jpg",
-      alt: "RAAAG bar interior, signature cocktails, and vibrant nightlife brand case study",
-      width: 1024,
-      height: 576,
+      src: "/images/real/raag-post.jpg",
+      alt: "Raag Space Odyssey event poster designed by StratWings",
+      width: 690,
+      height: 485,
     },
     // TODO: Verify final campaign reach number with client
     headlineResult: "Raag: 2M+ reach in 60 days",
@@ -593,21 +572,6 @@ export const CLIENTS: ClientCaseStudy[] = [
     approach:
       "We built a 48-hour weekend content engine: on-site Friday shooting, beat-synced vertical reels live by Tuesday, hyperlocal Meta Ads geofenced within 12km, and direct WhatsApp table-reservation funnels.",
     bestPosts: [
-      {
-        id: "raag-post-1",
-        title: "Signature Smoked Negroni Pour Carousel",
-        image: {
-          src: "/images/cases/raag-minimal.jpg",
-          alt: "Amber lit bar counter showcasing signature cocktails at Raag",
-          width: 1600,
-          height: 900,
-        },
-        reach: "184K",
-        likes: "9.4K",
-        saves: "2.8K",
-        instagramUrl: "https://www.instagram.com/raaagsiliguri/reel/DDL6ky3Cekd/",
-        format: "carousel",
-      },
       {
         id: "raag-post-2",
         title: "Saturday Headliner Lineup Drop",
@@ -677,10 +641,10 @@ export const CLIENTS: ClientCaseStudy[] = [
       url: "https://www.stratwings.com/assets/video/hotel-resort/istana.mp4",
       provider: "mp4",
       poster: {
-        src: "/images/cases/raag-minimal.jpg",
-        alt: "Widescreen brand film still for Raag lounge",
-        width: 1600,
-        height: 900,
+        src: "/images/real/raag-post.jpg",
+        alt: "Raag Space Odyssey event poster designed by StratWings",
+        width: 690,
+        height: 485,
       },
       duration: "01:14",
       viewsLabel: "Brand Film",
@@ -698,27 +662,8 @@ export const CLIENTS: ClientCaseStudy[] = [
         instagramUrl: "https://www.instagram.com/raaagsiliguri/",
         kind: "highlight",
       },
-      {
-        id: "raag-story-2",
-        label: "Cocktail Lab",
-        media: {
-          src: "/images/cases/raag-minimal.jpg",
-          alt: "Cocktail bar stories highlight for Raag",
-          width: 1600,
-          height: 900,
-        },
-        instagramUrl: "https://www.instagram.com/raaagsiliguri/reel/DDL6ky3Cekd/",
-        kind: "story",
-      },
     ],
     photoshootGallery: [
-      {
-        src: "/images/cases/raag-minimal.jpg",
-        alt: "Raag cocktail bar shelves photographed with amber rim light",
-        width: 1600,
-        height: 900,
-        caption: "Main lounge bar hero shot",
-      },
       {
         src: "/images/real/grand-casa-lobby.jpg",
         alt: "Close-up signature coupe cocktail pour",
@@ -805,10 +750,10 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "LUXURY HOTEL",
     accentHex: "#D97706",
     coverImage: {
-      src: "/images/cases/grand-casa-cover.jpg",
-      alt: "The Grand Casa luxury hotel exterior and hospitality brand case study",
-      width: 1024,
-      height: 576,
+      src: "/images/real/grand-casa-lobby.jpg",
+      alt: "Grand Casa chandelier lobby shot by StratWings",
+      width: 1400,
+      height: 934,
     },
     headlineResult: "Grand Casa: Direct bookings up 64% in peak season",
     keyStat: {
@@ -1001,10 +946,10 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "BRIDAL COUTURE",
     accentHex: "#B91C1C",
     coverImage: {
-      src: "/images/cases/anuraaga-cover.jpg",
-      alt: "Anuraaga Bridal Couture brand case study banner",
-      width: 1280,
-      height: 720,
+      src: "/images/real/anuraaga-feature.jpg",
+      alt: "Anuraaga bridal couture shoot by StratWings",
+      width: 691,
+      height: 778,
     },
     headlineResult: "Anuraaga: 4.6x bridal appointment lift",
     keyStat: {
@@ -1087,13 +1032,6 @@ export const CLIENTS: ClientCaseStudy[] = [
         height: 900,
         caption: "Autumn/Winter Bridal Lookbook",
       },
-      {
-        src: "/images/cases/designwale-living.jpg",
-        alt: "Brand swatch and lookbook collateral on studio desk",
-        width: 1200,
-        height: 900,
-        caption: "Print tags, swatches & packaging study",
-      },
     ],
     brandingWork: {
       summary:
@@ -1103,10 +1041,10 @@ export const CLIENTS: ClientCaseStudy[] = [
         "High-contrast editorial serif paired with crisp geometric metadata for price cards, lookbooks, and digital carousels.",
       deliverables: [
         {
-          src: "/images/cases/designwale-living.jpg",
-          alt: "Anuraaga brand collateral and colour palette samples",
-          width: 1200,
-          height: 900,
+          src: "/images/real/anuraaga-feature.jpg",
+          alt: "Anuraaga bridal couture shoot by StratWings",
+          width: 691,
+          height: 778,
           caption: "Brand system & packaging collateral",
         },
       ],
@@ -1166,8 +1104,8 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "OPEN STAGE FESTIVAL",
     accentHex: "#EA580C",
     coverImage: {
-      src: "/images/cases/kolkata-odyssey-cover.jpg",
-      alt: "Kolkata Odyssey Open Stage Festival brand case study banner",
+      src: "/images/cases/plates/kolkata-odyssey.jpg",
+      alt: "Kolkata Odyssey",
       width: 1280,
       height: 720,
     },
@@ -1294,8 +1232,8 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "ALL-DAY CAFE & KITCHEN",
     accentHex: "#15803D",
     coverImage: {
-      src: "/images/cases/banyan-bistro-cover.jpg",
-      alt: "Banyan Bistro All-Day Cafe and Kitchen brand case study banner",
+      src: "/images/cases/plates/banyan-bistro.jpg",
+      alt: "Banyan Bistro",
       width: 1280,
       height: 720,
     },
@@ -1311,21 +1249,6 @@ export const CLIENTS: ClientCaseStudy[] = [
     approach:
       "We refreshed menu storytelling, launched ASMR kitchen-to-table reels, optimized Google Business Profile categories/photos, and launched a fast mobile menu + table booking microsite.",
     bestPosts: [
-      {
-        id: "bb-post-1",
-        title: "Sunday Sourdough & Pour-Over Carousel",
-        image: {
-          src: "/images/cases/designwale-living.jpg",
-          alt: "Sunlit artisan café mood board and photography",
-          width: 1200,
-          height: 900,
-        },
-        reach: "89K",
-        likes: "5.4K",
-        saves: "2.9K",
-        instagramUrl: "https://www.instagram.com/tiffins.by.sagar/p/DWOd26sCa9s/",
-        format: "carousel",
-      },
     ],
     reels: [
       {
@@ -1345,27 +1268,8 @@ export const CLIENTS: ClientCaseStudy[] = [
       },
     ],
     stories: [
-      {
-        id: "bb-story-1",
-        label: "Weekend Specials",
-        media: {
-          src: "/images/cases/designwale-living.jpg",
-          alt: "Weekend specials menu highlight",
-          width: 1200,
-          height: 900,
-        },
-        instagramUrl: "https://www.instagram.com/tiffins.by.sagar/reel/DcBg5tYprJf/",
-        kind: "highlight",
-      },
     ],
     photoshootGallery: [
-      {
-        src: "/images/cases/designwale-living.jpg",
-        alt: "Warm sunlit artisan interior and collateral",
-        width: 1200,
-        height: 900,
-        caption: "Daylight editorial ambiance",
-      },
     ],
     campaigns: [
       {
@@ -1412,8 +1316,8 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "GLOBAL PRE-SCHOOL · SILIGURI",
     accentHex: "#0D1838",
     coverImage: {
-      src: "/images/cases/cosmos-preschool-cover.jpg",
-      alt: "Cosmos Global Pre-School brand case study banner",
+      src: "/images/cases/cosmos-campus-play.jpg",
+      alt: "Cosmos Global Pre-School students in the outdoor play area",
       width: 1280,
       height: 720,
     },
@@ -1604,8 +1508,8 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "LOUNGE · BAR · SILIGURI",
     accentHex: "#0E1117",
     coverImage: {
-      src: "/images/cases/hashtag-siliguri-cover.jpg",
-      alt: "Hashtag Siliguri brand case study banner",
+      src: "/images/cases/hashtag-sushi-cocktail.jpg",
+      alt: "Sushi preparation and mint cocktail at Hashtag Siliguri",
       width: 1280,
       height: 720,
     },
@@ -1759,10 +1663,10 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "BEYOND ORDINARY",
     accentHex: "#0E261B",
     coverImage: {
-      src: "/images/cases/tea-cartel-cover.jpg",
-      alt: "The Tea Cartel brand case study banner",
-      width: 1280,
-      height: 720,
+      src: "/images/cases/tea-cartel-reel-2.jpg",
+      alt: "The Tea Cartel green tea and blue pea flowers steeping in a glass mug",
+      width: 720,
+      height: 1280,
     },
     headlineResult:
       "The Tea Cartel: Single-estate Darjeeling tea storytelling & tasting Reels",
@@ -1781,10 +1685,10 @@ export const CLIENTS: ClientCaseStudy[] = [
         id: "tea-cartel-post-1",
         title: "Single-Estate First Flush Morning Brew",
         image: {
-          src: "/images/cases/tea-cartel-brew.jpg",
-          alt: "Golden Darjeeling first-flush tea cup surrounded by emerald leaves in morning light",
-          width: 1280,
-          height: 720,
+          src: "/images/cases/tea-cartel-reel-1.jpg",
+          alt: "Outdoor garden tasting of The Tea Cartel blends",
+          width: 720,
+          height: 1280,
         },
         reach: "72K",
         likes: "3.2K",
@@ -1855,10 +1759,10 @@ export const CLIENTS: ClientCaseStudy[] = [
     stories: [],
     photoshootGallery: [
       {
-        src: "/images/cases/tea-cartel-brew.jpg",
-        alt: "Crystal mug of golden Darjeeling tea framed by Himalayan estate hills",
-        width: 1280,
-        height: 720,
+        src: "/images/cases/tea-cartel-reel-1.jpg",
+        alt: "Outdoor garden tasting of The Tea Cartel blends",
+        width: 720,
+        height: 1280,
         caption: "Single-estate Darjeeling tea in morning light",
       },
     ],
@@ -1897,8 +1801,8 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "FROM OUR BAGAN TO YOUR BARI",
     accentHex: "#5A1416",
     coverImage: {
-      src: "/images/cases/bagan-bari-cover.jpg",
-      alt: "Bagan Bari brand case study banner",
+      src: "/images/cases/bagan-bari-film-1.jpg",
+      alt: "Bagan Bari chai pouches on a morning table",
       width: 1280,
       height: 720,
     },
@@ -2042,8 +1946,8 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "INTERIOR DESIGN STUDIO",
     accentHex: "#23262A",
     coverImage: {
-      src: "/images/cases/designwale-cover.jpg",
-      alt: "Designwale Interior Design Studio brand case study banner",
+      src: "/images/cases/designwale-film-1.jpg",
+      alt: "Completed apartment living room by Designwale",
       width: 1280,
       height: 720,
     },
@@ -2064,8 +1968,8 @@ export const CLIENTS: ClientCaseStudy[] = [
         id: "designwale-post-1",
         title: "Contemporary Fluted Oak & Cane Living Room",
         image: {
-          src: "/images/cases/designwale-living.jpg",
-          alt: "Warm contemporary Indian living room with fluted oak paneling and sage green cane console",
+          src: "/images/cases/designwale-film-1.jpg",
+          alt: "Completed apartment living room by Designwale",
           width: 1280,
           height: 720,
         },
@@ -2139,13 +2043,6 @@ export const CLIENTS: ClientCaseStudy[] = [
     stories: [],
     photoshootGallery: [
       {
-        src: "/images/cases/designwale-living.jpg",
-        alt: "Fluted wood living room with sage green cane console and natural daylight",
-        width: 1280,
-        height: 720,
-        caption: "Fluted wood & bespoke cane living suite",
-      },
-      {
         src: "/images/cases/designwale-film-1.jpg",
         alt: "Arched showcase cabinet and cane console living room handover",
         width: 1280,
@@ -2202,8 +2099,8 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "HIMALAYAN INTERNATIONAL RESIDENTIAL SCHOOL",
     accentHex: "#1C184A",
     coverImage: {
-      src: "/images/cases/hirs-siliguri-cover.jpg",
-      alt: "Himalayan International Residential School (HIRS) Siliguri brand case study banner",
+      src: "/images/cases/hirs-film-1.jpg",
+      alt: "HIRS Siliguri student in blazer and school tie outdoors",
       width: 1280,
       height: 720,
     },
@@ -2434,13 +2331,6 @@ export const CLIENTS: ClientCaseStudy[] = [
     stories: [],
     photoshootGallery: [
       {
-        src: "/images/cases/hirs-campus-life.jpg",
-        alt: "HIRS residential students studying together on sunlit lawn",
-        width: 1280,
-        height: 720,
-        caption: "Residential collaborative campus life",
-      },
-      {
         src: "/images/cases/hirs-campus-greens.jpg",
         alt: "HIRS student reflecting outdoors on landscaped campus grounds",
         width: 1280,
@@ -2484,10 +2374,10 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "MITHAI · CELEBRATIONS · CAFÉ",
     accentHex: "#EB7500",
     coverImage: {
-      src: "/images/cases/gokul-fresh-cover.jpg",
-      alt: "Gokul Fresh Siliguri mithai and celebrations case study banner",
-      width: 1280,
-      height: 720,
+      src: "/images/cases/gokul-film-1.jpg",
+      alt: "Creator inside the Gokul Fresh cafe in Siliguri",
+      width: 1276,
+      height: 718,
     },
     headlineResult:
       "Gokul Fresh: Wedding mithai boxes, Aam Season Reels & in-store hangout film",
@@ -2739,13 +2629,6 @@ export const CLIENTS: ClientCaseStudy[] = [
     stories: [],
     photoshootGallery: [
       {
-        src: "/images/cases/gokul-mithai-showcase.jpg",
-        alt: "Macro editorial study of Gokul Fresh Motichoor Ladoo and Kaju Katli in brass bowls",
-        width: 1280,
-        height: 720,
-        caption: "Motichoor Ladoo & silver-warq Kaju Katli study",
-      },
-      {
         src: "/images/cases/gokul-store-table.jpg",
         alt: "Friends sharing plates inside Gokul Fresh outlet during commercial shoot",
         width: 1276,
@@ -2790,9 +2673,9 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "OPTICAL · SUNGLASSES · ZEISS PARTNER",
     accentHex: "#0E1A35",
     coverImage: {
-      src: "/images/cases/specsbunker-cover.jpg",
-      alt: "SpecsBunker luxury optical eyewear and sunglasses retail case study banner",
-      width: 1280,
+      src: "/images/cases/specsbunker-film-1.jpg",
+      alt: "Couple at a Diwali doorway in the SpecsBunker brand film",
+      width: 1276,
       height: 720,
     },
     headlineResult:
@@ -2976,13 +2859,6 @@ export const CLIENTS: ClientCaseStudy[] = [
     },
     stories: [],
     photoshootGallery: [
-      {
-        src: "/images/cases/specsbunker-showroom.jpg",
-        alt: "SpecsBunker luxury optical frames displayed along backlit floating timber shelves",
-        width: 1280,
-        height: 720,
-        caption: "Curated boutique frames display wall",
-      },
       {
         src: "/images/cases/specsbunker-diwali-frame.jpg",
         alt: "Close-up of eyewear gifted during SpecsBunker Diwali storytelling film",
