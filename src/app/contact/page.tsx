@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from "@/lib/seo/jsonld";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { ContactForm } from "@/components/forms/ContactForm";
+import Booker from "@/components/shared/CalBooker";
 
 export const metadata = createPageMetadata({
   title: "Contact Our Siliguri Production Studio",
@@ -222,14 +223,24 @@ export default function ContactPage() {
                 Call {SITE_CONFIG.phoneDisplay}
               </a>
               <a
-                href={SITE_CONFIG.bookingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#book-call"
                 className="text-sm font-normal text-black underline underline-offset-4 lg:text-[15px]"
               >
                 Schedule a Discovery Call
               </a>
             </div>
+          </div>
+          {/* Embedded Cal.com Booker */}
+          <div id="book-call" className="scroll-mt-24 border-t border-[#e0e0e0] py-12 lg:py-16">
+            <div className="mb-8 max-w-2xl">
+              <h2 className="text-[28px] font-bold leading-[1.2] text-black lg:text-[36.8px]">
+                Book a Discovery Call
+              </h2>
+              <p className="mt-2 text-sm leading-[1.6] text-[#3F3F46] lg:text-[15px]">
+                Pick a date and time below to schedule a 1-1 strategy session with our team.
+              </p>
+            </div>
+            <Booker />
           </div>
         </div>
       </section>

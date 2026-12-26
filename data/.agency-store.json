@@ -1,6 +1,20 @@
 {
   "bookings": [
     {
+      "name": "test",
+      "email": "dipakh810@gmail.com",
+      "phone": "08617513004",
+      "company": "Software company",
+      "dateIso": "2026-12-29",
+      "dateLabel": "Tue, 29 Dec",
+      "timeSlot": "10:30 AM",
+      "notes": "",
+      "status": "scheduled",
+      "source": "widget",
+      "id": "bk-my49qd1g",
+      "createdAt": "2026-12-26T10:20:20.740Z"
+    },
+    {
       "name": "Halder",
       "email": "dipakh810@gmail.com",
       "phone": "08617513004",
@@ -117,9 +131,9 @@
     "hostName": "Naman Agarwal",
     "hostRole": "CEO, Stratwings",
     "headline": "Book your 1-1 Discovery call",
-    "subtitle": "Book a 25-min session to see how we can scale your brand, content, and conversions!",
+    "subtitle": "Book a 30-min session to see how we can scale your brand, content, and conversions!",
     "ctaLabel": "Schedule a call",
-    "calUrl": "https://cal.com/stratwings/discovery-call",
+    "calUrl": "https://cal.com/naman-agarwal-a1nszs/30min",
     "timeSlots": [
       "10:30 AM",
       "12:00 PM",

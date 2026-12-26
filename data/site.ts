@@ -17,7 +17,7 @@ export const SITE_CONFIG = {
   copyrightYear: 2026,
   // Cal.com booking URL (override via NEXT_PUBLIC_BOOKING_URL)
   bookingUrl:
-    process.env.NEXT_PUBLIC_BOOKING_URL || "https://cal.com/stratwings/discovery-call",
+    process.env.NEXT_PUBLIC_BOOKING_URL || "https://cal.com/naman-agarwal-a1nszs/30min",
   socials: [
     {
       platform: "instagram",

@@ -3,15 +3,10 @@
 import * as React from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import {
-  ArrowLeft,
-  ArrowUpRight,
-  Calendar,
-  CheckCircle2,
-  ChevronDown,
-  X,
-} from "lucide-react";
+import { getCalApi } from "@calcom/embed-react";
+import { Calendar, ChevronDown, X } from "lucide-react";
 import { SITE_CONFIG } from "@data/site";
+import { CAL_EMBED_CONFIG, CAL_NAMESPACE, toCalLink } from "@/lib/cal";
 import { getGsap } from "@/lib/gsap";
 import type { WidgetSettings } from "@/lib/agency/store";
 
@@ -19,7 +14,6 @@ interface DateOption {
   iso: string;
   weekday: string;
   dayNum: string;
-  fullLabel: string;
 }
 
 const DISMISSED_KEY = "sw_widget_dismissed";
@@ -31,88 +25,49 @@ const FALLBACK_SETTINGS: WidgetSettings = {
   hostRole: "CEO, Stratwings",
   headline: "Book your 1-1 Discovery call",
   subtitle:
-    "Book a 25-min session to see how we can scale your brand, content, and conversions!",
+    "Book a 30-min session to see how we can scale your brand, content, and conversions!",
   ctaLabel: "Schedule a call",
   calUrl: SITE_CONFIG.bookingUrl,
   timeSlots: ["10:30 AM", "12:00 PM", "3:00 PM", "4:30 PM", "6:00 PM"],
 };
 
+/** Next 5 weekdays after today, matching the Mon–Fri availability on Cal.com. */
 function buildUpcomingDates(): DateOption[] {
-  const today = new Date();
   const list: DateOption[] = [];
-  for (let i = 0; i < 5; i++) {
-    const d = new Date(today);
-    d.setDate(today.getDate() + i);
-    const iso = d.toISOString().slice(0, 10);
-    const weekday = d.toLocaleDateString("en-US", { weekday: "short" });
-    const dayNum = String(d.getDate());
-    const fullLabel = d.toLocaleDateString("en-IN", {
-      weekday: "short",
-      day: "numeric",
-      month: "short",
+  const d = new Date();
+  while (list.length < 5) {
+    d.setDate(d.getDate() + 1);
+    if (d.getDay() === 0 || d.getDay() === 6) continue;
+    // Local date parts: toISOString() would shift to the previous day before 5:30 AM IST
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    list.push({
+      iso: `${d.getFullYear()}-${month}-${day}`,
+      weekday: d.toLocaleDateString("en-US", { weekday: "short" }),
+      dayNum: String(d.getDate()),
     });
-    list.push({ iso, weekday, dayNum, fullLabel });
   }
   return list;
 }
 
 export function DiscoveryCallWidget() {
   const pathname = usePathname();
-  const isDashboard = pathname.startsWith("/dashboard");
+  // The contact page already embeds the full calendar, so the widget would only cover it
+  const isHidden = pathname.startsWith("/dashboard") || pathname === "/contact";
 
   const popupRef = React.useRef<HTMLDivElement>(null);
   const launcherRef = React.useRef<HTMLButtonElement>(null);
 
   const [isOpen, setIsOpen] = React.useState(false);
   const [isClosing, setIsClosing] = React.useState(false);
-  const [step, setStep] = React.useState<"date" | "details" | "confirmed">("date");
   const [dates, setDates] = React.useState<DateOption[]>([]);
   const [selectedDateIso, setSelectedDateIso] = React.useState<string>("");
-  const [selectedSlot, setSelectedSlot] = React.useState<string>("12:00 PM");
   const [settings, setSettings] = React.useState<WidgetSettings>(FALLBACK_SETTINGS);
-  const [bookedSlots, setBookedSlots] = React.useState<string[]>([]);
   const [isOverFooter, setIsOverFooter] = React.useState(false);
-
-  const [name, setName] = React.useState("");
-  const [email, setEmail] = React.useState("");
-  const [phone, setPhone] = React.useState("");
-  const [company, setCompany] = React.useState("");
-  const [honeypot, setHoneypot] = React.useState("");
-  const [submitting, setSubmitting] = React.useState(false);
-  const [error, setError] = React.useState("");
-
-  const refreshSettings = React.useCallback(async () => {
-    const upcoming = buildUpcomingDates();
-    setDates(upcoming);
-    setSelectedDateIso((prev) => prev || upcoming[0]?.iso || "");
-    try {
-      const res = await fetch("/api/bookings", { cache: "no-store" });
-      if (!res.ok) return;
-      const json = (await res.json()) as {
-        settings?: WidgetSettings;
-        bookedSlots?: string[];
-      };
-      if (json.settings) {
-        setSettings(json.settings);
-        if (json.settings.timeSlots.length > 0) {
-          setSelectedSlot((prev) =>
-            json.settings!.timeSlots.includes(prev)
-              ? prev
-              : json.settings!.timeSlots[0]
-          );
-        }
-      }
-      if (Array.isArray(json.bookedSlots)) {
-        setBookedSlots(json.bookedSlots);
-      }
-    } catch {
-      // Fall back gracefully
-    }
-  }, []);
 
   // Hide floating booking launcher whenever the page footer enters view
   React.useEffect(() => {
-    if (isDashboard) return;
+    if (isHidden) return;
     const footer = document.querySelector("footer");
     if (!footer) return;
 
@@ -124,11 +79,11 @@ export function DiscoveryCallWidget() {
     );
     observer.observe(footer);
     return () => observer.disconnect();
-  }, [isDashboard, pathname]);
+  }, [isHidden, pathname]);
 
   // Load initial settings & upcoming dates
   React.useEffect(() => {
-    if (isDashboard) return;
+    if (isHidden) return;
     let cancelled = false;
     void (async () => {
       try {
@@ -138,24 +93,8 @@ export function DiscoveryCallWidget() {
         setDates(upcoming);
         setSelectedDateIso((prev) => prev || upcoming[0]?.iso || "");
         if (!res.ok) return;
-        const json = (await res.json()) as {
-          settings?: WidgetSettings;
-          bookedSlots?: string[];
-        };
-        if (cancelled) return;
-        if (json.settings) {
-          setSettings(json.settings);
-          if (json.settings.timeSlots.length > 0) {
-            setSelectedSlot((prev) =>
-              json.settings!.timeSlots.includes(prev)
-                ? prev
-                : json.settings!.timeSlots[0]
-            );
-          }
-        }
-        if (Array.isArray(json.bookedSlots)) {
-          setBookedSlots(json.bookedSlots);
-        }
+        const json = (await res.json()) as { settings?: WidgetSettings };
+        if (!cancelled && json.settings) setSettings(json.settings);
       } catch {
         if (!cancelled) {
           const upcoming = buildUpcomingDates();
@@ -167,11 +106,11 @@ export function DiscoveryCallWidget() {
     return () => {
       cancelled = true;
     };
-  }, [isDashboard]);
+  }, [isHidden]);
 
   // GSAP floating launcher entrance + automatic scroll-triggered widget popup
   React.useEffect(() => {
-    if (isDashboard || !settings.enabled) return;
+    if (isHidden || !settings.enabled) return;
 
     const { gsap } = getGsap();
     const mm = gsap.matchMedia();
@@ -227,7 +166,7 @@ export function DiscoveryCallWidget() {
       window.removeEventListener("scroll", handleScroll);
       mm.revert();
     };
-  }, [isDashboard, settings.enabled]);
+  }, [isHidden, settings.enabled]);
 
   // Smooth GSAP entrance and exit choreography for popup card
   React.useEffect(() => {
@@ -340,15 +279,9 @@ export function DiscoveryCallWidget() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen, handleClose]);
 
-  if (isDashboard || !settings.enabled) {
+  if (isHidden || !settings.enabled) {
     return null;
   }
-
-  const activeDate =
-    dates.find((d) => d.iso === selectedDateIso) ?? dates[0] ?? null;
-
-  const isSlotTaken = (slot: string) =>
-    Boolean(activeDate && bookedSlots.includes(`${activeDate.iso}|${slot}`));
 
   const handleToggle = () => {
     if (isOpen) {
@@ -357,70 +290,21 @@ export function DiscoveryCallWidget() {
     }
     setIsClosing(false);
     setIsOpen(true);
-    void refreshSettings();
+    setDates(buildUpcomingDates());
   };
 
-  const handleProceedToDetails = () => {
-    setError("");
-    const firstAvailable =
-      settings.timeSlots.find((s) => !isSlotTaken(s)) ?? settings.timeSlots[0];
-    if (firstAvailable) setSelectedSlot(firstAvailable);
-    setStep("details");
-  };
-
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!activeDate) return;
-    if (!name.trim() || !email.trim() || !phone.trim()) {
-      setError("Please enter your name, email, and WhatsApp / phone number.");
-      return;
-    }
-
-    setSubmitting(true);
-    setError("");
-
-    try {
-      const res = await fetch("/api/bookings", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          phone: phone.trim(),
-          company: company.trim(),
-          dateIso: activeDate.iso,
-          dateLabel: activeDate.fullLabel,
-          timeSlot: selectedSlot,
-          website: honeypot,
-        }),
-      });
-      const json = (await res.json().catch(() => null)) as {
-        ok?: boolean;
-        error?: string;
-      } | null;
-
-      if (!res.ok) {
-        setError(json?.error || "Could not schedule right now. Please try again.");
-        setSubmitting(false);
-        return;
-      }
-
-      setBookedSlots((prev) => [...prev, `${activeDate.iso}|${selectedSlot}`]);
-      setStep("confirmed");
-      setSubmitting(false);
-    } catch {
-      setError("Network error. Please retry or book directly on Cal.com.");
-      setSubmitting(false);
-    }
-  };
-
-  const handleReset = () => {
-    setStep("date");
-    setName("");
-    setEmail("");
-    setPhone("");
-    setCompany("");
-    setError("");
+  const handleSchedule = async () => {
+    const cal = await getCalApi({ namespace: CAL_NAMESPACE });
+    cal("modal", {
+      calLink: toCalLink(settings.calUrl),
+      config: {
+        ...CAL_EMBED_CONFIG,
+        ...(selectedDateIso
+          ? { date: selectedDateIso, month: selectedDateIso.slice(0, 7) }
+          : {}),
+      },
+    });
+    handleClose();
   };
 
   return (
@@ -483,7 +367,6 @@ export function DiscoveryCallWidget() {
 
           {/* Card Body */}
           <div className="px-5 pb-5 pt-1">
-            {step === "date" ? (
               <div>
                 <div data-widget-stagger>
                   <h3 className="font-display text-[16px] font-bold leading-snug text-black">
@@ -531,159 +414,13 @@ export function DiscoveryCallWidget() {
                 <div data-widget-stagger>
                   <button
                     type="button"
-                    onClick={handleProceedToDetails}
+                    onClick={() => void handleSchedule()}
                     className="mt-5 inline-flex h-12 w-full items-center justify-center rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-5 font-display text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] cursor-pointer"
                   >
                     {settings.ctaLabel}
                   </button>
                 </div>
               </div>
-            ) : step === "details" ? (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <input
-                  type="text"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  aria-hidden="true"
-                  value={honeypot}
-                  onChange={(e) => setHoneypot(e.target.value)}
-                  className="hidden"
-                />
-
-                <div className="flex items-center justify-between border-b border-black/10 pb-2.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setStep("date");
-                      setError("");
-                    }}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#555555] hover:text-black cursor-pointer"
-                  >
-                    <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Change date</span>
-                  </button>
-                  <span className="font-display text-xs font-semibold text-black">
-                    {activeDate?.fullLabel}
-                  </span>
-                </div>
-
-                {/* Time Slots (IST) */}
-                <div>
-                  <p className="text-xs font-medium text-[#555555]">
-                    Select time (IST)
-                  </p>
-                  <div className="mt-2 grid grid-cols-3 gap-1.5">
-                    {settings.timeSlots.map((slot) => {
-                      const taken = isSlotTaken(slot);
-                      const active = selectedSlot === slot && !taken;
-                      return (
-                        <button
-                          key={slot}
-                          type="button"
-                          disabled={taken}
-                          onClick={() => setSelectedSlot(slot)}
-                          className={`rounded-[8px] px-2 py-2 text-xs font-medium cursor-pointer disabled:cursor-not-allowed disabled:opacity-35 ${
-                            active
-                              ? "border border-[#2257EB] bg-[#2257EB]/[0.08] font-semibold text-[#2257EB]"
-                              : "border border-black/15 bg-white text-black hover:border-black/40"
-                          }`}
-                        >
-                          {slot}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Minimalist Bottom-Border Inputs */}
-                <div className="space-y-3">
-                  <input
-                    type="text"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Your name *"
-                    aria-label="Your name"
-                    className="w-full border-b border-black/25 bg-transparent py-2 text-sm text-black placeholder:text-black/45 focus:border-black focus:outline-none"
-                  />
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Work email *"
-                    aria-label="Work email"
-                    className="w-full border-b border-black/25 bg-transparent py-2 text-sm text-black placeholder:text-black/45 focus:border-black focus:outline-none"
-                  />
-                  <div className="grid grid-cols-2 gap-3">
-                    <input
-                      type="tel"
-                      required
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      placeholder="WhatsApp / Phone *"
-                      aria-label="WhatsApp or Phone"
-                      className="w-full border-b border-black/25 bg-transparent py-2 text-sm text-black placeholder:text-black/45 focus:border-black focus:outline-none"
-                    />
-                    <input
-                      type="text"
-                      value={company}
-                      onChange={(e) => setCompany(e.target.value)}
-                      placeholder="Brand / Company"
-                      aria-label="Brand or Company"
-                      className="w-full border-b border-black/25 bg-transparent py-2 text-sm text-black placeholder:text-black/45 focus:border-black focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                {error ? (
-                  <p role="alert" className="text-xs font-medium text-[#1A47CC]">
-                    {error}
-                  </p>
-                ) : null}
-
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="inline-flex h-11 w-full items-center justify-center rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-5 font-display text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] disabled:opacity-50 cursor-pointer"
-                >
-                  {submitting ? "Booking..." : "Confirm Discovery Call"}
-                </button>
-              </form>
-            ) : (
-              <div className="py-2 text-center">
-                <span className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#F2F3F5] text-black">
-                  <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <h3 className="mt-3 font-display text-[16px] font-bold text-black">
-                  Discovery Call Confirmed
-                </h3>
-                <p className="mt-1 text-[13px] leading-[1.5] text-[#555555]">
-                  {activeDate?.fullLabel} at{" "}
-                  <span className="font-semibold text-black">{selectedSlot} IST</span>{" "}
-                  with {settings.hostName}.
-                </p>
-
-                <div className="mt-4 space-y-2">
-                  <a
-                    href={`${settings.calUrl}?date=${activeDate?.iso ?? ""}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-4 font-display text-xs font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D]"
-                  >
-                    <span>Sync with Cal.com</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                  <button
-                    type="button"
-                    onClick={handleReset}
-                    className="w-full py-1.5 text-xs font-medium text-[#66666E] hover:text-black cursor-pointer"
-                  >
-                    Book another slot
-                  </button>
-                </div>
-              </div>
-            )}
           </div>
 
           {/* Clean Footer Attribution Bar */}

@@ -4,9 +4,9 @@ import * as React from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { SITE_CONFIG } from "@data/site";
 import type { ServiceDetail } from "@/types/service";
 import { useSmoothScroll } from "@/components/layout/SmoothScrollProvider";
+import { CAL_POPUP_ATTRS } from "@/lib/cal";
 import { cn } from "@/lib/utils";
 
 interface MobileMenuProps {
@@ -308,16 +308,15 @@ export function MobileMenu({
 
           {/* Clean single primary Book a Call CTA + subtle studio metadata line matching Desktop */}
           <div className="shrink-0 border-t border-black/10 bg-white px-5 pt-4 pb-6 sm:px-9">
-            <a
-              href={SITE_CONFIG.bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              {...CAL_POPUP_ATTRS}
               onClick={closeMenu}
-              className="inline-flex h-[46px] w-full items-center justify-center gap-2.5 rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-7 font-display text-[14px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D]"
+              className="inline-flex h-[46px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-7 font-display text-[14px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D]"
             >
               <span>Book a Call</span>
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-            </a>
+            </button>
             <div className="mt-3 flex items-center justify-between text-xs text-[#6E6D77]">
               <span>Siliguri, West Bengal, India</span>
               <a href="tel:+918583002501" className="font-medium text-black hover:text-[#2257EB]">

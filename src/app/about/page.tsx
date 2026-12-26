@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { SITE_CONFIG } from "@data/site";
+import { CAL_POPUP_ATTRS } from "@/lib/cal";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from "@/lib/seo/jsonld";
@@ -97,15 +97,14 @@ export default function AboutPage() {
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <a
-                    href={SITE_CONFIG.bookingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    type="button"
+                    {...CAL_POPUP_ATTRS}
                     className="inline-flex h-12 items-center justify-center gap-2.5 rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-6 font-display text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] cursor-pointer"
                   >
                     <span>Book a Call</span>
                     <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  </a>
+                  </button>
 
                   <Link
                     href="/careers"

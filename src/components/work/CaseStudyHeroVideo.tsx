@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { GENERATED_BANNER_MAP } from "@/components/work/CaseStudyBanner";
@@ -90,13 +91,13 @@ export function CaseStudyHeroVideo({
           />
         )}
 
-        {/* Top-left back navigation matching Cuetone `← All projects` pill */}
+        {/* Top-left icon-only back button */}
         <Link
           href="/work/videos"
-          className="absolute top-4 left-4 z-20 inline-flex items-center gap-1.5 rounded-full bg-white/92 px-3.5 py-1.5 text-xs font-medium text-black backdrop-blur-sm sm:top-6 sm:left-6"
+          aria-label="Back to all videos"
+          className="absolute top-4 left-4 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/92 text-black backdrop-blur-sm sm:top-6 sm:left-6"
         >
-          <span aria-hidden="true">←</span>
-          <span>All videos</span>
+          <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
         </Link>
 
         {/* Fullscreen clickable area opening FilmTheatreModal when showcaseVideo exists */}

@@ -101,7 +101,7 @@ const DEFAULT_SETTINGS: WidgetSettings = {
   hostRole: "CEO, Stratwings",
   headline: "Book your 1-1 Discovery call",
   subtitle:
-    "Book a 25-min session to see how we can scale your brand, content, and conversions!",
+    "Book a 30-min session to see how we can scale your brand, content, and conversions!",
   ctaLabel: "Schedule a call",
   calUrl: SITE_CONFIG.bookingUrl,
   timeSlots: ["10:30 AM", "12:00 PM", "3:00 PM", "4:30 PM", "6:00 PM"],
