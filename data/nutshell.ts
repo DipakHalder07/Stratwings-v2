@@ -54,8 +54,8 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
     banner: {
       accentHex: "#D97706",
       photo: {
-        src: "/images/real/grand-casa-rooftop.jpg",
-        alt: "Grand Casa open-air rooftop with hanging greenery",
+        src: "/images/real/grand-casa-bartenders.jpg",
+        alt: "Grand Casa bartenders pouring cocktails",
         position: "50% 50%",
       },
     },

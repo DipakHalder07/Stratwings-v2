@@ -7,7 +7,6 @@ import { getLatestNutshellEdition } from "@data/nutshell";
 import type { JournalPostSummary } from "@/types/home";
 import { Button } from "@/components/ui/button";
 import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
-import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { EditorialBanner } from "@/components/shared/EditorialBanner";
 import { getGsap } from "@/lib/gsap";
 
@@ -134,20 +133,16 @@ export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
                 <Link
                   href={`/journal/${post.slug}`}
                   data-cursor-text="Read Blog Article"
-                  className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:gap-7 sm:py-10"
+                  className="flex flex-col gap-4 py-6 xl:flex-row xl:items-center xl:gap-7 xl:py-10"
                 >
-                  <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-xl bg-subtle sm:w-40 xl:w-52">
-                    <SkeletonImage
-                      src={post.coverImage.src}
-                      alt={post.coverImage.alt}
-                      width={post.coverImage.width}
-                      height={post.coverImage.height}
-                      skeletonTone="light"
-                      skeletonSize="sm"
-                      sizes="(max-width: 640px) 85vw, 208px"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
+                  <EditorialBanner
+                    heading={post.banner.heading}
+                    label={post.category}
+                    accentHex={post.banner.accentHex}
+                    photo={{ ...post.coverImage, position: post.banner.position }}
+                    sizes="(min-width: 1280px) 200px, (min-width: 600px) 28vw, 55vw"
+                    className="shrink-0 rounded-xl xl:w-[300px]"
+                  />
 
                   <div className="min-w-0 flex-1">
                     <h4 className="font-display text-lg font-bold leading-snug text-ink sm:text-xl">
@@ -158,7 +153,7 @@ export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
                     </p>
                   </div>
 
-                  <ElongatedArrow className="ml-auto shrink-0 text-ink" />
+                  <ElongatedArrow className="hidden shrink-0 text-ink xl:ml-auto xl:block" />
                 </Link>
               </li>
             ))}
