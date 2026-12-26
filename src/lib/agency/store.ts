@@ -312,10 +312,6 @@ export async function readAgencyStore(): Promise<AgencyStoreData> {
   return readLocalStore();
 }
 
-export async function writeAgencyStore(data: AgencyStoreData): Promise<void> {
-  await writeLocalStore(data);
-}
-
 export async function addDiscoveryBooking(
   booking: Omit<DiscoveryBooking, "id" | "createdAt">
 ): Promise<DiscoveryBooking> {

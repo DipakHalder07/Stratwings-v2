@@ -7,7 +7,6 @@ import {
   CuetoneFeedCard,
   type CuetoneCardSourceRect,
 } from "@/components/work/CuetoneFeedCard";
-import type { CaseStudyCarouselItem } from "@/components/work/CaseStudyCarouselSection";
 import {
   getReelFeedMeta,
   packCuetoneBento,
@@ -17,6 +16,13 @@ import {
   FilmTheatreModal,
   type SourceRect,
 } from "@/components/work/FilmTheatreModal";
+
+interface CaseStudyCarouselItem {
+  title: string;
+  subtitle?: string;
+  instagramUrl?: string;
+  slides: MediaAsset[];
+}
 
 interface CaseStudyAllVideosSectionProps {
   clientName: string;

@@ -217,15 +217,6 @@ html[data-custom-cursor] [data-cursor-arrow] {
   animation-play-state: paused;
 }
 
-.no-scrollbar {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
 /* Minimal GPU-composited brand skeleton shimmer */
 @keyframes stratwings-shimmer {
   0% {
