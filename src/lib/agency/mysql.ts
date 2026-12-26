@@ -1,4 +1,4 @@
-import mysql, { type Pool, type RowDataPacket } from "mysql2/promise";
+import mysql, { type Pool, type ResultSetHeader, type RowDataPacket } from "mysql2/promise";
 import type {
   AgencyAuditRequest,
   AgencyCareerApplication,
@@ -432,6 +432,54 @@ export async function mysqlInsertBooking(
     `INSERT INTO sw_bookings
      (id, name, email, phone, company, date_iso, date_label, time_slot, notes, status, source, created_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [
+      entry.id,
+      entry.name,
+      entry.email,
+      entry.phone,
+      entry.company,
+      entry.dateIso,
+      entry.dateLabel,
+      entry.timeSlot,
+      entry.notes,
+      entry.status,
+      entry.source,
+      entry.createdAt,
+    ]
+  );
+}
+
+/** Updates the row `matchId` for reschedules/cancellations, inserting `entry` when it is not stored yet. */
+export async function mysqlSyncCalBooking(
+  entry: DiscoveryBooking,
+  matchId: string,
+  defaultSettings: WidgetSettings,
+  seedFactory: () => AgencyStoreData
+): Promise<void> {
+  const pool = await ensureSchema(defaultSettings, seedFactory);
+
+  if (entry.status !== "scheduled") {
+    const [result] =
+      entry.status === "rescheduled"
+        ? await pool.execute<ResultSetHeader>(
+            `UPDATE sw_bookings
+             SET id = ?, date_iso = ?, date_label = ?, time_slot = ?, status = ?
+             WHERE id = ?`,
+            [entry.id, entry.dateIso, entry.dateLabel, entry.timeSlot, entry.status, matchId]
+          )
+        : await pool.execute<ResultSetHeader>(
+            "UPDATE sw_bookings SET status = ? WHERE id = ?",
+            [entry.status, matchId]
+          );
+    if (result.affectedRows > 0) return;
+  }
+
+  // The no-op update absorbs repeat deliveries without hiding other insert errors
+  await pool.execute(
+    `INSERT INTO sw_bookings
+     (id, name, email, phone, company, date_iso, date_label, time_slot, notes, status, source, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+     ON DUPLICATE KEY UPDATE id = id`,
     [
       entry.id,
       entry.name,

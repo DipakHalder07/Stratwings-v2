@@ -1031,15 +1031,17 @@ export function AgencyDashboardClient() {
                               <option value="rescheduled">Rescheduled</option>
                               <option value="cancelled">Cancelled</option>
                             </select>
-                            <a
-                              href={`https://wa.me/${cleanWhatsAppDigits(booking.phone)}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              aria-label={`WhatsApp ${booking.name}`}
-                              className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-black/15 text-black hover:border-black"
-                            >
-                              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                            </a>
+                            {booking.phone ? (
+                              <a
+                                href={`https://wa.me/${cleanWhatsAppDigits(booking.phone)}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`WhatsApp ${booking.name}`}
+                                className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-black/15 text-black hover:border-black"
+                              >
+                                <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                              </a>
+                            ) : null}
                           </div>
                         </div>
                       ))}
@@ -1172,7 +1174,7 @@ export function AgencyDashboardClient() {
                             <p className="font-display font-bold text-black">{b.name}</p>
                             <p className="text-xs text-[#555555]">{b.company}</p>
                             <p className="mt-1 text-xs text-[#66666E]">
-                              {b.email} · {b.phone}
+                              {[b.email, b.phone].filter(Boolean).join(" · ")}
                             </p>
                           </td>
                           <td className="px-5 py-4 align-top">
@@ -1206,15 +1208,17 @@ export function AgencyDashboardClient() {
                           </td>
                           <td className="px-5 py-4 align-top">
                             <div className="flex justify-end gap-1.5">
-                              <a
-                                href={`https://wa.me/${cleanWhatsAppDigits(b.phone)}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={`WhatsApp ${b.name}`}
-                                className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-black/15 text-black hover:border-black"
-                              >
-                                <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                              </a>
+                              {b.phone ? (
+                                <a
+                                  href={`https://wa.me/${cleanWhatsAppDigits(b.phone)}`}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  aria-label={`WhatsApp ${b.name}`}
+                                  className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-black/15 text-black hover:border-black"
+                                >
+                                  <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                                </a>
+                              ) : null}
                               <a
                                 href={`mailto:${b.email}`}
                                 aria-label={`Email ${b.name}`}

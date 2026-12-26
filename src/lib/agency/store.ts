@@ -10,6 +10,7 @@ import {
   mysqlInsertLead,
   mysqlReadAgencyStore,
   mysqlSaveSettings,
+  mysqlSyncCalBooking,
   mysqlUpdateApplicationStatus,
   mysqlUpdateAudit,
   mysqlUpdateBooking,
@@ -339,6 +340,50 @@ export async function addDiscoveryBooking(
   store.bookings.unshift(entry);
   await writeLocalStore(store);
   return entry;
+}
+
+/**
+ * Mirrors a Cal.com booking event. Safe to call repeatedly for the same event.
+ * Unlike the other writers, a MySQL failure throws so the webhook reports it
+ * instead of saving the booking somewhere the dashboard will not read.
+ */
+export async function syncCalBooking(
+  booking: Omit<DiscoveryBooking, "id" | "createdAt" | "source"> & { uid: string },
+  previousUid?: string
+): Promise<void> {
+  const { uid, ...details } = booking;
+  const entry: DiscoveryBooking = {
+    ...details,
+    id: `cal-${uid}`,
+    source: "widget",
+    createdAt: new Date().toISOString(),
+  };
+  // A reschedule gets a new uid on Cal.com: move the existing row rather than adding a second one
+  const matchId =
+    entry.status === "rescheduled" && previousUid ? `cal-${previousUid}` : entry.id;
+
+  if (isMysqlConfigured()) {
+    await mysqlSyncCalBooking(entry, matchId, DEFAULT_SETTINGS, buildInitialSeed);
+    lastActiveMode = "mysql";
+    return;
+  }
+
+  lastActiveMode = "local";
+  const store = await readLocalStore();
+  const existing =
+    entry.status === "scheduled" ? undefined : store.bookings.find((b) => b.id === matchId);
+  if (existing) {
+    existing.status = entry.status;
+    if (entry.status === "rescheduled") {
+      existing.id = entry.id;
+      existing.dateIso = entry.dateIso;
+      existing.dateLabel = entry.dateLabel;
+      existing.timeSlot = entry.timeSlot;
+    }
+  } else if (!store.bookings.some((b) => b.id === entry.id)) {
+    store.bookings.unshift(entry);
+  }
+  await writeLocalStore(store);
 }
 
 export async function updateDiscoveryBooking(
