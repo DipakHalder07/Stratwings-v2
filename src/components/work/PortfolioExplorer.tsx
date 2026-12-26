@@ -502,7 +502,6 @@ export function PortfolioExplorer({
                   <CaseStudyBanner
                     client={client}
                     priority={idx < 3}
-                    variantIndex={idx}
                   />
                   <p className="mt-2.5 text-sm font-bold leading-[1.2] text-black sm:text-base sm:leading-[1.6]">
                     {client.name}
