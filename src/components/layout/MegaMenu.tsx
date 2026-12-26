@@ -6,7 +6,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { getAllNutshellEditions } from "@data/nutshell";
 import type { ClientCaseStudy } from "@/types/client";
-import { NutshellEditionArtwork } from "@/components/monthly/NutshellEditionArtwork";
+import { EditorialBanner } from "@/components/shared/EditorialBanner";
 import { CaseStudyBanner } from "@/components/work/CaseStudyBanner";
 import { getGsap } from "@/lib/gsap";
 
@@ -222,12 +222,13 @@ export function MegaMenu({
                       onClick={onClose}
                       className="block"
                     >
-                      <div className="relative aspect-video w-full overflow-hidden rounded-xl">
-                        <NutshellEditionArtwork
-                          theme={edition.theme}
-                          editionLabel={edition.editionLabel}
-                        />
-                      </div>
+                      <EditorialBanner
+                        heading={edition.displayMonth.split(" ")[0]}
+                        label="Wings of the Month"
+                        accentHex={edition.banner.accentHex}
+                        photo={edition.banner.photo}
+                        className="rounded-xl"
+                      />
                       <p className="mt-2 text-[15px] font-normal leading-snug text-[#333333]">
                         {edition.title}
                       </p>

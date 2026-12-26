@@ -17,6 +17,7 @@ export interface JournalPostSummary {
   readingTime: string;
   featured?: boolean;
   coverImage: MediaAsset;
+  banner: { heading: string; accentHex: string; position?: string };
 }
 
 export interface ClientLogoItem {

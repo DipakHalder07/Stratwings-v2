@@ -123,7 +123,7 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "LOD SILIGURI",
     accentHex: "#EA6A1F",
     coverImage: {
-      src: "/images/cases/plates/lod-siliguri-card.jpg",
+      src: "/images/cases/plates/lod-siliguri-name.jpg",
       alt: "LOD Siliguri",
       width: 1280,
       height: 720,
@@ -554,10 +554,10 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "DANCE BAR & PUB",
     accentHex: "#2257EB",
     coverImage: {
-      src: "/images/real/raag-post.jpg",
-      alt: "Raag Space Odyssey event poster designed by StratWings",
-      width: 690,
-      height: 485,
+      src: "/images/cases/plates/raag-name.jpg",
+      alt: "Raag",
+      width: 1280,
+      height: 720,
     },
     // TODO: Verify final campaign reach number with client
     headlineResult: "Raag: 2M+ reach in 60 days",
@@ -571,38 +571,7 @@ export const CLIENTS: ClientCaseStudy[] = [
       "Weekend competition spiked rapidly while static event flyers were getting ignored in Instagram feeds. Table inquiries were inconsistent on weekdays and relied purely on walk-ins.",
     approach:
       "We built a 48-hour weekend content engine: on-site Friday shooting, beat-synced vertical reels live by Tuesday, hyperlocal Meta Ads geofenced within 12km, and direct WhatsApp table-reservation funnels.",
-    bestPosts: [
-      {
-        id: "raag-post-2",
-        title: "Saturday Headliner Lineup Drop",
-        image: {
-          src: "/images/real/raag-post.jpg",
-          alt: "Raag Space Odyssey neon night poster designed by StratWings",
-          width: 1200,
-          height: 1200,
-        },
-        reach: "142K",
-        likes: "7.1K",
-        saves: "1.9K",
-        instagramUrl: "https://www.instagram.com/raaagsiliguri/",
-        format: "graphic",
-      },
-      {
-        id: "raag-post-3",
-        title: "After-Dark Table Experience Editorial",
-        image: {
-          src: "/images/real/chalsa-showreel-poster.jpg",
-          alt: "Behind-the-scenes lighting setup for Raag night film",
-          width: 1600,
-          height: 900,
-        },
-        reach: "96K",
-        likes: "4.6K",
-        saves: "1.3K",
-        instagramUrl: "https://www.instagram.com/siliguriunfiltered/reel/DeeSw_uyOzX/",
-        format: "static",
-      },
-    ],
+    bestPosts: [],
     reels: [
       {
         id: "raag-reel-1",
@@ -641,44 +610,16 @@ export const CLIENTS: ClientCaseStudy[] = [
       url: "https://www.stratwings.com/assets/video/hotel-resort/istana.mp4",
       provider: "mp4",
       poster: {
-        src: "/images/real/raag-post.jpg",
-        alt: "Raag Space Odyssey event poster designed by StratWings",
-        width: 690,
-        height: 485,
+        src: "/images/cases/plates/raag-film-name.jpg",
+        alt: "Raag",
+        width: 1280,
+        height: 720,
       },
       duration: "01:14",
       viewsLabel: "Brand Film",
     },
-    stories: [
-      {
-        id: "raag-story-1",
-        label: "Weekend Guestlist",
-        media: {
-          src: "/images/real/grand-casa-lobby.jpg",
-          alt: "Weekend guestlist story creative for Raag",
-          width: 900,
-          height: 1600,
-        },
-        instagramUrl: "https://www.instagram.com/raaagsiliguri/",
-        kind: "highlight",
-      },
-    ],
-    photoshootGallery: [
-      {
-        src: "/images/real/grand-casa-lobby.jpg",
-        alt: "Close-up signature coupe cocktail pour",
-        width: 900,
-        height: 1600,
-        caption: "Signature menu editorial lighting",
-      },
-      {
-        src: "/images/real/chalsa-showreel-poster.jpg",
-        alt: "Production team capturing moody lounge film",
-        width: 1600,
-        height: 900,
-        caption: "On-site commercial production BTS",
-      },
-    ],
+    stories: [],
+    photoshootGallery: [],
     campaigns: [
       {
         title: "Midnight Vinyl Fridays",
@@ -784,12 +725,12 @@ export const CLIENTS: ClientCaseStudy[] = [
       },
       {
         id: "gc-post-2",
-        title: "Weekend Melodies & Sky Rooftop",
+        title: "Open-Air Rooftop Banquets",
         image: {
-          src: "/images/real/grand-casa-post.jpg",
-          alt: "The Grand Casa Weekend Melodies live music creative",
-          width: 1080,
-          height: 1350,
+          src: "/images/real/grand-casa-rooftop.jpg",
+          alt: "Grand Casa open-air rooftop banquet space",
+          width: 1400,
+          height: 934,
         },
         reach: "108K",
         likes: "5.2K",
@@ -1104,7 +1045,7 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "OPEN STAGE FESTIVAL",
     accentHex: "#EA580C",
     coverImage: {
-      src: "/images/cases/plates/kolkata-odyssey.jpg",
+      src: "/images/cases/plates/kolkata-odyssey-name.jpg",
       alt: "Kolkata Odyssey",
       width: 1280,
       height: 720,
@@ -1232,7 +1173,7 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "ALL-DAY CAFE & KITCHEN",
     accentHex: "#15803D",
     coverImage: {
-      src: "/images/cases/plates/banyan-bistro.jpg",
+      src: "/images/cases/plates/banyan-bistro-name.jpg",
       alt: "Banyan Bistro",
       width: 1280,
       height: 720,

@@ -11,7 +11,7 @@ import { getSiteUrl } from "@/lib/utils";
 import { ShareButtons } from "@/components/journal/ShareButtons";
 import { ReadingProgressBar } from "@/components/journal/ReadingProgressBar";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
-import { SkeletonImage } from "@/components/shared/SkeletonImage";
+import { EditorialBanner } from "@/components/shared/EditorialBanner";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 
@@ -154,19 +154,14 @@ async function JournalArticleContent({ params }: JournalArticleProps) {
           </div>
 
           {/* Rounded-20 Cover Visual */}
-          <div className="relative mt-12 w-full overflow-hidden rounded-[20px] bg-[#e6e5e5] pt-[56.25%] md:mt-[4.5rem] lg:mt-8 lg:pt-[50%]">
-            <SkeletonImage
-              src={post.coverImage.src}
-              alt={post.coverImage.alt}
-              fill
-              priority
-              loading="eager"
-              skeletonTone="light"
-              skeletonSize="lg"
-              sizes="(min-width: 1440px) 1280px, 90vw"
-              className="rounded-[20px] object-cover"
-            />
-          </div>
+          <EditorialBanner
+            heading={post.banner.heading}
+            label={post.category}
+            accentHex={post.banner.accentHex}
+            photo={{ ...post.coverImage, position: post.banner.position }}
+            priority
+            className="mt-12 rounded-[20px] md:mt-[4.5rem] lg:mt-8"
+          />
 
           {/* Clean Centered Prose Column */}
           <div className="mt-10 sm:mb-8 sm:px-[10%] md:mb-12 md:mt-14 lg:mb-0 lg:mt-16">

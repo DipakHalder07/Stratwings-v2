@@ -21,7 +21,7 @@
     "clientSlug": "banyan-bistro",
     "title": "Sunday Sourdough & Pour-Over Carousel",
     "image": {
-      "src": "/images/cases/plates/banyan-bistro.jpg",
+      "src": "/images/cases/plates/banyan-bistro-name.jpg",
       "alt": "Banyan Bistro",
       "width": 1280,
       "height": 720
@@ -54,7 +54,7 @@
     "slug": "banyan-bistro",
     "industry": "restaurants-cafes",
     "cover": {
-      "src": "/images/cases/plates/banyan-bistro.jpg",
+      "src": "/images/cases/plates/banyan-bistro-name.jpg",
       "alt": "Banyan Bistro",
       "width": 1280,
       "height": 720

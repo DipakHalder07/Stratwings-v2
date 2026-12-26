@@ -78,6 +78,11 @@ export async function getAllJournalPosts(): Promise<JournalPost[]> {
           width: 1600,
           height: 900,
         },
+        banner: {
+          heading: String(data.bannerHeading ?? data.title ?? slug),
+          accentHex: String(data.bannerAccent ?? "#2257EB"),
+          position: data.bannerPosition ? String(data.bannerPosition) : undefined,
+        },
         content,
       } satisfies JournalPost;
     })
@@ -107,5 +112,6 @@ export async function getLatestJournalSummaries(
     readingTime: post.readingTime,
     featured: post.featured,
     coverImage: post.coverImage,
+    banner: post.banner,
   }));
 }

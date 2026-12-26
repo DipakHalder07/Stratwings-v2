@@ -72,7 +72,7 @@ type MixedWorkItem =
       tag: string;
       ctaLabel: string;
       image: MediaAsset;
-      slides: MediaAsset[];
+      slides?: MediaAsset[];
     };
 
 /** Strips redundant leading `"Brand Name: "` prefix so the bold brand line isn't repeated. */
@@ -125,28 +125,6 @@ export function PortfolioExplorer({
     });
   }, [clients, activeIndustry, activeService]);
 
-  // Collect up to 4 clean non-cover stills per client slug for live carousel progress bars
-  const clientStillsBySlug = React.useMemo(() => {
-    const map = new Map<string, MediaAsset[]>();
-    for (const client of clients) {
-      const seen = new Set<string>();
-      const stills: MediaAsset[] = [];
-      const candidates: MediaAsset[] = [
-        ...client.photoshootGallery,
-        ...client.bestPosts.map((p) => p.image),
-        ...client.stories.map((s) => s.media),
-      ];
-      for (const img of candidates) {
-        if (img.src.includes("-cover.") || seen.has(img.src)) continue;
-        seen.add(img.src);
-        stills.push(img);
-        if (stills.length >= 4) break;
-      }
-      map.set(client.slug, stills);
-    }
-    return map;
-  }, [clients]);
-
   const dailyCreatives = React.useMemo<DailyCreativeItem[]>(() => {
     const seenImages = new Set<string>();
     const items: DailyCreativeItem[] = [];
@@ -172,18 +150,6 @@ export function PortfolioExplorer({
   const packedAllWork = React.useMemo(() => {
     const seenSrc = new Set<string>();
     const seenVideoUrl = new Set<string>();
-
-    const buildSlides = (primary: MediaAsset, caseStudyHref?: string): MediaAsset[] => {
-      const slug = caseStudyHref?.replace("/work/", "");
-      const extras = (slug ? clientStillsBySlug.get(slug) : undefined) ?? [];
-      const merged: MediaAsset[] = [primary];
-      for (const extra of extras) {
-        if (extra.src !== primary.src && merged.length < 4) {
-          merged.push(extra);
-        }
-      }
-      return merged;
-    };
 
     const filmItems: MixedWorkItem[] = [];
     for (const item of COMMERCIAL_VIDEOS) {
@@ -238,14 +204,16 @@ export function PortfolioExplorer({
         tag: post.client.toLowerCase().replace(/[^a-z0-9]+/g, ""),
         ctaLabel: post.slides ? `View ${post.slides.length} Slides` : "View Creative",
         image: primary,
-        slides: post.slides && post.slides.length > 0 ? post.slides : buildSlides(primary, post.caseStudyHref),
+        // Only genuine multi-slide posts cycle on hover
+        slides: post.slides,
       });
       if (brandPostItems.length >= 6) break;
     }
 
     const websiteItems: MixedWorkItem[] = [];
     for (const site of WEBSITE_PORTFOLIO) {
-      if (seenSrc.has(site.image.src)) continue;
+      // Name-only cards belong on the Websites tab, not in the visual feed
+      if (site.image.src.includes("/plates/") || seenSrc.has(site.image.src)) continue;
       seenSrc.add(site.image.src);
       websiteItems.push({
         id: `all-${site.id}`,
@@ -255,7 +223,6 @@ export function PortfolioExplorer({
         tag: site.brand.toLowerCase().replace(/[^a-z0-9]+/g, ""),
         ctaLabel: "Preview Build",
         image: site.image,
-        slides: buildSlides(site.image, site.caseStudyHref),
       });
       if (websiteItems.length >= 3) break;
     }
@@ -276,7 +243,7 @@ export function PortfolioExplorer({
     }
 
     return packCuetoneBento(interleaved, { includeFourPortraitRow: true });
-  }, [clientStillsBySlug]);
+  }, []);
 
   const allPhotoAssets = React.useMemo<MediaAsset[]>(() => {
     if (activeTab === "daily-creativity") {
@@ -461,12 +428,6 @@ export function PortfolioExplorer({
                   tag={item.clientName.toLowerCase().replace(/[^a-z0-9]+/g, "")}
                   kind="photo"
                   ctaLabel="View Creative"
-                  slides={[
-                    item.image,
-                    ...((clientStillsBySlug.get(item.clientSlug) ?? [])
-                      .filter((s) => s.src !== item.image.src)
-                      .slice(0, 3)),
-                  ]}
                   imageSrc={item.image.src}
                   imageAlt={item.image.alt}
                   imageWidth={item.image.width}

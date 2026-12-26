@@ -1,6 +1,8 @@
 /* Scoped Cuetone `.feed` bento card hover, scrim fade, and Like burst choreography */
 .feed-card {
   container-type: inline-size;
+  /* Skip layout and paint for cards outside the viewport */
+  content-visibility: auto;
   --feed-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -80,6 +82,20 @@
 
 .feed-act svg {
   transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+/* Matches STORY_SEGMENT_MS in CuetoneFeedCard.tsx */
+.feed-segment-run {
+  animation: cuetone-feed-segment 2.6s linear;
+}
+
+@keyframes cuetone-feed-segment {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 @keyframes cuetone-feed-pop {
@@ -181,11 +197,11 @@
   }
 
   .feed-act {
-    backdrop-filter: none;
     background: rgba(14, 14, 15, 0.45);
   }
 
-  .feed-cta {
+  .feed-cta,
+  .feed-progress {
     display: none;
   }
 }

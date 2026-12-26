@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getAllNutshellEditions } from "@data/nutshell";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
-import { NutshellEditionArtwork } from "@/components/monthly/NutshellEditionArtwork";
+import { EditorialBanner } from "@/components/shared/EditorialBanner";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 
@@ -45,12 +45,13 @@ export default function MonthInANutshellPage() {
                 data-cursor-text="Read Edition"
                 className="block w-full text-black"
               >
-                <div className="relative aspect-video w-full overflow-hidden rounded-[14px]">
-                  <NutshellEditionArtwork
-                    theme={edition.theme}
-                    editionLabel={edition.editionLabel}
-                  />
-                </div>
+                <EditorialBanner
+                  heading={edition.displayMonth.split(" ")[0]}
+                  label="Wings of the Month"
+                  accentHex={edition.banner.accentHex}
+                  photo={edition.banner.photo}
+                  className="rounded-[14px]"
+                />
 
                 <h2 className="mt-3 font-display text-[15px] font-medium leading-[1.4] text-black sm:text-base">
                   {edition.title}

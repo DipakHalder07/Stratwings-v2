@@ -1,5 +1,3 @@
-import type { NutshellPosterTheme } from "@/components/monthly/NutshellEditionArtwork";
-
 export interface NutshellHighlightItem {
   id: string;
   heading: string;
@@ -32,7 +30,10 @@ export interface NutshellEdition {
   excerpt: string;
   publishedAt: string;
   displayDate: string;
-  theme: NutshellPosterTheme;
+  banner: {
+    accentHex: string;
+    photo: { src: string; alt: string; position?: string };
+  };
   featuredBrand: string;
   introHeading: string;
   introBody: string;
@@ -50,7 +51,14 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       "4.8M+ combined reels views across hospitality and nightlife, our flagship bridal storytelling carousel, Chalsa twilight cinema film, and studio highlights.",
     publishedAt: "2026-11-30",
     displayDate: "November 30, 2026",
-    theme: "november",
+    banner: {
+      accentHex: "#D97706",
+      photo: {
+        src: "/images/real/grand-casa-rooftop.jpg",
+        alt: "Grand Casa open-air rooftop with hanging greenery",
+        position: "50% 50%",
+      },
+    },
     featuredBrand: "Grand Casa",
     introHeading: "Stratwings' November: A Month Full of Ideas, Impact & Action",
     introBody:
@@ -149,7 +157,14 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       "332K-view 3D CGI toy portal ad, Kolkata Odyssey 28-day concert sell-out, Sunburn Reload citywide CGI, and festive flagship campaigns.",
     publishedAt: "2026-10-31",
     displayDate: "October 31, 2026",
-    theme: "october",
+    banner: {
+      accentHex: "#C2410C",
+      photo: {
+        src: "/images/cases/specsbunker-film-1.jpg",
+        alt: "Couple at a marigold-decorated door in the SpecsBunker Diwali film",
+        position: "50% 50%",
+      },
+    },
     featuredBrand: "Kolkata Odyssey",
     introHeading: "October: 3D CGI Drops, Festive Launches & Sell-Out Concerts",
     introBody:
@@ -215,7 +230,14 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       "Relay Automation's 114K-view Sonos 5.1 audio film, Banyan Bistro's Siliguri launch, Nidhi Tea Durga Puja storytelling, and Trinity vertical shoots.",
     publishedAt: "2026-09-30",
     displayDate: "September 30, 2026",
-    theme: "september",
+    banner: {
+      accentHex: "#4D7C0F",
+      photo: {
+        src: "/images/real/trinity-lobby.jpg",
+        alt: "Trinity Hotel lobby with green sofas and marble tables",
+        position: "50% 78%",
+      },
+    },
     featuredBrand: "Banyan Bistro",
     introHeading: "September: Architectural Audio, Pujo Storytelling & Local Launches",
     introBody:
@@ -279,7 +301,14 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       "Monsoon mountain escapes for Summit Hotels, CP Real Estate luxury residence campaigns, Ray-Ban Meta launch reels, and studio celebrations.",
     publishedAt: "2026-08-31",
     displayDate: "August 31, 2026",
-    theme: "august",
+    banner: {
+      accentHex: "#0E7490",
+      photo: {
+        src: "/images/real/summit-reel1.jpg",
+        alt: "Clouds over the hills in the Summit monsoon film",
+        position: "50% 65%",
+      },
+    },
     featuredBrand: "Summit Hotels & Resorts",
     introHeading: "August: Monsoon Escapes, Smart Eyewear & High-Velocity Lead Funnels",
     introBody:
@@ -336,7 +365,14 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       "Kari Leaf storefront CGI, Tiffins by Sagar Freedom Run storytelling, Veda's Events Qawwali recap, and Next.js website conversion builds.",
     publishedAt: "2026-07-31",
     displayDate: "July 31, 2026",
-    theme: "july",
+    banner: {
+      accentHex: "#92400E",
+      photo: {
+        src: "/images/real/sagar-reel1.jpg",
+        alt: "Host greeting guests in a hotel lobby filmed for Sagar",
+        position: "50% 72%",
+      },
+    },
     featuredBrand: "Tiffins by Sagar",
     introHeading: "July: Storefront CGI, Live Concerts & High-Speed Web Builds",
     introBody:
@@ -388,7 +424,14 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       "Istana Resort wellness film, Grand Casa summer dining reels, Siliguri Premier League VFX promos, and Alphabots fintech motion.",
     publishedAt: "2026-06-30",
     displayDate: "June 30, 2026",
-    theme: "june",
+    banner: {
+      accentHex: "#15803D",
+      photo: {
+        src: "/images/real/grand-casa-chef-counter.jpg",
+        alt: "Chef at the live counter in Grand Casa",
+        position: "50% 40%",
+      },
+    },
     featuredBrand: "Istana Resort & Spa",
     introHeading: "June: Wellness Films, Sports VFX & Summer Hospitality Rollouts",
     introBody:

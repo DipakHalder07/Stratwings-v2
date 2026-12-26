@@ -44,10 +44,6 @@ const BANNER_ART: Record<string, BannerArt> = {
   },
   raag: {
     label: "Campaign reach in 60 days",
-    photo: {
-      src: "/images/real/raag-post.jpg",
-      alt: "Raag Space Odyssey event poster designed by StratWings",
-    },
   },
   "grand-casa": {
     label: "Direct room and banquet inquiries",

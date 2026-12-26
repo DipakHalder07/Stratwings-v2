@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { SkeletonImage } from "@/components/shared/SkeletonImage";
+import { EditorialBanner } from "@/components/shared/EditorialBanner";
 import type { JournalPostSummary } from "@/types/home";
 import { cn } from "@/lib/utils";
 
@@ -57,19 +57,14 @@ export function JournalExplorer({ posts }: JournalExplorerProps) {
               data-cursor-text="Read Now"
               className="block w-full text-black"
             >
-              <span className="relative block overflow-hidden rounded-[12px] bg-[#e6e5e5]">
-                <SkeletonImage
-                  src={post.coverImage.src}
-                  alt={post.coverImage.alt}
-                  width={post.coverImage.width}
-                  height={post.coverImage.height}
-                  loading={idx < 3 ? "eager" : "lazy"}
-                  skeletonTone="light"
-                  skeletonSize="md"
-                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-                  className="aspect-video h-auto w-full rounded-[12px] object-cover"
-                />
-              </span>
+              <EditorialBanner
+                heading={post.banner.heading}
+                label={post.category}
+                accentHex={post.banner.accentHex}
+                photo={{ ...post.coverImage, position: post.banner.position }}
+                priority={idx < 3}
+                className="rounded-[12px]"
+              />
 
               <h2 className="mt-4 font-display text-lg font-bold leading-[1.35] text-black sm:text-xl">
                 {post.title}

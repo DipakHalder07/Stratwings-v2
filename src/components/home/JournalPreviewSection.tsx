@@ -8,7 +8,7 @@ import type { JournalPostSummary } from "@/types/home";
 import { Button } from "@/components/ui/button";
 import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
-import { NutshellEditionArtwork } from "@/components/monthly/NutshellEditionArtwork";
+import { EditorialBanner } from "@/components/shared/EditorialBanner";
 import { getGsap } from "@/lib/gsap";
 
 interface JournalPreviewSectionProps {
@@ -61,11 +61,14 @@ export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
             href={`/wings-of-the-month/${latestEdition.slug}`}
             data-cursor-text="Read Edition"
             aria-label={`Read ${latestEdition.title}`}
-            className="relative block aspect-video overflow-hidden rounded-2xl lg:order-last lg:rounded-[20px]"
+            className="block lg:order-last"
           >
-            <NutshellEditionArtwork
-              theme={latestEdition.theme}
-              editionLabel={latestEdition.editionLabel}
+            <EditorialBanner
+              heading={latestEdition.displayMonth.split(" ")[0]}
+              label="Wings of the Month"
+              accentHex={latestEdition.banner.accentHex}
+              photo={latestEdition.banner.photo}
+              className="rounded-2xl lg:rounded-[20px]"
             />
           </Link>
 

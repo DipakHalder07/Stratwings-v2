@@ -12,7 +12,7 @@ import { getSiteUrl } from "@/lib/utils";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { ReadingProgressBar } from "@/components/journal/ReadingProgressBar";
 import { ShareButtons } from "@/components/journal/ShareButtons";
-import { NutshellEditionArtwork } from "@/components/monthly/NutshellEditionArtwork";
+import { EditorialBanner } from "@/components/shared/EditorialBanner";
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { VideoPlayer } from "@/components/shared/VideoPlayer";
 import { InstagramLogoIcon } from "@/components/ui/SocialIcons";
@@ -110,12 +110,14 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
           </div>
 
           {/* Rounded-20 Custom Monthly Edition Cover Poster */}
-          <div className="relative mt-8 aspect-video w-full overflow-hidden rounded-[20px] md:mt-10">
-            <NutshellEditionArtwork
-              theme={edition.theme}
-              editionLabel={edition.editionLabel}
-            />
-          </div>
+          <EditorialBanner
+            heading={edition.displayMonth.split(" ")[0]}
+            label="Wings of the Month"
+            accentHex={edition.banner.accentHex}
+            photo={edition.banner.photo}
+            priority
+            className="mt-8 rounded-[20px] md:mt-10"
+          />
 
           {/* Clean Centered Editorial Highlights Column */}
           <div className="mt-10 sm:px-[10%] md:mt-14 lg:mt-16">
@@ -262,12 +264,13 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
                   data-cursor-text="Read Edition"
                   className="block w-full text-black"
                 >
-                  <div className="relative aspect-video w-full overflow-hidden rounded-[12px]">
-                    <NutshellEditionArtwork
-                      theme={other.theme}
-                      editionLabel={other.editionLabel}
-                    />
-                  </div>
+                  <EditorialBanner
+                    heading={other.displayMonth.split(" ")[0]}
+                    label="Wings of the Month"
+                    accentHex={other.banner.accentHex}
+                    photo={other.banner.photo}
+                    className="rounded-[12px]"
+                  />
                   <h3 className="mt-3 font-display text-[15px] font-medium leading-[1.4] text-black">
                     {other.title}
                   </h3>
