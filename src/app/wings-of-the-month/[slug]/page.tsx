@@ -97,12 +97,12 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
             </Link>
           </div>
 
-          <h1 className="font-display text-[26px] font-bold leading-[1.2] text-black sm:text-[36px] md:text-[42px] lg:text-[48px]">
+          <h1 data-gsap-split className="font-display text-[26px] font-bold leading-[1.2] text-black sm:text-[36px] md:text-[42px] lg:text-[48px]">
             {edition.title}
           </h1>
 
           {/* Publish Date + Share Bar */}
-          <div className="mt-6 flex w-full flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between md:mt-8">
+          <div data-gsap-hero-fade className="mt-6 flex w-full flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between md:mt-8">
             <p className="text-sm leading-[1.5] text-[#444444]">
               <time dateTime={edition.publishedAt}>{edition.displayDate}</time>
             </p>
@@ -121,16 +121,16 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
 
           {/* Clean Centered Editorial Highlights Column */}
           <div className="mt-10 sm:px-[10%] md:mt-14 lg:mt-16">
-            <h2 className="font-display text-[22px] font-bold leading-[1.3] text-black sm:text-[28px]">
+            <h2 data-gsap-split className="font-display text-[22px] font-bold leading-[1.3] text-black sm:text-[28px]">
               {edition.introHeading}
             </h2>
-            <p className="mt-4 text-[15px] leading-[1.7] text-[#222222] sm:text-base">
+            <p data-gsap-reveal className="mt-4 text-[15px] leading-[1.7] text-[#222222] sm:text-base">
               {edition.introBody}
             </p>
 
             <div className="mt-12 space-y-14">
               {edition.highlights.map((item) => (
-                <section key={item.id} className="border-t border-black/10 pt-10">
+                <section key={item.id} data-gsap-children className="border-t border-black/10 pt-10">
                   <h3 className="font-display text-[20px] font-bold leading-[1.3] text-black sm:text-[26px]">
                     {item.heading}
                   </h3>
@@ -244,7 +244,7 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
       >
         <div className="mx-auto max-w-[80rem]">
           <div className="mb-8 flex items-end justify-between gap-4">
-            <h2 className="font-display text-[24px] font-bold text-black sm:text-[32px]">
+            <h2 data-gsap-split className="font-display text-[24px] font-bold text-black sm:text-[32px]">
               More Editions
             </h2>
             <Link
@@ -258,7 +258,7 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
 
           <ul className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-3">
             {moreEditions.map((other) => (
-              <li key={other.slug}>
+              <li key={other.slug} data-gsap-stagger-item>
                 <Link
                   href={`/wings-of-the-month/${other.slug}`}
                   data-cursor-text="Read Edition"

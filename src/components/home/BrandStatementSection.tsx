@@ -49,20 +49,6 @@ export function BrandStatementSection() {
             }
           );
         }
-
-        gsap.from("[data-brand-reveal]", {
-          y: 24,
-          opacity: 0,
-          duration: 0.7,
-          stagger: 0.1,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 82%",
-            once: true,
-          },
-        });
       }, sectionRef);
 
       return () => ctx.revert();
@@ -103,8 +89,8 @@ export function BrandStatementSection() {
 
       <div className="container-editorial relative flex flex-col gap-8 lg:flex-row lg:gap-0">
         {/* Left column: bold title + 176px scroll-rotated architectural arrow */}
-        <div data-brand-reveal className="relative lg:w-[34%] lg:shrink-0">
-          <h2 className="type-display-2 font-bold leading-[1.4] text-black">
+        <div className="relative lg:w-[34%] lg:shrink-0">
+          <h2 data-gsap-split className="type-display-2 font-bold leading-[1.4] text-black">
             What defines us
           </h2>
 
@@ -124,13 +110,13 @@ export function BrandStatementSection() {
         </div>
 
         {/* Right column: two-tier manifesto copy + static pill CTA matching Schbang layout */}
-        <div data-brand-reveal className="flex flex-col items-start gap-8 lg:gap-10">
-          <h3 className="type-display-3 font-semibold leading-[1.5] text-[#121212]">
+        <div className="flex flex-col items-start gap-8 lg:gap-10">
+          <h3 data-gsap-words className="type-display-3 font-semibold leading-[1.5] text-[#121212]">
             We’re marketers, storytellers, designers, developers, and filmmakers
             focused on one thing: growing your brand.
           </h3>
 
-          <p className="text-base font-medium leading-[1.4] text-[#838383]">
+          <p data-gsap-reveal className="text-base font-medium leading-[1.4] text-[#838383]">
             Social media, SEO, paid ads, websites, branding, and video all come
             from one team in Siliguri. That means one plan, one point of contact,
             and campaigns that turn attention into enquiries and bookings across
@@ -139,6 +125,7 @@ export function BrandStatementSection() {
 
           <Link
             href="/about"
+            data-gsap-reveal
             className="inline-flex w-full max-w-[20rem] items-center justify-center rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-7 py-3.5 text-sm font-medium capitalize leading-[1.4] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] cursor-pointer select-none"
           >
             <span className="flex items-center gap-2.5">

@@ -143,7 +143,7 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
         <section className="relative z-[1] bg-white px-[5%] pt-6 pb-8">
           <div className="flex flex-col gap-8 sm:flex-row">
             {/* Left Metadata Column (Services & Industry) */}
-            <div className="flex w-full flex-col items-start gap-6 sm:w-[30%]">
+            <div data-gsap-children className="flex w-full flex-col items-start gap-6 sm:w-[30%]">
               <div>
                 <h2 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#66666E]">
                   Services
@@ -179,7 +179,7 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
             </div>
 
             {/* Right Project Brief */}
-            <div className="w-full sm:w-[70%]">
+            <div data-gsap-children className="w-full sm:w-[70%]">
               <h2 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#66666E]">
                 Project brief
               </h2>
@@ -197,7 +197,7 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
           </div>
 
           {/* Cuetone 3-Column Editorial Breakdown: Challenge · Solution · Results */}
-          <div className="mt-12 grid grid-cols-1 gap-8 border-t border-black/10 pt-10 md:grid-cols-3 md:gap-10">
+          <div data-gsap-children className="mt-12 grid grid-cols-1 gap-8 border-t border-black/10 pt-10 md:grid-cols-3 md:gap-10">
             <div>
               <h2 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#66666E]">
                 Challenge
@@ -257,7 +257,7 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
         {/* 5. Closing Full-Width Showcase Plate Flowing Into Curved Footer */}
         {closingPlate ? (
           <div className="relative z-[1] bg-white px-[5%]">
-            <span className="relative mt-[5%] block overflow-hidden rounded-[20px] bg-[#e6e5e5] min-[1440px]:rounded-t-none">
+            <span data-gsap-clip className="relative mt-[5%] block overflow-hidden rounded-[20px] bg-[#e6e5e5] min-[1440px]:rounded-t-none">
               <SkeletonImage
                 src={closingPlate.src}
                 alt={closingPlate.alt}

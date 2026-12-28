@@ -130,7 +130,7 @@ export function ClientLogosSection({ logos }: ClientLogosSectionProps) {
           className="mb-7 md:mb-10"
         />
       </div>
-      <div className="border-t border-line">
+      <div data-gsap-children className="border-t border-line">
         <LogoRow logos={logos.filter((_, idx) => idx % 2 === 0)} />
         <LogoRow logos={logos.filter((_, idx) => idx % 2 === 1)} reverse />
       </div>

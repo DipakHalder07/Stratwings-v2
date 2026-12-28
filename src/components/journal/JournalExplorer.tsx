@@ -51,7 +51,7 @@ export function JournalExplorer({ posts }: JournalExplorerProps) {
 
       <ul className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {filteredPosts.map((post, idx) => (
-          <li key={post.slug} className="flex flex-col">
+          <li key={post.slug} data-gsap-stagger-item className="flex flex-col">
             <Link
               href={`/journal/${post.slug}`}
               data-cursor-text="Read Now"

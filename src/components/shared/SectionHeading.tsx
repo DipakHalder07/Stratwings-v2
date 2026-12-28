@@ -36,6 +36,7 @@ export function SectionHeading({
     >
       <div className={cn(align === "left" && "max-w-3xl")}>
         <HeadingTag
+          data-gsap-split
           className={cn(
             headingSize,
             tone === "dark" ? "text-on-dark" : "text-ink"
@@ -45,6 +46,7 @@ export function SectionHeading({
         </HeadingTag>
         {description ? (
           <p
+            data-gsap-reveal
             className={cn(
               "type-lead mt-4",
               tone === "dark" ? "text-on-dark-muted" : "text-ink-secondary"
@@ -55,7 +57,7 @@ export function SectionHeading({
         ) : null}
       </div>
 
-      {action ? <div className="shrink-0">{action}</div> : null}
+      {action ? <div data-gsap-reveal className="shrink-0">{action}</div> : null}
     </div>
   );
 }

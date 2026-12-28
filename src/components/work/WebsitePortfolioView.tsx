@@ -44,6 +44,7 @@ export function WebsitePortfolioView({ items }: WebsitePortfolioViewProps) {
 
           return (
             <li
+              data-gsap-stagger-item
               key={item.id}
               className={cn(
                 "flex flex-col",

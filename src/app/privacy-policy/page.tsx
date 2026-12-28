@@ -20,7 +20,7 @@ export default function PrivacyPolicyPage() {
 
       <div className="container-editorial max-w-4xl">
         <div
-          data-gsap-stagger-group
+          data-gsap-children
           className="space-y-8 pt-2 text-sm leading-relaxed text-ink-secondary sm:text-[15px]"
         >
           <section>

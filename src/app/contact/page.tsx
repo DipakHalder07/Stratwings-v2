@@ -64,11 +64,11 @@ export default function ContactPage() {
         <div className="flex flex-col-reverse lg:flex-row lg:items-start">
           {/* Left Column: Heading + Editorial Brief Form */}
           <div className="w-full px-[5%] pb-16 pt-10 lg:w-[60%] lg:pr-[7vw] lg:pb-24 lg:pt-12">
-            <h1 className="text-[24px] font-bold leading-[1.2] text-black sm:text-[30px]">
+            <h1 data-gsap-split className="text-[24px] font-bold leading-[1.2] text-black sm:text-[30px]">
               Drop Us A Message
             </h1>
 
-            <p className="mt-4 max-w-xl text-[15px] leading-[1.6] text-black sm:text-base">
+            <p data-gsap-hero-fade className="mt-4 max-w-xl text-[15px] leading-[1.6] text-black sm:text-base">
               We&apos;re excited to work with you soon! Please drop an email with your details &amp;
               requirements to{" "}
               <a
@@ -79,11 +79,11 @@ export default function ContactPage() {
               </a>
               .
             </p>
-            <p className="mt-2 max-w-xl text-[15px] leading-[1.6] text-black sm:text-base">
+            <p data-gsap-hero-fade className="mt-2 max-w-xl text-[15px] leading-[1.6] text-black sm:text-base">
               You can also fill this form &amp; we&apos;ll get back in 1 business day.
             </p>
 
-            <div className="mt-10">
+            <div data-gsap-hero-fade className="mt-10">
               <Suspense fallback={<div className="h-[580px] bg-[#f4f4f4]" />}>
                 <ContactForm />
               </Suspense>
@@ -95,6 +95,7 @@ export default function ContactPage() {
             {STUDIO_SHOWCASE_FRAMES.map((frame, idx) => (
               <figure
                 key={frame.src}
+                data-gsap-clip={idx > 0 ? "" : undefined}
                 className={
                   idx > 0
                     ? "relative hidden aspect-[808/632] w-full overflow-hidden lg:block"
@@ -120,7 +121,7 @@ export default function ContactPage() {
 
       {/* 2. Clean Bordered Offices & Direct Channels (Schbang Contact Row Pattern) */}
       <section id="offices" className="relative z-[1] bg-white px-[5%] pb-16 lg:pb-24">
-        <div className="divide-y divide-black/15 border-t border-black/15">
+        <div data-gsap-children className="divide-y divide-black/15 border-t border-black/15">
           {SITE_CONFIG.offices.map((office) => {
             const media = OFFICE_IMAGES[office.id] ?? {
               src: "/images/real/grand-casa-rooftop.jpg",

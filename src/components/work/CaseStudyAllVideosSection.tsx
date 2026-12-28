@@ -144,12 +144,12 @@ export function CaseStudyAllVideosSection({
     >
       <div className="mb-8 flex flex-col gap-2 border-t border-black/10 pt-10 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="type-display-3 font-medium tracking-[-0.02em] text-black">
+          <h2 data-gsap-split className="type-display-3 font-medium tracking-[-0.02em] text-black">
             {validCarousels.length > 0
               ? `${mediaNoun} & ${postNoun}s`
               : "Brand Films & Reels"}
           </h2>
-          <p className="mt-1.5 text-[15px] text-[#55555E]">
+          <p data-gsap-reveal className="mt-1.5 text-[15px] text-[#55555E]">
             {postNoun === "Post"
               ? `Reels and campaign posts produced for ${clientName}.`
               : `Every film, vertical reel, and campaign carousel produced for ${clientName}.`}

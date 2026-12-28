@@ -70,7 +70,7 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
       onMouseLeave={() => setIsPaused(false)}
       className="relative z-[1] bg-white py-14 md:py-20"
     >
-      <div ref={containerRef} className="relative overflow-hidden">
+      <div ref={containerRef} data-gsap-reveal className="relative overflow-hidden">
         <ul
           className="flex"
           style={{

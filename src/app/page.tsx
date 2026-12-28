@@ -3,6 +3,7 @@ import { SITE_CONFIG } from "@data/site";
 import { getFeaturedReels } from "@/lib/cms/clients";
 import { getHomePageData } from "@/lib/cms/home";
 import { getSiteUrl } from "@/lib/utils";
+import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { buildVideoObjectJsonLd } from "@/lib/seo/jsonld";
 import { HeroSection } from "@/components/home/HeroSection";
@@ -75,7 +76,7 @@ export default async function HomePage() {
   ]);
 
   return (
-    <div className="bg-canvas">
+    <GsapPageReveal className="bg-canvas">
       <JsonLd
         data={buildVideoObjectJsonLd({
           video: homeData.showreel,
@@ -112,6 +113,6 @@ export default async function HomePage() {
         {/* 9. Unboxed Partner Spotlight */}
         <PartnersSection partners={homeData.partnerSpotlights} />
       </div>
-    </div>
+    </GsapPageReveal>
   );
 }

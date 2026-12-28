@@ -50,7 +50,10 @@ export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
   return (
     <section ref={sectionRef} className="relative z-[1] bg-white py-16 md:py-24">
       <div className="container-editorial">
-        <h2 className="font-display text-[36px] font-bold leading-[1.1] text-ink sm:text-[42px] lg:text-[46.56px]">
+        <h2
+          data-gsap-split
+          className="font-display text-[36px] font-bold leading-[1.1] text-ink sm:text-[42px] lg:text-[46.56px]"
+        >
           Trending now
         </h2>
 
@@ -60,6 +63,7 @@ export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
             href={`/wings-of-the-month/${latestEdition.slug}`}
             data-cursor-text="Read Edition"
             aria-label={`Read ${latestEdition.title}`}
+            data-gsap-clip
             className="block lg:order-last"
           >
             <EditorialBanner
@@ -71,7 +75,7 @@ export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
             />
           </Link>
 
-          <div className="flex flex-col items-start">
+          <div data-gsap-children className="flex flex-col items-start">
             <h3 className="font-display text-[32px] font-bold leading-[1.1] text-ink sm:text-[42px] xl:text-[52px]">
               <Link
                 href={`/wings-of-the-month/${latestEdition.slug}`}
@@ -106,7 +110,7 @@ export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
 
         {/* Bottom 2-column Blog articles strip cleanly separated from Wings of the Month */}
         <div className="mt-12 border-t border-[#D4D8DD] pt-8 md:mt-14">
-          <div className="mb-4 flex items-end justify-between gap-4">
+          <div data-gsap-reveal className="mb-4 flex items-end justify-between gap-4">
             <h3 className="font-display text-xl font-bold text-ink sm:text-2xl">
               From the Blog
             </h3>

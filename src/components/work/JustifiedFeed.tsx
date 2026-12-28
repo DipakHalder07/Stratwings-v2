@@ -95,6 +95,7 @@ export function JustifiedFeed<T>({ items, ratioOf, renderItem }: JustifiedFeedPr
       {rows.map(({ row, start, smallHeight }) => (
         <ul
           key={start}
+          data-gsap-stagger-item
           style={{ "--feed-row-small": smallHeight } as React.CSSProperties}
           className="flex flex-wrap items-start justify-center gap-3 [--feed-row:var(--feed-row-small)] lg:flex-nowrap lg:gap-[clamp(0.75rem,1.2vw,1.25rem)] lg:[--feed-row:20rem]"
         >

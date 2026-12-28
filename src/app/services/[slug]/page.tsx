@@ -302,21 +302,21 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
         {/* Left Sticky Intro & Client Logo Grid */}
         <div className="w-full sm:w-1/2">
           <div className="sm:sticky sm:top-20">
-            <h1 className="text-[24px] font-bold capitalize leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]">
+            <h1 data-gsap-split className="text-[24px] font-bold capitalize leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]">
               {displayHeadline}
             </h1>
 
-            <p className="mt-5 whitespace-pre-line text-base leading-[1.2] text-black sm:leading-[1.6] xl:mr-[60px] xl:text-[18px]">
+            <p data-gsap-reveal className="mt-5 whitespace-pre-line text-base leading-[1.2] text-black sm:leading-[1.6] xl:mr-[60px] xl:text-[18px]">
               {displayIntro}
             </p>
 
-            <div aria-hidden="true" className="mt-5 h-0.5 w-[24%] bg-black" />
+            <div data-gsap-hairline aria-hidden="true" className="mt-5 h-0.5 w-[24%] bg-black" />
 
-            <p className="mt-5 text-[18px] font-semibold leading-[1.2] text-black sm:leading-[1.4]">
+            <p data-gsap-reveal className="mt-5 text-[18px] font-semibold leading-[1.2] text-black sm:leading-[1.4]">
               Proud to work with leading brands across India
             </p>
 
-            <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3">
+            <ul data-gsap-children className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3">
               {showcaseLogos.map((logo) => (
                 <li
                   key={logo.id}
@@ -356,7 +356,7 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
           <h2 id="related-work" className="sr-only">
             Related case studies
           </h2>
-          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <ul data-gsap-children className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {related.map((client, idx) => (
               <li key={client.slug} className="sm:px-[5px] sm:py-2.5">
                 <Link

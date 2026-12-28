@@ -264,3 +264,28 @@ html[data-custom-cursor] [data-cursor-arrow] {
 html[data-announcement="dismissed"] .announcement-bar {
   display: none;
 }
+
+/* Elements GsapPageReveal will animate stay transparent until it takes over, so they never show in
+   place and then jump. The animation is a failsafe that shows them if JavaScript never runs. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion-root]:not([data-motion-ready])
+    :is(
+      [data-gsap-line],
+      [data-gsap-hero-fade],
+      [data-gsap-split],
+      [data-gsap-reveal],
+      [data-gsap-stagger-item],
+      [data-gsap-clip],
+      [data-gsap-hairline],
+      [data-gsap-children] > *
+    ) {
+    opacity: 0;
+    animation: motion-failsafe 0.4s ease-out 3s forwards;
+  }
+}
+
+@keyframes motion-failsafe {
+  to {
+    opacity: 1;
+  }
+}

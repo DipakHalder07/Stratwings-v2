@@ -117,10 +117,10 @@ export default async function CulturePage() {
         <div className="container-editorial grid gap-12 lg:grid-cols-2 lg:gap-16">
           {/* New Joiners */}
           <div>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-black sm:text-[26px]">
+            <h2 data-gsap-split className="font-display text-2xl font-bold tracking-tight text-black sm:text-[26px]">
               New Joiners
             </h2>
-            <div className="mt-6 divide-y divide-black/10 border-t border-black/10">
+            <div data-gsap-children className="mt-6 divide-y divide-black/10 border-t border-black/10">
               {newJoiners.map((person) => (
                 <div key={person.id} className="py-5">
                   <div className="flex items-baseline justify-between gap-4">
@@ -142,10 +142,10 @@ export default async function CulturePage() {
 
           {/* Work Anniversaries */}
           <div>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-black sm:text-[26px]">
+            <h2 data-gsap-split className="font-display text-2xl font-bold tracking-tight text-black sm:text-[26px]">
               Work Anniversaries
             </h2>
-            <div className="mt-6 divide-y divide-black/10 border-t border-black/10">
+            <div data-gsap-children className="mt-6 divide-y divide-black/10 border-t border-black/10">
               {anniversaries.map((person) => (
                 <div key={person.id} className="py-5">
                   <div className="flex items-baseline justify-between gap-4">

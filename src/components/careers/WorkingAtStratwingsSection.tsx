@@ -103,6 +103,7 @@ export function WorkingAtStratwingsSection() {
           {/* Cell 1: Open top-left heading matching 3x2 asymmetric layout */}
           <div className="flex flex-col justify-start pt-1 sm:col-span-2 lg:col-span-1 lg:pr-8">
             <h2
+              data-gsap-split
               id="working-at-stratwings-heading"
               className="font-display text-[32px] font-bold leading-[1.14] tracking-[-0.025em] text-black sm:text-[38px] lg:text-[42px]"
             >

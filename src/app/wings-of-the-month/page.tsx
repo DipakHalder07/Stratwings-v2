@@ -27,7 +27,7 @@ export default function MonthInANutshellPage() {
 
       {/* Centered editorial headline matching our live reference */}
       <section className="relative z-[1] bg-white px-[5%] pt-12 pb-10 sm:pt-16 sm:pb-14 lg:pt-20 lg:pb-16">
-        <h1 className="text-center font-display text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-black sm:text-[42px] lg:text-[48px]">
+        <h1 data-gsap-split className="text-center font-display text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-black sm:text-[42px] lg:text-[48px]">
           Wings of the Month
         </h1>
       </section>
@@ -39,7 +39,7 @@ export default function MonthInANutshellPage() {
       >
         <ul className="mx-auto grid max-w-[1440px] grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {editions.map((edition) => (
-            <li key={edition.slug}>
+            <li key={edition.slug} data-gsap-stagger-item>
               <Link
                 href={`/wings-of-the-month/${edition.slug}`}
                 data-cursor-text="Read Edition"

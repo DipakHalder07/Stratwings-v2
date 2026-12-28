@@ -43,6 +43,7 @@ export function AboutFoundersSection() {
       <div className="w-full">
         {/* Centered Editorial Heading mixing Bold Sans + Italic Serif */}
         <h2
+          data-gsap-split
           id="about-founders-heading"
           className="text-center font-display text-[32px] font-bold leading-[1.15] tracking-[-0.025em] text-black sm:text-[42px] lg:text-[50px]"
         >

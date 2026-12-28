@@ -135,7 +135,9 @@ export default function PricingPage() {
       {/* Interactive Quote Calculator */}
       <section className="py-16 md:py-22">
         <div className="container-editorial">
-          <QuoteCalculator options={CALCULATOR_SERVICES} />
+          <div data-gsap-reveal>
+            <QuoteCalculator options={CALCULATOR_SERVICES} />
+          </div>
         </div>
       </section>
     </GsapPageReveal>

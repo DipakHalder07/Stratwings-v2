@@ -135,10 +135,10 @@ export function AboutPrinciplesSection({
       <div className="w-full">
         {/* Centered clean heading + simplified subtitle */}
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-display text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-black sm:text-[40px] lg:text-[46px]">
+          <h2 data-gsap-split className="font-display text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-black sm:text-[40px] lg:text-[46px]">
             {title}
           </h2>
-          <p className="mt-3.5 text-[15px] leading-[1.6] text-[#555555] sm:text-base">
+          <p data-gsap-reveal className="mt-3.5 text-[15px] leading-[1.6] text-[#555555] sm:text-base">
             {subtitle}
           </p>
         </div>

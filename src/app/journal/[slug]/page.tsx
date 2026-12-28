@@ -141,12 +141,12 @@ async function JournalArticleContent({ params }: JournalArticleProps) {
 
       <article className="relative z-[1] bg-white px-[5%] text-black">
         <div className="mx-auto max-w-[80rem] pb-16 pt-16 md:pb-24 md:pt-24 lg:pt-28">
-          <h1 className="text-[24px] font-semibold leading-[1.2] text-black sm:pb-5 sm:text-[2.25rem] sm:font-bold md:text-[2.75rem] lg:text-[48px]">
+          <h1 data-gsap-split className="text-[24px] font-semibold leading-[1.2] text-black sm:pb-5 sm:text-[2.25rem] sm:font-bold md:text-[2.75rem] lg:text-[48px]">
             {post.title}
           </h1>
 
           {/* Publish Date + Share Bar */}
-          <div className="mt-8 flex w-full flex-col items-start sm:flex-row sm:items-end sm:justify-between md:mt-10 lg:mt-8">
+          <div data-gsap-hero-fade className="mt-8 flex w-full flex-col items-start sm:flex-row sm:items-end sm:justify-between md:mt-10 lg:mt-8">
             <p className="flex text-sm leading-[1.5] text-black max-[479px]:mb-4">
               <time dateTime={post.publishedAt}>{post.displayDate}</time>
             </p>
@@ -164,7 +164,7 @@ async function JournalArticleContent({ params }: JournalArticleProps) {
           />
 
           {/* Clean Centered Prose Column */}
-          <div className="mt-10 sm:mb-8 sm:px-[10%] md:mb-12 md:mt-14 lg:mb-0 lg:mt-16">
+          <div data-gsap-children className="mt-10 sm:mb-8 sm:px-[10%] md:mb-12 md:mt-14 lg:mb-0 lg:mt-16">
             <MDXRemote
               source={post.content}
               components={mdxComponents}

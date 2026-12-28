@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CAL_POPUP_ATTRS } from "@/lib/cal";
 import { createPageMetadata } from "@/lib/seo/metadata";
+import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from "@/lib/seo/jsonld";
 import { AboutPrinciplesSection } from "@/components/about/AboutPrinciplesSection";
@@ -52,7 +53,7 @@ export const metadata = createPageMetadata({
 
 export default function AboutPage() {
   return (
-    <div className="bg-white text-black">
+    <GsapPageReveal className="bg-white text-black">
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: "Home", path: "/" },
@@ -83,14 +84,14 @@ export default function AboutPage() {
         <section className="relative z-[1] px-5 pt-16 pb-10 sm:px-9 sm:pt-24 sm:pb-12 lg:px-[72px]">
           <div className="grid w-full grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
             <div className="lg:col-span-7">
-              <h1 className="font-display text-[34px] font-bold leading-[1.12] tracking-[-0.028em] text-black sm:text-[46px] lg:text-[54px]">
+              <h1 data-gsap-split className="font-display text-[34px] font-bold leading-[1.12] tracking-[-0.028em] text-black sm:text-[46px] lg:text-[54px]">
                 Built by people who care{" "}
                 <span className="sm:block">about the work</span>
               </h1>
             </div>
 
             <div className="lg:col-span-5 lg:flex lg:flex-col lg:items-end">
-              <div className="w-full max-w-md">
+              <div data-gsap-hero-fade className="w-full max-w-md">
                 <p className="text-[15px] leading-[1.6] text-[#555555] sm:text-base">
                   We&apos;re a team in Siliguri who values clear thinking, open collaboration, and
                   work that holds up over time.
@@ -125,11 +126,11 @@ export default function AboutPage() {
       {/* 3. Asymmetric 29% / 70% Mission Narrative Split */}
       <section className="relative z-[1] bg-white px-5 pt-6 pb-[5%] sm:px-9 sm:pt-10 lg:px-[72px]">
         <div className="flex w-full flex-col gap-[25px] md:flex-row md:gap-0">
-          <h2 className="text-xl font-bold leading-[1.6] text-black md:w-[29%] md:shrink-0 lg:text-[26px]">
+          <h2 data-gsap-split className="text-xl font-bold leading-[1.6] text-black md:w-[29%] md:shrink-0 lg:text-[26px]">
             Our mission: bringing flagship creative craft and measurable growth across India.
           </h2>
 
-          <div className="flex flex-col gap-[1.4em] text-base leading-[1.2] text-black md:pl-10 md:leading-[1.4] min-[1440px]:w-[70%]">
+          <div data-gsap-children className="flex flex-col gap-[1.4em] text-base leading-[1.2] text-black md:pl-10 md:leading-[1.4] min-[1440px]:w-[70%]">
             <p>
               Stratwings was founded in 2023 in Siliguri with one clear conviction: ambitious
               hospitality, lifestyle, retail, and growth-stage brands outside metro agency rooms
@@ -169,6 +170,6 @@ export default function AboutPage() {
         title="Principles That Matter"
         subtitle="Eight clear standards our Siliguri studio works by on every shoot, campaign, and website build."
       />
-    </div>
+    </GsapPageReveal>
   );
 }

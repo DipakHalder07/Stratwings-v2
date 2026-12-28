@@ -25,7 +25,7 @@ export function SolutionsAccordion({ items }: SolutionsAccordionProps) {
   return (
     <div className="sm:px-[5%]">
       <div className="mx-auto max-w-3xl">
-        <div className="pt-8 sm:pt-0 sm:pb-12 xl:py-0">
+        <div data-gsap-children className="pt-8 sm:pt-0 sm:pb-12 xl:py-0">
           {items.map((item, idx) => {
             const isOpen = openId === item.id;
             const panelId = `${baseId}-${item.id}`;

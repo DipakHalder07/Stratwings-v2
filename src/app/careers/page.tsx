@@ -4,6 +4,7 @@ import { OPEN_ROLES } from "@data/careers";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { WorkingAtStratwingsSection } from "@/components/careers/WorkingAtStratwingsSection";
 import { CareersClientSection } from "@/components/careers/CareersClientSection";
+import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { Marquee } from "@/components/shared/Marquee";
 
 export const metadata = createPageMetadata({
@@ -83,7 +84,7 @@ function GalleryCard({ frame }: { frame: GalleryFrame }) {
 
 export default function CareersPage() {
   return (
-    <div className="bg-white text-black">
+    <GsapPageReveal className="bg-white text-black">
       {/* 1 & 2. Clean White Hero + Two-Row Photo Gallery with 2 Soft Blue Blur Gradients extending behind transparent header */}
       <div className="relative isolate -mt-16 overflow-hidden bg-white pt-16 text-black lg:-mt-[67.6px] lg:pt-[67.6px]">
         {/* Two diagonal top-right to bottom-left blurred blue light-beam gradients on white canvas */}
@@ -99,7 +100,7 @@ export default function CareersPage() {
         {/* Centered Hero Copy + Single Primary CTA */}
         <section className="relative z-[1] px-[5%] pt-16 pb-12 text-center sm:pt-24 sm:pb-16">
           <div className="mx-auto max-w-3xl">
-            <h1 className="font-display text-[36px] font-bold leading-[1.12] tracking-[-0.025em] text-black sm:text-[50px] lg:text-[62px]">
+            <h1 data-gsap-split className="font-display text-[36px] font-bold leading-[1.12] tracking-[-0.025em] text-black sm:text-[50px] lg:text-[62px]">
               Build the Work You&apos;ll
               <span className="block">
                 Be{" "}
@@ -108,11 +109,11 @@ export default function CareersPage() {
                 </span>
               </span>
             </h1>
-            <p className="mx-auto mt-4 max-w-xl text-[15px] leading-[1.6] text-[#555555] sm:text-base">
+            <p data-gsap-hero-fade className="mx-auto mt-4 max-w-xl text-[15px] leading-[1.6] text-[#555555] sm:text-base">
               Build standout brands, films, and websites with our Siliguri studio. Explore how we
               work and send your application below.
             </p>
-            <div className="mt-7 flex justify-center">
+            <div data-gsap-hero-fade className="mt-7 flex justify-center">
               <a
                 href="#apply"
                 className="inline-flex h-12 items-center justify-center gap-2.5 rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-7 font-display text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] cursor-pointer"
@@ -162,6 +163,6 @@ export default function CareersPage() {
       >
         <CareersClientSection roles={OPEN_ROLES} />
       </section>
-    </div>
+    </GsapPageReveal>
   );
 }

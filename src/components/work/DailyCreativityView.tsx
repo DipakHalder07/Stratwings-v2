@@ -120,7 +120,7 @@ export function DailyCreativityView() {
     <>
       <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-y-14">
         {sets.map((set, idx) => (
-          <div key={set.title} className={LAYOUT[idx]?.cell}>
+          <div key={set.title} data-gsap-stagger-item className={LAYOUT[idx]?.cell}>
             <BannerCarousel
               brand={set.brand}
               title={set.title}

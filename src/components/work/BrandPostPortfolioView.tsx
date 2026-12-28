@@ -69,7 +69,7 @@ export function BrandPostPortfolioView({
         className="px-[5%] pt-4 pb-14 md:pb-18"
       >
         <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-          <h2 className="text-[24px] font-bold leading-[1.2] text-black sm:text-[32px]">
+          <h2 data-gsap-split className="text-[24px] font-bold leading-[1.2] text-black sm:text-[32px]">
             Visual Identities &amp; Brand Marks
           </h2>
           <p className="text-sm text-[#555555]">
@@ -77,7 +77,7 @@ export function BrandPostPortfolioView({
           </p>
         </div>
 
-        <ul className="grid grid-cols-2 border-t border-l border-black/15 sm:grid-cols-3 lg:grid-cols-5">
+        <ul data-gsap-reveal className="grid grid-cols-2 border-t border-l border-black/15 sm:grid-cols-3 lg:grid-cols-5">
           {logos.map((logo) => {
             const inner = (
               <div className="flex h-full flex-col items-center justify-between gap-4 p-6 sm:p-7">
@@ -123,7 +123,7 @@ export function BrandPostPortfolioView({
         className="px-[5%] pb-20 md:pb-24"
       >
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <h2 className="text-[24px] font-bold leading-[1.2] text-black sm:text-[32px]">
+          <h2 data-gsap-split className="text-[24px] font-bold leading-[1.2] text-black sm:text-[32px]">
             Feed Creatives, Carousels &amp; Campaign Artwork
           </h2>
 
@@ -156,7 +156,7 @@ export function BrandPostPortfolioView({
 
         <ul className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {filteredPosts.map((post, idx) => (
-            <li key={post.id} className="flex flex-col">
+            <li key={post.id} data-gsap-stagger-item className="flex flex-col">
               <button
                 type="button"
                 data-cursor-text={post.slides ? "View Carousel" : "View Now"}
