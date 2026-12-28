@@ -8,6 +8,7 @@ import {
   COMMERCIAL_VIDEOS,
   VERTICAL_REELS_PORTFOLIO,
   WEBSITE_PORTFOLIO,
+  type WebsitePortfolioItem,
 } from "@data/portfolios";
 import { Lightbox } from "@/components/shared/Lightbox";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
@@ -15,11 +16,9 @@ import {
   CuetoneFeedCard,
   type CuetoneCardSourceRect,
 } from "@/components/work/CuetoneFeedCard";
-import {
-  getReelFeedMeta,
-  packCuetoneBento,
-  type BentoOrientation,
-} from "@/components/work/cuetone-bento";
+import { WEBSITE_CARD_RATIO, WebsiteFeedCard } from "@/components/work/WebsiteFeedCard";
+import { JustifiedFeed } from "@/components/work/JustifiedFeed";
+import { getReelFeedMeta } from "@/components/work/reel-meta";
 import {
   FilmTheatreModal,
   type SourceRect,
@@ -49,7 +48,6 @@ type MixedWorkItem =
   | {
       id: string;
       kind: "video";
-      orientation: BentoOrientation;
       title: string;
       tag: string;
       ctaLabel: string;
@@ -59,13 +57,20 @@ type MixedWorkItem =
   | {
       id: string;
       kind: "photo";
-      orientation: BentoOrientation;
       title: string;
       tag: string;
       ctaLabel: string;
       image: MediaAsset;
       slides?: MediaAsset[];
-    };
+    }
+  | { id: string; kind: "website"; site: WebsitePortfolioItem };
+
+/** Width divided by height of the image a card shows at rest. */
+function mediaRatio(item: MixedWorkItem): number {
+  if (item.kind === "website") return WEBSITE_CARD_RATIO;
+  const image = item.kind === "video" ? item.video.poster : item.image;
+  return image.width / image.height;
+}
 
 /** Strips redundant leading `"Brand Name: "` prefix so the bold brand line isn't repeated. */
 function formatHeadline(headline: string, clientName: string): string {
@@ -117,8 +122,8 @@ export function PortfolioExplorer({
     });
   }, [clients, activeIndustry, activeService]);
 
-  // "All" tab combines Commercial Films + Vertical Reels + Brand & Posts + Websites in one unified top bento grid
-  const packedAllWork = React.useMemo(() => {
+  // "All" tab combines Commercial Films + Vertical Reels + Brand & Posts + Websites in one unified feed
+  const allWork = React.useMemo(() => {
     const seenSrc = new Set<string>();
     const seenVideoUrl = new Set<string>();
 
@@ -130,7 +135,6 @@ export function PortfolioExplorer({
       filmItems.push({
         id: item.id,
         kind: "video",
-        orientation: "landscape",
         title: item.title,
         tag: item.client.toLowerCase().replace(/[^a-z0-9]+/g, ""),
         ctaLabel: "Watch Film",
@@ -148,7 +152,6 @@ export function PortfolioExplorer({
       reelItems.push({
         id: `all-${reel.id}`,
         kind: "video",
-        orientation: "portrait",
         title: meta.title,
         tag: meta.tag,
         ctaLabel: "Watch Reel",
@@ -170,7 +173,6 @@ export function PortfolioExplorer({
       brandPostItems.push({
         id: `all-${post.id}`,
         kind: "photo",
-        orientation: post.height > post.width ? "portrait" : "landscape",
         title: post.title,
         tag: post.client.toLowerCase().replace(/[^a-z0-9]+/g, ""),
         ctaLabel: post.slides ? `View ${post.slides.length} Slides` : "View Creative",
@@ -187,17 +189,13 @@ export function PortfolioExplorer({
       seenSrc.add(site.image.src);
       websiteItems.push({
         id: `all-${site.id}`,
-        kind: "photo",
-        orientation: "landscape",
-        title: site.title,
-        tag: site.brand.toLowerCase().replace(/[^a-z0-9]+/g, ""),
-        ctaLabel: "Preview Build",
-        image: site.image,
+        kind: "website",
+        site,
       });
       if (websiteItems.length >= 3) break;
     }
 
-    // Round-robin media types before packing into balanced landscape + portrait 12-col bento rows
+    // Round-robin media types so rows mix films, reels, banners, and websites
     const interleaved: MixedWorkItem[] = [];
     const maxLen = Math.max(
       filmItems.length,
@@ -212,15 +210,14 @@ export function PortfolioExplorer({
       if (websiteItems[i]) interleaved.push(websiteItems[i]!);
     }
 
-    return packCuetoneBento(interleaved, { includeFourPortraitRow: true });
+    return interleaved;
   }, []);
 
   const allPhotoAssets = React.useMemo<MediaAsset[]>(() => {
-    return packedAllWork
-      .map((entry) => entry.item)
+    return allWork
       .filter((item): item is Extract<MixedWorkItem, { kind: "photo" }> => item.kind === "photo")
       .map((item) => item.image);
-  }, [packedAllWork]);
+  }, [allWork]);
 
   const resetAllFilters = () => {
     const params = new URLSearchParams(searchParams.toString());
@@ -347,44 +344,48 @@ export function PortfolioExplorer({
         className="relative z-[1] bg-white px-[5%] pb-[5%]"
       >
         {activeTab === "all" ? (
-          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-flow-dense lg:grid-cols-12 lg:auto-rows-[clamp(7rem,9.5vw,12rem)] lg:gap-[clamp(0.75rem,1.2vw,1.25rem)]">
-            {packedAllWork.map(({ item, spanClass }, idx) => (
-              <CuetoneFeedCard
-                key={item.id}
-                title={item.title}
-                tag={item.tag}
-                kind={item.kind}
-                ctaLabel={item.ctaLabel}
-                orientation={item.orientation}
-                slides={item.kind === "photo" ? item.slides : undefined}
-                imageSrc={item.kind === "video" ? item.video.poster.src : item.image.src}
-                imageAlt={item.kind === "video" ? item.video.poster.alt : item.image.alt}
-                imageWidth={
-                  item.kind === "video" ? item.video.poster.width : item.image.width
-                }
-                imageHeight={
-                  item.kind === "video" ? item.video.poster.height : item.image.height
-                }
-                videoUrl={item.kind === "video" ? item.video.url : undefined}
-                spanClass={spanClass}
-                priority={idx < 4}
-                onSelect={(rect: CuetoneCardSourceRect) => {
-                  if (item.kind === "video") {
-                    setActiveFilm({
-                      video: item.video,
-                      clientName: item.clientName,
-                      originRect: rect,
-                    });
-                  } else {
-                    const photoIdx = allPhotoAssets.findIndex(
-                      (img) => img.src === item.image.src
-                    );
-                    setLightboxIndex(photoIdx >= 0 ? photoIdx : 0);
+          <JustifiedFeed
+            items={allWork}
+            ratioOf={mediaRatio}
+            renderItem={(item, idx) =>
+              item.kind === "website" ? (
+                <WebsiteFeedCard key={item.id} item={item.site} priority={idx < 4} />
+              ) : (
+                <CuetoneFeedCard
+                  key={item.id}
+                  title={item.title}
+                  tag={item.tag}
+                  kind={item.kind}
+                  ctaLabel={item.ctaLabel}
+                  slides={item.kind === "photo" ? item.slides : undefined}
+                  imageSrc={item.kind === "video" ? item.video.poster.src : item.image.src}
+                  imageAlt={item.kind === "video" ? item.video.poster.alt : item.image.alt}
+                  imageWidth={
+                    item.kind === "video" ? item.video.poster.width : item.image.width
                   }
-                }}
-              />
-            ))}
-          </ul>
+                  imageHeight={
+                    item.kind === "video" ? item.video.poster.height : item.image.height
+                  }
+                  videoUrl={item.kind === "video" ? item.video.url : undefined}
+                  priority={idx < 4}
+                  onSelect={(rect: CuetoneCardSourceRect) => {
+                    if (item.kind === "video") {
+                      setActiveFilm({
+                        video: item.video,
+                        clientName: item.clientName,
+                        originRect: rect,
+                      });
+                    } else {
+                      const photoIdx = allPhotoAssets.findIndex(
+                        (img) => img.src === item.image.src
+                      );
+                      setLightboxIndex(photoIdx >= 0 ? photoIdx : 0);
+                    }
+                  }}
+                />
+              )
+            }
+          />
         ) : activeTab === "daily-creativity" ? (
           <DailyCreativityView />
         ) : filteredClients.length > 0 ? (

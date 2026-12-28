@@ -169,7 +169,7 @@ export function BrandPostPortfolioView({
                     setLightboxIndex(idx);
                   }
                 }}
-                className="group relative block aspect-square w-full overflow-hidden rounded-[10px] bg-[#e6e5e5] text-left cursor-pointer"
+                className="group relative block aspect-[4/5] w-full overflow-hidden rounded-[10px] bg-[#e6e5e5] text-left cursor-pointer"
               >
                 <SkeletonImage
                   src={post.src}

@@ -215,24 +215,6 @@ export function SiteHeader({
 
             <button
               type="button"
-              aria-expanded={activeMenu === "about"}
-              aria-controls="header-mega-panel"
-              onMouseEnter={() => handleHoverOpen("about")}
-              onMouseLeave={scheduleClose}
-              onClick={() => handleTriggerClick("about")}
-              className={cn(
-                "inline-flex items-center gap-2 py-1.5 text-[14px] font-medium cursor-pointer",
-                hasOpenMenu && activeMenu !== "about"
-                  ? "text-black/35 hover:text-black"
-                  : "text-black"
-              )}
-            >
-              <span>About</span>
-              <NavChevron rotated={activeMenu === "about"} />
-            </button>
-
-            <button
-              type="button"
               aria-expanded={activeMenu === "resources"}
               aria-controls="header-mega-panel"
               onMouseEnter={() => handleHoverOpen("resources")}
@@ -247,6 +229,24 @@ export function SiteHeader({
             >
               <span>Resources</span>
               <NavChevron rotated={activeMenu === "resources"} />
+            </button>
+
+            <button
+              type="button"
+              aria-expanded={activeMenu === "about"}
+              aria-controls="header-mega-panel"
+              onMouseEnter={() => handleHoverOpen("about")}
+              onMouseLeave={scheduleClose}
+              onClick={() => handleTriggerClick("about")}
+              className={cn(
+                "inline-flex items-center gap-2 py-1.5 text-[14px] font-medium cursor-pointer",
+                hasOpenMenu && activeMenu !== "about"
+                  ? "text-black/35 hover:text-black"
+                  : "text-black"
+              )}
+            >
+              <span>About</span>
+              <NavChevron rotated={activeMenu === "about"} />
             </button>
 
             <Link

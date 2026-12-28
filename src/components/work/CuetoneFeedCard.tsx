@@ -27,14 +27,14 @@ interface CuetoneFeedCardProps {
   /** Optional carousel stills for multi-segment story bar playback on photo cards */
   slides?: MediaAsset[];
   videoUrl?: string;
-  orientation?: "landscape" | "portrait";
-  spanClass?: string;
   priority?: boolean;
   onSelect: (rect: CuetoneCardSourceRect, slideIndex: number) => void;
 }
 
 const STORY_SEGMENT_MS = 2600;
 const HOVER_INTENT_MS = 140;
+/** Keeps a lone vertical card, or a film on a very wide screen, from outgrowing the viewport. */
+export const MAX_CARD_HEIGHT_PX = 840;
 
 /**
  * Shared Cuetone `.feed` bento card used across `/work`, `/work/videos` and case studies.
@@ -52,23 +52,17 @@ export function CuetoneFeedCard({
   imageHeight,
   slides,
   videoUrl,
-  orientation = "landscape",
-  spanClass = "lg:col-span-6 lg:row-span-2",
   priority = false,
   onSelect,
 }: CuetoneFeedCardProps) {
   const containerRef = React.useRef<HTMLButtonElement>(null);
   const hoverTimerRef = React.useRef<number | null>(null);
   const videoFillRef = React.useRef<HTMLSpanElement>(null);
-  const toastTimerRef = React.useRef<number | null>(null);
   const prefersReducedMotion = useReducedMotion();
-  const [isLiked, setIsLiked] = React.useState(false);
-  const [likeBurst, setLikeBurst] = React.useState(0);
   const [isActive, setIsActive] = React.useState(false);
   const [isVideoReady, setIsVideoReady] = React.useState(false);
   const [showExtraSlides, setShowExtraSlides] = React.useState(false);
   const [activeSlide, setActiveSlide] = React.useState(0);
-  const [copiedToast, setCopiedToast] = React.useState(false);
 
   const photoSlides = React.useMemo<MediaAsset[]>(() => {
     if (slides && slides.length > 0) return slides;
@@ -82,6 +76,7 @@ export function CuetoneFeedCard({
     ];
   }, [imageAlt, imageHeight, imageSrc, imageWidth, slides]);
 
+  const ratio = imageWidth / imageHeight;
   const segmentCount = kind === "video" ? 1 : photoSlides.length;
 
   const activate = (delay: number) => {
@@ -113,9 +108,6 @@ export function CuetoneFeedCard({
 
   React.useEffect(() => {
     return () => {
-      if (toastTimerRef.current) {
-        window.clearTimeout(toastTimerRef.current);
-      }
       if (hoverTimerRef.current) {
         window.clearTimeout(hoverTimerRef.current);
       }
@@ -133,24 +125,6 @@ export function CuetoneFeedCard({
     );
   };
 
-  const handleShare = async () => {
-    const shareUrl = typeof window !== "undefined" ? window.location.href : "";
-    try {
-      if (typeof navigator !== "undefined" && navigator.clipboard && shareUrl) {
-        await navigator.clipboard.writeText(shareUrl);
-      }
-    } catch {
-      // Ignore clipboard permission errors cleanly
-    }
-    setCopiedToast(true);
-    if (toastTimerRef.current) {
-      window.clearTimeout(toastTimerRef.current);
-    }
-    toastTimerRef.current = window.setTimeout(() => {
-      setCopiedToast(false);
-    }, 1800);
-  };
-
   return (
     <li
       onPointerMove={(e) => {
@@ -165,13 +139,14 @@ export function CuetoneFeedCard({
         if (e.target.matches(":focus-visible")) activate(0);
       }}
       onBlur={deactivate}
-      className={cn(
-        "feed-card relative list-none overflow-hidden rounded-[clamp(0.75rem,1.2vw,1.5rem)] bg-[#0E0E11]",
-        orientation === "portrait"
-          ? "min-h-[430px] sm:min-h-[380px] lg:min-h-0"
-          : "min-h-[240px] sm:min-h-[280px] lg:min-h-0",
-        spanClass
-      )}
+      className="feed-card relative min-w-0 list-none overflow-hidden rounded-[clamp(0.75rem,1.2vw,1.5rem)] bg-[#0E0E11]"
+      // Width proportional to the media ratio gives every card in a row the same height, uncropped
+      style={{
+        aspectRatio: ratio,
+        // Grow factors that sum below 1 would leave part of the row empty, hence the x100
+        flex: `${ratio * 100} 1 calc(var(--feed-row) * ${ratio})`,
+        maxWidth: `min(100%, ${Math.round(ratio * MAX_CARD_HEIGHT_PX)}px)`,
+      }}
     >
       <button
         ref={containerRef}
@@ -193,9 +168,9 @@ export function CuetoneFeedCard({
               skeletonTone="dark"
               skeletonSize="md"
               sizes={
-                orientation === "portrait"
-                  ? "(min-width: 1024px) 24vw, (min-width: 640px) 46vw, 90vw"
-                  : "(min-width: 1024px) 46vw, (min-width: 640px) 46vw, 90vw"
+                ratio < 1
+                  ? "(min-width: 1024px) 24vw, 46vw"
+                  : "(min-width: 1024px) 54vw, 92vw"
               }
               className={cn(
                 "absolute inset-0 h-full w-full object-cover",
@@ -293,79 +268,15 @@ export function CuetoneFeedCard({
             </div>
           </div>
 
-          {/* `.feed__cap`: Uppercase heavy title + hashtag + crisp white pill CTA */}
-          <div className="feed-cap absolute bottom-4 left-3.5 right-[calc(0.875rem+3.4rem)] z-10 grid justify-items-start gap-[0.35rem] sm:bottom-[clamp(1.1rem,2vw,2rem)] sm:left-[clamp(1rem,1.9vw,2rem)] sm:right-[calc(clamp(1rem,1.9vw,2rem)+3.4rem)]">
+          {/* `.feed__cap`: Uppercase heavy title + hashtag */}
+          <div className="feed-cap absolute bottom-4 left-3.5 right-3.5 z-10 grid justify-items-start gap-[0.35rem] sm:bottom-[clamp(1.1rem,2vw,2rem)] sm:left-[clamp(1rem,1.9vw,2rem)] sm:right-[clamp(1rem,1.9vw,2rem)]">
             <h3 className="font-display text-[clamp(0.95rem,3.4cqw,1.2rem)] font-semibold leading-[1.25] tracking-[-0.01em] text-white [text-wrap:balance]">
               {title}
             </h3>
             <p className="text-[0.8rem] font-normal text-white/80">#{tag}</p>
-            <span className="feed-cta mt-1 hidden items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[0.75rem] font-semibold leading-none text-[#0E0E0F] sm:inline-flex">
-              <span>{ctaLabel}</span>
-              <span aria-hidden="true">→</span>
-            </span>
           </div>
         </div>
       </button>
-
-      {/* Sibling `.feed__rail` bottom-right controls */}
-      <div className="feed-rail pointer-events-none absolute right-4 bottom-4 z-20 flex flex-col items-center gap-[0.6rem] sm:right-[clamp(1.25rem,2.2vw,2rem)] sm:bottom-[clamp(1.25rem,2.2vw,2rem)]">
-        <button
-          type="button"
-          aria-pressed={isLiked}
-          aria-label={isLiked ? "Unlike item" : "Like item"}
-          onClick={() => {
-            setIsLiked((prev) => {
-              const next = !prev;
-              if (next) setLikeBurst((b) => b + 1);
-              return next;
-            });
-          }}
-          className={cn(
-            "feed-act pointer-events-auto relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#0E0E0F]/50 text-white",
-            isLiked && "is-liked"
-          )}
-        >
-          <svg
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            className="h-5 w-5 overflow-visible fill-none stroke-white [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:1.9]"
-          >
-            <path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.7 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.5 0 5.7 3.5 4.5 6.8-1.8 4.6-9.3 9.2-9.3 9.2Z" />
-          </svg>
-          {[1, 2, 3, 4, 5, 6].map((n) => (
-            <span
-              key={`${likeBurst}-${n}`}
-              aria-hidden="true"
-              className={cn("feed-spark", likeBurst > 0 && isLiked && "is-go")}
-              style={{ ["--a" as string]: `${n * 60 - 30}deg` }}
-            />
-          ))}
-        </button>
-
-        <button
-          type="button"
-          aria-label={`Share ${title}`}
-          onClick={() => void handleShare()}
-          className="feed-act pointer-events-auto relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#0E0E0F]/50 text-white"
-        >
-          <span
-            aria-live="polite"
-            className={cn(
-              "feed-toast pointer-events-none absolute right-[calc(100%+0.6rem)] whitespace-nowrap rounded-full bg-white text-xs font-semibold text-[#0E0E0F]",
-              copiedToast ? "is-on px-3 py-1" : "p-0"
-            )}
-          >
-            {copiedToast ? "Copied!" : ""}
-          </span>
-          <svg
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            className="h-5 w-5 fill-none stroke-white [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:1.9]"
-          >
-            <path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5 21 3Z" />
-          </svg>
-        </button>
-      </div>
     </li>
   );
 }

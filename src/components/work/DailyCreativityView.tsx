@@ -20,26 +20,70 @@ const BANNER_SETS: BannerSet[] = [
     title: "School admissions campaign",
     postIds: ["bp-hirs-carousel", "bp-hirs-admissions"],
   },
+  { brand: "Nouri", title: "Coffee, drip by drip", postIds: ["bp-nouri-coffee-carousel"] },
+  { brand: "Nouri", title: "Dark hot chocolate", postIds: ["bp-nouri-hot-chocolate-carousel"] },
+  { brand: "SpecsBunker", title: "Why sunglasses?", postIds: ["bp-specsbunker-carousel"] },
+  { brand: "Gokul Fresh", title: "Wedding mithai boxes", postIds: ["bp-gokul-fresh-carousel"] },
   {
     brand: "Gokul Fresh",
     title: "Artisan mithai collection",
     postIds: ["bp-gokul-fresh-artisan-carousel"],
   },
-  { brand: "SpecsBunker", title: "Why sunglasses?", postIds: ["bp-specsbunker-carousel"] },
-  { brand: "Gokul Fresh", title: "Wedding mithai boxes", postIds: ["bp-gokul-fresh-carousel"] },
+  { brand: "Nouri", title: "Berry Blast bowl", postIds: ["bp-nouri-berry-carousel"] },
   { brand: "Gokul Fresh", title: "Mango season specials", postIds: ["bp-gokul-fresh-mango-carousel"] },
+  { brand: "Nouri", title: "Launch teaser", postIds: ["bp-nouri-teaser-carousel"] },
+  {
+    brand: "LOD Siliguri",
+    title: "Party night posters",
+    postIds: ["bp-lod-one-last-dance", "bp-lod-nye-lineup", "bp-lod-doom", "bp-lod-santa"],
+  },
+  { brand: "LOD Siliguri", title: "Winter dessert specials", postIds: ["bp-lod-winter-carousel"] },
+  {
+    brand: "Hashtag Siliguri",
+    title: "The Last Hangover 2026",
+    postIds: ["bp-hashtag-dj-simran", "bp-hashtag-last-hangover"],
+  },
+  { brand: "Hashtag Siliguri", title: "Santa has a gift", postIds: ["bp-hashtag-santa-gift"] },
+  { brand: "Hashtag Siliguri", title: "Your perfect pour", postIds: ["bp-hashtag-perfect-pour"] },
+  {
+    brand: "Raag",
+    title: "New Year's Eve posters",
+    postIds: [
+      "bp-raag-final-chapter",
+      "bp-raag-nye-live",
+      "bp-raag-nye-edition",
+      "bp-raag-unlimited-food",
+      "bp-raag-new-beginnings",
+    ],
+  },
 ];
 
+const WIDE = { cell: "lg:col-span-6", slide: "w-full lg:w-[calc((100%-0.75rem)/2)]" };
+const SINGLE = { cell: "lg:col-span-4", slide: "w-full" };
+
 /**
- * Leaves no empty cells: large screens run two wide carousels (two banners each) over three single
- * ones; tablets run a 2x2 grid with a wide final carousel; phones stack single carousels.
+ * Leaves no empty cells: large screens run rows of two wide carousels (two banners each) with rows of
+ * three single ones; tablets run two columns with a wide final carousel; phones stack.
  */
 const LAYOUT = [
-  { cell: "lg:col-span-6", slide: "w-full lg:w-[calc((100%-0.75rem)/2)]" },
-  { cell: "lg:col-span-6", slide: "w-full lg:w-[calc((100%-0.75rem)/2)]" },
-  { cell: "lg:col-span-4", slide: "w-full" },
-  { cell: "lg:col-span-4", slide: "w-full" },
-  { cell: "sm:col-span-2 lg:col-span-4", slide: "w-full sm:w-[calc((100%-0.75rem)/2)] lg:w-full" },
+  WIDE,
+  WIDE,
+  SINGLE,
+  SINGLE,
+  SINGLE,
+  WIDE,
+  WIDE,
+  WIDE,
+  WIDE,
+  SINGLE,
+  SINGLE,
+  SINGLE,
+  SINGLE,
+  SINGLE,
+  {
+    cell: "sm:col-span-2 lg:col-span-4",
+    slide: "w-full sm:w-[calc((100%-0.75rem)/2)] lg:w-full",
+  },
 ];
 
 function getSlides(postIds: string[]): MediaAsset[] {

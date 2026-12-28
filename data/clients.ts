@@ -1,3 +1,45 @@
+import {
+  RAAG_FINAL_CHAPTER_POSTER,
+  RAAG_JINGLE_RAVE_REEL,
+  RAAG_NEW_BEGINNINGS_POSTER,
+  RAAG_NYE_EDITION_POSTER,
+  RAAG_NYE_LIVE_POSTER,
+  RAAG_RHYTHM_FILM,
+  RAAG_UNLIMITED_FOOD_POSTER,
+  raagPostUrl,
+} from "@data/raag-media";
+import {
+  HASHTAG_CAKE_MIXING_REEL,
+  HASHTAG_DJ_SIMRAN_POSTER,
+  HASHTAG_HANGOVER_POSTER,
+  HASHTAG_HANGOVER_REEL,
+  HASHTAG_PERFECT_POUR_SLIDES,
+  HASHTAG_SANTA_SLIDES,
+  HASHTAG_WINTER_MENU_REEL,
+  hashtagPostUrl,
+} from "@data/hashtag-media";
+import {
+  LOD_DOOM_POSTER,
+  LOD_FOOD_REEL,
+  LOD_NYE_LINEUP_POSTER,
+  LOD_ONE_LAST_DANCE_POSTER,
+  LOD_SANTA_POSTER,
+  LOD_VIBE_REEL,
+  LOD_WINTER_DESSERT_REEL,
+  LOD_WINTER_SLIDES,
+  lodPostUrl,
+} from "@data/lod-media";
+import {
+  NOURI_BERRY_SLIDES,
+  NOURI_CHRISTMAS_REEL,
+  NOURI_COFFEE_SLIDES,
+  NOURI_GOOD_HEALTH_REEL,
+  NOURI_HOT_CHOCOLATE_REEL,
+  NOURI_HOT_CHOCOLATE_SLIDES,
+  NOURI_OPENING_DAY_REEL,
+  NOURI_TEASER_SLIDES,
+  nouriPostUrl,
+} from "@data/nouri-media";
 import type { ClientCaseStudy } from "@/types/client";
 
 /**
@@ -141,7 +183,34 @@ export const CLIENTS: ClientCaseStudy[] = [
       "We built a warm amber-and-charcoal visual language, directed atmospheric bar and kitchen Reels, and rolled out targeted local nightlife campaigns.",
     bestPosts: [
     ],
-    reels: [],
+    reels: [LOD_VIBE_REEL, LOD_FOOD_REEL, LOD_WINTER_DESSERT_REEL],
+    campaignCarousels: [
+      {
+        title: "One Last Dance: NYE DJ Line-Up",
+        instagramUrl: lodPostUrl("DhctewHT8zX"),
+        slides: [LOD_NYE_LINEUP_POSTER],
+      },
+      {
+        title: "Winter Special Desserts",
+        instagramUrl: lodPostUrl("DhFitqoExWM"),
+        slides: LOD_WINTER_SLIDES,
+      },
+      {
+        title: "One Last Dance: New Year's Eve Party",
+        instagramUrl: lodPostUrl("Dg9_hgTzE6Y"),
+        slides: [LOD_ONE_LAST_DANCE_POSTER],
+      },
+      {
+        title: "Doom's Making His Way to MRP Night",
+        instagramUrl: lodPostUrl("Dg_x9EoT6V4"),
+        slides: [LOD_DOOM_POSTER],
+      },
+      {
+        title: "Santa Just Crashed at LOD",
+        instagramUrl: lodPostUrl("DgsFKm1TJAb"),
+        slides: [LOD_SANTA_POSTER],
+      },
+    ],
     stories: [],
     photoshootGallery: [
     ],
@@ -439,6 +508,32 @@ export const CLIENTS: ClientCaseStudy[] = [
         viewsLabel: "Brand Launch Reel",
         instagramUrl: "https://www.instagram.com/stratwings/",
       },
+      NOURI_HOT_CHOCOLATE_REEL,
+      NOURI_OPENING_DAY_REEL,
+      NOURI_GOOD_HEALTH_REEL,
+      NOURI_CHRISTMAS_REEL,
+    ],
+    campaignCarousels: [
+      {
+        title: "Your Coffee Craving Has an Address",
+        instagramUrl: nouriPostUrl("DhKD7OtE12Q"),
+        slides: NOURI_COFFEE_SLIDES,
+      },
+      {
+        title: "Dark Hot Chocolate, Too Thick to Rush",
+        instagramUrl: nouriPostUrl("DhacFjXEcHU"),
+        slides: NOURI_HOT_CHOCOLATE_SLIDES,
+      },
+      {
+        title: "Pink Never Looked So Tempting",
+        instagramUrl: nouriPostUrl("Dgz1Rxdk73G"),
+        slides: NOURI_BERRY_SLIDES,
+      },
+      {
+        title: "Food With Benefits Launch Teaser",
+        instagramUrl: nouriPostUrl("Ddnvq9vEyBP"),
+        slides: NOURI_TEASER_SLIDES,
+      },
     ],
     documentaryVideo: {
       id: "nouri-brand-film",
@@ -572,52 +667,35 @@ export const CLIENTS: ClientCaseStudy[] = [
     approach:
       "We built a 48-hour weekend content engine: on-site Friday shooting, beat-synced vertical reels live by Tuesday, hyperlocal Meta Ads geofenced within 12km, and direct WhatsApp table-reservation funnels.",
     bestPosts: [],
-    reels: [
+    reels: [RAAG_JINGLE_RAVE_REEL],
+    documentaryVideo: RAAG_RHYTHM_FILM,
+    campaignCarousels: [
       {
-        id: "raag-reel-1",
-        title: "Saturday Night Drop: Raag After-Dark Cut",
-        url: "https://www.stratwings.com/assets/video/Reel-03.mp4",
-        provider: "mp4",
-        poster: {
-          src: "/images/real/grand-casa-lobby.jpg",
-          alt: "Vertical cocktail pour reel frame for Raag",
-          width: 900,
-          height: 1600,
-        },
-        duration: "0:24",
-        viewsLabel: "820K views",
-        instagramUrl: "https://www.instagram.com/raaagsiliguri/reel/C-7JtlSg_Bz/",
+        title: "Final Chapter: New Year Eve 2027",
+        instagramUrl: raagPostUrl("DhcOHCpRdLj"),
+        slides: [RAAG_FINAL_CHAPTER_POSTER],
       },
       {
-        id: "raag-reel-2",
-        title: "Bartender Craft: 3-Second Fire Garnish Hook",
-        url: "https://www.stratwings.com/assets/video/hotel-resort/trinity/reel1.mp4",
-        provider: "mp4",
-        poster: {
-          src: "/images/real/trinity-reel1.jpg",
-          alt: "Bar shelves glowing in warm amber light during cocktail reel",
-          width: 900,
-          height: 1600,
-        },
-        duration: "0:19",
-        viewsLabel: "540K views",
-        instagramUrl: "https://www.instagram.com/raaagsiliguri/reel/DDL6ky3Cekd/",
+        title: "NYE Live at Raag",
+        instagramUrl: raagPostUrl("DhfL9XznXp1"),
+        slides: [RAAG_NYE_LIVE_POSTER],
+      },
+      {
+        title: "Final Chapter: NYE Edition",
+        instagramUrl: raagPostUrl("DhfL9XznXp1"),
+        slides: [RAAG_NYE_EDITION_POSTER],
+      },
+      {
+        title: "Unlimited Food & Fusion Cocktails",
+        instagramUrl: raagPostUrl("DhfL9XznXp1"),
+        slides: [RAAG_UNLIMITED_FOOD_POSTER],
+      },
+      {
+        title: "Let's Toast to New Beginnings",
+        instagramUrl: raagPostUrl("DhfL9XznXp1"),
+        slides: [RAAG_NEW_BEGINNINGS_POSTER],
       },
     ],
-    documentaryVideo: {
-      id: "raag-doc-1",
-      title: "Inside Raag: Crafting Siliguri's After-Dark Flagship (Hospitality Reel Cut)",
-      url: "https://www.stratwings.com/assets/video/hotel-resort/istana.mp4",
-      provider: "mp4",
-      poster: {
-        src: "/images/cases/plates/raag-film-name.jpg",
-        alt: "Raag",
-        width: 1280,
-        height: 720,
-      },
-      duration: "01:14",
-      viewsLabel: "Brand Film",
-    },
     stories: [],
     photoshootGallery: [],
     campaigns: [
@@ -1457,8 +1535,8 @@ export const CLIENTS: ClientCaseStudy[] = [
     headlineResult:
       "Hashtag Siliguri: Signature mixology, culinary fire & evening launch films",
     keyStat: {
-      value: "3 Films",
-      label: "Nightlife commercials & mixology Reels for Sevoke Road lounge",
+      value: "6 Videos",
+      label: "Nightlife films & food and drink Reels for Sevoke Road lounge",
     },
     brief:
       "Hashtag Siliguri partnered with Stratwings for its Sevoke Road lounge, resto-pub, and late-night dining showcase at The Planet Mall—producing atmospheric bar films, craft culinary teasers, and vertical social Reels.",
@@ -1512,6 +1590,31 @@ export const CLIENTS: ClientCaseStudy[] = [
         },
         duration: "0:14",
         viewsLabel: "Evening Reel",
+      },
+      HASHTAG_HANGOVER_REEL,
+      HASHTAG_CAKE_MIXING_REEL,
+      HASHTAG_WINTER_MENU_REEL,
+    ],
+    campaignCarousels: [
+      {
+        title: "The Last Hangover: DJ Simran Live",
+        instagramUrl: hashtagPostUrl("DhVbR9UtYp6"),
+        slides: [HASHTAG_DJ_SIMRAN_POSTER],
+      },
+      {
+        title: "Santa Has a Gift for You",
+        instagramUrl: hashtagPostUrl("DguaZ6xo9zD"),
+        slides: HASHTAG_SANTA_SLIDES,
+      },
+      {
+        title: "The Last Hangover 2026",
+        instagramUrl: hashtagPostUrl("DgxBN2VNUnn"),
+        slides: [HASHTAG_HANGOVER_POSTER],
+      },
+      {
+        title: "Your Perfect Pour",
+        instagramUrl: hashtagPostUrl("DfUT6Jbo2C6"),
+        slides: HASHTAG_PERFECT_POUR_SLIDES,
       },
     ],
     commercialFilms: [
@@ -1579,7 +1682,7 @@ export const CLIENTS: ClientCaseStudy[] = [
     ],
     results: {
       counters: [
-        { value: 3, suffix: "", label: "Production Films & Reels" },
+        { value: 6, suffix: "", label: "Production Films & Reels" },
         { value: 2, suffix: "", label: "16:9 Launch & Culinary Cuts" },
         { value: 100, suffix: "%", label: "In-House Shot & Graded" },
       ],

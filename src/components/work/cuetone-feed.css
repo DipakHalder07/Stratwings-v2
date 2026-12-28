@@ -206,6 +206,25 @@
   }
 }
 
+/* Narrow vertical cards on touch screens: title only, so the overlay never covers the reel */
+@media (hover: none) {
+  @container (max-width: 15rem) {
+    .feed-top,
+    .feed-rail {
+      display: none;
+    }
+
+    .feed-cap {
+      right: 0.875rem;
+      bottom: 0.875rem;
+    }
+
+    .feed-cap h3 {
+      font-size: 0.875rem;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .feed-overlay::before,
   .feed-overlay::after,
