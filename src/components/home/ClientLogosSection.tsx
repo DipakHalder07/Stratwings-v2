@@ -21,65 +21,52 @@ const TONE_CLASSES: Record<ClientLogoItem["logoTone"], string> = {
 
 /** Box per logo so wide wordmarks and tall marks carry the same visual weight. */
 const LOGO_BOX: Record<string, string> = {
-  tanishq: "h-[62px] w-[100px] lg:h-[78px] lg:w-[126px]",
-  "grand-casa": "h-[66px] w-[104px] lg:h-[84px] lg:w-[130px]",
-  specsbunker: "h-[56px] w-[116px] lg:h-[70px] lg:w-[146px]",
-  nouri: "h-[42px] w-[124px] lg:h-[52px] lg:w-[154px]",
-  summit: "h-[50px] w-[130px] lg:h-[62px] lg:w-[160px]",
-  "shree-shyam-sweets": "h-[118px] w-[118px] lg:h-[146px] lg:w-[146px]",
-  "gokul-fresh": "h-[70px] w-[74px] lg:h-[88px] lg:w-[92px]",
-  "cosmos-preschool": "h-[58px] w-[132px] lg:h-[72px] lg:w-[166px]",
-  "hirs-siliguri": "h-[54px] w-[136px] lg:h-[66px] lg:w-[172px]",
-  "hashtag-siliguri": "h-[68px] w-[74px] lg:h-[86px] lg:w-[92px]",
-  trinity: "h-[68px] w-[98px] lg:h-[84px] lg:w-[122px]",
-  istana: "h-[78px] w-[78px] lg:h-[98px] lg:w-[98px]",
-  "nidhi-tea": "h-[58px] w-[112px] lg:h-[72px] lg:w-[138px]",
-  "cp-real-estate": "h-[60px] w-[118px] lg:h-[74px] lg:w-[146px]",
-  sunburn: "h-[38px] w-[142px] lg:h-[48px] lg:w-[184px]",
-  "relay-automation": "h-[54px] w-[82px] lg:h-[68px] lg:w-[102px]",
-  "sbm-gold": "h-[28px] w-[146px] lg:h-[34px] lg:w-[190px]",
-  "tea-cartel": "h-[68px] w-[74px] lg:h-[84px] lg:w-[92px]",
-  "bagan-bari": "h-[74px] w-[76px] lg:h-[92px] lg:w-[94px]",
-  designwale: "h-[66px] w-[76px] lg:h-[82px] lg:w-[96px]",
-  nexis: "h-[36px] w-[124px] lg:h-[42px] lg:w-[152px]",
-  vedas: "h-[36px] w-[128px] lg:h-[40px] lg:w-[144px]",
-  zoctor: "h-[34px] w-[120px] lg:h-[38px] lg:w-[136px]",
-  engineerdekho: "h-[26px] w-[136px] lg:h-[28px] lg:w-[158px]",
-  alphabots: "h-[26px] w-[134px] lg:h-[28px] lg:w-[156px]",
-  "ns-jewellers": "h-[78px] w-[58px] lg:h-[96px] lg:w-[72px]",
-  "lod-siliguri": "h-[74px] w-[56px] lg:h-[92px] lg:w-[68px]",
-  raag: "h-[72px] w-[68px] lg:h-[90px] lg:w-[84px]",
+  tanishq: "h-[43px] w-[70px] lg:h-[55px] lg:w-[88px]",
+  "grand-casa": "h-[46px] w-[73px] lg:h-[59px] lg:w-[91px]",
+  specsbunker: "h-[39px] w-[81px] lg:h-[49px] lg:w-[102px]",
+  nouri: "h-[29px] w-[87px] lg:h-[36px] lg:w-[108px]",
+  summit: "h-[35px] w-[91px] lg:h-[43px] lg:w-[112px]",
+  "shree-shyam-sweets": "h-[83px] w-[83px] lg:h-[102px] lg:w-[102px]",
+  "gokul-fresh": "h-[49px] w-[52px] lg:h-[62px] lg:w-[64px]",
+  "cosmos-preschool": "h-[41px] w-[92px] lg:h-[50px] lg:w-[116px]",
+  "hirs-siliguri": "h-[38px] w-[95px] lg:h-[46px] lg:w-[120px]",
+  "hashtag-siliguri": "h-[48px] w-[52px] lg:h-[60px] lg:w-[64px]",
+  trinity: "h-[48px] w-[69px] lg:h-[59px] lg:w-[85px]",
+  istana: "h-[55px] w-[55px] lg:h-[69px] lg:w-[69px]",
+  "nidhi-tea": "h-[41px] w-[78px] lg:h-[50px] lg:w-[97px]",
+  "cp-real-estate": "h-[42px] w-[83px] lg:h-[52px] lg:w-[102px]",
+  sunburn: "h-[27px] w-[99px] lg:h-[34px] lg:w-[129px]",
+  "relay-automation": "h-[38px] w-[57px] lg:h-[48px] lg:w-[71px]",
+  "sbm-gold": "h-[20px] w-[102px] lg:h-[24px] lg:w-[133px]",
+  "tea-cartel": "h-[48px] w-[52px] lg:h-[59px] lg:w-[64px]",
+  "bagan-bari": "h-[52px] w-[53px] lg:h-[64px] lg:w-[66px]",
+  designwale: "h-[46px] w-[53px] lg:h-[57px] lg:w-[67px]",
+  nexis: "h-[25px] w-[87px] lg:h-[29px] lg:w-[106px]",
+  vedas: "h-[25px] w-[90px] lg:h-[28px] lg:w-[101px]",
+  zoctor: "h-[24px] w-[84px] lg:h-[27px] lg:w-[95px]",
+  engineerdekho: "h-[18px] w-[95px] lg:h-[20px] lg:w-[111px]",
+  alphabots: "h-[18px] w-[94px] lg:h-[20px] lg:w-[109px]",
+  "ns-jewellers": "h-[55px] w-[41px] lg:h-[67px] lg:w-[50px]",
+  "lod-siliguri": "h-[52px] w-[39px] lg:h-[64px] lg:w-[48px]",
+  raag: "h-[50px] w-[48px] lg:h-[63px] lg:w-[59px]",
 };
 
 const CELL_CLASSES =
-  "flex h-[128px] w-[190px] shrink-0 items-center justify-center border-r border-line lg:h-[172px] lg:w-[280px]";
+  "flex h-[84px] w-[132px] shrink-0 items-center justify-center border-r border-line lg:h-[112px] lg:w-[196px]";
 
 function LogoCell({ logo, isCopy }: { logo: ClientLogoItem; isCopy: boolean }) {
-  const image = (
-    <span className={cn("relative block", LOGO_BOX[logo.id] ?? "h-[40px] w-[130px] lg:h-[50px] lg:w-[160px]")}>
-      <Image
-        src={logo.logoSrc}
-        alt={isCopy ? "" : logo.name}
-        fill
-        loading="eager"
-        sizes="200px"
-        className={cn("object-contain", TONE_CLASSES[logo.logoTone])}
-      />
-    </span>
-  );
-
-  if (!logo.slug) return <li className={CELL_CLASSES}>{image}</li>;
-
   return (
     <li className={CELL_CLASSES}>
-      <Link
-        href={`/work/${logo.slug}`}
-        aria-label={`${logo.name}: view case study`}
-        tabIndex={isCopy ? -1 : undefined}
-        className="flex h-full w-full items-center justify-center focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ink"
-      >
-        {image}
-      </Link>
+      <span className={cn("relative block", LOGO_BOX[logo.id] ?? "h-[28px] w-[91px] lg:h-[35px] lg:w-[112px]")}>
+        <Image
+          src={logo.logoSrc}
+          alt={isCopy ? "" : logo.name}
+          fill
+          loading="eager"
+          sizes="140px"
+          className={cn("object-contain", TONE_CLASSES[logo.logoTone])}
+        />
+      </span>
     </li>
   );
 }
