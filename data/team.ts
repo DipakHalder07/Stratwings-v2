@@ -70,8 +70,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "unknown-team-member-2",
-    name: "Unknown",
-    role: "Creative & Studio Team",
+    name: "Alankrita Biswas",
+    role: "Graphic Designer",
     department: "Creative & Reels",
     office: "Siliguri",
     photo: {
@@ -87,8 +87,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "unknown-team-member-3",
-    name: "Unknown",
-    role: "Creative & Studio Team",
+    name: "Pragati Agarwal",
+    role: "Manager",
     department: "Creative & Reels",
     office: "Siliguri",
     photo: {
@@ -104,8 +104,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "unknown-team-member-4",
-    name: "Unknown",
-    role: "Creative & Studio Team",
+    name: "Ashu Banerjee",
+    role: "video editer",
     department: "Creative & Reels",
     office: "Siliguri",
     photo: {
@@ -121,8 +121,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "unknown-team-member-5",
-    name: "Unknown",
-    role: "Creative & Studio Team",
+    name: "Paresh Sarkar",
+    role: "Video Editor",
     department: "Creative & Reels",
     office: "Siliguri",
     photo: {
@@ -138,8 +138,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "unknown-team-member-6",
-    name: "Unknown",
-    role: "Creative & Studio Team",
+    name: "Prince Aggrawal",
+    role: "Video Editor",
     department: "Creative & Reels",
     office: "Siliguri",
     photo: {
@@ -155,8 +155,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "unknown-team-member-7",
-    name: "Unknown",
-    role: "Creative & Studio Team",
+    name: "Anit Basak",
+    role: "Video Editor",
     department: "Creative & Reels",
     office: "Siliguri",
     photo: {
@@ -172,8 +172,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "unknown-team-member-8",
-    name: "Unknown",
-    role: "Creative & Studio Team",
+    name: "Ritika Bindal",
+    role: "Business Manager",
     department: "Creative & Reels",
     office: "Siliguri",
     photo: {
@@ -189,8 +189,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "unknown-team-member-9",
-    name: "Unknown",
-    role: "Creative & Studio Team",
+    name: "Saheli Karmakar",
+    role: "Brand Manager",
     department: "Creative & Reels",
     office: "Siliguri",
     photo: {
@@ -206,8 +206,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "unknown-team-member-10",
-    name: "Unknown",
-    role: "Creative & Studio Team",
+    name: "Anindya De",
+    role: "Video Editor",
     department: "Creative & Reels",
     office: "Siliguri",
     photo: {
@@ -223,8 +223,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "unknown-team-member-11",
-    name: "Unknown",
-    role: "Creative & Studio Team",
+    name: "Dipak Halder",
+    role: "Web Developer",
     department: "Creative & Reels",
     office: "Siliguri",
     photo: {
@@ -240,8 +240,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "unknown-team-member-12",
-    name: "Unknown",
-    role: "Creative & Studio Team",
+    name: "Rajan Das",
+    role: "Video Editor",
     department: "Creative & Reels",
     office: "Siliguri",
     photo: {
@@ -257,7 +257,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "unknown-team-member-13",
-    name: "Unknown",
+    name: "Binay Kedia",
     role: "Performance Marketer & AI Specialist",
     department: "Performance & SEO",
     office: "Siliguri",
@@ -274,8 +274,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "unknown-team-member-14",
-    name: "Unknown",
-    role: "Creative & Studio Team",
+    name: "Ankita Choubey",
+    role: "Brand Manager",
     department: "Creative & Reels",
     office: "Siliguri",
     photo: {
@@ -291,8 +291,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "unknown-team-member-15",
-    name: "Unknown",
-    role: "Creative & Studio Team",
+    name: "Gunjan Maheshwari",
+    role: "Brand Manager",
     department: "Creative & Reels",
     office: "Siliguri",
     photo: {
@@ -308,8 +308,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "unknown-team-member-16",
-    name: "Unknown",
-    role: "Creative & Studio Team",
+    name: "Shrinjoy Das",
+    role: "Video Editor",
     department: "Creative & Reels",
     office: "Siliguri",
     photo: {
@@ -325,8 +325,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "unknown-team-member-17",
-    name: "Unknown",
-    role: "Creative & Studio Team",
+    name: "Abhijit Deb",
+    role: "Video Editor",
     department: "Creative & Reels",
     office: "Siliguri",
     photo: {
@@ -342,8 +342,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "unknown-team-member-18",
-    name: "Unknown",
-    role: "Creative & Studio Team",
+    name: "Namrata Choubey",
+    role: "Brand Manager",
     department: "Creative & Reels",
     office: "Siliguri",
     photo: {
@@ -359,8 +359,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "unknown-team-member-19",
-    name: "Unknown",
-    role: "Creative & Studio Team",
+    name: "Khushi Singhania",
+    role: "Brand Manager",
     department: "Creative & Reels",
     office: "Siliguri",
     photo: {

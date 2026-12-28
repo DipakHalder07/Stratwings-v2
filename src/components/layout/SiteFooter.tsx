@@ -5,7 +5,8 @@ import { SocialPlatformIcon } from "@/components/ui/SocialIcons";
 
 export function SiteFooter() {
   return (
-    <div className="relative z-10 bg-black">
+    // The first 2px stay white: on fractional page heights a black edge shows as a hairline above the curve
+    <div className="relative z-10 bg-[linear-gradient(to_bottom,white_2px,black_2px)]">
       {/* Curved white bottom transition into pure obsidian footer without GPU sticky overlap */}
       <div
         aria-hidden="true"
