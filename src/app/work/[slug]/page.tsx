@@ -9,6 +9,7 @@ import { buildBreadcrumbJsonLd, buildVideoObjectJsonLd } from "@/lib/seo/jsonld"
 import { JsonLd } from "@/components/shared/JsonLd";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
+import { getClientLogo } from "@/components/work/CaseStudyBanner";
 import { CaseStudyHeroVideo } from "@/components/work/CaseStudyHeroVideo";
 import { CaseStudyAllVideosSection } from "@/components/work/CaseStudyAllVideosSection";
 
@@ -58,7 +59,7 @@ const MAX_TITLE_LENGTH = 48;
 function ClientShowcaseSkeleton() {
   return (
     <div className="bg-white px-[5%] pt-4 pb-12 sm:pt-6">
-      <div className="aspect-video w-full rounded-[20px] bg-[#f4f4f6]" />
+      <div className="aspect-video w-full rounded-[20px] bg-[#f4f4f6] sm:aspect-[20/9]" />
       <div className="mt-5 h-12 max-w-3xl rounded bg-[#f4f4f6]" />
     </div>
   );
@@ -133,6 +134,9 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
           headline={client.headlineResult}
           coverImage={client.coverImage}
           showcaseVideo={showcaseVideo}
+          reels={reels}
+          logo={getClientLogo(client.slug)}
+          accentHex={client.accentHex}
         />
 
         {/* 3. Two-Column Services/Brief + Cuetone 3-Column Challenge / Solution / Results */}

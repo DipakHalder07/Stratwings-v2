@@ -48,7 +48,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
     displayMonth: "November 2026",
     title: "Wings of the Month November Edition",
     excerpt:
-      "4.8M+ combined reels views across hospitality and nightlife, our flagship bridal storytelling carousel, Chalsa twilight cinema film, and studio highlights.",
+      "4.8M+ combined reels views across hospitality and nightlife, the Chalsa twilight cinema film, and studio highlights.",
     publishedAt: "2026-11-30",
     displayDate: "November 30, 2026",
     banner: {
@@ -62,7 +62,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
     featuredBrand: "Grand Casa",
     introHeading: "Stratwings' November: A Month Full of Ideas, Impact & Action",
     introBody:
-      "November brought a fresh wave of festive hospitality launches, viral nightlife Reels, bridal storytelling carousels, and cinema-grade ad films from our Siliguri studio. Here is the best of what our teams shipped this month.",
+      "November brought a fresh wave of festive hospitality launches, viral nightlife Reels, and cinema-grade ad films from our Siliguri studio. Here is the best of what our teams shipped this month.",
     highlights: [
       {
         id: "nov-grand-casa",
@@ -79,22 +79,8 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
         instagramUrl: "https://www.instagram.com/thegrandcasahotel/reel/DD3tr-4Nv--/",
       },
       {
-        id: "nov-anuraaga",
-        heading: "2. ANURAAGA: Handwoven bridal storytelling that turns saves into trials",
-        body: "Our top-performing feed creative for November was The Heritage Zari Bridal Carousel for Anuraaga. Slide one opened on a golden-hour frame of handwoven craftsmanship with one clear headline, guiding brides directly from Instagram saves into confirmed studio fittings.",
-        metric: "148K reach · 6.2K saves · 4.6x bridal appointment lift",
-        image: {
-          src: "/images/real/anuraaga-feature.jpg",
-          alt: "Anuraaga heritage bridal couture editorial campaign",
-          aspect: "16/9",
-        },
-        caseStudyHref: "/work/anuraaga",
-        caseStudyLabel: "Read Anuraaga Case Study",
-        instagramUrl: "https://www.instagram.com/stratwings/p/C5QvpwbhYVZ/",
-      },
-      {
         id: "nov-chalsa-film",
-        heading: "3. CHALSA HILLTOP RESORT: Twilight Cinema Commercial Cut",
+        heading: "2. CHALSA HILLTOP RESORT: Twilight Cinema Commercial Cut",
         body: "Shot on location in the Dooars hills, our flagship hospitality commercial blended golden-hour aerial framing, warm resort interiors, and crisp pacing built for both high-retention social ads and website hero playback.",
         video: {
           id: "nutshell-nov-chalsa",
@@ -106,7 +92,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       },
       {
         id: "nov-raag",
-        heading: "4. RAAG SILIGURI: After-Dark Reels engineered past 60% hold",
+        heading: "3. RAAG SILIGURI: After-Dark Reels engineered past 60% hold",
         body: "Saturday Night Drop: Raag After-Dark Cut topped our short-form leaderboard with 820K views. A tactile 1.8-second acoustic hook, tight rhythmic jump-cuts synced to crowd energy, and Thursday evening geofenced distribution drove packed weekend tables.",
         metric: "820K views · Sold-out Saturday tables",
         video: {
@@ -122,7 +108,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       },
       {
         id: "nov-summit-film",
-        heading: "5. SUMMIT ENIGMA: Atmospheric Hill-Resort Launch Film",
+        heading: "4. SUMMIT ENIGMA: Atmospheric Hill-Resort Launch Film",
         body: "We crafted a mood-first commercial built around misty morning balconies, warm timber suites, and spatial sound design so viewers felt the calm of the mountains within the first three seconds.",
         video: {
           id: "nutshell-nov-summit",
@@ -134,7 +120,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       },
       {
         id: "nov-employee",
-        heading: "6. STUDIO SPOTLIGHT: Celebrating Riya Sen (Employee of the Month)",
+        heading: "5. STUDIO SPOTLIGHT: Celebrating Riya Sen (Employee of the Month)",
         body: "November's studio honour goes to Riya Sen, Lead Reels Director and Creative Strategist in Siliguri, for directing three back-to-back hospitality shoots and unlocking a 3.4x lift in average 3-second hook retention across Q4 retainers.",
         image: {
           src: "/images/team/team-member-blazer.jpg",
@@ -154,7 +140,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
     displayMonth: "October 2026",
     title: "Wings of the Month October Edition",
     excerpt:
-      "332K-view 3D CGI toy portal ad, Kolkata Odyssey 28-day concert sell-out, Sunburn Reload citywide CGI, and festive flagship campaigns.",
+      "332K-view 3D CGI toy portal ad, Sunburn Reload citywide CGI, and festive flagship campaigns.",
     publishedAt: "2026-10-31",
     displayDate: "October 31, 2026",
     banner: {
@@ -165,10 +151,10 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
         position: "50% 50%",
       },
     },
-    featuredBrand: "Kolkata Odyssey",
-    introHeading: "October: 3D CGI Drops, Festive Launches & Sell-Out Concerts",
+    featuredBrand: "SpecsBunker",
+    introHeading: "October: 3D CGI Drops & Festive Launches",
     introBody:
-      "October was peak festive season across Siliguri and Kolkata. From viral mixed-reality CGI films to 6,000+ crowd festival rollouts and Diwali brand commercials, here is what stood out from our desks.",
+      "October was peak festive season in Siliguri. From viral mixed-reality CGI films to festival promos and Diwali brand commercials, here is what stood out from our desks.",
     highlights: [
       {
         id: "oct-sushil-toys",
@@ -178,37 +164,23 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
         instagramUrl: "https://www.instagram.com/sushiltoys_/reel/DR9XwZCkXVv/",
       },
       {
-        id: "oct-kolkata-odyssey",
-        heading: "2. KOLKATA ODYSSEY: B Praak Live & 28-Day Open-Stage Sell-Out",
-        body: "By unifying countdown Reels, creator POV teasers, and segmented Meta retargeting across Kolkata's cultural pockets, Kolkata Odyssey sold out 3,200+ passes five days ahead of doors opening at a 6.1x ROAS.",
-        metric: "6.1x ROAS · 6,000+ live crowd · Sold out 5 days early",
-        image: {
-          src: "/images/real/summit-enigma-poster.jpg",
-          alt: "Kolkata Odyssey live open-stage music festival crowd and lighting",
-          aspect: "16/9",
-        },
-        caseStudyHref: "/work/kolkata-odyssey",
-        caseStudyLabel: "Read Kolkata Odyssey Case Study",
-        instagramUrl: "https://www.instagram.com/kolkataodyssey/reel/DEM9v2Sz2Lw/",
-      },
-      {
         id: "oct-sunburn-cgi",
-        heading: "3. SUNBURN RELOAD SILIGURI: Giant CGI Festival Banner Over the City",
+        heading: "2. SUNBURN RELOAD SILIGURI: Giant CGI Festival Banner Over the City",
         body: "We dropped a larger-than-life CGI festival banner reveal floating above Siliguri's skyline to kick off pre-event ticket momentum for Sunburn Reload at Utssav Resorts.",
         metric: "64.6K views · Rapid early-bird pass velocity",
         instagramUrl: "https://www.instagram.com/east_unfiltered/reel/DB9YOAQhaaf/",
       },
       {
         id: "oct-tanishq-specsbunker",
-        heading: "4. TANISHQ MATIGARA & SPECSBUNKER: Festive Showroom & Diwali Films",
+        heading: "3. TANISHQ MATIGARA & SPECSBUNKER: Festive Showroom & Diwali Films",
         body: "Our production crew rolled out golden-hour showroom launch films for Tanishq Matigara alongside an emotional Diwali brand ad film for SpecsBunker's retail stores across Siliguri and India.",
         metric: "35.3K views on SpecsBunker Diwali Film · Flagship store launch",
         instagramUrl: "https://www.instagram.com/specsbunker/reel/DP8KRLokuBs/",
       },
       {
         id: "oct-employee",
-        heading: "5. STUDIO SPOTLIGHT: Celebrating Devansh Kulkarni (Employee of the Month)",
-        body: "October honours go to Devansh Kulkarni, Head of Performance Media & Analytics in Siliguri, for scaling Kolkata Odyssey's ticket funnels to 6.1x ROAS while maintaining profitable acquisition across festive hospitality accounts.",
+        heading: "4. STUDIO SPOTLIGHT: Celebrating Devansh Kulkarni (Employee of the Month)",
+        body: "October honours go to Devansh Kulkarni, Head of Performance Media & Analytics in Siliguri, for maintaining profitable acquisition across festive hospitality accounts.",
         image: {
           src: "/images/team/team-member-tshirt.jpg",
           alt: "Stratwings studio spotlight portrait",
@@ -227,7 +199,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
     displayMonth: "September 2026",
     title: "Wings of the Month September Edition",
     excerpt:
-      "Relay Automation's 114K-view Sonos 5.1 audio film, Banyan Bistro's Siliguri launch, Nidhi Tea Durga Puja storytelling, and Trinity vertical shoots.",
+      "Relay Automation's 114K-view Sonos 5.1 audio film, Nidhi Tea Durga Puja storytelling, and Trinity vertical shoots.",
     publishedAt: "2026-09-30",
     displayDate: "September 30, 2026",
     banner: {
@@ -238,10 +210,10 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
         position: "50% 78%",
       },
     },
-    featuredBrand: "Banyan Bistro",
-    introHeading: "September: Architectural Audio, Pujo Storytelling & Local Launches",
+    featuredBrand: "Trinity Hotel",
+    introHeading: "September: Architectural Audio & Pujo Storytelling",
     introBody:
-      "September balanced high-precision product filmmaking with heartfelt Bengali Durga Puja storytelling and hyperlocal launch playbooks in Siliguri.",
+      "September balanced high-precision product filmmaking with heartfelt Bengali Durga Puja storytelling in Siliguri.",
     highlights: [
       {
         id: "sep-relay-sonos",
@@ -251,16 +223,8 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
         instagramUrl: "https://www.instagram.com/relay_automation/reel/DUFWI9Ok1M_/",
       },
       {
-        id: "sep-banyan-bistro",
-        heading: "2. BANYAN BISTRO: Siliguri Launch & 3.1x Weekend Covers Lift",
-        body: "By pairing tactile sourdough and pour-over Reels with structured Google Maps optimization and mobile-first menu UX, Banyan Bistro scaled weekend brunch covers 3.1x inside 45 days.",
-        metric: "3.1x weekend covers · #1 local Maps discovery",
-        caseStudyHref: "/work/banyan-bistro",
-        caseStudyLabel: "Read Banyan Bistro Case Study",
-      },
-      {
         id: "sep-trinity-reel",
-        heading: "3. TRINITY HOTEL & BANQUET: Suite & Banquet Vertical Film Series",
+        heading: "2. TRINITY HOTEL & BANQUET: Suite & Banquet Vertical Film Series",
         body: "Our Siliguri production team captured crisp vertical walkthroughs of Trinity's flagship banquet halls and guest suites tailored for wedding planners and festive family bookings.",
         video: {
           id: "nutshell-sep-trinity",
@@ -272,13 +236,13 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       },
       {
         id: "sep-nidhi-tea",
-        heading: "4. NIDHI TEA: Shakti'r Golpo Durga Puja Brand Film",
+        heading: "3. NIDHI TEA: Shakti'r Golpo Durga Puja Brand Film",
         body: "Rooted in Bengali warmth and everyday resilience, Shakti'r Golpo celebrated festive mornings over a cup of Nidhi Tea, building deep emotional recall ahead of Pujo retail peaks.",
         instagramUrl: "https://www.instagram.com/nidhitea.siliguri/reel/DehTh09jSuZ/",
       },
       {
         id: "sep-employee",
-        heading: "5. STUDIO SPOTLIGHT: Celebrating Ananya Bose (Employee of the Month)",
+        heading: "4. STUDIO SPOTLIGHT: Celebrating Ananya Bose (Employee of the Month)",
         body: "Ananya Bose, Brand & Editorial Design Lead in Siliguri, delivered complete visual identities, print menu systems, and modular carousel templates across two flagship hospitality launches back-to-back.",
         image: {
           src: "/images/team/team-member-glasses.jpg",
@@ -449,9 +413,9 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
         body: "Crisp vertical dining and suite stories designed to drive mid-year weekend getaways and family dining reservations straight to the hotel concierge.",
         video: {
           id: "nutshell-jun-grand-casa",
-          title: "The Grand Casa: Summer Dining & Suite Reel",
-          src: "https://www.stratwings.com/assets/video/hotel-resort/grand-casa/reel2.mp4",
-          poster: "/images/real/grand-casa-reel2.jpg",
+          title: "The Grand Casa: Where Every Stay Feels Special",
+          src: "/videos/grand-casa/grand-casa-tour-reel.mp4",
+          poster: "/images/cases/grand-casa-tour-reel-poster.jpg",
           aspect: "9/16",
         },
         caseStudyHref: "/work/grand-casa",

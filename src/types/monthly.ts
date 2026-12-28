@@ -1,4 +1,4 @@
-import type { IndustrySlug, MediaAsset, VideoAsset } from "./common";
+import type { MediaAsset } from "./common";
 
 export interface MonthlyUpdate {
   month: string;
@@ -13,26 +13,4 @@ export interface MonthlyUpdate {
     photo: MediaAsset;
     citation: string;
   };
-  bestPostOfTheMonth: {
-    clientName: string;
-    clientSlug: string;
-    title: string;
-    image: MediaAsset;
-    metric: string;
-    instagramUrl: string;
-  };
-  topReelOfTheMonth: {
-    clientName: string;
-    clientSlug: string;
-    video: VideoAsset;
-    views: string;
-  };
-  clientOfTheMonth: {
-    name: string;
-    slug: string;
-    industry: IndustrySlug;
-    cover: MediaAsset;
-    highlight: string;
-  };
 }
-

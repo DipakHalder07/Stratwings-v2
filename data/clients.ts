@@ -1,4 +1,14 @@
 import {
+  GRAND_CASA_CARNIVAL_POSTER,
+  GRAND_CASA_CHRISTMAS_REEL,
+  GRAND_CASA_COUNTDOWN_POSTER,
+  GRAND_CASA_DINING_REEL,
+  GRAND_CASA_HALLOWEEN_REEL,
+  GRAND_CASA_POOL_REEL,
+  GRAND_CASA_TOUR_REEL,
+  grandCasaPostUrl,
+} from "@data/grand-casa-media";
+import {
   RAAG_FINAL_CHAPTER_POSTER,
   RAAG_JINGLE_RAVE_REEL,
   RAAG_NEW_BEGINNINGS_POSTER,
@@ -165,10 +175,10 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "LOD SILIGURI",
     accentHex: "#EA6A1F",
     coverImage: {
-      src: "/images/cases/plates/lod-siliguri-name.jpg",
-      alt: "LOD Siliguri",
-      width: 1280,
-      height: 720,
+      src: "/images/cases/lod-heart-wall.jpg",
+      alt: "Heart-shaped neon wall inside LOD Siliguri",
+      width: 720,
+      height: 1280,
     },
     headlineResult: "LOD Siliguri: Crafting an elevated lounge identity & nightlife films",
     keyStat: {
@@ -649,10 +659,10 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "DANCE BAR & PUB",
     accentHex: "#2257EB",
     coverImage: {
-      src: "/images/cases/plates/raag-name.jpg",
-      alt: "Raag",
-      width: 1280,
-      height: 720,
+      src: "/images/cases/raag-rhythm-film-poster.jpg",
+      alt: "Three friends raising glasses under the neon sign at Raag in Siliguri",
+      width: 1276,
+      height: 718,
     },
     // TODO: Verify final campaign reach number with client
     headlineResult: "Raag: 2M+ reach in 60 days",
@@ -785,113 +795,27 @@ export const CLIENTS: ClientCaseStudy[] = [
       "OTA commissions ate into margin while social channels lacked architectural storytelling, room-tier clarity, and frictionless direct inquiry journeys.",
     approach:
       "We paired golden-hour suite and poolside films with high-intent Google Local SEO, banquet lead-gen campaigns, and WhatsApp concierge routing.",
-    bestPosts: [
-      {
-        id: "gc-post-1",
-        title: "Golden Hour Poolside Suite Tour",
-        image: {
-          src: "/images/real/grand-casa-lobby.jpg",
-          alt: "Grand Casa chandelier lobby shot by StratWings",
-          width: 1600,
-          height: 1066,
-        },
-        reach: "132K",
-        likes: "6.8K",
-        saves: "3.1K",
-        instagramUrl: "https://www.instagram.com/thegrandcasahotel/reel/DC6SdMesyBF/",
-        format: "carousel",
-      },
-      {
-        id: "gc-post-2",
-        title: "Open-Air Rooftop Banquets",
-        image: {
-          src: "/images/real/grand-casa-rooftop.jpg",
-          alt: "Grand Casa open-air rooftop banquet space",
-          width: 1400,
-          height: 934,
-        },
-        reach: "108K",
-        likes: "5.2K",
-        saves: "2.4K",
-        instagramUrl: "https://www.instagram.com/thegrandcasahotel/reel/DCQ0A5BNT3g/",
-        format: "carousel",
-      },
-    ],
+    bestPosts: [],
     reels: [
+      GRAND_CASA_TOUR_REEL,
+      GRAND_CASA_DINING_REEL,
+      GRAND_CASA_POOL_REEL,
+      GRAND_CASA_CHRISTMAS_REEL,
+      GRAND_CASA_HALLOWEEN_REEL,
+    ],
+    campaignCarousels: [
       {
-        id: "gc-reel-1",
-        title: "You Don't Have a Great Day. Make It.",
-        url: "https://www.stratwings.com/assets/video/hotel-resort/grand-casa/reel1.mp4",
-        provider: "mp4",
-        poster: {
-          src: "/images/real/grand-casa-reel1.jpg",
-          alt: "Grand Casa signature mocktail reel poster",
-          width: 900,
-          height: 1600,
-        },
-        duration: "0:22",
-        viewsLabel: "490K views",
-        instagramUrl: "https://www.instagram.com/thegrandcasahotel/reel/DC6SdMesyBF/",
+        title: "Siliguri's Biggest Christmas Carnival",
+        instagramUrl: grandCasaPostUrl("DfCRUiuhZg7"),
+        slides: [GRAND_CASA_CARNIVAL_POSTER],
       },
       {
-        id: "gc-reel-2",
-        title: "Grand Casa Luxury Property Tour",
-        url: "https://www.stratwings.com/assets/video/hotel-resort/grand-casa/reel2.mp4",
-        provider: "mp4",
-        poster: {
-          src: "/images/real/grand-casa-reel2.jpg",
-          alt: "Grand Casa suite & hospitality experience reel",
-          width: 900,
-          height: 1600,
-        },
-        duration: "0:28",
-        viewsLabel: "310K views",
-        instagramUrl: "https://www.instagram.com/thegrandcasahotel/reel/DCQ0A5BNT3g/",
-      },
-      {
-        id: "gc-reel-3",
-        title: "Rooftop & Banquet Evenings at Grand Casa",
-        url: "https://www.stratwings.com/assets/video/hotel-resort/grand-casa/reel3.mp4",
-        provider: "mp4",
-        poster: {
-          src: "/images/real/grand-casa-reel3.jpg",
-          alt: "Grand Casa banquet and rooftop event reel",
-          width: 900,
-          height: 1600,
-        },
-        duration: "0:26",
-        viewsLabel: "275K views",
-        instagramUrl: "https://www.instagram.com/stratwings/reel/DD3tr-4Nv--/",
+        title: "Casa Countdown 2027",
+        instagramUrl: grandCasaPostUrl("DhALsQtvPnl"),
+        slides: [GRAND_CASA_COUNTDOWN_POSTER],
       },
     ],
-    documentaryVideo: {
-      id: "gc-doc-1",
-      title: "Hospitality Crafted in North Bengal: Commercial Property Film",
-      url: "https://www.stratwings.com/assets/video/hotel-resort/chalsa-resort-tvc.mp4",
-      provider: "mp4",
-      poster: {
-        src: "/images/real/chalsa-showreel-poster.jpg",
-        alt: "Hospitality brand commercial film frame",
-        width: 1600,
-        height: 900,
-      },
-      duration: "01:12",
-      viewsLabel: "Property Film",
-    },
-    stories: [
-      {
-        id: "gc-story-1",
-        label: "Suite Walkthroughs",
-        media: {
-          src: "/images/real/grand-casa-rooftop.jpg",
-          alt: "Grand Casa rooftop terrace story highlight",
-          width: 1600,
-          height: 1066,
-        },
-        instagramUrl: "https://www.instagram.com/shoaib_nawab09/reel/DP76ynrEX7b/",
-        kind: "highlight",
-      },
-    ],
+    stories: [],
     photoshootGallery: [
       {
         src: "/images/real/grand-casa-lobby.jpg",
@@ -951,371 +875,6 @@ export const CLIENTS: ClientCaseStudy[] = [
     },
     // TODO: Replace with verified Grand Casa PDF case study deck
     caseStudyPdfUrl: "/downloads/stratwings-case-study-sample.pdf",
-  },
-  {
-    slug: "anuraaga",
-    name: "Anuraaga",
-    location: "Siliguri & Kolkata, West Bengal",
-    industry: "fashion-bridal",
-    industryLabel: "Fashion & Bridal",
-    services: ["branding-identity", "social-media-marketing", "content-marketing", "paid-ads-ppc"],
-    featuredOnHome: true,
-    isSampleData: true,
-    logoText: "Anuraaga",
-    logoSubtext: "BRIDAL COUTURE",
-    accentHex: "#B91C1C",
-    coverImage: {
-      src: "/images/real/anuraaga-feature.jpg",
-      alt: "Anuraaga bridal couture shoot by StratWings",
-      width: 691,
-      height: 778,
-    },
-    headlineResult: "Anuraaga: 4.6x bridal appointment lift",
-    keyStat: {
-      value: "4.6x",
-      label: "Qualified bridal studio appointments",
-    },
-    brief:
-      "Rooted in the emotional journey of modern Indian brides, Anuraaga brought Stratwings onboard from naming and identity through full social media and bridal film execution.",
-    challenge:
-      "Launching a fresh bridal label in a heritage-heavy market meant earning immediate editorial prestige while driving tangible boutique trials during wedding season.",
-    approach:
-      "We crafted Anuraaga's visual identity, shot golden-hour courtyard couture lookbooks, and ran carousel + reel funnels targeting brides-to-be and wedding planners.",
-    bestPosts: [
-      {
-        id: "anu-post-1",
-        title: "The Heritage Bridal Lookbook Campaign",
-        image: {
-          src: "/images/real/anuraaga-feature.jpg",
-          alt: "Anuraaga real bridal couture collection shoot by StratWings",
-          width: 1200,
-          height: 1500,
-        },
-        reach: "148K",
-        likes: "11.2K",
-        saves: "6.2K",
-        instagramUrl: "https://www.instagram.com/anuraaga._/reel/C0wsgIIMOAi/",
-        format: "carousel",
-      },
-    ],
-    reels: [
-      {
-        id: "anu-reel-1",
-        title: "Handwoven Crimson: Anuraaga Bridal Couture Film",
-        url: "https://www.stratwings.com/assets/video/hotel-resort/sagar-group/reel1.mp4",
-        provider: "mp4",
-        poster: {
-          src: "/images/real/anuraaga-feature.jpg",
-          alt: "Bridal couture lehenga detail reel frame",
-          width: 1200,
-          height: 1500,
-        },
-        duration: "0:31",
-        viewsLabel: "640K views",
-        instagramUrl: "https://www.instagram.com/anuraaga._/reel/Cyid9qNBF0O/",
-      },
-    ],
-    documentaryVideo: {
-      id: "anu-doc-1",
-      title: "Anuraaga Bridal Editorial: Craft & Campaign Film",
-      url: "https://www.stratwings.com/assets/video/hotel-resort/summit-enigma/summit-enigma-adfilm.mp4",
-      provider: "mp4",
-      poster: {
-        src: "/images/real/summit-enigma-poster.jpg",
-        alt: "StratWings brand campaign film frame",
-        width: 1600,
-        height: 900,
-      },
-      duration: "01:30",
-      viewsLabel: "Couture Film",
-    },
-    stories: [
-      {
-        id: "anu-story-1",
-        label: "Trousseau Trials",
-        media: {
-          src: "/images/real/anuraaga-feature.jpg",
-          alt: "Bridal trousseau trial highlight",
-          width: 1600,
-          height: 900,
-        },
-        instagramUrl: "https://www.instagram.com/stratwings/p/C5QvpwbhYVZ/",
-        kind: "highlight",
-      },
-    ],
-    photoshootGallery: [
-      {
-        src: "/images/real/anuraaga-feature.jpg",
-        alt: "Sunlit sandstone courtyard bridal editorial",
-        width: 1600,
-        height: 900,
-        caption: "Autumn/Winter Bridal Lookbook",
-      },
-    ],
-    brandingWork: {
-      summary:
-        "Complete brand naming, refined editorial wordmark, warm sandstone & sindoor colour palette, and tactile garment tags designed for luxury unboxing.",
-      palette: ["#8F1D24", "#C99A5B", "#F6EFE6", "#1C1817"],
-      typographyNote:
-        "High-contrast editorial serif paired with crisp geometric metadata for price cards, lookbooks, and digital carousels.",
-      deliverables: [
-        {
-          src: "/images/real/anuraaga-feature.jpg",
-          alt: "Anuraaga bridal couture shoot by StratWings",
-          width: 691,
-          height: 778,
-          caption: "Brand system & packaging collateral",
-        },
-      ],
-    },
-    campaigns: [
-      {
-        title: "Private Bridal Styling Week",
-        period: "Nov 2026",
-        objective: "Book 1-on-1 designer consultations via Instagram DM & WhatsApp.",
-        offer: "Complimentary custom blouse sketch session for confirmed trials.",
-        outcome: "68 confirmed boutique appointments in 14 days.",
-      },
-    ],
-    results: {
-      counters: [
-        { value: 4.6, decimals: 1, suffix: "x", label: "Bridal Trial Bookings" },
-        { value: 6.2, decimals: 1, suffix: "K", label: "Saves on Top Carousel" },
-        { value: 640, suffix: "K", label: "Top Couture Reel Views" },
-        { value: 100, suffix: "%", label: "Organic Word-of-Mouth Brand Recall" },
-      ],
-      beforeAfter: [
-        {
-          label: "Monthly Studio Appointments",
-          beforeValue: 18,
-          afterValue: 83,
-          unit: "visits",
-          beforeDisplay: "18/mo",
-          afterDisplay: "83/mo",
-        },
-        {
-          label: "Post Save-to-Like Ratio",
-          beforeValue: 12,
-          afterValue: 55,
-          unit: "%",
-          beforeDisplay: "12%",
-          afterDisplay: "55%",
-        },
-      ],
-    },
-    testimonial: {
-      quote:
-        "Everyone is loving your work. People keep asking us who is handling our marketing. Super happy with the response we are receiving. Let's grow this to the next level.",
-      author: "Anuraaga",
-      role: "Founder, Anuraaga Bridal",
-    },
-  },
-  {
-    slug: "kolkata-odyssey",
-    name: "Kolkata Odyssey",
-    location: "Kolkata, West Bengal",
-    industry: "nightlife-events",
-    industryLabel: "Nightlife & Events",
-    services: ["social-media-marketing", "paid-ads-ppc", "content-marketing"],
-    featuredOnHome: true,
-    isSampleData: true,
-    logoText: "KOLKATA ODYSSEY",
-    logoSubtext: "OPEN STAGE FESTIVAL",
-    accentHex: "#EA580C",
-    coverImage: {
-      src: "/images/cases/plates/kolkata-odyssey-name.jpg",
-      alt: "Kolkata Odyssey",
-      width: 1280,
-      height: 720,
-    },
-    headlineResult: "Kolkata Odyssey: 3,200+ tickets sold out 5 days early",
-    keyStat: {
-      value: "3,200+",
-      label: "Live festival attendees & sold-out passes",
-    },
-    brief:
-      "Kolkata Odyssey is an open-stage cultural & indie music gathering built for emerging artists, poets, and bands. Stratwings owned pre-event hype, ticket conversion ads, and live coverage.",
-    challenge:
-      "With only 28 days to launch ticket sales from zero social following, every creative had to trigger instant peer-to-peer sharing across college and creative circles.",
-    approach:
-      "We ran artist-first micro-reels, rapid countdown stories, campus creator seeding, and Meta ticket-retargeting sprints, followed by a same-night aftermovie drop.",
-    bestPosts: [
-      {
-        id: "ko-post-1",
-        title: "Open Stage Lineup Reveal Poster Series",
-        image: {
-          src: "/images/real/summit-enigma-poster.jpg",
-          alt: "Stage lighting and crowd energy at Kolkata Odyssey",
-          width: 1600,
-          height: 900,
-        },
-        reach: "215K",
-        likes: "14.1K",
-        saves: "4.7K",
-        instagramUrl: "https://www.instagram.com/kolkataodyssey/reel/DDcDhYVzWPV/",
-        format: "carousel",
-      },
-    ],
-    reels: [
-      {
-        id: "ko-reel-1",
-        title: "60 Seconds of Pure Kolkata Open-Stage Magic",
-        url: "https://www.stratwings.com/assets/video/hotel-resort/summit-enigma/reel1.mp4",
-        provider: "mp4",
-        poster: {
-          src: "/images/real/summit-reel1.jpg",
-          alt: "Summit & Event vertical highlight reel frame",
-          width: 900,
-          height: 1600,
-        },
-        duration: "0:42",
-        viewsLabel: "510K views",
-        instagramUrl: "https://www.instagram.com/kolkataodyssey/reel/DEM9v2Sz2Lw/",
-      },
-    ],
-    documentaryVideo: {
-      id: "ko-doc-1",
-      title: "Event Production & Live Campaign Film",
-      url: "https://www.stratwings.com/assets/video/hotel-resort/grand-summit-ad1.mp4",
-      provider: "mp4",
-      poster: {
-        src: "/images/real/summit-enigma-poster.jpg",
-        alt: "Official aftermovie frame of Kolkata Odyssey",
-        width: 1600,
-        height: 900,
-      },
-      duration: "01:48",
-      viewsLabel: "Official Aftermovie",
-    },
-    stories: [
-      {
-        id: "ko-story-1",
-        label: "Live Backstage",
-        media: {
-          src: "/images/real/summit-enigma-poster.jpg",
-          alt: "Backstage artist story frame",
-          width: 1600,
-          height: 900,
-        },
-        instagramUrl: "https://www.instagram.com/kolkataodyssey/reel/DDcDhYVzWPV/",
-        kind: "story",
-      },
-    ],
-    photoshootGallery: [
-      {
-        src: "/images/real/summit-enigma-poster.jpg",
-        alt: "Crowd cheering under warm stage spotlights at dusk",
-        width: 1600,
-        height: 900,
-        caption: "Main stage sunset performance",
-      },
-    ],
-    campaigns: [
-      {
-        title: "28-Day Ticket Sell-Out Sprint",
-        period: "Nov 2026",
-        objective: "Sell 3,200 general + VIP passes with minimal CPA.",
-        offer: "Squad Pass (Buy 3, Get 1 Free) during week-two push.",
-        outcome: "100% capacity sold out 5 days before doors opened.",
-      },
-    ],
-    results: {
-      counters: [
-        { value: 3200, suffix: "+", label: "Passes Sold Out" },
-        { value: 510, suffix: "K", label: "Aftermovie & Artist Reels" },
-        { value: 28, suffix: " days", label: "Zero to Sold-Out Sprint" },
-        { value: 6.1, decimals: 1, suffix: "x", label: "Ticket Ad Spend ROAS" },
-      ],
-      beforeAfter: [
-        {
-          label: "Daily Ticket Velocity (Week 1 vs Week 4)",
-          beforeValue: 42,
-          afterValue: 265,
-          unit: "passes",
-          beforeDisplay: "42/day",
-          afterDisplay: "265/day",
-        },
-      ],
-    },
-  },
-  {
-    slug: "banyan-bistro",
-    name: "Banyan Bistro",
-    location: "Siliguri, West Bengal",
-    industry: "restaurants-cafes",
-    industryLabel: "Restaurants & Cafes",
-    services: ["social-media-marketing", "seo", "branding-identity", "website-design-development"],
-    featuredOnHome: true,
-    isSampleData: true,
-    logoText: "Banyan Bistro",
-    logoSubtext: "ALL-DAY CAFE & KITCHEN",
-    accentHex: "#15803D",
-    coverImage: {
-      src: "/images/cases/plates/banyan-bistro-name.jpg",
-      alt: "Banyan Bistro",
-      width: 1280,
-      height: 720,
-    },
-    headlineResult: "Banyan Bistro: 3.1x weekend covers via Reels & Maps",
-    keyStat: {
-      value: "3.1x",
-      label: "Weekend brunch covers & Maps directions",
-    },
-    brief:
-      "A Siliguri neighbourhood café & artisan kitchen engagement showcasing how Stratwings blends food reels, menu identity, and Google Maps SEO to fill weekday lunches and weekend brunches.",
-    challenge:
-      "Located off the main high street along Sevoke Road in Siliguri, organic footfall was low despite rave food reviews from regulars.",
-    approach:
-      "We refreshed menu storytelling, launched ASMR kitchen-to-table reels, optimized Google Business Profile categories/photos, and launched a fast mobile menu + table booking microsite.",
-    bestPosts: [
-    ],
-    reels: [
-      {
-        id: "bb-reel-1",
-        title: "First Pour at 8 AM: Siliguri Brunch Club",
-        url: "https://www.stratwings.com/assets/video/hotel-resort/sagar-group/reel1.mp4",
-        provider: "mp4",
-        poster: {
-          src: "/images/real/sagar-reel1.jpg",
-          alt: "Hospitality dining vertical reel",
-          width: 900,
-          height: 1600,
-        },
-        duration: "0:21",
-        viewsLabel: "340K views",
-        instagramUrl: "https://www.instagram.com/stratwings/reel/DWdgtcpCEqQ/",
-      },
-    ],
-    stories: [
-    ],
-    photoshootGallery: [
-    ],
-    campaigns: [
-      {
-        title: "Siliguri Brunch Discovery Ads",
-        period: "Oct 2026",
-        objective: "Drive Google Maps direction taps within 6km radius.",
-        outcome: "3.1x lift in weekend table covers within 45 days.",
-      },
-    ],
-    results: {
-      counters: [
-        { value: 3.1, decimals: 1, suffix: "x", label: "Weekend Covers Lift" },
-        { value: 340, suffix: "K", label: "Local Food Reel Views" },
-        { value: 215, prefix: "+", suffix: "%", label: "Google Maps Directions" },
-        { value: 4.9, decimals: 1, suffix: "★", label: "Google Review Velocity" },
-      ],
-      beforeAfter: [
-        {
-          label: "Monthly Google Maps Direction Taps",
-          beforeValue: 420,
-          afterValue: 1320,
-          unit: "taps",
-          beforeDisplay: "420",
-          afterDisplay: "1,320",
-        },
-      ],
-    },
   },
   {
     slug: "cosmos-preschool",

@@ -7,6 +7,7 @@ import { getLatestMonthlyUpdate } from "@/lib/cms/monthly";
 import { getSiteUrl } from "@/lib/utils";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
+import { getAnnouncementScript } from "@/lib/announcement";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteChrome } from "@/components/layout/SiteChrome";
@@ -114,9 +115,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-IN"
+      suppressHydrationWarning
       className={`${sora.variable} ${montserrat.variable} ${playfair.variable} antialiased`}
     >
       <body className="flex min-h-screen flex-col bg-white text-ink">
+        <script
+          dangerouslySetInnerHTML={{ __html: getAnnouncementScript(latestMonthly.displayMonth) }}
+        />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"

@@ -3,7 +3,10 @@
 import * as React from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
+import { hideAnnouncement, rememberAnnouncementDismissed } from "@/lib/announcement";
 import { cn } from "@/lib/utils";
+
+const CLOSE_DURATION_MS = 500;
 
 interface AnnouncementBarProps {
   monthLabel: string;
@@ -13,13 +16,19 @@ interface AnnouncementBarProps {
 export function AnnouncementBar({ monthLabel, href }: AnnouncementBarProps) {
   const [dismissed, setDismissed] = React.useState(false);
 
+  const handleDismiss = () => {
+    setDismissed(true);
+    rememberAnnouncementDismissed(monthLabel);
+    window.setTimeout(hideAnnouncement, CLOSE_DURATION_MS);
+  };
+
   const shortMonth = monthLabel.split(" ")[0] || monthLabel;
 
   return (
     <aside
       aria-label="Latest agency update"
       className={cn(
-        "relative z-50 grid bg-[#000000] text-white transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        "announcement-bar relative z-50 grid bg-[#000000] text-white transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
         dismissed ? "pointer-events-none grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100"
       )}
     >
@@ -58,7 +67,7 @@ export function AnnouncementBar({ monthLabel, href }: AnnouncementBarProps) {
 
           <button
             type="button"
-            onClick={() => setDismissed(true)}
+            onClick={handleDismiss}
             aria-label="Dismiss announcement"
             className="absolute right-1.5 inline-flex h-8 w-8 items-center justify-center text-white/75 hover:text-white lg:right-4 cursor-pointer"
           >

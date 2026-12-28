@@ -53,7 +53,7 @@ export const SERVICES: ServiceDetail[] = [
           "Most accounts see measurable watch-time and reach lifts within the first 30 to 45 days as our testing sprint identifies winning hooks.",
       },
     ],
-    relatedClientSlugs: ["grand-casa", "raag", "anuraaga"],
+    relatedClientSlugs: ["grand-casa", "raag"],
     coverImage: {
       src: "/images/real/grand-casa-rooftop.jpg",
       alt: "Editorial hospitality campaign photography and short-form social production set",
@@ -112,7 +112,7 @@ export const SERVICES: ServiceDetail[] = [
           "Marketing sites launch in 3 to 5 weeks; custom e-commerce or web apps take 6 to 10 weeks depending on integrations.",
       },
     ],
-    relatedClientSlugs: ["grand-casa", "banyan-bistro"],
+    relatedClientSlugs: ["grand-casa"],
     coverImage: {
       src: "/images/cases/designwale-film-1.jpg",
       alt: "Completed apartment living room by Designwale",
@@ -166,7 +166,7 @@ export const SERVICES: ServiceDetail[] = [
           "Yes. Local pack rankings are often the fastest revenue lever for restaurants, hotels, clinics, and studios.",
       },
     ],
-    relatedClientSlugs: ["grand-casa", "banyan-bistro"],
+    relatedClientSlugs: ["grand-casa"],
     coverImage: {
       src: "/images/real/grand-casa-lobby.jpg",
       alt: "Hospitality interior optimized for local destination search and Maps discovery",
@@ -220,7 +220,7 @@ export const SERVICES: ServiceDetail[] = [
           "For local lead generation, we usually start at ₹30,000–₹50,000/month in media spend so campaigns gather statistically useful conversion data.",
       },
     ],
-    relatedClientSlugs: ["raag", "kolkata-odyssey", "anuraaga"],
+    relatedClientSlugs: ["raag"],
     coverImage: {
       src: "/images/cases/hashtag-film-2.jpg",
       alt: "Craft cocktail and pasta in the Hashtag Siliguri lounge",
@@ -274,12 +274,12 @@ export const SERVICES: ServiceDetail[] = [
           "Yes. We regularly run brand evolutions that preserve hard-earned recognition while elevating typography, colour, and digital polish.",
       },
     ],
-    relatedClientSlugs: ["anuraaga", "banyan-bistro"],
+    relatedClientSlugs: ["nouri", "lod-siliguri"],
     coverImage: {
-      src: "/images/real/anuraaga-feature.jpg",
-      alt: "Bespoke bridal identity, fabric tones, and tactile packaging showcase",
-      width: 1376,
-      height: 768,
+      src: "/images/cases/nouri-still-2.jpg",
+      alt: "Nouri Restaurant storefront and signage in Siliguri",
+      width: 1920,
+      height: 1080,
     },
     tags: ["Visual Identity", "Brand Naming", "Packaging & Print"],
   },
@@ -327,7 +327,7 @@ export const SERVICES: ServiceDetail[] = [
           "Every production package includes web-optimized, 9:16 vertical, and high-resolution print-ready deliverables.",
       },
     ],
-    relatedClientSlugs: ["anuraaga", "kolkata-odyssey", "grand-casa"],
+    relatedClientSlugs: ["ns-jewellers", "grand-casa"],
     coverImage: {
       src: "/images/real/summit-enigma-poster.jpg",
       alt: "Cultural stage performance filmed for documentary storytelling and content campaigns",
@@ -380,7 +380,7 @@ export const SERVICES: ServiceDetail[] = [
           "Yes. We automate instant lead notifications, follow-ups, and calendar booking links so zero inquiries slip through.",
       },
     ],
-    relatedClientSlugs: ["grand-casa", "anuraaga"],
+    relatedClientSlugs: ["grand-casa"],
     coverImage: {
       src: "/images/real/grand-casa-rooftop.jpg",
       alt: "Evening hospitality lounge experience paired with automated guest lifecycle follow-ups",

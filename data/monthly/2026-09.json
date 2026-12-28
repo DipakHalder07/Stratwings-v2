@@ -1,7 +1,7 @@
 {
   "month": "2026-09",
   "displayMonth": "September 2026",
-  "announcementText": "Wings of the Month, September: Banyan Bistro Launch & Local Maps Playbook",
+  "announcementText": "Wings of the Month, September: Pujo Storytelling & Local Maps Playbook",
   "journalSlug": "local-seo-siliguri-growth-guide",
   "isSampleData": true,
   "employeeOfTheMonth": {
@@ -15,51 +15,5 @@
       "height": 1024
     },
     "citation": "Delivered complete visual identity, menu design, and carousel systems for two flagship hospitality launches back-to-back."
-  },
-  "bestPostOfTheMonth": {
-    "clientName": "Banyan Bistro",
-    "clientSlug": "banyan-bistro",
-    "title": "Sunday Sourdough & Pour-Over Carousel",
-    "image": {
-      "src": "/images/cases/plates/banyan-bistro-name.jpg",
-      "alt": "Banyan Bistro",
-      "width": 1280,
-      "height": 720
-    },
-    "metric": "89K reach · 2.9K saves",
-    "instagramUrl": "https://www.instagram.com/tiffins.by.sagar/p/DWOd26sCa9s/"
-  },
-  "topReelOfTheMonth": {
-    "clientName": "Grand Casa",
-    "clientSlug": "grand-casa",
-    "video": {
-      "id": "sep-top-reel",
-      "title": "Check-In to Twilight: 20s Suite Experience",
-      "url": "https://www.stratwings.com/assets/video/hotel-resort/grand-casa/reel1.mp4",
-      "provider": "mp4",
-      "poster": {
-        "src": "/images/real/grand-casa-rooftop.jpg",
-        "alt": "Grand Casa twilight pool reel frame",
-        "width": 1600,
-        "height": 900
-      },
-      "duration": "0:22",
-      "viewsLabel": "490K views",
-      "instagramUrl": "https://www.instagram.com/thegrandcasahotel/reel/DC6SdMesyBF/"
-    },
-    "views": "490K views"
-  },
-  "clientOfTheMonth": {
-    "name": "Banyan Bistro",
-    "slug": "banyan-bistro",
-    "industry": "restaurants-cafes",
-    "cover": {
-      "src": "/images/cases/plates/banyan-bistro-name.jpg",
-      "alt": "Banyan Bistro",
-      "width": 1280,
-      "height": 720
-    },
-    "highlight": "3.1x lift in weekend covers within 45 days by pairing food Reels with Google Maps optimization."
   }
 }
-

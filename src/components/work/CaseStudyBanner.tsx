@@ -1,10 +1,17 @@
 import Image from "next/image";
 import type { ClientCaseStudy } from "@/types/client";
 
+export interface ClientLogoAsset {
+  src: string;
+  width: number;
+  height: number;
+  className?: string;
+}
+
 interface BannerArt {
   /** Short result line; the full `keyStat.label` is too long for a card. */
   label: string;
-  logo?: { src: string; width: number; height: number; className?: string };
+  logo?: ClientLogoAsset;
   /** Real client photography only. Without it the banner shows the client name instead. */
   photo?: { src: string; alt: string; position?: string };
 }
@@ -19,7 +26,15 @@ const BANNER_ART: Record<string, BannerArt> = {
       position: "50% 38%",
     },
   },
-  "lod-siliguri": { label: "Lounge identity and launch" },
+  "lod-siliguri": {
+    label: "Lounge identity and launch",
+    logo: { src: "/images/brands/lod-siliguri.png", width: 225, height: 308 },
+    photo: {
+      src: "/images/cases/lod-heart-wall.jpg",
+      alt: "Heart-shaped neon wall inside LOD Siliguri",
+      position: "50% 58%",
+    },
+  },
   "shree-shyam-sweets": {
     label: "Commercials and festive Reels",
     logo: {
@@ -44,6 +59,12 @@ const BANNER_ART: Record<string, BannerArt> = {
   },
   raag: {
     label: "Campaign reach in 60 days",
+    logo: { src: "/images/brands/raag.png", width: 192, height: 210 },
+    photo: {
+      src: "/images/cases/raag-rhythm-film-poster.jpg",
+      alt: "Friends raising glasses under the neon sign at Raag",
+      position: "100% 50%",
+    },
   },
   "grand-casa": {
     label: "Direct room and banquet inquiries",
@@ -53,22 +74,6 @@ const BANNER_ART: Record<string, BannerArt> = {
       alt: "Grand Casa chandelier lobby",
     },
   },
-  anuraaga: {
-    label: "Bridal studio appointments",
-    logo: {
-      src: "/images/brands/anuraaga.png",
-      width: 165,
-      height: 44,
-      className: "brightness-0",
-    },
-    photo: {
-      src: "/images/real/anuraaga-feature.jpg",
-      alt: "Anuraaga bridal couture shoot",
-      position: "50% 30%",
-    },
-  },
-  "kolkata-odyssey": { label: "Festival attendees" },
-  "banyan-bistro": { label: "Weekend brunch covers" },
   "cosmos-preschool": {
     label: "Admissions across 3 campuses",
     logo: { src: "/images/brands/cosmos-preschool.png", width: 450, height: 197 },
@@ -142,6 +147,10 @@ const BANNER_ART: Record<string, BannerArt> = {
     },
   },
 };
+
+export function getClientLogo(slug: string): ClientLogoAsset | undefined {
+  return BANNER_ART[slug]?.logo;
+}
 
 interface CaseStudyBannerProps {
   client: ClientCaseStudy;

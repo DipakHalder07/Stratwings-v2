@@ -27,13 +27,9 @@ const REEL_CLIENT_BY_ID: Record<string, string> = {
   "reel-portfolio-specsbunker-1": "SpecsBunker",
   "reel-portfolio-specsbunker-2": "SpecsBunker",
   "reel-portfolio-nouri": "Nouri",
-  "reel-portfolio-gc-1": "Grand Casa",
-  "reel-portfolio-gc-2": "Grand Casa",
-  "reel-portfolio-gc-3": "Grand Casa",
-  "reel-portfolio-anuraaga": "Anuraaga",
   "reel-portfolio-summit": "Summit",
   "reel-portfolio-trinity": "Trinity Hotel",
-  "reel-portfolio-sagar": "Banyan & Sagar",
+  "reel-portfolio-sagar": "Sagar",
 };
 
 /**

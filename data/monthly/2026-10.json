@@ -1,7 +1,7 @@
 {
   "month": "2026-10",
   "displayMonth": "October 2026",
-  "announcementText": "Wings of the Month, October: Kolkata Odyssey 28-day sell-out & Festive Hospitality Campaigns",
+  "announcementText": "Wings of the Month, October: 3D CGI Drops & Festive Campaigns",
   "journalSlug": "2026-11-month-in-a-nutshell",
   "isSampleData": true,
   "employeeOfTheMonth": {
@@ -14,52 +14,6 @@
       "width": 768,
       "height": 920
     },
-    "citation": "Scaled Kolkata Odyssey ticket ads to a 6.1x ROAS and sold out 3,200+ passes five days ahead of doors opening."
-  },
-  "bestPostOfTheMonth": {
-    "clientName": "Kolkata Odyssey",
-    "clientSlug": "kolkata-odyssey",
-    "title": "Open Stage Lineup Reveal Poster Series",
-    "image": {
-      "src": "/images/real/summit-enigma-poster.jpg",
-      "alt": "Kolkata Odyssey festival poster and live crowd atmosphere",
-      "width": 1600,
-      "height": 900
-    },
-    "metric": "215K reach · 4.7K saves",
-    "instagramUrl": "https://www.instagram.com/kolkataodyssey/reel/DDcDhYVzWPV/"
-  },
-  "topReelOfTheMonth": {
-    "clientName": "Kolkata Odyssey",
-    "clientSlug": "kolkata-odyssey",
-    "video": {
-      "id": "oct-top-reel",
-      "title": "60 Seconds of Pure Kolkata Open-Stage Magic",
-      "url": "https://www.stratwings.com/assets/video/hotel-resort/summit-enigma/reel1.mp4",
-      "provider": "mp4",
-      "poster": {
-        "src": "/images/real/summit-enigma-poster.jpg",
-        "alt": "Kolkata Odyssey concert reel frame",
-        "width": 1600,
-        "height": 900
-      },
-      "duration": "0:42",
-      "viewsLabel": "510K views",
-      "instagramUrl": "https://www.instagram.com/kolkataodyssey/reel/DDcDhYVzWPV/"
-    },
-    "views": "510K views"
-  },
-  "clientOfTheMonth": {
-    "name": "Anuraaga",
-    "slug": "anuraaga",
-    "industry": "fashion-bridal",
-    "cover": {
-      "src": "/images/real/anuraaga-feature.jpg",
-      "alt": "Anuraaga bridal couture lookbook",
-      "width": 1600,
-      "height": 900
-    },
-    "highlight": "68 confirmed boutique bridal consultations booked in 14 days via courtyard reels + DM funnel."
+    "citation": "Kept acquisition profitable across festive hospitality accounts through peak season."
   }
 }
-

@@ -23,8 +23,8 @@ const STUDIO_SHOWCASE_FRAMES = [
     credit: "Shot by Stratwings Motion Studio",
   },
   {
-    src: "/images/real/anuraaga-feature.jpg",
-    alt: "Editorial bridal couture lookbook produced by Stratwings",
+    src: "/images/cases/nouri-still-2.jpg",
+    alt: "Nouri Restaurant storefront filmed by Stratwings in Siliguri",
     credit: "Produced by Stratwings Editorial",
   },
   {

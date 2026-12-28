@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
@@ -9,6 +10,7 @@ import {
   FilmTheatreModal,
   type SourceRect,
 } from "@/components/work/FilmTheatreModal";
+import type { ClientLogoAsset } from "@/components/work/CaseStudyBanner";
 import type { MediaAsset, VideoAsset } from "@/types/common";
 
 interface CaseStudyHeroVideoProps {
@@ -16,12 +18,19 @@ interface CaseStudyHeroVideoProps {
   headline: string;
   coverImage: MediaAsset;
   showcaseVideo: VideoAsset | null;
+  /** Vertical reels shown beside the logo when the brand has no landscape film. */
+  reels: VideoAsset[];
+  logo?: ClientLogoAsset;
+  accentHex: string;
 }
+
+const HERO_REEL_COUNT = 3;
 
 /**
  * Cuetone-style Case Study hero (`/work/[slug]`):
  * Full-width rounded video/visual canvas with top-left `← All videos` pill,
- * optional autoplay preview + centered Play CTA launching the FLIP Theatre Modal,
+ * optional autoplay preview + centered Play CTA launching the FLIP Theatre Modal
+ * (or the brand logo beside three uncropped 9:16 reels when there is no landscape film),
  * and bold uppercase display H1 + `(SCROLL ↓)` indicator cleanly below.
  */
 export function CaseStudyHeroVideo({
@@ -29,29 +38,36 @@ export function CaseStudyHeroVideo({
   headline,
   coverImage,
   showcaseVideo,
+  reels,
+  logo,
+  accentHex,
 }: CaseStudyHeroVideoProps) {
   const heroBoxRef = React.useRef<HTMLDivElement>(null);
   const previewVideoRef = React.useRef<HTMLVideoElement>(null);
   const prefersReducedMotion = useReducedMotion();
   const [theatreOrigin, setTheatreOrigin] = React.useState<SourceRect | null>(null);
-  const [isTheatreOpen, setIsTheatreOpen] = React.useState(false);
+  const [theatreVideo, setTheatreVideo] = React.useState<VideoAsset | null>(null);
+  const heroReels =
+    !showcaseVideo && logo && reels.length >= HERO_REEL_COUNT
+      ? reels.slice(0, HERO_REEL_COUNT)
+      : [];
+  const hasPreview = Boolean(showcaseVideo) || heroReels.length > 0;
 
   React.useEffect(() => {
-    if (prefersReducedMotion || !showcaseVideo) return;
+    if (prefersReducedMotion || !hasPreview) return;
     const vid = previewVideoRef.current;
     if (!vid) return;
     void vid.play().catch(() => {});
-  }, [prefersReducedMotion, showcaseVideo]);
+  }, [prefersReducedMotion, hasPreview]);
 
-  const handleOpenTheatre = () => {
-    if (!showcaseVideo) return;
-    const r = heroBoxRef.current?.getBoundingClientRect();
+  const handleOpenTheatre = (video: VideoAsset, origin: HTMLElement | null) => {
+    const r = origin?.getBoundingClientRect();
     setTheatreOrigin(
       r
         ? { top: r.top, left: r.left, width: r.width, height: r.height }
         : { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight }
     );
-    setIsTheatreOpen(true);
+    setTheatreVideo(video);
   };
 
   return (
@@ -59,7 +75,7 @@ export function CaseStudyHeroVideo({
       {/* Full-width rounded media stage */}
       <div
         ref={heroBoxRef}
-        className="relative aspect-video w-full overflow-hidden rounded-[20px] bg-black"
+        className="relative aspect-video w-full overflow-hidden rounded-[20px] bg-black sm:aspect-[20/9]"
       >
         {showcaseVideo ? (
           <video
@@ -72,6 +88,65 @@ export function CaseStudyHeroVideo({
             preload="metadata"
             className="absolute inset-0 h-full w-full object-cover"
           />
+        ) : logo && heroReels.length > 0 ? (
+          <div className="flex h-full w-full bg-white">
+            <div
+              className="flex min-w-0 flex-1 items-center justify-center pt-10 sm:pt-0"
+              style={{ backgroundColor: `color-mix(in srgb, ${accentHex} 9%, #FFFFFF)` }}
+            >
+              <Image
+                src={logo.src}
+                alt={`${clientName} logo`}
+                width={logo.width}
+                height={logo.height}
+                priority
+                sizes="(min-width: 640px) 14vw, 22vw"
+                className={`h-auto max-h-[46%] w-auto max-w-[58%] object-contain mix-blend-multiply ${logo.className ?? ""}`}
+              />
+            </div>
+            {heroReels.map((reel, idx) => (
+              <button
+                key={reel.id}
+                type="button"
+                onClick={(event) => handleOpenTheatre(reel, event.currentTarget)}
+                aria-label={`Play ${reel.title} in fullscreen`}
+                className={`relative aspect-[9/16] h-full shrink-0 cursor-pointer overflow-hidden border-l-2 border-white bg-black focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white ${
+                  idx === HERO_REEL_COUNT - 1 ? "hidden sm:block" : ""
+                }`}
+              >
+                <Image
+                  src={reel.poster.src}
+                  alt={reel.poster.alt}
+                  fill
+                  priority
+                  sizes="(min-width: 640px) 24vw, 30vw"
+                  className="object-cover"
+                />
+                {/* Only the middle reel plays, so the page loads one video */}
+                {idx === 1 ? (
+                  <video
+                    ref={previewVideoRef}
+                    src={reel.url}
+                    poster={reel.poster.src}
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-hidden="true"
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                ) : null}
+                <span className="absolute right-3 bottom-3 grid h-9 w-9 place-items-center rounded-full bg-[#0E0E0F]/45 text-white backdrop-blur-[10px] sm:right-4 sm:bottom-4 sm:h-11 sm:w-11">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4 sm:h-5 sm:w-5">
+                    <path
+                      d="M8.5 5.8v12.4c0 .6.6.9 1.1.6l9.6-6.2c.5-.3.5-.9 0-1.2L9.6 5.2c-.5-.3-1.1 0-1.1.6z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </span>
+              </button>
+            ))}
+          </div>
         ) : (
           <SkeletonImage
             src={coverImage.src}
@@ -83,7 +158,9 @@ export function CaseStudyHeroVideo({
             skeletonTone="light"
             skeletonSize="lg"
             sizes="90vw"
-            className="h-full w-full object-cover"
+            className={`h-full w-full object-cover ${
+              coverImage.height > coverImage.width ? "object-[50%_38%]" : ""
+            }`}
           />
         )}
 
@@ -100,7 +177,7 @@ export function CaseStudyHeroVideo({
         {showcaseVideo ? (
           <button
             type="button"
-            onClick={handleOpenTheatre}
+            onClick={() => handleOpenTheatre(showcaseVideo, heroBoxRef.current)}
             aria-label={`Play ${showcaseVideo.title} in fullscreen`}
             className="absolute inset-0 z-10 flex cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
           >
@@ -146,10 +223,10 @@ export function CaseStudyHeroVideo({
       </div>
 
       <FilmTheatreModal
-        video={isTheatreOpen ? showcaseVideo : null}
+        video={theatreVideo}
         clientName={clientName}
         originRect={theatreOrigin}
-        onClose={() => setIsTheatreOpen(false)}
+        onClose={() => setTheatreVideo(null)}
       />
     </section>
   );

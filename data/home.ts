@@ -45,15 +45,6 @@ export const CLIENT_LOGOS: ClientLogoItem[] = [
     styleVariant: "bold",
   },
   {
-    id: "anuraaga",
-    name: "Anuraaga",
-    subtitle: "BRIDAL COUTURE",
-    slug: "anuraaga",
-    logoSrc: "/images/brands/anuraaga.png",
-    logoTone: "light-png",
-    styleVariant: "editorial",
-  },
-  {
     id: "nouri",
     name: "Nouri",
     subtitle: "FRESH RESTAURANT",
