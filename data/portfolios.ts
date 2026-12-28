@@ -1,4 +1,13 @@
 import {
+  NSJ_KEEP_THE_PROMISE_SLIDES,
+  NSJ_RESOLUTION_REEL,
+  NSJ_RESOLUTION_SLIDES,
+  NSJ_SHOWROOM_FILM,
+  NSJ_STOP_WAITING_SLIDES,
+  NSJ_TEMPLE_REEL,
+  nsjPostUrl,
+} from "@data/nsj-media";
+import {
   GRAND_CASA_CARNIVAL_POSTER,
   GRAND_CASA_CHRISTMAS_REEL,
   GRAND_CASA_COUNTDOWN_POSTER,
@@ -266,6 +275,16 @@ export const WEBSITE_PORTFOLIO: WebsitePortfolioItem[] = [
 ];
 
 export const COMMERCIAL_VIDEOS: CommercialVideoItem[] = [
+  {
+    id: "film-nsj-showroom",
+    client: "NS Jewellers",
+    caseStudySlug: "ns-jewellers",
+    title: "Three Years with Bharat Agarwal",
+    category: "Showroom Film · 16:9",
+    summary:
+      "Bharat Agarwal walks through the NS Jewellers showroom and the family moments behind each piece.",
+    video: NSJ_SHOWROOM_FILM,
+  },
   {
     id: "film-shree-shyam-1",
     client: "Shree Shyam Sweets",
@@ -755,6 +774,7 @@ export const COMMERCIAL_VIDEOS: CommercialVideoItem[] = [
 ];
 
 export const VERTICAL_REELS_PORTFOLIO: VideoAsset[] = [
+  NSJ_RESOLUTION_REEL,
   {
     id: "reel-portfolio-nsj",
     title: "NS Jewellers: Timeless Bridal Heritage Film",
@@ -810,6 +830,7 @@ export const VERTICAL_REELS_PORTFOLIO: VideoAsset[] = [
     duration: "0:47",
   },
   NOURI_CHRISTMAS_REEL,
+  NSJ_TEMPLE_REEL,
   GRAND_CASA_CHRISTMAS_REEL,
   {
     id: "reel-portfolio-cosmos-2",
@@ -1125,6 +1146,17 @@ export const BRAND_POST_PORTFOLIO: BrandPostPortfolioItem[] = [
     slides: LOD_WINTER_SLIDES,
   },
   {
+    id: "bp-nsj-resolution",
+    client: "NS Jewellers",
+    title: "Wear Your Resolution",
+    category: "Social Posts",
+    formatLabel: "3-Slide Instagram Carousel",
+    caseStudyHref: "/work/ns-jewellers",
+    instagramUrl: nsjPostUrl("DhKW774IFgL"),
+    ...NSJ_RESOLUTION_SLIDES[0]!,
+    slides: NSJ_RESOLUTION_SLIDES,
+  },
+  {
     id: "bp-gc-countdown",
     client: "The Grand Casa",
     title: "Casa Countdown 2027",
@@ -1190,6 +1222,17 @@ export const BRAND_POST_PORTFOLIO: BrandPostPortfolioItem[] = [
     height: 720,
   },
   {
+    id: "bp-nsj-stop-waiting",
+    client: "NS Jewellers",
+    title: "Stop Waiting",
+    category: "Social Posts",
+    formatLabel: "4-Slide Instagram Carousel",
+    caseStudyHref: "/work/ns-jewellers",
+    instagramUrl: nsjPostUrl("DhQTClPIL7u"),
+    ...NSJ_STOP_WAITING_SLIDES[0]!,
+    slides: NSJ_STOP_WAITING_SLIDES,
+  },
+  {
     id: "bp-hashtag-dj-simran",
     client: "Hashtag Siliguri",
     title: "The Last Hangover: DJ Simran Live",
@@ -1230,6 +1273,17 @@ export const BRAND_POST_PORTFOLIO: BrandPostPortfolioItem[] = [
     instagramUrl: hashtagPostUrl("DfUT6Jbo2C6"),
     ...HASHTAG_PERFECT_POUR_SLIDES[0]!,
     slides: HASHTAG_PERFECT_POUR_SLIDES,
+  },
+  {
+    id: "bp-nsj-keep-promise",
+    client: "NS Jewellers",
+    title: "Keep the Promise",
+    category: "Social Posts",
+    formatLabel: "4-Slide Instagram Carousel",
+    caseStudyHref: "/work/ns-jewellers",
+    instagramUrl: nsjPostUrl("DhXx_4ThLU8"),
+    ...NSJ_KEEP_THE_PROMISE_SLIDES[0]!,
+    slides: NSJ_KEEP_THE_PROMISE_SLIDES,
   },
   {
     id: "bp-tea-cartel-ritual",

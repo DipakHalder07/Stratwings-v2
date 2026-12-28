@@ -21,6 +21,9 @@ const BANNER_SETS: BannerSet[] = [
     postIds: ["bp-hirs-carousel", "bp-hirs-admissions"],
   },
   { brand: "Nouri", title: "Coffee, drip by drip", postIds: ["bp-nouri-coffee-carousel"] },
+  { brand: "NS Jewellers", title: "Wear Your Resolution", postIds: ["bp-nsj-resolution"] },
+  { brand: "NS Jewellers", title: "Stop Waiting", postIds: ["bp-nsj-stop-waiting"] },
+  { brand: "NS Jewellers", title: "Keep the Promise", postIds: ["bp-nsj-keep-promise"] },
   { brand: "Nouri", title: "Dark hot chocolate", postIds: ["bp-nouri-hot-chocolate-carousel"] },
   { brand: "SpecsBunker", title: "Why sunglasses?", postIds: ["bp-specsbunker-carousel"] },
   { brand: "Gokul Fresh", title: "Wedding mithai boxes", postIds: ["bp-gokul-fresh-carousel"] },
@@ -65,10 +68,14 @@ const BANNER_SETS: BannerSet[] = [
 
 const WIDE = { cell: "lg:col-span-6", slide: "w-full lg:w-[calc((100%-0.75rem)/2)]" };
 const SINGLE = { cell: "lg:col-span-4", slide: "w-full" };
+const LAST = {
+  cell: "sm:col-span-2 lg:col-span-4",
+  slide: "w-full sm:w-[calc((100%-0.75rem)/2)] lg:w-full",
+};
 
 /**
  * Leaves no empty cells: large screens run rows of two wide carousels (two banners each) with rows of
- * three single ones; tablets run two columns; phones stack.
+ * three single ones; tablets run two columns with a wide final carousel; phones stack.
  */
 const LAYOUT = [
   WIDE,
@@ -76,6 +83,9 @@ const LAYOUT = [
   SINGLE,
   SINGLE,
   SINGLE,
+  SINGLE,
+  SINGLE,
+  SINGLE,
   WIDE,
   WIDE,
   WIDE,
@@ -86,7 +96,7 @@ const LAYOUT = [
   WIDE,
   SINGLE,
   SINGLE,
-  SINGLE,
+  LAST,
 ];
 
 function getSlides(postIds: string[]): MediaAsset[] {

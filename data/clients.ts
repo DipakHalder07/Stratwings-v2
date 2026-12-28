@@ -1,4 +1,13 @@
 import {
+  NSJ_KEEP_THE_PROMISE_SLIDES,
+  NSJ_RESOLUTION_REEL,
+  NSJ_RESOLUTION_SLIDES,
+  NSJ_SHOWROOM_FILM,
+  NSJ_STOP_WAITING_SLIDES,
+  NSJ_TEMPLE_REEL,
+  nsjPostUrl,
+} from "@data/nsj-media";
+import {
   GRAND_CASA_CARNIVAL_POSTER,
   GRAND_CASA_CHRISTMAS_REEL,
   GRAND_CASA_COUNTDOWN_POSTER,
@@ -98,24 +107,11 @@ export const CLIENTS: ClientCaseStudy[] = [
       "Elevating regional bridal jewellery storytelling to match luxury heritage houses while resonating with modern brides across Siliguri and Delhi.",
     approach:
       "We paired a regal maroon-and-gold visual identity with a 9:16 vertical bridal campaign film highlighting intricate craftsmanship, styling, and architectural warmth.",
-    bestPosts: [
-      {
-        id: "nsj-post-1",
-        title: "NS Jewellers: Crafting a Timeless Bridal Identity",
-        image: {
-          src: "/images/cases/nsj-film-poster.jpg",
-          alt: "NS Jewellers bridal campaign film frame",
-          width: 1080,
-          height: 1920,
-        },
-        reach: "120K",
-        likes: "5.8K",
-        saves: "2.1K",
-        instagramUrl: "https://www.instagram.com/stratwings/",
-        format: "static",
-      },
-    ],
+    bestPosts: [],
+    documentaryVideo: NSJ_SHOWROOM_FILM,
     reels: [
+      NSJ_RESOLUTION_REEL,
+      NSJ_TEMPLE_REEL,
       {
         id: "nsj-reel-1",
         title: "NS Jewellers: Timeless Bridal Heritage Film",
@@ -132,16 +128,39 @@ export const CLIENTS: ClientCaseStudy[] = [
         instagramUrl: "https://www.instagram.com/stratwings/",
       },
     ],
+    campaignCarousels: [
+      {
+        title: "Wear Your Resolution",
+        instagramUrl: nsjPostUrl("DhKW774IFgL"),
+        slides: NSJ_RESOLUTION_SLIDES,
+      },
+      {
+        title: "Stop Waiting",
+        instagramUrl: nsjPostUrl("DhQTClPIL7u"),
+        slides: NSJ_STOP_WAITING_SLIDES,
+      },
+      {
+        title: "Keep the Promise",
+        instagramUrl: nsjPostUrl("DhXx_4ThLU8"),
+        slides: NSJ_KEEP_THE_PROMISE_SLIDES,
+      },
+    ],
     stories: [],
     photoshootGallery: [
       {
-        src: "/images/cases/nsj-film-poster.jpg",
-        alt: "NS Jewellers bridal campaign film frame",
-        width: 1080,
-        height: 1920,
+        src: "/images/cases/nsj-showroom.jpg",
+        alt: "Chandelier and jewellery displays inside the NS Jewellers showroom",
+        width: 1280,
+        height: 720,
       },
     ],
     campaigns: [
+      {
+        title: "Wear Your Resolution",
+        period: "Dec 2026",
+        objective: "Give people a reason to buy jewellery for themselves in the new year",
+        outcome: "Wear Your Resolution New Year campaign: showroom film, Reels, and three photo carousels",
+      },
       {
         title: "Timeless Bridal Heritage Film & Identity",
         period: "2026",
