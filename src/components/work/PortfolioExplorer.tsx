@@ -12,7 +12,6 @@ import {
 import { Lightbox } from "@/components/shared/Lightbox";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import {
-  CUETONE_BENTO_PATTERN,
   CuetoneFeedCard,
   type CuetoneCardSourceRect,
 } from "@/components/work/CuetoneFeedCard";
@@ -25,6 +24,7 @@ import {
   FilmTheatreModal,
   type SourceRect,
 } from "@/components/work/FilmTheatreModal";
+import { DailyCreativityView } from "@/components/work/DailyCreativityView";
 import { CaseStudyBanner } from "@/components/work/CaseStudyBanner";
 import { workTabButtonClass } from "@/components/work/WorkSubNav";
 import type { ClientCaseStudy } from "@/types/client";
@@ -43,14 +43,6 @@ interface PortfolioExplorerProps {
   clients: ClientCaseStudy[];
   industries: IndustryItem[];
   services: ServiceDetail[];
-}
-
-interface DailyCreativeItem {
-  id: string;
-  clientSlug: string;
-  clientName: string;
-  title: string;
-  image: MediaAsset;
 }
 
 type MixedWorkItem =
@@ -124,27 +116,6 @@ export function PortfolioExplorer({
       return matchIndustry && matchService;
     });
   }, [clients, activeIndustry, activeService]);
-
-  const dailyCreatives = React.useMemo<DailyCreativeItem[]>(() => {
-    const seenImages = new Set<string>();
-    const items: DailyCreativeItem[] = [];
-
-    for (const client of filteredClients) {
-      for (const post of client.bestPosts) {
-        if (seenImages.has(post.image.src)) continue;
-        seenImages.add(post.image.src);
-        items.push({
-          id: post.id,
-          clientSlug: client.slug,
-          clientName: client.name,
-          title: post.title,
-          image: post.image,
-        });
-      }
-    }
-
-    return items;
-  }, [filteredClients]);
 
   // "All" tab combines Commercial Films + Vertical Reels + Brand & Posts + Websites in one unified top bento grid
   const packedAllWork = React.useMemo(() => {
@@ -246,14 +217,11 @@ export function PortfolioExplorer({
   }, []);
 
   const allPhotoAssets = React.useMemo<MediaAsset[]>(() => {
-    if (activeTab === "daily-creativity") {
-      return dailyCreatives.map((d) => d.image);
-    }
     return packedAllWork
       .map((entry) => entry.item)
       .filter((item): item is Extract<MixedWorkItem, { kind: "photo" }> => item.kind === "photo")
       .map((item) => item.image);
-  }, [activeTab, dailyCreatives, packedAllWork]);
+  }, [packedAllWork]);
 
   const resetAllFilters = () => {
     const params = new URLSearchParams(searchParams.toString());
@@ -419,31 +387,7 @@ export function PortfolioExplorer({
             ))}
           </ul>
         ) : activeTab === "daily-creativity" ? (
-          dailyCreatives.length > 0 ? (
-            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-flow-dense lg:grid-cols-12 lg:auto-rows-[clamp(7rem,9.5vw,12rem)] lg:gap-[clamp(0.75rem,1.2vw,1.25rem)]">
-              {dailyCreatives.map((item, idx) => (
-                <CuetoneFeedCard
-                  key={item.id}
-                  title={item.title}
-                  tag={item.clientName.toLowerCase().replace(/[^a-z0-9]+/g, "")}
-                  kind="photo"
-                  ctaLabel="View Creative"
-                  imageSrc={item.image.src}
-                  imageAlt={item.image.alt}
-                  imageWidth={item.image.width}
-                  imageHeight={item.image.height}
-                  spanClass={
-                    CUETONE_BENTO_PATTERN[idx % CUETONE_BENTO_PATTERN.length] ??
-                    "lg:col-span-4 lg:row-span-2"
-                  }
-                  priority={idx < 3}
-                  onSelect={() => setLightboxIndex(idx)}
-                />
-              ))}
-            </ul>
-          ) : (
-            <EmptyWorkState onReset={resetAllFilters} />
-          )
+          <DailyCreativityView />
         ) : filteredClients.length > 0 ? (
           <ul
             data-gsap-stagger-group

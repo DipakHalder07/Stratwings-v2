@@ -8,18 +8,6 @@ import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { cn } from "@/lib/utils";
 import "./cuetone-feed.css";
 
-export const CUETONE_BENTO_PATTERN = [
-  "lg:col-span-7 lg:row-span-3",
-  "lg:col-span-5 lg:row-span-3",
-  "lg:col-span-4 lg:row-span-2",
-  "lg:col-span-4 lg:row-span-2",
-  "lg:col-span-4 lg:row-span-2",
-  "lg:col-span-5 lg:row-span-3",
-  "lg:col-span-7 lg:row-span-3",
-  "lg:col-span-6 lg:row-span-2",
-  "lg:col-span-6 lg:row-span-2",
-];
-
 export interface CuetoneCardSourceRect {
   top: number;
   left: number;
