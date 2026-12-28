@@ -229,6 +229,33 @@ export const CLIENT_LOGOS: ClientLogoItem[] = [
     logoTone: "light-png",
     styleVariant: "mono",
   },
+  {
+    id: "ns-jewellers",
+    name: "NS Jewellers",
+    subtitle: "FINE JEWELLERY",
+    slug: "ns-jewellers",
+    logoSrc: "/images/brands/nsj-official.png",
+    logoTone: "light-png",
+    styleVariant: "serif",
+  },
+  {
+    id: "lod-siliguri",
+    name: "LOD Siliguri",
+    subtitle: "LOUNGE",
+    slug: "lod-siliguri",
+    logoSrc: "/images/brands/lod-siliguri.png",
+    logoTone: "light-png",
+    styleVariant: "serif",
+  },
+  {
+    id: "raag",
+    name: "Raag",
+    subtitle: "LOUNGE & DINING",
+    slug: "raag",
+    logoSrc: "/images/brands/raag.png",
+    logoTone: "light-png",
+    styleVariant: "serif",
+  },
 ];
 
 // Platforms Stratwings works on. These describe tools used, not official partner certifications.

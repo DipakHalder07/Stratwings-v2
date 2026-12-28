@@ -1,10 +1,9 @@
-"use client";
-
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import type { ClientLogoItem } from "@/types/home";
-import { getGsap } from "@/lib/gsap";
+import { SectionHeading } from "@/components/shared/SectionHeading";
 import { cn } from "@/lib/utils";
 
 interface ClientLogosSectionProps {
@@ -12,240 +11,128 @@ interface ClientLogosSectionProps {
 }
 
 const TONE_CLASSES: Record<ClientLogoItem["logoTone"], string> = {
-  "light-png": "object-contain brightness-0 opacity-88",
-  "gold-png": "object-contain brightness-0 opacity-88",
-  "white-png": "object-contain brightness-0 opacity-88",
-  "paper-jpg":
-    "object-contain mix-blend-multiply grayscale contrast-150 opacity-90",
-  "dark-badge": "object-contain grayscale opacity-90 rounded-[10px]",
+  "light-png": "brightness-0",
+  "gold-png": "brightness-0",
+  "white-png": "brightness-0",
+  "paper-jpg": "mix-blend-multiply grayscale contrast-150",
+  // Turns the dark badge into dark artwork on white, like every other logo
+  "dark-badge": "mix-blend-multiply grayscale invert contrast-[1.8]",
 };
 
-const OPTICAL_BOX_CLASSES: Record<string, string> = {
-  tanishq: "h-[48px] w-[82px] lg:h-[60px] lg:w-[100px]",
-  "grand-casa": "h-[52px] w-[86px] lg:h-[64px] lg:w-[104px]",
-  specsbunker: "h-[44px] w-[96px] lg:h-[56px] lg:w-[120px]",
-  nouri: "h-[38px] w-[112px] lg:h-[46px] lg:w-[138px]",
-  summit: "h-[42px] w-[112px] lg:h-[52px] lg:w-[138px]",
-  "shree-shyam-sweets": "h-[68px] w-[140px] lg:h-[88px] lg:w-[170px]",
-  "gokul-fresh": "h-[54px] w-[58px] lg:h-[68px] lg:w-[72px]",
-  "cosmos-preschool": "h-[46px] w-[116px] lg:h-[58px] lg:w-[144px]",
-  "hirs-siliguri": "h-[44px] w-[116px] lg:h-[54px] lg:w-[142px]",
-  "hashtag-siliguri": "h-[54px] w-[60px] lg:h-[68px] lg:w-[74px]",
-  trinity: "h-[52px] w-[84px] lg:h-[66px] lg:w-[102px]",
-  istana: "h-[52px] w-[52px] lg:h-[64px] lg:w-[64px]",
-  "nidhi-tea": "h-[46px] w-[98px] lg:h-[58px] lg:w-[118px]",
-  "cp-real-estate": "h-[46px] w-[102px] lg:h-[58px] lg:w-[126px]",
-  sunburn: "h-[36px] w-[142px] lg:h-[44px] lg:w-[168px]",
-  "relay-automation": "h-[46px] w-[72px] lg:h-[58px] lg:w-[88px]",
-  "sbm-gold": "h-[30px] w-[150px] lg:h-[36px] lg:w-[186px]",
-  "tea-cartel": "h-[52px] w-[62px] lg:h-[66px] lg:w-[76px]",
-  "bagan-bari": "h-[58px] w-[64px] lg:h-[72px] lg:w-[78px]",
-  designwale: "h-[52px] w-[64px] lg:h-[66px] lg:w-[78px]",
-  nexis: "h-[34px] w-[124px] lg:h-[42px] lg:w-[152px]",
-  vedas: "h-[38px] w-[134px] lg:h-[46px] lg:w-[166px]",
-  zoctor: "h-[34px] w-[124px] lg:h-[42px] lg:w-[154px]",
-  engineerdekho: "h-[30px] w-[146px] lg:h-[36px] lg:w-[180px]",
-  alphabots: "h-[30px] w-[138px] lg:h-[36px] lg:w-[172px]",
+/** Box per logo so wide wordmarks and tall marks carry the same visual weight. */
+const LOGO_BOX: Record<string, string> = {
+  tanishq: "h-[62px] w-[100px] lg:h-[78px] lg:w-[126px]",
+  "grand-casa": "h-[66px] w-[104px] lg:h-[84px] lg:w-[130px]",
+  specsbunker: "h-[56px] w-[116px] lg:h-[70px] lg:w-[146px]",
+  nouri: "h-[42px] w-[124px] lg:h-[52px] lg:w-[154px]",
+  summit: "h-[50px] w-[130px] lg:h-[62px] lg:w-[160px]",
+  "shree-shyam-sweets": "h-[118px] w-[118px] lg:h-[146px] lg:w-[146px]",
+  "gokul-fresh": "h-[70px] w-[74px] lg:h-[88px] lg:w-[92px]",
+  "cosmos-preschool": "h-[58px] w-[132px] lg:h-[72px] lg:w-[166px]",
+  "hirs-siliguri": "h-[54px] w-[136px] lg:h-[66px] lg:w-[172px]",
+  "hashtag-siliguri": "h-[68px] w-[74px] lg:h-[86px] lg:w-[92px]",
+  trinity: "h-[68px] w-[98px] lg:h-[84px] lg:w-[122px]",
+  istana: "h-[78px] w-[78px] lg:h-[98px] lg:w-[98px]",
+  "nidhi-tea": "h-[58px] w-[112px] lg:h-[72px] lg:w-[138px]",
+  "cp-real-estate": "h-[60px] w-[118px] lg:h-[74px] lg:w-[146px]",
+  sunburn: "h-[38px] w-[142px] lg:h-[48px] lg:w-[184px]",
+  "relay-automation": "h-[54px] w-[82px] lg:h-[68px] lg:w-[102px]",
+  "sbm-gold": "h-[28px] w-[146px] lg:h-[34px] lg:w-[190px]",
+  "tea-cartel": "h-[68px] w-[74px] lg:h-[84px] lg:w-[92px]",
+  "bagan-bari": "h-[74px] w-[76px] lg:h-[92px] lg:w-[94px]",
+  designwale: "h-[66px] w-[76px] lg:h-[82px] lg:w-[96px]",
+  nexis: "h-[36px] w-[124px] lg:h-[42px] lg:w-[152px]",
+  vedas: "h-[36px] w-[128px] lg:h-[40px] lg:w-[144px]",
+  zoctor: "h-[34px] w-[120px] lg:h-[38px] lg:w-[136px]",
+  engineerdekho: "h-[26px] w-[136px] lg:h-[28px] lg:w-[158px]",
+  alphabots: "h-[26px] w-[134px] lg:h-[28px] lg:w-[156px]",
+  "ns-jewellers": "h-[78px] w-[58px] lg:h-[96px] lg:w-[72px]",
+  "lod-siliguri": "h-[74px] w-[56px] lg:h-[92px] lg:w-[68px]",
+  raag: "h-[72px] w-[68px] lg:h-[90px] lg:w-[84px]",
 };
 
-function LogoFace({ logo }: { logo: ClientLogoItem }) {
-  const boxSize =
-    OPTICAL_BOX_CLASSES[logo.id] ??
-    "h-[36px] w-[130px] lg:h-[44px] lg:w-[154px]";
+const CELL_CLASSES =
+  "flex h-[128px] w-[190px] shrink-0 items-center justify-center border-r border-line lg:h-[172px] lg:w-[280px]";
 
-  const img = (
-    <div className={cn("relative max-w-full shrink-0", boxSize)}>
+function LogoCell({ logo, isCopy }: { logo: ClientLogoItem; isCopy: boolean }) {
+  const image = (
+    <span className={cn("relative block", LOGO_BOX[logo.id] ?? "h-[40px] w-[130px] lg:h-[50px] lg:w-[160px]")}>
       <Image
         src={logo.logoSrc}
-        alt={logo.name}
+        alt={isCopy ? "" : logo.name}
         fill
         loading="eager"
-        sizes="(max-width: 767px) 40vw, 18vw"
-        className={cn(TONE_CLASSES[logo.logoTone])}
+        sizes="200px"
+        className={cn("object-contain", TONE_CLASSES[logo.logoTone])}
       />
-    </div>
+    </span>
   );
 
-  if (logo.slug) {
-    return (
+  if (!logo.slug) return <li className={CELL_CLASSES}>{image}</li>;
+
+  return (
+    <li className={CELL_CLASSES}>
       <Link
         href={`/work/${logo.slug}`}
         aria-label={`${logo.name}: view case study`}
-        className="flex h-full w-full items-center justify-center px-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+        tabIndex={isCopy ? -1 : undefined}
+        className="flex h-full w-full items-center justify-center focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ink"
       >
-        {img}
+        {image}
       </Link>
-    );
-  }
-
-  return (
-    <div className="flex h-full w-full items-center justify-center px-2">
-      {img}
-    </div>
+    </li>
   );
 }
 
-/**
- * Compact 3D flip logo tile cycling autonomously through a sequence of brand logos.
- * Displays all partner brands in a low-height 2-row desktop / 4-row mobile footprint.
- */
-function FlipLogoTile({
-  sequence,
-  flipDelayMs,
-  flipIntervalMs,
-}: {
-  sequence: ClientLogoItem[];
-  flipDelayMs: number;
-  flipIntervalMs: number;
-}) {
-  const [flipStep, setFlipStep] = React.useState(0);
-  const [frontIdx, setFrontIdx] = React.useState(0);
-  const [backIdx, setBackIdx] = React.useState(sequence.length > 1 ? 1 : 0);
-
-  React.useEffect(() => {
-    if (sequence.length < 2) return;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducedMotion.matches) return;
-
-    let step = 0;
-    let swapTimer: ReturnType<typeof setTimeout> | null = null;
-    let intervalId: ReturnType<typeof setInterval> | null = null;
-
-    const triggerFlip = () => {
-      if (document.hidden) return;
-      step += 1;
-      const currentStep = step;
-      setFlipStep(currentStep);
-
-      swapTimer = setTimeout(() => {
-        const upcomingIdx = (currentStep + 1) % sequence.length;
-        if (currentStep % 2 === 1) {
-          setFrontIdx(upcomingIdx);
-        } else {
-          setBackIdx(upcomingIdx);
-        }
-      }, 760);
-    };
-
-    const startTimeout = setTimeout(() => {
-      triggerFlip();
-      intervalId = setInterval(triggerFlip, flipIntervalMs);
-    }, flipDelayMs);
-
-    return () => {
-      clearTimeout(startTimeout);
-      if (intervalId) clearInterval(intervalId);
-      if (swapTimer) clearTimeout(swapTimer);
-    };
-  }, [sequence.length, flipDelayMs, flipIntervalMs]);
-
-  const frontLogo = sequence[frontIdx] ?? sequence[0];
-  const backLogo = sequence[backIdx] ?? sequence[0];
-  const isBackVisible = flipStep % 2 === 1;
-
+function LogoRow({ logos, reverse = false }: { logos: ClientLogoItem[]; reverse?: boolean }) {
   return (
-    <div
-      data-brand-logo-tile
-      className="h-[76px] w-full [perspective:800px] sm:h-[84px] md:h-[92px] lg:h-[104px]"
-    >
+    <div className="marquee-pause overflow-hidden border-b border-line motion-reduce:overflow-x-auto">
       <div
-        className="relative h-full w-full [transform-style:preserve-3d] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-        style={{ transform: `rotateX(${flipStep * 180}deg)` }}
+        className={cn(
+          "flex w-max motion-reduce:animate-none",
+          reverse ? "animate-marquee-reverse" : "animate-marquee"
+        )}
+        style={{ "--marquee-duration": `${logos.length * 5}s` } as React.CSSProperties}
       >
-        <div
-          aria-hidden={isBackVisible}
-          className={cn(
-            "absolute inset-0 flex items-center justify-center bg-white [backface-visibility:hidden]",
-            isBackVisible && "pointer-events-none"
-          )}
-        >
-          <LogoFace logo={frontLogo} />
-        </div>
-
-        <div
-          aria-hidden={!isBackVisible}
-          className={cn(
-            "absolute inset-0 flex items-center justify-center bg-white [backface-visibility:hidden] [transform:rotateX(180deg)]",
-            !isBackVisible && "pointer-events-none"
-          )}
-        >
-          <LogoFace logo={backLogo} />
-        </div>
+        {[false, true].map((isCopy) => (
+          <ul
+            key={String(isCopy)}
+            role="list"
+            aria-hidden={isCopy || undefined}
+            className={cn("flex", isCopy && "motion-reduce:hidden")}
+          >
+            {logos.map((logo) => (
+              <LogoCell key={logo.id} logo={logo} isCopy={isCopy} />
+            ))}
+          </ul>
+        ))}
       </div>
     </div>
   );
 }
 
+/** Two full-width rows of client logos gliding in opposite directions. */
 export function ClientLogosSection({ logos }: ClientLogosSectionProps) {
-  const sectionRef = React.useRef<HTMLElement>(null);
-
-  // Distribute all logos evenly across 10 compact slots (5x2 on desktop, 2x4 on mobile)
-  const slots = React.useMemo(() => {
-    const slotCount = Math.min(10, Math.max(1, logos.length));
-    const grouped: ClientLogoItem[][] = Array.from(
-      { length: slotCount },
-      () => []
-    );
-    logos.forEach((logo, idx) => {
-      grouped[idx % slotCount].push(logo);
-    });
-    return grouped;
-  }, [logos]);
-
-  React.useEffect(() => {
-    const { gsap } = getGsap();
-    const mm = gsap.matchMedia();
-
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const ctx = gsap.context(() => {
-        gsap.from("[data-brand-logo-tile]", {
-          y: 12,
-          opacity: 0,
-          duration: 0.45,
-          stagger: 0.03,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 88%",
-            once: true,
-          },
-        });
-      }, sectionRef);
-
-      return () => ctx.revert();
-    });
-
-    return () => mm.revert();
-  }, []);
-
   return (
-    <section
-      ref={sectionRef}
-      aria-label="Brands we work with"
-      className="relative z-[1] bg-white py-10 sm:py-12 lg:py-14"
-    >
+    <section aria-label="Brands we work with" className="relative z-[1] bg-white pb-8 md:pb-12">
       <div className="container-editorial">
-        <ul
-          role="list"
-          className="grid grid-cols-2 gap-x-6 gap-y-3 sm:gap-x-8 sm:gap-y-4 md:grid-cols-5 lg:gap-x-10 lg:gap-y-5"
-        >
-          {slots.map((sequence, idx) => (
-            <li
-              key={sequence[0]?.id ?? idx}
-              className={cn(
-                "flex items-center justify-center",
-                idx >= 8 && "hidden md:flex"
-              )}
+        <SectionHeading
+          title="Brands we work with."
+          action={
+            <Link
+              href="/work?type=casestudy"
+              className="inline-flex items-center gap-2 border-b border-black/45 pb-1 font-display text-sm font-medium text-ink hover:border-black"
             >
-              <FlipLogoTile
-                sequence={sequence}
-                flipDelayMs={1100 + idx * 380}
-                flipIntervalMs={3800 + (idx % 4) * 550}
-              />
-            </li>
-          ))}
-        </ul>
+              <span>See Case Studies</span>
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </Link>
+          }
+          className="mb-7 md:mb-10"
+        />
+      </div>
+      <div className="border-t border-line">
+        <LogoRow logos={logos.filter((_, idx) => idx % 2 === 0)} />
+        <LogoRow logos={logos.filter((_, idx) => idx % 2 === 1)} reverse />
       </div>
     </section>
   );
