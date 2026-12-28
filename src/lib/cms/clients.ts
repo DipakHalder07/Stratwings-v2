@@ -3,6 +3,20 @@ import { COMMERCIAL_VIDEOS } from "@data/portfolios";
 import type { ClientCaseStudy } from "@/types/client";
 import type { VideoAsset } from "@/types/common";
 
+/** Reels on the home page rail, in order: one strong pick per brand. The rest live on /work. */
+const HOME_REEL_IDS = [
+  "nsj-reel-1",
+  "grand-casa-pool-reel",
+  "lod-vibe-reel",
+  "nouri-hot-chocolate-reel",
+  "gokul-reel-1",
+  "hashtag-reel-1",
+  "shree-shyam-reel-3",
+  "tea-cartel-reel-2",
+  "specsbunker-reel-2",
+  "hirs-reel-2",
+];
+
 export interface FeaturedReelItem {
   clientName: string;
   clientSlug: string;
@@ -34,14 +48,22 @@ export async function getClientBySlug(
 }
 
 export async function getFeaturedReels(): Promise<FeaturedReelItem[]> {
-  return CLIENTS.flatMap((client) =>
-    client.reels.map((video) => ({
-      clientName: client.name,
-      clientSlug: client.slug,
-      industryLabel: client.industryLabel,
-      video,
-    }))
-  );
+  return HOME_REEL_IDS.flatMap((reelId) => {
+    for (const client of CLIENTS) {
+      const video = client.reels.find((reel) => reel.id === reelId);
+      if (video) {
+        return [
+          {
+            clientName: client.name,
+            clientSlug: client.slug,
+            industryLabel: client.industryLabel,
+            video,
+          },
+        ];
+      }
+    }
+    return [];
+  });
 }
 
 /**

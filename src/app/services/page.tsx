@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { Check } from "lucide-react";
 import { getAllServices } from "@/lib/cms/services";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { Button } from "@/components/ui/button";
 import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
 import { EditorialPageHero } from "@/components/shared/EditorialPageHero";
+import { ServicesShowcase } from "@/components/services/ServicesShowcase";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { JsonLd } from "@/components/shared/JsonLd";
@@ -16,6 +16,24 @@ export const metadata = createPageMetadata({
     "Social media marketing, SEO, paid ads, websites, branding, content, email and WhatsApp marketing, and analytics from one team at Stratwings in Siliguri.",
   path: "/services",
 });
+
+const WORK_RHYTHM = [
+  {
+    when: "Week 1",
+    title: "Audit, tracking and plan",
+    desc: "We fix your tracking, check local competitors, and agree on the one number that matters most to your business.",
+  },
+  {
+    when: "Weeks 2 to 4",
+    title: "Production and launch",
+    desc: "Shoots, Reels, design, landing pages, and the first set of ads go live.",
+  },
+  {
+    when: "Every month",
+    title: "Test, cut and scale",
+    desc: "We test new creative, stop what is not working, and move budget to what is. You get a plain-English report.",
+  },
+];
 
 export default async function ServicesOverviewPage() {
   const services = await getAllServices();
@@ -30,6 +48,7 @@ export default async function ServicesOverviewPage() {
       />
       <EditorialPageHero
         lines={["Eight digital marketing services.", "One team in Siliguri."]}
+        showHairline={false}
         subtitle="Your strategist, designer, developer, ads manager, and film crew work under one roof, so every channel follows the same plan."
         actions={
           <>
@@ -49,114 +68,30 @@ export default async function ServicesOverviewPage() {
         }
       />
 
-      {/* All 8 Service Cards — GSAP ScrollTrigger Staggered Editorial Grid */}
-      <section className="pt-4 pb-18 md:pb-24">
+      <ServicesShowcase services={services} />
+
+      <section className="border-t border-line bg-white py-14 text-ink md:py-20">
         <div className="container-editorial">
-          <div data-gsap-stagger-group className="grid gap-6 md:grid-cols-2">
-            {services.map((service) => (
-              <article
-                key={service.slug}
+          <SectionHeading title="How the work runs each month." className="mb-8 md:mb-12" />
+          <ol data-gsap-stagger-group className="grid md:grid-cols-3 md:gap-10">
+            {WORK_RHYTHM.map((phase) => (
+              <li
+                key={phase.when}
                 data-gsap-stagger-item
-                className="group flex flex-col justify-between rounded-[2rem] border border-[#0E0E11]/10 bg-gradient-to-b from-white to-[#F9F7F2] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_20px_44px_-28px_rgba(14,14,17,0.1)] hover:border-[#0E0E11]/30 sm:p-8"
+                className="border-t border-ink py-6 md:pt-7 md:pb-0"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-display text-sm font-bold text-accent-ink tabular-nums">
-                      {service.index}
-                    </span>
-                    <span className="text-xs font-medium text-ink-muted">
-                      {service.startingPriceLabel}
-                    </span>
-                  </div>
-
-                  <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-ink group-hover:text-accent-ink">
-                    <Link href={`/services/${service.slug}`}>{service.title}</Link>
-                  </h2>
-
-                  <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
-                    {service.shortSummary}
-                  </p>
-
-                  <ul className="mt-5 space-y-2 border-t border-line pt-4">
-                    {service.deliverables.slice(0, 4).map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2 text-xs leading-relaxed text-ink-secondary sm:text-[13px]"
-                      >
-                        <Check
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-ink"
-                          aria-hidden="true"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
-                  <div className="flex flex-wrap gap-1.5">
-                    {service.tags.slice(0, 2).map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full bg-canvas px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                  <Link
-                    href={`/services/${service.slug}`}
-                    className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-ink group-hover:text-accent-ink"
-                  >
-                    <span>Explore</span>
-                    <ElongatedArrow />
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* How We Operate */}
-      <section className="border-t border-line bg-white py-18 text-ink md:py-24">
-        <div className="container-editorial">
-          <SectionHeading
-            title="How every Stratwings sprint compounds month over month."
-            className="mb-10"
-          />
-          <div data-gsap-stagger-group className="grid gap-6 md:grid-cols-3">
-            {[
-              {
-                step: "Week 1",
-                title: "Audit, Tracking & Strategy Lock",
-                desc: "We clean up GA4/Meta pixels, benchmark local competitors, and agree on one north-star revenue metric.",
-              },
-              {
-                step: "Weeks 2–4",
-                title: "Production & Funnel Launch",
-                desc: "Shoots, Reels editing, brand refreshes, landing pages, and initial ad creative matrices go live rapidly.",
-              },
-              {
-                step: "Monthly Loop",
-                title: "Test, Cut Waste & Scale Winners",
-                desc: "Bi-weekly creative iterations and transparent plain-English dashboards ensure budgets flow only to what converts.",
-              },
-            ].map((item) => (
-              <div
-                key={item.step}
-                data-gsap-stagger-item
-                className="rounded-2xl border border-black/10 bg-canvas p-7"
-              >
-                <h3 className="font-display text-xl font-bold text-ink">
-                  {item.title}
+                <h3 className="font-display text-[28px] leading-tight font-semibold tracking-[-0.03em] text-ink lg:text-[34px]">
+                  {phase.when}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
-                  {item.desc}
+                <p className="mt-3 font-display text-base font-semibold text-ink md:mt-5">
+                  {phase.title}
                 </p>
-              </div>
+                <p className="mt-1.5 max-w-[380px] text-[15px] leading-relaxed text-ink-secondary">
+                  {phase.desc}
+                </p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
     </GsapPageReveal>

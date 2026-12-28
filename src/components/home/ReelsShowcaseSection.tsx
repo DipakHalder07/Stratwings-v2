@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { FeaturedReelItem } from "@/lib/cms/clients";
 import { PhoneMockup } from "@/components/shared/PhoneMockup";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { getGsap } from "@/lib/gsap";
 
 interface ReelsShowcaseSectionProps {
   reels: FeaturedReelItem[];
@@ -14,11 +15,114 @@ interface ReelsShowcaseSectionProps {
 export function ReelsShowcaseSection({ reels }: ReelsShowcaseSectionProps) {
   const railRef = React.useRef<HTMLDivElement>(null);
 
+  const scrollTweenRef = React.useRef<gsap.core.Tween | null>(null);
+  const scrollTargetRef = React.useRef<number | null>(null);
+
+  React.useEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+
+    const { gsap } = getGsap();
+    const cards = Array.from(rail.querySelectorAll<HTMLElement>("[data-reel-card]"));
+    const phones = Array.from(rail.querySelectorAll<HTMLElement>("[data-reel-phone]"));
+    const mm = gsap.matchMedia();
+
+    // Phones glide in one after another when the rail scrolls into view
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(phones, {
+        x: 160,
+        autoAlpha: 0,
+        duration: 1.1,
+        ease: "power3.out",
+        stagger: 0.1,
+        clearProps: "transform,opacity,visibility",
+        scrollTrigger: { trigger: rail, start: "top 80%", once: true },
+      });
+    });
+
+    // Mobile: each phone grows as it nears the centre and shrinks as it leaves, following the swipe
+    mm.add(
+      { isMobile: "(max-width: 639px)", reduceMotion: "(prefers-reduced-motion: reduce)" },
+      (context) => {
+        if (!context.conditions?.isMobile) return;
+        const duration = context.conditions.reduceMotion ? 0 : 0.35;
+
+        const updateScale = (tweenDuration: number) => {
+          const railCentre = rail.scrollLeft + rail.clientWidth / 2;
+          cards.forEach((card) => {
+            const cardCentre = card.offsetLeft + card.offsetWidth / 2;
+            const distance = Math.min(Math.abs(cardCentre - railCentre) / card.offsetWidth, 1);
+            gsap.to(card, {
+              scale: 1 - distance * 0.1,
+              duration: tweenDuration,
+              ease: "power2.out",
+              overwrite: "auto",
+            });
+          });
+        };
+        const onScroll = () => updateScale(duration);
+
+        updateScale(0);
+        rail.addEventListener("scroll", onScroll, { passive: true });
+        return () => {
+          rail.removeEventListener("scroll", onScroll);
+          gsap.killTweensOf(cards);
+          gsap.set(cards, { clearProps: "transform" });
+        };
+      }
+    );
+
+    // A swipe or wheel always wins over a running arrow glide
+    const stopGlide = () => {
+      scrollTweenRef.current?.kill();
+      scrollTweenRef.current = null;
+      scrollTargetRef.current = null;
+      rail.style.scrollSnapType = "";
+    };
+    rail.addEventListener("pointerdown", stopGlide);
+    rail.addEventListener("wheel", stopGlide, { passive: true });
+
+    return () => {
+      rail.removeEventListener("pointerdown", stopGlide);
+      rail.removeEventListener("wheel", stopGlide);
+      stopGlide();
+      mm.revert();
+    };
+  }, [reels]);
+
   const nudgeRail = (direction: -1 | 1) => {
     const rail = railRef.current;
     if (!rail) return;
-    const step = window.innerWidth < 640 ? 272 : 340;
-    rail.scrollBy({ left: direction * step, behavior: "smooth" });
+    const [first, second] = rail.querySelectorAll<HTMLElement>("[data-reel-card]");
+    if (!first || !second) return;
+
+    // Quick repeat taps continue from where the running glide is heading
+    const step = second.offsetLeft - first.offsetLeft;
+    const from = scrollTargetRef.current ?? rail.scrollLeft;
+    const target = Math.min(
+      Math.max((Math.round(from / step) + direction) * step, 0),
+      rail.scrollWidth - rail.clientWidth
+    );
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      rail.scrollLeft = target;
+      return;
+    }
+
+    const { gsap } = getGsap();
+    scrollTweenRef.current?.kill();
+    scrollTargetRef.current = target;
+    rail.style.scrollSnapType = "none";
+    scrollTweenRef.current = gsap.to(rail, {
+      scrollLeft: target,
+      duration: 0.8,
+      ease: "power3.out",
+      onComplete: () => {
+        rail.style.scrollSnapType = "";
+        scrollTweenRef.current = null;
+        scrollTargetRef.current = null;
+      },
+    });
   };
 
   return (
@@ -57,7 +161,7 @@ export function ReelsShowcaseSection({ reels }: ReelsShowcaseSectionProps) {
               </div>
             </div>
           }
-          className="mb-10"
+          className="mb-5 md:mb-10"
         />
       </div>
 
@@ -65,15 +169,17 @@ export function ReelsShowcaseSection({ reels }: ReelsShowcaseSectionProps) {
       <div className="relative z-10">
         <div
           ref={railRef}
-          className="flex snap-x snap-proximity gap-6 overflow-x-auto overscroll-x-contain px-[calc(50%-124px)] py-2 pb-4 [scrollbar-width:none] sm:px-9 sm:[mask-image:linear-gradient(to_right,transparent_0%,black_3.5%,black_90%,transparent_100%)] md:snap-none lg:px-[max(4.5rem,calc((100vw-1440px)/2+4.5rem))] [&::-webkit-scrollbar]:hidden"
+          className="relative flex snap-x snap-proximity overflow-x-auto overscroll-x-contain px-[calc(50%-min(162px,42vw))] py-2 pb-4 [scrollbar-width:none] sm:gap-6 sm:px-9 sm:[mask-image:linear-gradient(to_right,transparent_0%,black_3.5%,black_90%,transparent_100%)] md:snap-none lg:px-[max(4.5rem,calc((100vw-1440px)/2+4.5rem))] [&::-webkit-scrollbar]:hidden"
         >
           {reels.map((item) => (
             <div
               key={item.video.id}
               data-reel-card
-              className="flex w-[248px] shrink-0 snap-center flex-col items-center sm:w-[272px] sm:snap-start"
+              className="flex w-[min(324px,84vw)] shrink-0 snap-center flex-col items-center sm:w-[272px] sm:snap-start"
             >
-              <PhoneMockup video={item.video} />
+              <div data-reel-phone className="w-full">
+                <PhoneMockup video={item.video} className="max-w-none" />
+              </div>
             </div>
           ))}
         </div>
