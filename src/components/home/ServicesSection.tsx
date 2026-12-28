@@ -7,7 +7,6 @@ import { getGsap } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 
 interface SolutionPillar {
-  index: string;
   slug: string;
   headline: string;
   href: string;
@@ -16,15 +15,13 @@ interface SolutionPillar {
 
 const SOLUTION_PILLARS: SolutionPillar[] = [
   {
-    index: "01",
     slug: "social-and-films",
     headline: "Social media & films people stop for",
     href: "/services/social-media-marketing",
     summary:
-      "Content plans, Reels, brand films, and page management, shot and edited in-house to keep your brand seen every week.",
+      "Content plans, Reels, brand films, and page management, shot and edited by our own team to keep your brand seen every week.",
   },
   {
-    index: "02",
     slug: "web-and-seo",
     headline: "Websites & SEO that get you found",
     href: "/services/website-design-development",
@@ -32,7 +29,6 @@ const SOLUTION_PILLARS: SolutionPillar[] = [
       "Fast websites, online stores, and local SEO that help customers find you on Google and get in touch.",
   },
   {
-    index: "03",
     slug: "ads-and-analytics",
     headline: "Ads & branding built to convert",
     href: "/services/paid-ads-ppc",
@@ -59,9 +55,12 @@ function CornerSparkle({ className }: { className?: string }) {
   );
 }
 
+/** Slightly lighter per panel, so the edge of each one stays readable. */
+const CARD_TONES = ["#141418", "#1B1B21", "#23232B"];
+
 /**
- * Sticky section-on-section scroll stack for Services ([01] -> [02] -> [03]):
- * Clean editorial typography + index count without image grids.
+ * Full-width service panels. Each one pins under the header
+ * and the next slides over it, one by one.
  */
 export function ServicesSection() {
   const sectionRef = React.useRef<HTMLElement>(null);
@@ -77,62 +76,36 @@ export function ServicesSection() {
       const ctx = gsap.context(() => {
         const cards = gsap.utils.toArray<HTMLElement>("[data-stack-card]");
 
-        gsap.to("[data-service-sparkle-left]", {
-          rotation: 180,
-          ease: "none",
-          scrollTrigger: {
-            trigger: section,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.4,
-          },
-        });
-        gsap.to("[data-service-sparkle-right]", {
-          rotation: -180,
-          ease: "none",
-          scrollTrigger: {
-            trigger: section,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.4,
-          },
+        gsap.utils.toArray<HTMLElement>("[data-service-sparkle]").forEach((sparkle, idx) => {
+          gsap.to(sparkle, {
+            rotation: idx % 2 === 0 ? 180 : -180,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.4,
+            },
+          });
         });
 
+        // Text of a covered panel drifts up and fades as the next one slides over it
         cards.forEach((card, idx) => {
-          const inner = card.querySelector<HTMLElement>("[data-stack-inner]");
-          const depthWrap = card.querySelector<HTMLElement>("[data-stack-depth]");
+          const content = card.querySelector<HTMLElement>("[data-stack-content]");
           const nextCard = cards[idx + 1];
+          if (!content || !nextCard) return;
 
-          if (idx > 0 && inner) {
-            gsap.fromTo(
-              inner,
-              { opacity: 0.34 },
-              {
-                opacity: 1,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: card,
-                  start: "top 74%",
-                  end: "top 20%",
-                  scrub: true,
-                },
-              }
-            );
-          }
-
-          if (nextCard && depthWrap) {
-            gsap.to(depthWrap, {
-              scale: 0.94,
-              opacity: 0.18,
-              ease: "none",
-              scrollTrigger: {
-                trigger: nextCard,
-                start: "top 82%",
-                end: "top top",
-                scrub: true,
-              },
-            });
-          }
+          gsap.to(content, {
+            y: -48,
+            opacity: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: nextCard,
+              start: "top 75%",
+              end: "top 25%",
+              scrub: true,
+            },
+          });
         });
       }, section);
 
@@ -151,67 +124,49 @@ export function ServicesSection() {
     <section
       ref={sectionRef}
       aria-label="Our Services"
-      className="relative z-[1] overflow-x-clip bg-[#141418] text-white"
+      className="relative z-[1] overflow-x-clip bg-white"
     >
-      {/* Sticky ambient edge sparkles staying pinned while sections stack beneath */}
-      <div className="pointer-events-none hidden md:sticky md:top-0 md:z-40 md:block md:h-0">
-        <div
-          data-service-sparkle-left
-          className="absolute top-24 left-6 text-white/80 will-change-transform lg:left-12 xl:left-20"
+      {SOLUTION_PILLARS.map((pillar, idx) => (
+        <article
+          key={pillar.slug}
+          data-stack-card
+          style={{ zIndex: idx + 1, backgroundColor: CARD_TONES[idx] }}
+          className={cn(
+            "sticky top-16 flex h-[clamp(420px,76dvh,760px)] w-full flex-col items-center justify-center px-6 text-center text-white lg:top-[68px]",
+            idx > 0 && "border-t border-white/12"
+          )}
         >
-          <CornerSparkle />
-        </div>
-        <div
-          data-service-sparkle-right
-          className="absolute top-24 right-6 text-white/80 will-change-transform lg:right-12 xl:right-20"
-        >
-          <CornerSparkle />
-        </div>
-      </div>
-
-      {/* Sequential Sticky Stacking Service Pillars */}
-      {SOLUTION_PILLARS.map((pillar, idx) => {
-        const isLast = idx === SOLUTION_PILLARS.length - 1;
-
-        return (
-          <article
-            key={pillar.slug}
-            data-stack-card
-            style={{ zIndex: idx + 1 }}
-            className={cn(
-              "sticky top-0 w-full bg-[#141418]",
-              isLast ? "min-h-[46dvh]" : "min-h-[42dvh] md:min-h-[44dvh]",
-              idx > 0
-                ? "border-t border-white/[0.06] shadow-[0_-24px_64px_rgba(0,0,0,0.65)]"
-                : ""
-            )}
+          <div
+            data-service-sparkle
+            className="absolute top-8 left-6 text-white/70 sm:top-12 sm:left-12 xl:left-20"
           >
-            <div data-stack-depth className="w-full will-change-transform">
-              <div
-                data-stack-inner
-                className="container-editorial relative flex flex-col items-center px-5 py-20 text-center sm:py-24 md:py-28"
-              >
-                <div className="mx-auto max-w-[680px]">
-                  <h2 className="font-display text-[30px] font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-[42px] lg:text-[48px]">
-                    <span>{pillar.headline}</span>
-                    <Link
-                      href={pillar.href}
-                      aria-label={`Explore ${pillar.headline}`}
-                      className="ml-2.5 inline-flex h-7 items-center justify-center rounded-full bg-white px-2.5 text-[#0E0E11] align-middle hover:bg-[#DCE6FF] sm:ml-3 sm:h-8 sm:px-3.5"
-                    >
-                      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    </Link>
-                  </h2>
-                </div>
+            <CornerSparkle />
+          </div>
+          <div
+            data-service-sparkle
+            className="absolute top-8 right-6 text-white/70 sm:top-12 sm:right-12 xl:right-20"
+          >
+            <CornerSparkle />
+          </div>
 
-                <p className="mx-auto mt-3.5 max-w-[460px] text-[13.5px] leading-[1.6] text-white/70 sm:mt-4 sm:text-[14.5px]">
-                  {pillar.summary}
-                </p>
-              </div>
-            </div>
-          </article>
-        );
-      })}
+          <div data-stack-content className="flex flex-col items-center will-change-transform">
+            <h2 className="max-w-[900px] font-display text-[34px] leading-[1.08] font-semibold tracking-[-0.035em] text-balance text-white sm:text-[52px] lg:text-[72px]">
+              <span>{pillar.headline}</span>
+              <Link
+                href={pillar.href}
+                aria-label={`Explore ${pillar.headline}`}
+                className="ml-3 inline-flex h-8 items-center justify-center rounded-full bg-white px-3 align-middle text-[#0E0E11] hover:bg-[#DCE6FF] sm:ml-4 sm:h-10 sm:px-5 lg:h-12 lg:px-6"
+              >
+                <ArrowRight className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />
+              </Link>
+            </h2>
+
+            <p className="mt-5 max-w-[600px] text-[15px] leading-[1.6] text-pretty text-white/75 sm:mt-6 sm:text-[18px]">
+              {pillar.summary}
+            </p>
+          </div>
+        </article>
+      ))}
     </section>
   );
 }
