@@ -183,8 +183,7 @@ export function PortfolioExplorer({
 
     const websiteItems: MixedWorkItem[] = [];
     for (const site of WEBSITE_PORTFOLIO) {
-      // Name-only cards belong on the Websites tab, not in the visual feed
-      if (site.image.src.includes("/plates/") || seenSrc.has(site.image.src)) continue;
+      if (seenSrc.has(site.image.src)) continue;
       seenSrc.add(site.image.src);
       websiteItems.push({
         id: `all-${site.id}`,

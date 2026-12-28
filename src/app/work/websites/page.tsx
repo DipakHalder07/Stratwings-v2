@@ -7,9 +7,9 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 
 export const metadata = createPageMetadata({
-  title: "Website Showcase Portfolio",
+  title: "Website Design Portfolio",
   description:
-    "Explore custom Next.js flagship websites, hospitality direct-booking platforms, bridal lookbooks, and digital commerce builds by Stratwings.",
+    "See websites for jewellers, real estate, hotels, food brands, a university, and online stores. Preview each homepage and visit the live site.",
   path: "/work/websites",
 });
 
@@ -33,8 +33,8 @@ export default function WebsitesPortfolioPage() {
           </h1>
         </div>
         <p className="mt-4 max-w-2xl text-[15px] leading-[1.6] text-[#444444] sm:text-base">
-          Custom Next.js websites, hotel booking engines, digital menus, and commerce funnels
-          designed for instantaneous mobile loads and clean UX.
+          Business websites and online stores for jewellers, builders, hotels, universities, and more. Every
+          one is designed to load fast and turn visitors into customers.
         </p>
       </section>
 

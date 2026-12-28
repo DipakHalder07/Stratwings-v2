@@ -1,23 +1,19 @@
 import type { MediaAsset, VideoAsset } from "@/types/common";
 
-export type WebsiteCategory = "Hospitality" | "Bridal & D2C" | "Nightlife & Events" | "Tech & Platforms";
-
 export interface WebsitePortfolioItem {
   id: string;
   brand: string;
   domain: string;
   title: string;
-  category: WebsiteCategory;
   summary: string;
-  outcome: string;
   stack: string;
   caseStudyHref?: string;
-  image: {
-    src: string;
-    alt: string;
-    width: number;
-    height: number;
-  };
+  liveUrl: string;
+  /** Soft backdrop behind the browser frame, matched to the site's own colours. */
+  stageColor: string;
+  image: MediaAsset;
+  /** Top-to-bottom capture that scrolls inside the browser frame. */
+  fullPage: MediaAsset;
 }
 
 export interface CommercialVideoItem {
@@ -49,110 +45,168 @@ export interface BrandPostPortfolioItem {
 
 export const WEBSITE_PORTFOLIO: WebsitePortfolioItem[] = [
   {
+    id: "web-shree-shyam",
+    brand: "Shree Shyam Sweets",
+    domain: "shreeshyamsweets.com",
+    title: "Sweet Shop, Restaurant & Gifting Website",
+    summary:
+      "A warm, colourful home for the Siliguri mithai shop, with sweets, the restaurant menu, gift hampers, and quick ordering on WhatsApp.",
+    stack: "Custom website · WhatsApp ordering",
+    caseStudyHref: "/work/shree-shyam-sweets",
+    liveUrl: "https://shreeshyamsweets.com/",
+    stageColor: "#F6E3D3",
+    image: {
+      src: "/images/websites/shree-shyam-sweets.webp",
+      alt: "Shree Shyam Sweets website homepage",
+      width: 1080,
+      height: 675,
+    },
+    fullPage: {
+      src: "/images/websites/shree-shyam-sweets-full.webp",
+      alt: "Shree Shyam Sweets website homepage from top to bottom",
+      width: 1080,
+      height: 14571,
+    },
+  },
+  {
+    id: "web-status-bath-kitchen",
+    brand: "Status Bath and Kitchen",
+    domain: "status-bath-and-kitchen.vercel.app",
+    title: "Modular Kitchen & Interiors Website",
+    summary:
+      "Shows kitchens, windows, wardrobes, and railings with real installations, and makes it easy to book a consultation or a studio visit.",
+    stack: "Next.js · Product gallery · Consultation booking",
+    liveUrl: "https://status-bath-and-kitchen.vercel.app/",
+    stageColor: "#EFE4DC",
+    image: {
+      src: "/images/websites/status-bath-kitchen.webp",
+      alt: "Status Bath and Kitchen website homepage",
+      width: 1080,
+      height: 675,
+    },
+    fullPage: {
+      src: "/images/websites/status-bath-kitchen-full.webp",
+      alt: "Status Bath and Kitchen website homepage from top to bottom",
+      width: 1080,
+      height: 5523,
+    },
+  },
+  {
+    id: "web-ndu",
+    brand: "Nirmala Devi University Sikkim",
+    domain: "ndu-university.vercel.app",
+    title: "University Website",
+    summary:
+      "Helps future students explore proposed programmes, admissions, campus life, and news for the new hill university in Gangtok.",
+    stack: "Next.js · Programme search · News",
+    liveUrl: "https://ndu-university.vercel.app/",
+    stageColor: "#E6DEF7",
+    image: {
+      src: "/images/websites/ndu-university.webp",
+      alt: "Nirmala Devi University Sikkim website homepage",
+      width: 1080,
+      height: 675,
+    },
+    fullPage: {
+      src: "/images/websites/ndu-university-full.webp",
+      alt: "Nirmala Devi University Sikkim website homepage from top to bottom",
+      width: 1080,
+      height: 3546,
+    },
+  },
+  {
+    id: "web-sgmg",
+    brand: "SGMG",
+    domain: "sgmg.vercel.app",
+    title: "Real Estate & Residences Website",
+    summary:
+      "Presents Sushil Gangadhar Mittal Group homes in Siliguri, with residences, amenities, resident stories, and an easy way to book a site visit.",
+    stack: "Custom website · Site visit booking",
+    liveUrl: "https://sgmg.vercel.app/",
+    stageColor: "#DCEAF4",
+    image: {
+      src: "/images/websites/sgmg.webp",
+      alt: "SGMG website homepage",
+      width: 1080,
+      height: 675,
+    },
+    fullPage: {
+      src: "/images/websites/sgmg-full.webp",
+      alt: "SGMG website homepage from top to bottom",
+      width: 1080,
+      height: 9546,
+    },
+  },
+  {
+    id: "web-ns-jewellers",
+    brand: "NS Jewellers",
+    domain: "nsjeweller.in",
+    title: "Bridal & High Jewellery Website",
+    summary:
+      "Showcases gold, diamond, and polki collections, with store details and appointment booking for Siliguri and Delhi.",
+    stack: "WordPress · Appointment booking",
+    caseStudyHref: "/work/ns-jewellers",
+    liveUrl: "https://nsjeweller.in/",
+    stageColor: "#E9DFE1",
+    image: {
+      src: "/images/websites/ns-jewellers.webp",
+      alt: "NS Jewellers website homepage",
+      width: 1080,
+      height: 675,
+    },
+    fullPage: {
+      src: "/images/websites/ns-jewellers-full.webp",
+      alt: "NS Jewellers website homepage from top to bottom",
+      width: 1080,
+      height: 6967,
+    },
+  },
+  {
+    id: "web-tea-cartel",
+    brand: "The Tea Cartel",
+    domain: "teacartel.in",
+    title: "Premium Tea Online Store",
+    summary:
+      "A Shopify store for green, black, and wellness teas, with clear product ranges, gifting, and the Bagan Bari collection.",
+    stack: "Shopify · Online store",
+    caseStudyHref: "/work/tea-cartel",
+    liveUrl: "https://teacartel.in/",
+    stageColor: "#DFEDDC",
+    image: {
+      src: "/images/websites/tea-cartel.webp",
+      alt: "The Tea Cartel website homepage",
+      width: 1080,
+      height: 675,
+    },
+    fullPage: {
+      src: "/images/websites/tea-cartel-full.webp",
+      alt: "The Tea Cartel website homepage from top to bottom",
+      width: 1080,
+      height: 6669,
+    },
+  },
+  {
     id: "web-grand-casa",
     brand: "The Grand Casa",
     domain: "thegrandcasa.in",
-    title: "Luxury Hotel & Direct Suite Booking Flagship",
-    category: "Hospitality",
+    title: "Hotel, Banquet & Spa Website",
     summary:
-      "Fast Next.js showcase engineered to route guests from seasonal campaigns straight into direct WhatsApp suite and banquet reservations.",
-    outcome: "+64% direct peak-season bookings",
-    stack: "Next.js App Router · Local SEO Schema · WhatsApp Concierge",
+      "Presents rooms, banquets, spa, and dining in one place, with direct contact on WhatsApp for guests planning a stay.",
+    stack: "WordPress · WhatsApp enquiries",
     caseStudyHref: "/work/grand-casa",
+    liveUrl: "https://thegrandcasa.in/",
+    stageColor: "#EDE6D6",
     image: {
-      src: "/images/real/grand-casa-rooftop.jpg",
-      alt: "The Grand Casa luxury hotel direct booking website showcase",
-      width: 1400,
-      height: 934,
+      src: "/images/websites/grand-casa.webp",
+      alt: "The Grand Casa website homepage",
+      width: 1080,
+      height: 675,
     },
-  },
-  {
-    id: "web-anuraaga",
-    brand: "Anuraaga Bridal",
-    domain: "anuraagacouture.com",
-    title: "Heritage Bridal Lookbook & Appointment Funnel",
-    category: "Bridal & D2C",
-    summary:
-      "Editorial digital lookbook crafted around macro zari textures, bridal collection chapters, and instant boutique styling bookings.",
-    outcome: "4.6x boutique fitting inquiries",
-    stack: "Next.js · Custom Motion · WhatsApp CRM",
-    caseStudyHref: "/work/anuraaga",
-    image: {
-      src: "/images/real/anuraaga-feature.jpg",
-      alt: "Anuraaga Bridal editorial digital lookbook website",
-      width: 1376,
-      height: 768,
-    },
-  },
-  {
-    id: "web-raag",
-    brand: "Raag",
-    domain: "raagsiliguri.com",
-    title: "After-Dark Experience & VIP Table Reservation Site",
-    category: "Nightlife & Events",
-    summary:
-      "High-contrast hospitality platform featuring weekend artist drops, curated cocktail menus, and tap-to-book lounge tables.",
-    outcome: "2M+ campaign reach across 60 days",
-    stack: "Next.js · Event Schedule CMS · Meta CAPI",
-    caseStudyHref: "/work/raag",
-    image: {
-      src: "/images/cases/plates/raag-name.jpg",
-      alt: "Raag",
-      width: 1280,
-      height: 720,
-    },
-  },
-  {
-    id: "web-banyan-bistro",
-    brand: "Banyan Bistro",
-    domain: "banyanbistro.in",
-    title: "Mobile-First Cafe Menu & Table Reservation Hub",
-    category: "Nightlife & Events",
-    summary:
-      "Zero-bloat QR digital menu and brunch table booking experience paired with structured LocalBusiness SEO for Siliguri local discovery.",
-    outcome: "3.1x weekend brunch covers",
-    stack: "Next.js · Local Maps Schema · Mobile Menu UI",
-    caseStudyHref: "/work/banyan-bistro",
-    image: {
-      src: "/images/cases/plates/banyan-bistro-name.jpg",
-      alt: "Banyan Bistro",
-      width: 1280,
-      height: 720,
-    },
-  },
-  {
-    id: "web-kolkata-odyssey",
-    brand: "Kolkata Odyssey",
-    domain: "kolkataodyssey.in",
-    title: "Live Cultural Festival Lineup & Pass Storefront",
-    category: "Nightlife & Events",
-    summary:
-      "Mobile-first event landing architecture with artist spotlights, tiered group passes, and server-side conversion tracking.",
-    outcome: "3,200+ passes sold out in 28 days",
-    stack: "Next.js · Pass Funnel · Conversion API",
-    caseStudyHref: "/work/kolkata-odyssey",
-    image: {
-      src: "/images/real/summit-enigma-poster.jpg",
-      alt: "Kolkata Odyssey cultural gathering ticketing site showcase",
-      width: 1376,
-      height: 768,
-    },
-  },
-  {
-    id: "web-zoctor-edtech",
-    brand: "Zoctor & Partner Platforms",
-    domain: "zoctor.in",
-    title: "Product Marketing & Lead Qualification System",
-    category: "Tech & Platforms",
-    summary:
-      "Conversion-focused web architecture uniting modular product walkthroughs, multi-step onboarding forms, and CRM webhooks.",
-    outcome: "98 mobile Lighthouse performance",
-    stack: "Next.js · TypeScript · Tailwind CSS",
-    image: {
-      src: "/images/cases/plates/zoctor-name.jpg",
-      alt: "Zoctor",
-      width: 1280,
-      height: 720,
+    fullPage: {
+      src: "/images/websites/grand-casa-full.webp",
+      alt: "The Grand Casa website homepage from top to bottom",
+      width: 1080,
+      height: 5684,
     },
   },
 ];
