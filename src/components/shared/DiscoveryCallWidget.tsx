@@ -432,20 +432,6 @@ export function DiscoveryCallWidget() {
               </div>
             </div>
           </div>
-
-          {/* Clean Footer Attribution Bar */}
-          <div className="border-t border-black/10 bg-[#FAFAFA] px-5 py-2.5 text-center text-[12px] text-[#66666E]">
-            Powered by <span className="font-display font-semibold text-black">StratWings</span>
-            {" · "}
-            <a
-              href={settings.calUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-[#2257EB] hover:underline"
-            >
-              Cal.com
-            </a>
-          </div>
         </div>
       ) : null}
 
