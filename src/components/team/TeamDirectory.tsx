@@ -88,7 +88,7 @@ export function TeamDirectory({ members }: TeamDirectoryProps) {
                     onClick={() => setSelected(member)}
                     className="min-w-0 cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E0E11]"
                   >
-                    <h2 className="truncate font-display text-[18px] font-bold leading-snug text-black sm:text-[19px]">
+                    <h2 className="font-display text-[18px] font-bold leading-snug text-black sm:text-[19px]">
                       {member.name}
                     </h2>
                     <p className="mt-0.5 truncate text-sm text-[#66666E]">

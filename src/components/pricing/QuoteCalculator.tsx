@@ -288,7 +288,7 @@ export function QuoteCalculator({ options }: QuoteCalculatorProps) {
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your name *"
                 aria-label="Your name"
-                className="w-full border-b border-white/30 bg-transparent px-0 py-2.5 text-sm text-on-dark placeholder:text-on-dark-muted/70 focus:border-white focus:outline-none"
+                className="w-full border-b border-white/30 bg-transparent px-0 py-2.5 text-base text-on-dark placeholder:text-on-dark-muted/70 focus:border-white focus:outline-none"
               />
               <input
                 type="email"
@@ -297,7 +297,7 @@ export function QuoteCalculator({ options }: QuoteCalculatorProps) {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Work email *"
                 aria-label="Work email"
-                className="w-full border-b border-white/30 bg-transparent px-0 py-2.5 text-sm text-on-dark placeholder:text-on-dark-muted/70 focus:border-white focus:outline-none"
+                className="w-full border-b border-white/30 bg-transparent px-0 py-2.5 text-base text-on-dark placeholder:text-on-dark-muted/70 focus:border-white focus:outline-none"
               />
               <div className="grid gap-4 sm:grid-cols-2">
                 <input
@@ -306,7 +306,7 @@ export function QuoteCalculator({ options }: QuoteCalculatorProps) {
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="WhatsApp / Phone"
                   aria-label="Phone number"
-                  className="w-full border-b border-white/30 bg-transparent px-0 py-2.5 text-sm text-on-dark placeholder:text-on-dark-muted/70 focus:border-white focus:outline-none"
+                  className="w-full border-b border-white/30 bg-transparent px-0 py-2.5 text-base text-on-dark placeholder:text-on-dark-muted/70 focus:border-white focus:outline-none"
                 />
                 <input
                   type="text"
@@ -314,7 +314,7 @@ export function QuoteCalculator({ options }: QuoteCalculatorProps) {
                   onChange={(e) => setCompany(e.target.value)}
                   placeholder="Brand / Company"
                   aria-label="Company name"
-                  className="w-full border-b border-white/30 bg-transparent px-0 py-2.5 text-sm text-on-dark placeholder:text-on-dark-muted/70 focus:border-white focus:outline-none"
+                  className="w-full border-b border-white/30 bg-transparent px-0 py-2.5 text-base text-on-dark placeholder:text-on-dark-muted/70 focus:border-white focus:outline-none"
                 />
               </div>
 

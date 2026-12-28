@@ -202,7 +202,7 @@ export default function ContactPage() {
 
             <div className="md:col-span-3">
               <p className="text-sm leading-[1.6] text-black lg:text-[15px]">
-                For new project briefs, WhatsApp conversations, or scheduling a 20-minute strategy
+                For new project briefs, WhatsApp conversations, or scheduling a 30-minute strategy
                 call (Monday to Saturday, 10:00 AM to 7:00 PM IST).
               </p>
             </div>

@@ -3,6 +3,7 @@
 import * as React from "react";
 import type { PartnerSpotlightItem } from "@data/home";
 import { cn } from "@/lib/utils";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 interface PartnersSectionProps {
   partners: PartnerSpotlightItem[];
@@ -154,22 +155,6 @@ function PartnerBadgeSvg({ id }: { id: string }) {
   }
 }
 
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
-
-function subscribeReducedMotion(callback: () => void) {
-  const mql = window.matchMedia(REDUCED_MOTION_QUERY);
-  mql.addEventListener("change", callback);
-  return () => mql.removeEventListener("change", callback);
-}
-
-function getReducedMotionSnapshot() {
-  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
-}
-
-function getReducedMotionServerSnapshot() {
-  return false;
-}
-
 /**
  * Schbang-matched Technology Partners horizontal showcase:
  * centered active badge + copy at opacity-100, dimmed flanking partners at opacity-30,
@@ -178,11 +163,7 @@ function getReducedMotionServerSnapshot() {
 export function PartnersSection({ partners }: PartnersSectionProps) {
   const [activeIdx, setActiveIdx] = React.useState(0);
   const [isPaused, setIsPaused] = React.useState(false);
-  const prefersReducedMotion = React.useSyncExternalStore(
-    subscribeReducedMotion,
-    getReducedMotionSnapshot,
-    getReducedMotionServerSnapshot
-  );
+  const prefersReducedMotion = usePrefersReducedMotion();
   const containerRef = React.useRef<HTMLDivElement>(null);
   const [containerWidth, setContainerWidth] = React.useState(1440);
 

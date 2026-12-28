@@ -2,12 +2,13 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import type { VideoAsset } from "@/types/common";
 import { useHasFinePointer } from "@/components/layout/CustomCursor";
 import { ShowreelModal } from "@/components/home/ShowreelBand";
 import { LogoSkeleton } from "@/components/shared/LogoSkeleton";
 import { StratwingsMark } from "@/components/brand/StratwingsLogo";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 interface HeroReelStageProps {
   showreel: VideoAsset;
@@ -124,7 +125,7 @@ function CameraSticker() {
  */
 export function HeroReelStage({ showreel }: HeroReelStageProps) {
   const videoRef = React.useRef<HTMLVideoElement>(null);
-  const prefersReducedMotion = Boolean(useReducedMotion());
+  const prefersReducedMotion = usePrefersReducedMotion();
   const hasFinePointer = useHasFinePointer();
   const [modalOpen, setModalOpen] = React.useState(false);
   const [posterReady, setPosterReady] = React.useState(false);
