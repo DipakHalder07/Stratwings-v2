@@ -11,9 +11,9 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 
 export const metadata = createPageMetadata({
-  title: "Video Production & Creative Services",
+  title: "Digital Marketing Services in Siliguri",
   description:
-    "Commercial films, 3D CGI launches, high-retention Reels, brand systems, and performance distribution run in-house from Stratwings's Siliguri studio.",
+    "Social media marketing, SEO, paid ads, websites, branding, content, email and WhatsApp marketing, and analytics from one team at Stratwings in Siliguri.",
   path: "/services",
 });
 
@@ -29,8 +29,8 @@ export default async function ServicesOverviewPage() {
         ])}
       />
       <EditorialPageHero
-        lines={["Eight specialized disciplines.", "Zero siloed hand-offs."]}
-        subtitle="Campaigns hit harder when your film director, editor, motion designer, and media strategist work under one roof at our Siliguri studio."
+        lines={["Eight digital marketing services.", "One team in Siliguri."]}
+        subtitle="Your strategist, designer, developer, ads manager, and film crew work under one roof, so every channel follows the same plan."
         actions={
           <>
             <Button asChild variant="primary" size="md">

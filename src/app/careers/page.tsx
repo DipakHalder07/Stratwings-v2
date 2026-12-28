@@ -7,9 +7,9 @@ import { CareersClientSection } from "@/components/careers/CareersClientSection"
 import { Marquee } from "@/components/shared/Marquee";
 
 export const metadata = createPageMetadata({
-  title: "Careers at Stratwings | Siliguri Studio",
+  title: "Digital Marketing Jobs in Siliguri",
   description:
-    "Join Stratwings's film directors, cinematographers, Reels editors, 3D CGI artists, and creative strategists in Siliguri. Apply online with your portfolio.",
+    "Join the Stratwings digital marketing team in Siliguri. See open roles in media, design, development, and video, and apply online with your portfolio.",
   path: "/careers",
 });
 

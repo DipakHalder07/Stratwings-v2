@@ -240,56 +240,54 @@ export const CLIENT_LOGOS: ClientLogoItem[] = [
   },
 ];
 
-// Detailed partner cards for the Partner Spotlight carousel
+// Platforms Stratwings works on. These describe tools used, not official partner certifications.
 export interface PartnerSpotlightItem {
   id: string;
   name: string;
-  tier: string;
   description: string;
 }
 
 export const PARTNER_SPOTLIGHTS: PartnerSpotlightItem[] = [
   {
     id: "meta",
-    name: "Meta Business Partner",
-    tier: "Paid Social & Reels",
+    name: "Facebook & Instagram Ads",
     description:
-      "Scale Instagram & Facebook acquisition with server-side CAPI tracking and high-velocity creative testing.",
+      "We put your best Reels and offers in front of the right people, then track every lead they bring in.",
   },
   {
-    id: "google",
-    name: "Google Ads Specialist",
-    tier: "Search, Maps & YouTube",
+    id: "google-ads",
+    name: "Google Search & YouTube Ads",
     description:
-      "Capture high-intent search queries across Siliguri, Kolkata, and pan-India with transparent ROAS attribution.",
+      "Show up the moment people search for what you sell, with ad spend you pay to Google directly.",
+  },
+  {
+    id: "search-console",
+    name: "SEO & Local Search",
+    description:
+      "Technical fixes, useful content, and Google Business Profile work that help more customers find you.",
   },
   {
     id: "shopify",
-    name: "Shopify Partners",
-    tier: "D2C & E-commerce",
+    name: "Online Stores",
     description:
-      "Design and engineer conversion-focused storefronts built for mobile shoppers and seamless checkout.",
+      "Shopify stores designed for mobile shoppers, with clear product pages and a simple checkout.",
   },
   {
-    id: "vercel",
-    name: "Next.js & Vercel Stack",
-    tier: "Performance Engineering",
+    id: "nextjs",
+    name: "Fast Business Websites",
     description:
-      "Sub-second page loads, technical SEO architecture, and CMS-ready web platforms targeting 90+ Lighthouse.",
+      "Custom websites that load quickly, read well on Google, and turn visitors into enquiries.",
   },
   {
-    id: "ga4",
-    name: "Google Analytics 4 & GTM",
-    tier: "Attribution & BI",
+    id: "analytics",
+    name: "Tracking & Reporting",
     description:
-      "End-to-end event instrumentation tracking WhatsApp taps, form leads, calls, and closed revenue.",
+      "See which channel brought each call, form, and WhatsApp message, in one clear monthly report.",
   },
   {
     id: "whatsapp",
-    name: "WhatsApp Business CRM",
-    tier: "Lifecycle Automation",
+    name: "WhatsApp Marketing",
     description:
-      "Turn ad clicks and Instagram DMs into instant booking conversations and automated follow-up journeys.",
+      "Quick replies and automatic follow-ups that turn ad clicks and enquiries into bookings.",
   },
 ];
-

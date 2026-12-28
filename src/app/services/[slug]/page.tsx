@@ -30,13 +30,11 @@ interface ServicePageProps {
 const SOLUTION_DISPLAY_META: Record<
   string,
   {
-    headline: string;
     intro: string;
     capabilities: SolutionAccordionItem[];
   }
 > = {
   "social-media-marketing": {
-    headline: "Brand Solutions",
     intro:
       "Our Strategists, Designers, Video Editors and Producers provide you with holistic solutions to grow your digital presence and achieve your business goals through both day-to-day content and integrated flagship campaigns.",
     capabilities: [
@@ -97,7 +95,6 @@ const SOLUTION_DISPLAY_META: Record<
     ],
   },
   "website-design-development": {
-    headline: "Tech Solutions",
     intro:
       "Our UI/UX Architects, Full-Stack Engineers, and CRO Specialists build high-speed digital flagships, custom Next.js experiences, and seamless commerce stacks built to convert traffic effortlessly.",
     capabilities: [
@@ -134,7 +131,6 @@ const SOLUTION_DISPLAY_META: Record<
     ],
   },
   "paid-ads-ppc": {
-    headline: "Media Solutions",
     intro:
       "Drive predictable bookings, footfall, and qualified pipeline through strategic, audience-aligned ad placement across Meta, Google Search, YouTube, and local discovery surfaces.",
     capabilities: [
@@ -164,6 +160,18 @@ const SOLUTION_DISPLAY_META: Record<
       },
     ],
   },
+};
+
+/** Search-focused page titles, kept under 60 characters with the brand suffix. */
+const SERVICE_SEO_TITLES: Record<string, string> = {
+  "social-media-marketing": "Social Media Marketing Agency in Siliguri",
+  "website-design-development": "Website Design & Development in Siliguri",
+  seo: "SEO Services in Siliguri",
+  "paid-ads-ppc": "Google & Meta Ads Agency in Siliguri",
+  "branding-identity": "Branding & Logo Design in Siliguri",
+  "content-marketing": "Content Marketing & Video in Siliguri",
+  "email-marketing-automation": "Email & WhatsApp Marketing in Siliguri",
+  "analytics-reporting": "Analytics & Reporting Setup in Siliguri",
 };
 
 const LOGO_TONE_CLASSES: Record<ClientLogoItem["logoTone"], string> = {
@@ -216,10 +224,9 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     });
   }
 
-  const display = SOLUTION_DISPLAY_META[service.slug];
   return createPageMetadata({
-    title: display ? display.headline : `${service.title} in Siliguri`,
-    description: display ? display.intro : service.shortSummary,
+    title: SERVICE_SEO_TITLES[service.slug] ?? `${service.title} in Siliguri`,
+    description: `${service.shortSummary} ${service.startingPriceLabel}.`,
     path: `/services/${service.slug}`,
   });
 }
@@ -254,7 +261,7 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
   }
 
   const solutionMeta = SOLUTION_DISPLAY_META[service.slug];
-  const displayHeadline = solutionMeta?.headline ?? service.title;
+  const displayHeadline = service.title;
   const displayIntro = solutionMeta?.intro ?? service.overview;
   const accordionItems = solutionMeta?.capabilities ?? buildFallbackCapabilities(service);
 
@@ -285,6 +292,7 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
           name: displayHeadline,
           serviceType: service.title,
           description: displayIntro,
+          startingPriceLabel: service.startingPriceLabel,
         })}
       />
       {service.faqs.length > 0 ? <JsonLd data={buildFaqPageJsonLd(service.faqs)} /> : null}

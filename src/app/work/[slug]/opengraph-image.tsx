@@ -17,10 +17,10 @@ export default async function ClientOpenGraphImage({
   const client = await getClientBySlug(slug);
 
   const clientName = client?.name ?? "Stratwings";
-  const industry = client?.industryLabel ?? "Video Production Case Study";
+  const industry = client?.industryLabel ?? "Digital Marketing Case Study";
   const headline =
     client?.headlineResult ??
-    "Story-driven video production for brands that want to soar.";
+    "Digital marketing and films for brands ready to soar.";
   const keyStatValue = client?.keyStat.value ?? "45+";
   const keyStatLabel = client?.keyStat.label ?? "Growth Partnerships";
 

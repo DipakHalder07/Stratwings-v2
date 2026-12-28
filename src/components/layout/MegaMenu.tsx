@@ -19,9 +19,9 @@ interface MegaMenuProps {
 }
 
 const SOLUTION_LINKS = [
-  { title: "Brand Solutions", href: "/services/social-media-marketing" },
-  { title: "Tech Solutions", href: "/services/website-design-development" },
-  { title: "Media Solutions", href: "/services/paid-ads-ppc" },
+  { title: "Social Media Marketing", href: "/services/social-media-marketing" },
+  { title: "Website Development", href: "/services/website-design-development" },
+  { title: "Paid Ads", href: "/services/paid-ads-ppc" },
 ];
 
 const ABOUT_LINKS = [

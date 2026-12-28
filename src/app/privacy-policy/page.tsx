@@ -6,7 +6,7 @@ import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 export const metadata = createPageMetadata({
   title: "Privacy Policy",
   description:
-    "How Stratwings Video Production & Creative Studio collects, uses, and protects inquiry, audit, newsletter, and career application data.",
+    "How Stratwings, a digital marketing agency in Siliguri, collects, uses, and protects inquiry, audit, newsletter, and career application data.",
   path: "/privacy-policy",
 });
 

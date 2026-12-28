@@ -126,15 +126,15 @@ export function BrandStatementSection() {
         {/* Right column: two-tier manifesto copy + static pill CTA matching Schbang layout */}
         <div data-brand-reveal className="flex flex-col items-start gap-8 lg:gap-10">
           <h3 className="type-display-3 font-semibold leading-[1.5] text-[#121212]">
-            We’re filmmakers at heart, storytellers by craft, directors on set,
-            and growth-focused at our core.
+            We’re marketers, storytellers, designers, developers, and filmmakers
+            focused on one thing: growing your brand.
           </h3>
 
           <p className="text-base font-medium leading-[1.4] text-[#838383]">
-            We unite commercial directors, cinematographers, Reels editors, CGI
-            artists, and creative strategists under one roof in Siliguri —
-            producing ad films, short-form video, and launch campaigns that turn
-            attention into bookings across India.
+            Social media, SEO, paid ads, websites, branding, and video all come
+            from one team in Siliguri. That means one plan, one point of contact,
+            and campaigns that turn attention into enquiries and bookings across
+            India.
           </p>
 
           <Link

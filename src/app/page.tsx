@@ -18,7 +18,7 @@ const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   title: {
-    absolute: `${SITE_CONFIG.name} | Video Production & Brand Film Studio`,
+    absolute: `${SITE_CONFIG.name} | ${SITE_CONFIG.descriptor}`,
   },
   description: SITE_CONFIG.description,
   alternates: {
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: `${SITE_CONFIG.name} | Video Production & Brand Film Studio`,
+    title: `${SITE_CONFIG.name} | ${SITE_CONFIG.descriptor}`,
     description: SITE_CONFIG.description,
     url: "/",
     type: "website",
@@ -56,13 +56,13 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: `${SITE_CONFIG.name} | Video Production & Brand Film Studio`,
+        alt: `${SITE_CONFIG.name} | ${SITE_CONFIG.descriptor}`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_CONFIG.name} | Video Production & Brand Film Studio`,
+    title: `${SITE_CONFIG.name} | ${SITE_CONFIG.descriptor}`,
     description: SITE_CONFIG.description,
     images: ["/opengraph-image"],
   },

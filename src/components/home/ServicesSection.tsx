@@ -17,27 +17,27 @@ interface SolutionPillar {
 const SOLUTION_PILLARS: SolutionPillar[] = [
   {
     index: "01",
-    slug: "commercial-films",
-    headline: "Brand films crafted to move audiences",
-    href: "/services/content-marketing",
+    slug: "social-and-films",
+    headline: "Social media & films people stop for",
+    href: "/services/social-media-marketing",
     summary:
-      "Ad commercials, property launches, and founder stories directed and color-graded in-house for lasting recall.",
+      "Content plans, Reels, brand films, and page management, shot and edited in-house to keep your brand seen every week.",
   },
   {
     index: "02",
-    slug: "reels-short-form",
-    headline: "Reels engineered for retention & reach",
-    href: "/services/social-media-marketing",
+    slug: "web-and-seo",
+    headline: "Websites & SEO that get you found",
+    href: "/services/website-design-development",
     summary:
-      "Fast-paced vertical storytelling, hospitality shoots, and hook-driven edits built to dominate feeds.",
+      "Fast websites, online stores, and local SEO that help customers find you on Google and get in touch.",
   },
   {
     index: "03",
-    slug: "cgi-and-distribution",
-    headline: "CGI, identity & ads built to convert",
+    slug: "ads-and-analytics",
+    headline: "Ads & branding built to convert",
     href: "/services/paid-ads-ppc",
     summary:
-      "Mixed-reality 3D reveals, crisp sound design, and Meta & YouTube distribution scaling real demand.",
+      "Google, Facebook, and Instagram ads backed by strong branding, 3D CGI, and tracking that shows what works.",
   },
 ];
 

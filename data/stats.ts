@@ -1,2 +1,2 @@
 export const HERO_STATS_SUMMARY =
-  "An in-house video production, commercial film & Reels studio in Siliguri crafting high-retention stories for 45+ hospitality, bridal, nightlife & Indian brands.";
+  "Stratwings is a digital marketing agency in Siliguri offering social media marketing, SEO, paid ads, website development, branding, and video production for 45+ hospitality, bridal, nightlife, and retail brands.";

@@ -44,9 +44,9 @@ const ABOUT_TEAM_PHOTOS: TeamStackPhoto[] = [
 ];
 
 export const metadata = createPageMetadata({
-  title: "About Our Studio & Story",
+  title: "About Our Digital Marketing Agency",
   description:
-    "Founded in 2023 in Siliguri, Stratwings is a video production and creative film studio uniting directors, editors, 3D artists, and strategists.",
+    "Founded in 2023 in Siliguri, Stratwings is a full-service digital marketing agency of strategists, designers, developers, media buyers, and filmmakers.",
   path: "/about",
 });
 
@@ -64,7 +64,7 @@ export default function AboutPage() {
           type: "AboutPage",
           name: "About Stratwings",
           description:
-            "Founded in 2023 in Siliguri, Stratwings is a video production and creative film studio uniting directors, editors, 3D artists, and strategists.",
+            "Founded in 2023 in Siliguri, Stratwings is a full-service digital marketing agency of strategists, designers, developers, media buyers, and filmmakers.",
           path: "/about",
         })}
       />
@@ -136,9 +136,9 @@ export default function AboutPage() {
               deserve world-class creative taste and commercial accountability under one roof.
             </p>
             <p>
-              At Stratwings, we lead with story-driven commercials, 3D CGI, and short-form
-              video production, backed by brand design, custom websites, and targeted media inside
-              lean, senior-led teams at our Siliguri studio.
+              Today we are a full-service digital marketing agency. Social media, SEO, paid ads,
+              websites, branding, and analytics sit alongside our own film, Reels, and 3D CGI
+              production, run by lean, senior-led teams at our Siliguri studio.
             </p>
             <p>
               Our aim is to simplify growth by acting as one cohesive partner across your entire

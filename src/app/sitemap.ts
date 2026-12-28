@@ -34,7 +34,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getAllJournalPosts(),
   ]);
 
-  const lastMod = "2026-12-11";
+  const lastMod = "2026-12-28";
+
+  const toAbsolute = (src: string) => (src.startsWith("http") ? src : `${siteUrl}${src}`);
 
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
     url: `${siteUrl}${route}`,
@@ -48,6 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: lastMod,
     changeFrequency: "monthly",
     priority: 0.85,
+    images: [toAbsolute(client.coverImage.src)],
   }));
 
   const serviceEntries: MetadataRoute.Sitemap = services.map((service) => ({
@@ -62,6 +65,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: post.publishedAt,
     changeFrequency: "monthly",
     priority: 0.75,
+    images: [toAbsolute(post.coverImage.src)],
   }));
 
   const nutshellEntries: MetadataRoute.Sitemap = getAllNutshellEditions().map(

@@ -14,6 +14,8 @@ export type JournalCategory =
   | "Branding";
 
 export interface JournalPost extends JournalPostSummary {
+  /** Shorter title for search results; falls back to the article title. */
+  seoTitle: string;
   author: string;
   authorRole: string;
   content: string;
@@ -64,6 +66,7 @@ export async function getAllJournalPosts(): Promise<JournalPost[]> {
       return {
         slug,
         title: String(data.title ?? slug),
+        seoTitle: String(data.seoTitle ?? data.title ?? slug),
         excerpt: String(data.excerpt ?? ""),
         category: (data.category as JournalCategory) ?? "Strategy",
         publishedAt,

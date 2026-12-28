@@ -6,6 +6,9 @@ import type { FaqEntry } from "@/components/shared/FaqAccordion";
 import type { VideoAsset } from "@/types/common";
 import { getSiteUrl } from "@/lib/utils";
 
+/** Byline used when a post is published by the agency rather than a named writer. */
+const STRATWINGS_TEAM_AUTHOR = "Stratwings Team";
+
 function resolveAbsoluteUrl(urlOrPath: string, siteUrl: string): string {
   if (/^https?:\/\//i.test(urlOrPath)) return urlOrPath;
   return `${siteUrl}${urlOrPath.startsWith("/") ? urlOrPath : `/${urlOrPath}`}`;
@@ -33,7 +36,7 @@ export function buildWebSiteJsonLd() {
     "@type": "WebSite",
     "@id": `${siteUrl}/#website`,
     name: SITE_CONFIG.name,
-    alternateName: SITE_CONFIG.legalName,
+    alternateName: `${SITE_CONFIG.name} ${SITE_CONFIG.descriptor}`,
     url: siteUrl,
     description: SITE_CONFIG.description,
     inLanguage: "en-IN",
@@ -71,7 +74,9 @@ export function buildOrganizationJsonLd() {
     url: siteUrl,
     logo: {
       "@type": "ImageObject",
-      url: `${siteUrl}/opengraph-image`,
+      url: `${siteUrl}/apple-icon.png`,
+      width: 512,
+      height: 512,
     },
     image: `${siteUrl}/opengraph-image`,
     email: SITE_CONFIG.email,
@@ -79,15 +84,16 @@ export function buildOrganizationJsonLd() {
     description: SITE_CONFIG.description,
     foundingDate: String(SITE_CONFIG.foundedYear),
     founder: founders,
+    slogan: "Digital marketing and films for brands ready to soar.",
     knowsAbout: [
-      "Commercial Video Production",
+      "Digital Marketing",
+      ...SERVICES.map((service) => service.title),
+      "Local SEO",
+      "Google Ads",
+      "Facebook & Instagram Ads",
+      "Instagram Reels Production",
       "Brand Film Production",
-      "3D CGI & VFX Advertising",
-      "Instagram Reels & Short-Form Video Production",
-      "Hospitality & Resort Film Production",
-      "Brand Identity Design",
-      "Custom Website Development",
-      "Performance Paid Media",
+      "3D CGI Advertising",
     ],
     areaServed: ["Siliguri", "North Bengal", "Kolkata", "India"],
     contactPoint: {
@@ -127,10 +133,17 @@ export function buildLocalBusinessJsonLd() {
       postalCode: "734001",
       addressCountry: "IN",
     },
+    hasMap: office.mapsQueryUrl,
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: SITE_CONFIG.openingHours.days,
+      opens: SITE_CONFIG.openingHours.opens,
+      closes: SITE_CONFIG.openingHours.closes,
+    },
     areaServed: ["Siliguri", "North Bengal", "Kolkata", "India"],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Stratwings Studio Capabilities",
+      name: "Stratwings Digital Marketing Services",
       itemListElement: SERVICES.map((service) => ({
         "@type": "Offer",
         itemOffered: {
@@ -193,13 +206,16 @@ export function buildServiceJsonLd({
   name,
   serviceType,
   description,
+  startingPriceLabel,
 }: {
   slug: string;
   name: string;
   serviceType: string;
   description: string;
+  startingPriceLabel: string;
 }) {
   const siteUrl = getSiteUrl();
+  const startingPrice = Number(startingPriceLabel.match(/₹([\d,]+)/)?.[1]?.replace(/,/g, ""));
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -210,6 +226,20 @@ export function buildServiceJsonLd({
     provider: {
       "@id": `${siteUrl}/#organization`,
     },
+    ...(startingPrice > 0
+      ? {
+          offers: {
+            "@type": "Offer",
+            url: `${siteUrl}/services/${slug}`,
+            description: startingPriceLabel,
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: startingPrice,
+              priceCurrency: "INR",
+            },
+          },
+        }
+      : {}),
     areaServed: ["Siliguri", "North Bengal", "Kolkata", "India"],
   };
 }
@@ -251,10 +281,10 @@ export function buildArticleJsonLd(post: JournalPost) {
     dateModified: post.publishedAt,
     inLanguage: "en-IN",
     articleSection: post.category,
-    author: {
-      "@type": "Person",
-      name: post.author,
-    },
+    author:
+      post.author === STRATWINGS_TEAM_AUTHOR
+        ? { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: SITE_CONFIG.name, url: siteUrl }
+        : { "@type": "Person", name: post.author, jobTitle: post.authorRole },
     publisher: {
       "@id": `${siteUrl}/#organization`,
     },

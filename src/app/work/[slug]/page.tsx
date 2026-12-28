@@ -33,13 +33,27 @@ export async function generateMetadata({ params }: ClientPageProps): Promise<Met
     });
   }
 
+  const services = await getAllServices();
+  const workDone = services
+    .filter((service) => client.services.includes(service.slug))
+    .slice(0, 3)
+    .map((service) => service.shortTitle);
+  const title =
+    [
+      `${client.name} Case Study | ${client.industryLabel}`,
+      `${client.name} Digital Marketing Case Study`,
+    ].find((option) => option.length <= MAX_TITLE_LENGTH) ?? `${client.name} Case Study`;
+
   return createPageMetadata({
-    title: `${client.name} Case Study | ${client.industryLabel}`,
-    description: `${client.headlineResult}. ${client.brief}`,
+    title,
+    description: `How Stratwings worked with ${client.name} (${client.industryLabel}) on ${new Intl.ListFormat("en").format(workDone)}. See the work.`,
     path: `/work/${client.slug}`,
     ogImagePath: `/work/${client.slug}/opengraph-image`,
   });
 }
+
+/** Leaves room for the " | Stratwings" suffix within Google's ~60 character limit. */
+const MAX_TITLE_LENGTH = 48;
 
 function ClientShowcaseSkeleton() {
   return (

@@ -96,7 +96,7 @@ export async function generateMetadata({
   }
 
   return createPageMetadata({
-    title: post.title,
+    title: post.seoTitle,
     description: post.excerpt,
     path: `/journal/${post.slug}`,
     ogImagePath: `/journal/${post.slug}/opengraph-image`,

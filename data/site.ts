@@ -3,16 +3,17 @@ import type { NavLinkItem, OfficeLocation, SocialLinkItem } from "@/types/common
 export const SITE_CONFIG = {
   name: "Stratwings",
   legalName: "Stratwings Video Production & Creative Studio",
-  tagline: "Every brand has a story. We film it to be remembered.",
+  descriptor: "Digital Marketing Agency in Siliguri",
   playfulFooterTagline: "Shot and cut in Siliguri. Built to make audiences stop scrolling and show up.",
   description:
-    "Stratwings is a cinema-grade video production studio in Siliguri, producing brand films, commercials, 3D CGI, and high-retention Reels across India.",
+    "Stratwings is a full-service digital marketing agency in Siliguri for social media, SEO, paid ads, websites, branding, Reels, and brand films across India.",
   email: "contact@stratwings.com",
   phoneDisplay: "+91 85830 02501",
   phoneRaw: "+918583002501",
   whatsappNumber: "918583002501",
   whatsappDefaultMessage:
-    "Hi Stratwings team! I'd love to discuss a video production project for my brand.",
+    "Hi Stratwings team! I'd love to discuss digital marketing for my brand.",
+  openingHours: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:00", closes: "19:00" },
   foundedYear: 2023,
   copyrightYear: 2026,
   // Cal.com booking URL (override via NEXT_PUBLIC_BOOKING_URL)
@@ -88,16 +89,4 @@ export const SITE_CONFIG = {
       { label: "Terms of Service", href: "/terms" },
     ] satisfies NavLinkItem[],
   },
-  // TODO: Verify official partner certifications before publishing
-  partnerBadges: [
-    "Meta Business Partner",
-    "Google Ads Specialist",
-    "Shopify Partners",
-    "Google Analytics 4",
-    "HubSpot Solutions",
-    "Vercel Next.js",
-    "YouTube Creator Studio",
-    "Klaviyo Lifecycle",
-  ],
 } as const;
-

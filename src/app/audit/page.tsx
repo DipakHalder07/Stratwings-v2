@@ -6,9 +6,9 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 
 export const metadata = createPageMetadata({
-  title: "Free Brand Film, Reels & Growth Audit",
+  title: "Free Digital Marketing Audit",
   description:
-    "Submit your Instagram handle or website for a free 15-point Reels hook, video retention, brand positioning, and conversion teardown within 48 hours.",
+    "Share your Instagram or website and get a free 15-point review of your content, branding, website, and lead flow from Stratwings within 48 hours.",
   path: "/audit",
 });
 

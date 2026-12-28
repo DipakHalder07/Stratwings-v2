@@ -66,10 +66,10 @@ export function HeroSection({ summaryLine, showreel }: HeroSectionProps) {
           <div className="flex flex-col justify-center gap-7 lg:col-span-7">
             <div className="space-y-4 md:space-y-5">
               <h1 className="font-display text-[36px] font-medium leading-[1.08] tracking-[-0.035em] text-[#0E0E11] sm:text-[46px] lg:text-[54px]">
-                <span data-hero-line className="block">
-                  Story-driven films &amp; Reels
+                <span data-hero-line className="block text-balance">
+                  Digital marketing &amp; films
                 </span>
-                <span data-hero-line className="block text-[#71717A]">
+                <span data-hero-line className="block text-balance text-[#71717A]">
                   for brands ready to soar.
                 </span>
               </h1>
@@ -78,8 +78,8 @@ export function HeroSection({ summaryLine, showreel }: HeroSectionProps) {
                 data-hero-fade
                 className="max-w-[460px] text-[16px] leading-[1.55] text-[#6B6B76] sm:text-[18px]"
               >
-                An in-house production studio in Siliguri crafting commercials,
-                short-form Reels, and brand stories.
+                A full-service agency in Siliguri for social media, SEO, ads,
+                websites, branding, and video, all handled by one team.
               </p>
 
               <p className="sr-only">{summaryLine}</p>

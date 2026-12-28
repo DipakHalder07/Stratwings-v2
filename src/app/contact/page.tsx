@@ -10,9 +10,9 @@ import { ContactForm } from "@/components/forms/ContactForm";
 import Booker from "@/components/shared/CalBooker";
 
 export const metadata = createPageMetadata({
-  title: "Contact Our Siliguri Production Studio",
+  title: "Contact Our Digital Marketing Team",
   description:
-    "Start a brand film, commercial shoot, 3D CGI reel, or creative project with Stratwings. Reach our Siliguri studio via form, WhatsApp, phone, or discovery call.",
+    "Talk to Stratwings in Siliguri about social media, SEO, ads, websites, branding, or video. Send a message, WhatsApp, call, or book a free 30-minute call.",
   path: "/contact",
 });
 

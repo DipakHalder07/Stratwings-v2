@@ -7,9 +7,9 @@ import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { JsonLd } from "@/components/shared/JsonLd";
 
 export const metadata = createPageMetadata({
-  title: "Frequently Asked Questions (FAQ)",
+  title: "Digital Marketing FAQs",
   description:
-    "Answers to common questions about Stratwings retainers, on-location Reels shoots across India, pricing, ad spend transparency, and website builds.",
+    "Answers about Stratwings digital marketing services, pricing, monthly packages, ad spend, Reels shoots, websites, SEO, and reporting.",
   path: "/faq",
 });
 

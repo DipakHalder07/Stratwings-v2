@@ -6,9 +6,9 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 
 export const metadata = createPageMetadata({
-  title: "Studio Blog & Production Playbooks",
+  title: "Digital Marketing Blog & Guides",
   description:
-    "Commercial filmmaking playbooks, Reels retention frameworks, 3D CGI breakdowns, and brand growth insights from the Stratwings Siliguri studio.",
+    "Practical guides on local SEO, Instagram Reels, brand storytelling, and digital marketing for Indian businesses, from the Stratwings team in Siliguri.",
   path: "/journal",
 });
 
@@ -28,8 +28,8 @@ export default async function JournalPage() {
           Blog
         </h1>
         <p className="mt-3 max-w-2xl text-[15px] leading-[1.6] text-[#555555] sm:text-base">
-          Commercial filmmaking playbooks, Reels retention frameworks, 3D CGI breakdowns, and brand
-          growth lessons from our Siliguri studio.
+          Practical guides on local SEO, Instagram Reels, brand storytelling, and digital marketing
+          from our team in Siliguri.
         </p>
       </section>
 

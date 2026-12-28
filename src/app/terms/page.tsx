@@ -6,7 +6,7 @@ import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 export const metadata = createPageMetadata({
   title: "Terms of Service",
   description:
-    "Website terms of use, project estimate disclaimers, and intellectual property terms for Stratwings Video Production & Creative Studio.",
+    "Website terms of use, project estimate disclaimers, and intellectual property terms for Stratwings, a digital marketing agency in Siliguri.",
   path: "/terms",
 });
 

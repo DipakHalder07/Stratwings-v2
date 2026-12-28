@@ -13,9 +13,9 @@ import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 import { cn } from "@/lib/utils";
 
 export const metadata = createPageMetadata({
-  title: "Production Retainers & Quote Calculator",
+  title: "Digital Marketing Pricing & Packages",
   description:
-    "Explore Stratwings video production, Reels, brand film, and creative retainer packages, or estimate a custom shoot and campaign scope online.",
+    "Monthly digital marketing packages from Stratwings in Siliguri, plus a quote calculator for social media, SEO, ads, websites, branding, and video.",
   path: "/pricing",
 });
 
@@ -30,7 +30,7 @@ export default function PricingPage() {
       />
       <EditorialPageHero
         lines={["Clear investment tiers,", "zero hidden agency fees."]}
-        subtitle="Pick a proven monthly production retainer or build a custom mix of brand films, Reels shoots, websites, and paid media using our Quote Calculator below."
+        subtitle="Pick a monthly digital marketing package, or build your own mix of social media, SEO, ads, websites, and video with the Quote Calculator below."
       />
 
       {/* 3 Package Cards */}

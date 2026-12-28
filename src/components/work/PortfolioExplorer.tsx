@@ -267,7 +267,7 @@ export function PortfolioExplorer({
     industries.find((i) => i.slug === activeIndustry)?.name ?? activeIndustry;
 
   const headingByTab: Record<WorkTab, string> = {
-    all: "Films, Campaigns & Creative Craft",
+    all: "Digital Marketing, Films & Campaigns",
     "daily-creativity": "Our Work Is Bringing Ideas To Life",
     casestudy: "Explore Our Latest Work",
   };

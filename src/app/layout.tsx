@@ -49,21 +49,23 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${SITE_CONFIG.name} | Video Production & Brand Film Studio`,
+    default: `${SITE_CONFIG.name} | ${SITE_CONFIG.descriptor}`,
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.description,
   authors: [{ name: SITE_CONFIG.name, url: siteUrl }],
-  creator: SITE_CONFIG.legalName,
-  publisher: SITE_CONFIG.legalName,
-  category: "Video Production & Creative Studio",
+  creator: SITE_CONFIG.name,
+  publisher: SITE_CONFIG.name,
+  category: "Digital Marketing Agency",
   keywords: [
-    "video production studio Siliguri",
-    "brand film production India",
-    "commercial ad film agency",
-    "3D CGI advertising India",
-    "Instagram Reels production studio",
-    "hospitality video production",
+    "digital marketing agency in Siliguri",
+    "digital marketing company North Bengal",
+    "social media marketing Siliguri",
+    "SEO services Siliguri",
+    "Google and Meta Ads agency",
+    "website design Siliguri",
+    "branding agency Siliguri",
+    "Reels and brand film production",
     "Stratwings",
   ],
   alternates: {
@@ -92,12 +94,12 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     siteName: SITE_CONFIG.name,
-    title: `${SITE_CONFIG.name} | Video Production & Brand Film Studio`,
+    title: `${SITE_CONFIG.name} | ${SITE_CONFIG.descriptor}`,
     description: SITE_CONFIG.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_CONFIG.name} | Video Production & Brand Film Studio`,
+    title: `${SITE_CONFIG.name} | ${SITE_CONFIG.descriptor}`,
     description: SITE_CONFIG.description,
   },
 };
@@ -111,7 +113,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${sora.variable} ${montserrat.variable} ${playfair.variable} antialiased`}
     >
       <body className="flex min-h-screen flex-col bg-white text-ink">

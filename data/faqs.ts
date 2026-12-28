@@ -7,6 +7,26 @@ export interface FaqCategory {
 
 export const AGENCY_FAQ_CATEGORIES: FaqCategory[] = [
   {
+    title: "About Our Services",
+    items: [
+      {
+        question: "What is Stratwings?",
+        answer:
+          "Stratwings is a full-service digital marketing agency in Siliguri, West Bengal, founded in 2023. One in-house team handles strategy, social media, SEO, ads, websites, branding, and video for brands across India.",
+      },
+      {
+        question: "Which digital marketing services do you offer?",
+        answer:
+          "We offer eight services: social media marketing, website design and development, SEO, paid ads (Google and Meta), branding and identity, content marketing, email and WhatsApp automation, and analytics and reporting. We also produce brand films, Reels, and 3D CGI in-house.",
+      },
+      {
+        question: "How much does digital marketing cost at Stratwings?",
+        answer:
+          "Monthly packages start from ₹28,000. Individual services start from ₹20,000 a month for SEO, ₹22,000 a month plus ad spend for paid ads, ₹25,000 a month for social media, and ₹45,000 per project for a website. Your final quote depends on scope.",
+      },
+    ],
+  },
+  {
     title: "Working With Stratwings",
     items: [
       {
