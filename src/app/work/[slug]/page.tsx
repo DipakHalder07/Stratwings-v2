@@ -57,7 +57,7 @@ const MAX_TITLE_LENGTH = 48;
 
 function ClientShowcaseSkeleton() {
   return (
-    <div className="grid gap-8 bg-white px-[5%] pt-8 pb-12 sm:pt-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+    <div className="container-editorial grid gap-8 bg-white pt-8 pb-12 sm:pt-10 lg:grid-cols-12 lg:items-center lg:gap-12">
       <div className="h-40 rounded bg-subtle lg:col-span-4" />
       <div className="aspect-video w-full rounded-[20px] bg-subtle lg:col-span-8" />
     </div>
@@ -133,8 +133,8 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
         />
 
         {/* 2. Short brief and key numbers. Challenge and approach stay in the data for llms.txt */}
-        <section className="relative z-[1] bg-subtle px-[5%] py-12 md:py-14">
-          <div data-gsap-children className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+        <section className="relative z-[1] bg-subtle py-12 md:py-14">
+          <div data-gsap-children className="container-editorial grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
             <p className="text-lg leading-[1.55] text-ink sm:text-xl lg:col-span-7">{client.brief}</p>
             <dl className="grid grid-cols-2 gap-6 lg:col-span-5">
               {client.results.counters.slice(0, 2).map((counter) => (

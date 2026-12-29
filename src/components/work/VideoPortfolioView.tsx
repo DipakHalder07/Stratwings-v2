@@ -75,7 +75,7 @@ export function VideoPortfolioView({
       {/* Every film and reel at its true shape, in full-width rows */}
       <section
         aria-label="Commercial Films and Vertical Reels"
-        className="bg-white px-[5%] pb-16 md:pb-24"
+        className="container-editorial bg-white pb-16 md:pb-24"
       >
         <JustifiedFeed
           items={feedItems}

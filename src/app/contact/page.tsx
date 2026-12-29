@@ -77,8 +77,8 @@ export default function ContactPage() {
       />
       {/* 1. Message form beside an edge-to-edge photo stack */}
       <section className="relative z-[1] bg-white">
-        <div className="flex flex-col-reverse lg:flex-row">
-          <div className="w-full px-[5%] pt-10 pb-16 lg:w-[60%] lg:pt-14 lg:pr-[6vw] lg:pb-20">
+        <div className="container-editorial flex flex-col-reverse gap-10 py-10 sm:py-14 lg:flex-row lg:gap-14 lg:py-16">
+          <div className="w-full lg:w-[60%]">
             <h1 className="font-display text-[30px] font-bold leading-[1.15] tracking-[-0.025em] text-ink sm:text-[38px]">
               Drop us a message
             </h1>
@@ -108,7 +108,7 @@ export default function ContactPage() {
           </div>
 
           {/* On desktop the photos share the column height, so the stack always ends level with the form */}
-          <div className="flex w-full shrink-0 flex-col lg:w-[40%]">
+          <div className="flex w-full shrink-0 flex-col overflow-hidden rounded-[20px] lg:w-[40%]">
             {STACK_PHOTOS.map((photo, idx) => (
               <div
                 key={photo.src}
@@ -131,9 +131,9 @@ export default function ContactPage() {
       </section>
 
       {/* 2. Contact address and map */}
-      <section id="offices" className="relative z-[1] scroll-mt-16 bg-subtle px-[5%] py-16 lg:py-20">
+      <section id="offices" className="relative z-[1] scroll-mt-16 bg-subtle py-16 lg:py-20">
         {SITE_CONFIG.offices.map((office) => (
-          <div key={office.id}>
+          <div key={office.id} className="container-editorial">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <h2 className="type-display-2 text-ink">Contact us</h2>
@@ -163,8 +163,8 @@ export default function ContactPage() {
       </section>
 
       {/* 3. Discovery call */}
-      <section id="book-call" className="relative z-[1] scroll-mt-16 bg-white px-[5%] py-16 lg:py-20">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <section id="book-call" className="relative z-[1] scroll-mt-16 bg-white py-16 lg:py-20">
+        <div className="container-editorial grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
             <h2 className="type-display-2 text-ink">Book a discovery call</h2>
             <div className="mt-6 flex items-center gap-4">

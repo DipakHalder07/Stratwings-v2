@@ -23,7 +23,7 @@ export function SolutionsAccordion({ items }: SolutionsAccordionProps) {
   const baseId = React.useId();
 
   return (
-    <div className="sm:px-[5%]">
+    <div>
       <div className="mx-auto max-w-3xl">
         <div data-gsap-children className="pt-8 sm:pt-0 sm:pb-12 xl:py-0">
           {items.map((item, idx) => {

@@ -105,7 +105,7 @@ export async function generateMetadata({
 
 function ArticleSkeleton() {
   return (
-    <div className="bg-white px-[5%] py-16">
+    <div className="container-editorial bg-white py-16">
       <div className="mx-auto max-w-[80rem] space-y-6">
         <div className="h-14 max-w-3xl rounded bg-[#e6e5e5]" />
         <div className="aspect-video w-full rounded-[20px] bg-[#e6e5e5]" />
@@ -139,7 +139,7 @@ async function JournalArticleContent({ params }: JournalArticleProps) {
         ])}
       />
 
-      <article className="relative z-[1] bg-white px-[5%] text-black">
+      <article className="container-editorial relative z-[1] bg-white text-black">
         <div className="mx-auto max-w-[80rem] pb-16 pt-16 md:pb-24 md:pt-24 lg:pt-28">
           <h1 className="text-[24px] font-semibold leading-[1.2] text-black sm:pb-5 sm:text-[2.25rem] sm:font-bold md:text-[2.75rem] lg:text-[48px]">
             {post.title}

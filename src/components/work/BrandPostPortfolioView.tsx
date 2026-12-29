@@ -66,7 +66,7 @@ export function BrandPostPortfolioView({
       {/* Part 1: Brand Identity Systems & Marks */}
       <section
         aria-label="Brand identities crafted by Stratwings"
-        className="px-[5%] pt-4 pb-14 md:pb-18"
+        className="container-editorial pt-4 pb-14 md:pb-18"
       >
         <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <h2 data-gsap-split className="text-[18px] font-bold leading-[1.2] text-black sm:text-[32px]">
@@ -137,7 +137,7 @@ export function BrandPostPortfolioView({
       {/* Part 2: Filterable Social Posts & Campaign Design Grid with Lightbox */}
       <section
         aria-label="Social post and campaign feed portfolio"
-        className="px-[5%] pb-20 md:pb-24"
+        className="container-editorial pb-20 md:pb-24"
       >
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <h2 data-gsap-split className="text-[18px] font-bold leading-[1.2] text-black sm:text-[32px]">

@@ -116,7 +116,7 @@ export function PortfolioExplorer({
   return (
     <GsapPageReveal className="bg-white text-black">
       {/* Minimal Editorial Title */}
-      <section className="relative z-[1] mx-auto flex w-full max-w-[1440px] flex-col items-start bg-white p-[5%]">
+      <section className="container-editorial relative z-[1] flex flex-col items-start bg-white pt-10 pb-8 sm:pt-14 sm:pb-10">
         <div className="overflow-hidden">
           <h1
             className="text-[20px] font-bold capitalize leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]"
@@ -154,7 +154,7 @@ export function PortfolioExplorer({
       {/* Active Work View */}
       <section
         aria-label={headingByTab[activeTab]}
-        className="relative z-[1] bg-white px-[5%] pb-[5%]"
+        className="container-editorial relative z-[1] bg-white pb-16 md:pb-24"
       >
         {activeTab === "all" ? (
           <JustifiedFeed

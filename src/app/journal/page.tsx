@@ -23,7 +23,7 @@ export default async function JournalPage() {
           { name: "Blog", path: "/journal" },
         ])}
       />
-      <section className="relative z-[1] flex flex-col items-start bg-white px-[5%] pt-[5%] pb-8">
+      <section className="container-editorial relative z-[1] flex flex-col items-start bg-white pt-10 pb-8 sm:pt-14">
         <h1 className="text-[28px] font-bold leading-[1.2] text-black sm:text-[37px] sm:leading-[1.3] lg:text-[48px] xl:leading-[1.2]">
           Blog
         </h1>

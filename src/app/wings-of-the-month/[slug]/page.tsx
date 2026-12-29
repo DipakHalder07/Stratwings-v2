@@ -50,7 +50,7 @@ export async function generateMetadata({
 
 function EditionSkeleton() {
   return (
-    <div className="bg-white px-[5%] py-16">
+    <div className="container-editorial bg-white py-16">
       <div className="mx-auto max-w-[80rem] space-y-6">
         <div className="h-14 max-w-3xl rounded bg-[#efefef]" />
         <div className="aspect-video w-full rounded-[20px] bg-[#efefef]" />
@@ -84,7 +84,7 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
         ])}
       />
 
-      <article className="relative z-[1] bg-white px-[5%] text-black">
+      <article className="container-editorial relative z-[1] bg-white text-black">
         <div className="mx-auto max-w-[80rem] pt-10 pb-16 sm:pt-14 md:pb-24 lg:pt-20">
           {/* Clean back link */}
           <div className="mb-6">
@@ -293,9 +293,9 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
       {/* More Editions Strip */}
       <section
         aria-label="More Wings of the Month editions"
-        className="border-t border-black/10 bg-white px-[5%] py-16 md:py-20"
+        className="border-t border-black/10 bg-white py-16 md:py-20"
       >
-        <div className="mx-auto max-w-[80rem]">
+        <div className="container-editorial">
           <div className="mb-8 flex items-end justify-between gap-4">
             <h2 data-gsap-split className="font-display text-[24px] font-bold text-black sm:text-[32px]">
               More Editions

@@ -140,7 +140,7 @@ export function CaseStudyAllVideosSection({
   return (
     <section
       aria-label={`${clientName} ${mediaNoun} and ${postNoun}s`}
-      className="relative z-[1] bg-white px-[5%] py-14 text-black md:py-16"
+      className="container-editorial relative z-[1] bg-white py-14 text-black md:py-16"
     >
       <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>

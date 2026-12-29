@@ -88,9 +88,9 @@ export function WorkingAtStratwingsSection() {
     <section
       ref={sectionRef}
       aria-labelledby="working-at-stratwings-heading"
-      className="relative z-[1] border-t border-black/10 bg-white px-[5%] py-14 md:py-20"
+      className="relative z-[1] border-t border-black/10 bg-white py-14 md:py-20"
     >
-      <div className="mx-auto max-w-[1440px]">
+      <div className="container-editorial">
         <div
           data-culture-grid
           className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"

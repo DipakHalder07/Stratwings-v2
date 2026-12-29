@@ -25,7 +25,7 @@ export default function BrandPostsPortfolioPage() {
           { name: "Brand Identity & Social Posts", path: "/work/brand-posts" },
         ])}
       />
-      <section className="relative z-[1] flex flex-col items-start bg-white p-[5%]">
+      <section className="container-editorial relative z-[1] flex flex-col items-start bg-white pt-10 pb-8 sm:pt-14 sm:pb-10">
         <div className="overflow-hidden">
           <h1
             className="text-[20px] font-bold capitalize leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]"

@@ -98,7 +98,7 @@ export default function CareersPage() {
         />
 
         {/* Centered Hero Copy + Single Primary CTA */}
-        <section className="relative z-[1] px-[5%] pt-16 pb-12 text-center sm:pt-24 sm:pb-16">
+        <section className="container-editorial relative z-[1] pt-16 pb-12 text-center sm:pt-24 sm:pb-16">
           <div className="mx-auto max-w-3xl">
             <h1 className="font-display text-[36px] font-bold leading-[1.12] tracking-[-0.025em] text-black sm:text-[50px] lg:text-[62px]">
               Build the Work You&apos;ll
@@ -158,9 +158,11 @@ export default function CareersPage() {
       {/* 4. Portfolio & Resume Application Form */}
       <section
         id="apply"
-        className="relative z-[1] scroll-mt-16 border-t border-black/10 bg-white px-[5%] py-16 md:py-24"
+        className="relative z-[1] scroll-mt-16 border-t border-black/10 bg-white py-16 md:py-24"
       >
-        <CareersClientSection roles={OPEN_ROLES} />
+        <div className="container-editorial">
+          <CareersClientSection roles={OPEN_ROLES} />
+        </div>
       </section>
     </GsapPageReveal>
   );

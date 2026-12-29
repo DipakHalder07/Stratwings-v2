@@ -239,8 +239,8 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
 
 function ServiceSkeleton() {
   return (
-    <div className="bg-white px-[5%] py-12">
-      <div className="grid gap-10 sm:grid-cols-2">
+    <div className="bg-white py-12">
+      <div className="container-editorial grid gap-10 sm:grid-cols-2">
         <div className="space-y-5">
           <div className="h-12 w-72 rounded bg-[#e6e5e5]" />
           <div className="h-24 w-full rounded bg-[#e6e5e5]" />
@@ -304,8 +304,9 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
       {service.faqs.length > 0 ? <JsonLd data={buildFaqPageJsonLd(service.faqs)} /> : null}
 
       {/* 1. Split Hero: Sticky Left Title + 3x3 Monochrome Logos | Right Hairline Capability Accordion */}
-      <section className="relative z-[1] flex flex-col bg-white px-[5%] pt-[6%] pb-[5%] sm:flex-row sm:pt-[5%]">
-        {/* Left Sticky Intro & Client Logo Grid */}
+      <section className="relative z-[1] bg-white pt-10 pb-14 sm:pt-14 sm:pb-16 lg:pt-16">
+        <div className="container-editorial flex flex-col gap-10 sm:flex-row sm:gap-12 lg:gap-16">
+          {/* Left Sticky Intro & Client Logo Grid */}
         <div className="w-full sm:w-1/2">
           <div className="sm:sticky sm:top-20">
             <h1 className="text-[24px] font-bold capitalize leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]">
@@ -359,11 +360,13 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
         <div className="w-full sm:w-1/2">
           <SolutionsAccordion items={accordionItems} />
         </div>
+        </div>
       </section>
 
       {/* 2. Related Case Studies Grid Flowing Into Curved Footer */}
       {related.length > 0 ? (
-        <section aria-labelledby="related-work" className="relative z-[1] bg-white p-[5%]">
+        <section aria-labelledby="related-work" className="relative z-[1] bg-white py-12 sm:py-16">
+          <div className="container-editorial">
           <h2 id="related-work" className="sr-only">
             Related case studies
           </h2>
@@ -389,6 +392,7 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
               </li>
             ))}
           </ul>
+          </div>
         </section>
       ) : null}
     </GsapPageReveal>

@@ -31,9 +31,9 @@ export default async function WorkPage() {
       />
       <Suspense
         fallback={
-          <div className="mx-auto max-w-[1440px] bg-white px-[5%] pb-[5%]">
+          <div className="container-editorial bg-white pb-16">
             {/* Real heading and links so crawlers get content before the client explorer loads */}
-            <div className="py-[5%]">
+            <div className="py-12">
               <h1 className="text-[20px] font-bold capitalize leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]">
                 Digital Marketing, Films &amp; Campaigns
               </h1>

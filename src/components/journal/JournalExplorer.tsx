@@ -24,7 +24,7 @@ export function JournalExplorer({ posts }: JournalExplorerProps) {
   }, [posts, activeCategory]);
 
   return (
-    <section aria-label="Blog articles" className="relative z-[1] bg-white px-[5%] pb-20 md:pb-24">
+    <section aria-label="Blog articles" className="container-editorial relative z-[1] bg-white pb-20 md:pb-24">
       {categories.length > 2 ? (
         <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-black/10 pb-6">
           {categories.map((cat) => {

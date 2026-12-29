@@ -57,7 +57,7 @@ export function WorkSubNav({ active, allCount, children }: WorkSubNavProps) {
   }, [active]);
 
   return (
-    <div className="relative z-[1] bg-white px-[5%]">
+    <div className="container-editorial relative z-[1] bg-white">
       <nav
         aria-label="Work type"
         className="flex flex-col gap-3 pt-2 pb-5 sm:flex-row sm:items-center sm:justify-between sm:py-4"

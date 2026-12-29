@@ -35,7 +35,7 @@ export function WebsitePortfolioView({ items }: WebsitePortfolioViewProps) {
   return (
     <section
       aria-label="Website showcase portfolio"
-      className="relative z-[1] bg-white px-[5%] pt-8 pb-16 md:pb-24"
+      className="container-editorial relative z-[1] bg-white pt-8 pb-16 md:pb-24"
     >
       <ul className="grid grid-cols-1 gap-x-6 gap-y-12 lg:grid-cols-2 lg:gap-x-8 lg:gap-y-16">
         {items.map((item, idx) => {
