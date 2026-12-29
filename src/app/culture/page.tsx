@@ -1,7 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { OFFICE_AND_EVENT_GALLERY, PEOPLE_MILESTONES } from "@data/culture";
+import {
+  OFFICE_AND_EVENT_GALLERY,
+  PEOPLE_MILESTONES,
+  TEAM_GROUP_PHOTO,
+  type PeopleMilestone,
+} from "@data/culture";
 import { getAllMonthlyUpdates } from "@/lib/cms/monthly";
+import { cn } from "@/lib/utils";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { Button } from "@/components/ui/button";
 import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
@@ -16,6 +22,31 @@ export const metadata = createPageMetadata({
     "Explore Stratwings studio culture in Siliguri: Employee of the Month archive, new joiners, work anniversaries, and shoot behind-the-scenes.",
   path: "/culture",
 });
+
+function MilestonePanel({ title, people }: { title: string; people: PeopleMilestone[] }) {
+  return (
+    <div
+      data-gsap-stagger-item
+      className="rounded-[20px] border border-line bg-white p-6 sm:p-8 lg:p-10"
+    >
+      <h2 className="type-display-3 text-ink">{title}</h2>
+      <ul className="mt-5 divide-y divide-line border-t border-line sm:mt-6">
+        {people.map((person) => (
+          <li key={person.id} className="py-6 last:pb-0">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+              <h3 className="font-display text-lg font-bold text-ink">{person.name}</h3>
+              <span className="shrink-0 text-sm font-medium text-accent-ink">
+                {person.dateLabel}
+              </span>
+            </div>
+            <p className="mt-1 text-[15px] font-medium text-ink-secondary">{person.role}</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary">{person.note}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export default async function CulturePage() {
   const monthlyArchive = await getAllMonthlyUpdates();
@@ -66,110 +97,79 @@ export default async function CulturePage() {
               </Button>
             </>
           }
+          aside={
+            <div className="relative aspect-[728/570] w-full sm:aspect-[3/2] lg:aspect-[728/570] overflow-hidden rounded-[20px] bg-subtle">
+              <Image
+                src={TEAM_GROUP_PHOTO.src}
+                alt={TEAM_GROUP_PHOTO.alt}
+                fill
+                loading="eager"
+                sizes="(min-width: 1024px) 32vw, 92vw"
+                className="object-cover object-top"
+              />
+            </div>
+          }
         />
       </div>
 
-      {/* Employee of the Month Multi-Month Archive (live from /data/monthly/*.json) */}
-      <section className="bg-white py-16 md:py-24">
+      {/* Employee of the Month archive (live from /data/monthly/*.json) */}
+      <section className="bg-white pt-10 pb-16 md:pt-14 md:pb-20">
         <div className="container-editorial">
           <SectionHeading
-            title="Employee of the Month Archive"
-            description="Recognizing the strategists, editors, designers, and engineers setting new craft benchmarks each month at our Siliguri studio."
-            className="mb-10 lg:mb-12"
+            title="Employee of the Month"
+            description="The people who set new craft benchmarks at our Siliguri studio."
+            className="mb-8 lg:mb-10"
           />
 
+          {/* Phones: latest month full width, earlier months side by side */}
           <div
             data-gsap-stagger-group
-            className="grid grid-cols-1 gap-6 sm:grid-cols-3 lg:gap-7"
+            className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-6"
           >
             {monthlyArchive.map((entry, idx) => (
               <article
                 key={entry.month}
                 data-gsap-stagger-item
-                className="flex flex-col"
+                className={cn(idx === 0 && "col-span-2 sm:col-span-1")}
               >
-                <div className="relative aspect-square w-full overflow-hidden rounded-[16px] bg-[#F2F3F5]">
+                <div className="relative aspect-square w-full overflow-hidden rounded-[20px] bg-subtle">
                   <Image
                     src={entry.employeeOfTheMonth.photo.src}
                     alt={entry.employeeOfTheMonth.photo.alt}
                     fill
-                    loading={idx < 3 ? "eager" : "lazy"}
-                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 32vw, 92vw"
+                    sizes={
+                      idx === 0
+                        ? "(min-width: 640px) 32vw, 92vw"
+                        : "(min-width: 640px) 32vw, 46vw"
+                    }
                     className="object-cover object-top"
                   />
                 </div>
-                <div className="mt-4">
-                  <h3 className="font-display text-[18px] font-bold leading-snug text-black sm:text-[19px]">
-                    {entry.employeeOfTheMonth.name}
-                  </h3>
-                  <p className="mt-0.5 text-sm text-[#66666E]">
-                    {entry.displayMonth}
-                  </p>
-                </div>
+                <h3 className="mt-4 font-display text-base font-bold leading-snug text-ink sm:text-xl">
+                  {entry.employeeOfTheMonth.name}
+                </h3>
+                <p className="mt-1 text-sm text-ink-muted sm:text-[15px]">{entry.displayMonth}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* New Joiners & Work Anniversaries */}
-      <section className="bg-white py-14 md:py-20">
-        <div className="container-editorial grid gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* New Joiners */}
-          <div>
-            <h2 data-gsap-split className="font-display text-2xl font-bold tracking-tight text-black sm:text-[26px]">
-              New Joiners
-            </h2>
-            <div data-gsap-children className="mt-6 divide-y divide-black/10 border-t border-black/10">
-              {newJoiners.map((person) => (
-                <div key={person.id} className="py-5">
-                  <div className="flex items-baseline justify-between gap-4">
-                    <h3 className="font-display text-lg font-bold text-black">
-                      {person.name}
-                    </h3>
-                    <span className="shrink-0 text-xs font-medium text-[#6B6B76]">
-                      {person.dateLabel} · {person.office}
-                    </span>
-                  </div>
-                  <p className="mt-0.5 text-sm font-medium text-[#3F3F46]">{person.role}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
-                    {person.note}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Work Anniversaries */}
-          <div>
-            <h2 data-gsap-split className="font-display text-2xl font-bold tracking-tight text-black sm:text-[26px]">
-              Work Anniversaries
-            </h2>
-            <div data-gsap-children className="mt-6 divide-y divide-black/10 border-t border-black/10">
-              {anniversaries.map((person) => (
-                <div key={person.id} className="py-5">
-                  <div className="flex items-baseline justify-between gap-4">
-                    <h3 className="font-display text-lg font-bold text-black">
-                      {person.name}
-                    </h3>
-                    <span className="shrink-0 text-xs font-medium text-[#6B6B76]">
-                      {person.dateLabel} · {person.office}
-                    </span>
-                  </div>
-                  <p className="mt-0.5 text-sm font-medium text-[#3F3F46]">{person.role}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
-                    {person.note}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
+      {/* New joiners and work anniversaries */}
+      <section className="bg-subtle py-16 md:py-20">
+        <div
+          data-gsap-stagger-group
+          className="container-editorial grid gap-5 lg:grid-cols-2 lg:gap-6"
+        >
+          <MilestonePanel title="New Joiners" people={newJoiners} />
+          <MilestonePanel title="Work Anniversaries" people={anniversaries} />
         </div>
       </section>
 
-      {/* Event & Shoot Gallery */}
+      {/* Shoot gallery */}
       <ClientGallerySection
-        title="Studio events, late-night edits & production days."
+        title="On set and on location"
+        description="Frames from our productions. Select any photo to see it full size."
         images={OFFICE_AND_EVENT_GALLERY}
       />
     </GsapPageReveal>

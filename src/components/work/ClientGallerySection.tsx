@@ -17,7 +17,7 @@ interface ClientGallerySectionProps {
 
 export function ClientGallerySection({
   title,
-  description = "Click any frame to open the full-screen lightbox (Esc / Arrow keys supported).",
+  description,
   images,
   className,
 }: ClientGallerySectionProps) {
@@ -25,27 +25,22 @@ export function ClientGallerySection({
 
   if (images.length === 0) return null;
 
-  const useTwoColGrid = images.length === 2 || images.length === 4;
-
   return (
-    <section className={cn("bg-surface py-16 md:py-22", className)}>
+    <section className={cn("bg-surface py-16 md:py-20", className)}>
       <div className="container-editorial">
         <SectionHeading
           title={title}
           description={description}
-          className="mb-10"
+          className="mb-8 lg:mb-10"
         />
 
-        {/* Editorial responsive gallery grid */}
+        {/* Wide and narrow frames alternate, so each pair of rows mirrors the last */}
         <div
           data-gsap-stagger-group
-          className={cn(
-            "grid gap-4 sm:grid-cols-2",
-            useTwoColGrid ? "lg:grid-cols-2" : "lg:grid-cols-3"
-          )}
+          className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-12 lg:gap-y-10"
         >
           {images.map((image, idx) => {
-            const isHeroSpan = !useTwoColGrid && idx === 0 && images.length >= 3;
+            const isWide = idx % 4 === 0 || idx % 4 === 3;
             return (
               <button
                 key={`${image.src}-${idx}`}
@@ -53,38 +48,35 @@ export function ClientGallerySection({
                 data-gsap-stagger-item
                 onClick={() => setActiveIndex(idx)}
                 className={cn(
-                  "relative block w-full overflow-hidden rounded-2xl border border-line bg-subtle text-left cursor-pointer",
-                  useTwoColGrid
-                    ? "aspect-[16/10]"
-                    : isHeroSpan
-                      ? "sm:col-span-2 lg:col-span-2 aspect-[16/10]"
-                      : "aspect-[4/3] lg:aspect-auto lg:min-h-[260px]"
+                  "block w-full text-left cursor-pointer",
+                  isWide ? "lg:col-span-7" : "lg:col-span-5"
                 )}
               >
-                <SkeletonImage
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  skeletonTone="light"
-                  skeletonSize="md"
-                  sizes={
-                    useTwoColGrid
-                      ? "(max-width: 640px) 100vw, 50vw"
-                      : isHeroSpan
-                        ? "(max-width: 768px) 100vw, 66vw"
-                        : "(max-width: 768px) 100vw, 33vw"
-                  }
-                  className={cn(
-                    "object-cover",
-                    image.objectPosition === "top"
-                      ? "object-top"
-                      : image.objectPosition === "bottom"
-                        ? "object-bottom"
-                        : "object-center"
-                  )}
-                />
-                <span className="absolute right-3.5 bottom-3.5 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-dark/80 text-on-dark backdrop-blur-sm">
-                  <Maximize2 className="h-4 w-4" aria-hidden="true" />
+                <span className="relative block aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-subtle lg:aspect-auto lg:h-80 xl:h-[420px]">
+                  <SkeletonImage
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    skeletonTone="light"
+                    skeletonSize="md"
+                    sizes={
+                      isWide
+                        ? "(min-width: 1024px) 54vw, (min-width: 640px) 46vw, 92vw"
+                        : "(min-width: 1024px) 38vw, (min-width: 640px) 46vw, 92vw"
+                    }
+                    className={cn(
+                      "object-cover",
+                      image.objectPosition === "top"
+                        ? "object-top"
+                        : image.objectPosition === "bottom"
+                          ? "object-bottom"
+                          : "object-center"
+                    )}
+                  />
+                </span>
+                <span className="mt-3.5 flex items-start justify-between gap-4 text-[15px] font-medium text-ink">
+                  {image.caption ?? image.alt}
+                  <Maximize2 className="mt-1 h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
                 </span>
               </button>
             );

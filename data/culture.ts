@@ -49,20 +49,21 @@ export const PEOPLE_MILESTONES: PeopleMilestone[] = [
   },
 ];
 
+export const TEAM_GROUP_PHOTO: MediaAsset = {
+  src: "/images/team/stratwings-team-group.jpg",
+  alt: "The Stratwings team gathered together in festive studio attire",
+  width: 728,
+  height: 570,
+  caption: "The Stratwings squad celebrating together at our studio",
+  objectPosition: "top",
+};
+
 export const OFFICE_AND_EVENT_GALLERY: MediaAsset[] = [
   {
-    src: "/images/team/stratwings-team-group.jpg",
-    alt: "The Stratwings team gathered together in festive studio attire",
-    width: 728,
-    height: 570,
-    caption: "The Stratwings squad celebrating together at our studio",
-    objectPosition: "top",
-  },
-  {
-    src: "/images/real/chalsa-showreel-poster.jpg",
+    src: "/images/real/chalsa-forest-location.jpg",
     alt: "Stratwings production crew on location shooting commercial hospitality cinema",
-    width: 1280,
-    height: 720,
+    width: 1600,
+    height: 672,
     caption: "On location: Resort and commercial cinema production",
   },
   {
