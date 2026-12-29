@@ -39,31 +39,32 @@ const GALLERY_ROW_ONE: GalleryFrame[] = [
     alt: "Stratwings teammates celebrating together",
   },
   {
-    src: "/images/cases/gokul-store-table.jpg",
-    alt: "In-store friend-group commercial shoot at Gokul Fresh Siliguri",
+    src: "/images/team/one-year-cake.jpg",
+    alt: "The Stratwings team cutting the 1 year anniversary cake",
   },
 ];
 
 const GALLERY_ROW_TWO: GalleryFrame[] = [
   {
-    src: "/images/cases/designwale-carpentry.jpg",
-    alt: "On-site architectural interior production for Designwale",
+    src: "/images/team/one-year-team.jpg",
+    alt: "The whole Stratwings squad at the 1 year celebration",
   },
   {
-    src: "/images/cases/cosmos-film-3.jpg",
-    alt: "Children laughing in the Cosmos Global Pre-School film",
+    src: "/images/team/one-year-pose.jpg",
+    alt: "Stratwings teammates posing together at the studio celebration",
   },
   {
-    src: "/images/cases/nsj-showroom-film-poster.jpg",
-    alt: "NS Jewellers showroom film shoot",
+    src: "/images/team/one-year-friends.jpg",
+    alt: "Stratwings team members smiling together at the party",
   },
   {
-    src: "/images/cases/bagan-bari-kitchen.jpg",
-    alt: "Father brewing chai in the Bagan Bari film",
+    src: "/images/team/stratwings-team-group.jpg",
+    alt: "Stratwings team group photo at our Siliguri studio",
+    objectTop: true,
   },
   {
-    src: "/images/cases/hirs-film-1.jpg",
-    alt: "Student campus film production at HIRS Siliguri",
+    src: "/images/team/one-year-award.jpg",
+    alt: "Team awards moment with Stratwings founders",
   },
 ];
 
