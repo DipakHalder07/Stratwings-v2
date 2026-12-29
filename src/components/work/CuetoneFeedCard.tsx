@@ -60,6 +60,8 @@ export function CuetoneFeedCard({
   const videoFillRef = React.useRef<HTMLSpanElement>(null);
   const prefersReducedMotion = useReducedMotion();
   const [isActive, setIsActive] = React.useState(false);
+  /** A finger is down on the card. `:active` is not dependable on touch browsers. */
+  const [isPressed, setIsPressed] = React.useState(false);
   const [isVideoReady, setIsVideoReady] = React.useState(false);
   const [showExtraSlides, setShowExtraSlides] = React.useState(false);
   const [activeSlide, setActiveSlide] = React.useState(0);
@@ -127,6 +129,12 @@ export function CuetoneFeedCard({
 
   return (
     <li
+      data-pressed={isPressed ? "" : undefined}
+      onPointerDown={(e) => {
+        if (e.pointerType === "touch") setIsPressed(true);
+      }}
+      onPointerUp={() => setIsPressed(false)}
+      onPointerCancel={() => setIsPressed(false)}
       onPointerMove={(e) => {
         // Zero movement means the page scrolled under a resting cursor: do not start playback
         const moved = e.movementX !== 0 || e.movementY !== 0;
@@ -134,7 +142,10 @@ export function CuetoneFeedCard({
           activate(HOVER_INTENT_MS);
         }
       }}
-      onPointerLeave={deactivate}
+      onPointerLeave={() => {
+        setIsPressed(false);
+        deactivate();
+      }}
       onFocus={(e) => {
         if (e.target.matches(":focus-visible")) activate(0);
       }}
@@ -201,7 +212,7 @@ export function CuetoneFeedCard({
           />
         ) : null}
 
-        {/* Cuetone `.feed` overlay (smooth slide-and-fade on desktop hover/focus; visible on touch) */}
+        {/* Cuetone `.feed` overlay (smooth slide-and-fade on desktop hover/focus; only while pressed on touch) */}
         <div className="feed-overlay">
           {/* `.feed__top`: Progress bars + crisp white Stratwings badge + exact Reels/Carousel SVG */}
           <div className="feed-top absolute inset-x-0 top-0 z-10 grid gap-[0.7rem] px-3.5 pt-3 sm:px-[clamp(1rem,1.9vw,2rem)]">

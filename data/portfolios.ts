@@ -68,8 +68,6 @@ export interface WebsitePortfolioItem {
   brand: string;
   domain: string;
   title: string;
-  summary: string;
-  stack: string;
   caseStudyHref?: string;
   liveUrl: string;
   /** Soft backdrop behind the browser frame, matched to the site's own colours. */
@@ -111,10 +109,7 @@ export const WEBSITE_PORTFOLIO: WebsitePortfolioItem[] = [
     id: "web-shree-shyam",
     brand: "Shree Shyam Sweets",
     domain: "shreeshyamsweets.com",
-    title: "Sweet Shop, Restaurant & Gifting Website",
-    summary:
-      "A warm, colourful home for the Siliguri mithai shop, with sweets, the restaurant menu, gift hampers, and quick ordering on WhatsApp.",
-    stack: "Custom website · WhatsApp ordering",
+    title: "Sweets & Restaurant",
     caseStudyHref: "/work/shree-shyam-sweets",
     liveUrl: "https://shreeshyamsweets.com/",
     stageColor: "#F6E3D3",
@@ -135,10 +130,7 @@ export const WEBSITE_PORTFOLIO: WebsitePortfolioItem[] = [
     id: "web-status-bath-kitchen",
     brand: "Status Bath and Kitchen",
     domain: "status-bath-and-kitchen.vercel.app",
-    title: "Modular Kitchen & Interiors Website",
-    summary:
-      "Shows kitchens, windows, wardrobes, and railings with real installations, and makes it easy to book a consultation or a studio visit.",
-    stack: "Next.js · Product gallery · Consultation booking",
+    title: "Kitchens & Interiors",
     liveUrl: "https://status-bath-and-kitchen.vercel.app/",
     stageColor: "#EFE4DC",
     image: {
@@ -158,10 +150,7 @@ export const WEBSITE_PORTFOLIO: WebsitePortfolioItem[] = [
     id: "web-ndu",
     brand: "Nirmala Devi University Sikkim",
     domain: "ndu-university.vercel.app",
-    title: "University Website",
-    summary:
-      "Helps future students explore proposed programmes, admissions, campus life, and news for the new hill university in Gangtok.",
-    stack: "Next.js · Programme search · News",
+    title: "University",
     liveUrl: "https://ndu-university.vercel.app/",
     stageColor: "#E6DEF7",
     image: {
@@ -181,10 +170,7 @@ export const WEBSITE_PORTFOLIO: WebsitePortfolioItem[] = [
     id: "web-sgmg",
     brand: "SGMG",
     domain: "sgmg.vercel.app",
-    title: "Real Estate & Residences Website",
-    summary:
-      "Presents Sushil Gangadhar Mittal Group homes in Siliguri, with residences, amenities, resident stories, and an easy way to book a site visit.",
-    stack: "Custom website · Site visit booking",
+    title: "Real Estate",
     liveUrl: "https://sgmg.vercel.app/",
     stageColor: "#DCEAF4",
     image: {
@@ -204,10 +190,7 @@ export const WEBSITE_PORTFOLIO: WebsitePortfolioItem[] = [
     id: "web-ns-jewellers",
     brand: "NS Jewellers",
     domain: "nsjeweller.in",
-    title: "Bridal & High Jewellery Website",
-    summary:
-      "Showcases gold, diamond, and polki collections, with store details and appointment booking for Siliguri and Delhi.",
-    stack: "WordPress · Appointment booking",
+    title: "Jewellery",
     caseStudyHref: "/work/ns-jewellers",
     liveUrl: "https://nsjeweller.in/",
     stageColor: "#E9DFE1",
@@ -228,10 +211,7 @@ export const WEBSITE_PORTFOLIO: WebsitePortfolioItem[] = [
     id: "web-tea-cartel",
     brand: "The Tea Cartel",
     domain: "teacartel.in",
-    title: "Premium Tea Online Store",
-    summary:
-      "A Shopify store for green, black, and wellness teas, with clear product ranges, gifting, and the Bagan Bari collection.",
-    stack: "Shopify · Online store",
+    title: "Online Tea Store",
     caseStudyHref: "/work/tea-cartel",
     liveUrl: "https://teacartel.in/",
     stageColor: "#DFEDDC",
@@ -252,10 +232,7 @@ export const WEBSITE_PORTFOLIO: WebsitePortfolioItem[] = [
     id: "web-grand-casa",
     brand: "The Grand Casa",
     domain: "thegrandcasa.in",
-    title: "Hotel, Banquet & Spa Website",
-    summary:
-      "Presents rooms, banquets, spa, and dining in one place, with direct contact on WhatsApp for guests planning a stay.",
-    stack: "WordPress · WhatsApp enquiries",
+    title: "Hotel & Banquet",
     caseStudyHref: "/work/grand-casa",
     liveUrl: "https://thegrandcasa.in/",
     stageColor: "#EDE6D6",

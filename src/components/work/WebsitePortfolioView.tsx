@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Lock } from "lucide-react";
+import { ArrowUpRight, FileText, Lock } from "lucide-react";
 import type { WebsitePortfolioItem } from "@data/portfolios";
 import { cn } from "@/lib/utils";
 import { WebsiteScrollPreview } from "@/components/work/WebsiteScrollPreview";
@@ -8,8 +8,8 @@ interface WebsitePortfolioViewProps {
   items: WebsitePortfolioItem[];
 }
 
-const BUTTON_CLASS =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-[10px] border px-5 text-sm font-medium";
+const ICON_LINK_CLASS =
+  "inline-flex size-11 items-center justify-center text-black hover:text-accent-ink";
 
 function BrowserFrame({ item, priority }: { item: WebsitePortfolioItem; priority: boolean }) {
   return (
@@ -65,32 +65,40 @@ export function WebsitePortfolioView({ items }: WebsitePortfolioViewProps) {
                 <BrowserFrame item={item} priority={idx < 2} />
               </a>
 
-              <div className={cn("mt-5 flex flex-1 flex-col", featured && "lg:col-span-4 lg:mt-0")}>
-                <h2 className="text-xl leading-[1.3] font-bold text-black sm:text-2xl">
-                  {item.brand}
-                </h2>
-                <p className="mt-1 text-[15px] font-medium text-black">{item.title}</p>
-                <p className="mt-2 max-w-[60ch] text-[15px] leading-[1.6] text-[#444444]">
-                  {item.summary}
-                </p>
-                <p className="mt-2 text-[13px] text-[#666666]">{item.stack}</p>
+              <div
+                className={cn(
+                  "mt-4 flex items-start justify-between gap-4",
+                  featured && "lg:col-span-4 lg:mt-0"
+                )}
+              >
+                <div>
+                  <h2 className="text-xl leading-[1.3] font-bold text-black sm:text-2xl">
+                    {item.brand}
+                  </h2>
+                  <p className="mt-1 text-[15px] text-[#555555]">{item.title}</p>
+                </div>
 
-                <div className="mt-auto flex flex-wrap items-center gap-3 pt-5">
+                <div className="-mt-1.5 -mr-2.5 flex shrink-0">
+                  {item.caseStudyHref ? (
+                    <Link
+                      href={item.caseStudyHref}
+                      aria-label={`View the ${item.brand} case study`}
+                      title="View case study"
+                      className={ICON_LINK_CLASS}
+                    >
+                      <FileText className="size-[22px]" strokeWidth={1.75} aria-hidden="true" />
+                    </Link>
+                  ) : null}
                   <a
                     href={item.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`${BUTTON_CLASS} border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] text-white hover:from-[#36363D] hover:to-[#18181D]`}
+                    aria-label={`Visit the ${item.brand} website (opens in a new tab)`}
+                    title="Visit website"
+                    className={ICON_LINK_CLASS}
                   >
-                    Visit Website
-                    <ArrowUpRight className="size-4" aria-hidden="true" />
+                    <ArrowUpRight className="size-6" strokeWidth={1.75} aria-hidden="true" />
                   </a>
-                  <Link
-                    href={item.caseStudyHref ?? "/contact?service=website-design-development"}
-                    className={`${BUTTON_CLASS} border-black/20 bg-white text-black hover:border-black`}
-                  >
-                    {item.caseStudyHref ? "View Case Study" : "Build a Similar Site"}
-                  </Link>
                 </div>
               </div>
             </li>

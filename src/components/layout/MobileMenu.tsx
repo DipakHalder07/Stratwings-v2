@@ -44,7 +44,6 @@ const SOLUTION_GROUPS = [
   { label: "Social Media Marketing", href: "/services/social-media-marketing" },
   { label: "Website Development", href: "/services/website-design-development" },
   { label: "Paid Ads", href: "/services/paid-ads-ppc" },
-  { label: "All 8 Services Overview", href: "/services" },
 ];
 
 const ABOUT_LINKS = [
@@ -59,7 +58,6 @@ const PANEL_EASE = [0.22, 1, 0.36, 1] as const;
 export function MobileMenu({
   open,
   onOpenChange,
-  services,
 }: MobileMenuProps) {
   const [expanded, setExpanded] = React.useState<MobileSectionKey | null>(null);
   const { stopScroll, startScroll } = useSmoothScroll();
@@ -174,7 +172,7 @@ export function MobileMenu({
                       transition={{ duration: 0.24, ease: PANEL_EASE }}
                       className="overflow-hidden"
                     >
-                      <ul className="grid grid-cols-1 gap-0.5 pt-2.5 pb-2 pl-0.5 sm:grid-cols-2">
+                      <ul className="grid grid-cols-1 gap-0.5 pt-2.5 pl-0.5 sm:grid-cols-2">
                         {SOLUTION_GROUPS.map((item) => (
                           <li key={item.href}>
                             <Link
@@ -183,22 +181,6 @@ export function MobileMenu({
                               className="block py-2 text-[15px] font-medium text-black/80 hover:text-black"
                             >
                               {item.label}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                      <ul className="grid grid-cols-1 gap-0.5 border-t border-black/10 pt-2 pl-0.5 sm:grid-cols-2">
-                        {services.map((service) => (
-                          <li key={service.slug}>
-                            <Link
-                              href={`/services/${service.slug}`}
-                              onClick={closeMenu}
-                              className="flex items-center gap-2.5 py-1.5 text-sm text-black/65 hover:text-black"
-                            >
-                              <span className="font-display text-xs font-semibold text-[#2257EB] tabular-nums">
-                                {service.index}
-                              </span>
-                              <span>{service.title}</span>
                             </Link>
                           </li>
                         ))}

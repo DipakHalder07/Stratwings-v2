@@ -26,15 +26,11 @@ export default function WebsitesPortfolioPage() {
       <section className="relative z-[1] flex flex-col items-start bg-white p-[5%]">
         <div className="overflow-hidden">
           <h1
-            className="text-[24px] font-bold capitalize leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]"
+            className="text-[24px] font-bold leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]"
           >
-            Digital Flagships Built For Speed &amp; Conversion
+            Websites we&apos;ve built
           </h1>
         </div>
-        <p className="mt-4 max-w-2xl text-[15px] leading-[1.6] text-[#444444] sm:text-base">
-          Business websites and online stores for jewellers, builders, hotels, universities, and more. Every
-          one is designed to load fast and turn visitors into customers.
-        </p>
       </section>
 
       <WorkSubNav active="websites" />

@@ -93,8 +93,7 @@ export default function AboutPage() {
             <div className="lg:col-span-5 lg:flex lg:flex-col lg:items-end">
               <div data-gsap-hero-fade className="w-full max-w-md">
                 <p className="text-[15px] leading-[1.6] text-[#555555] sm:text-base">
-                  We&apos;re a team in Siliguri who values clear thinking, open collaboration, and
-                  work that holds up over time.
+                  Every brand has a story. We help you tell it right.
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">

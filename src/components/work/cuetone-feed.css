@@ -183,15 +183,16 @@
   }
 }
 
+/* Touch screens have no hover: cards stay clean and show their text only while pressed */
 @media (hover: none) {
-  .feed-overlay::before,
-  .feed-overlay::after {
+  .feed-card[data-pressed] .feed-overlay::before,
+  .feed-card[data-pressed] .feed-overlay::after {
     opacity: 1;
   }
 
-  .feed-top,
-  .feed-cap > *,
-  .feed-rail > .feed-act {
+  .feed-card[data-pressed] .feed-top,
+  .feed-card[data-pressed] .feed-cap > *,
+  .feed-card[data-pressed] .feed-rail > .feed-act {
     opacity: 1;
     translate: 0 0;
   }
