@@ -27,16 +27,16 @@ const GALLERY_ROW_ONE: GalleryFrame[] = [
     objectTop: true,
   },
   {
-    src: "/images/cases/shree-shyam-reel-2.jpg",
-    alt: "In-store shoot at Shree Shyam Sweets",
+    src: "/images/team/one-year-cheer.jpg",
+    alt: "The Stratwings team cheering at the 1 year party",
   },
   {
-    src: "/images/cases/specsbunker-film-1.jpg",
-    alt: "SpecsBunker festive Diwali commercial production frame",
+    src: "/images/team/one-year-award.jpg",
+    alt: "A teammate receiving an award at the 1 year party",
   },
   {
-    src: "/images/cases/raag-rhythm-film-poster.jpg",
-    alt: "Friends raising glasses in the Raag lounge film",
+    src: "/images/team/one-year-friends.jpg",
+    alt: "Stratwings teammates celebrating together",
   },
   {
     src: "/images/cases/gokul-store-table.jpg",

@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
         destination: "/wings-of-the-month/:slug",
         permanent: true,
       },
+      { source: "/pricing", destination: "/contact", permanent: true },
       // Case studies that were taken down
       {
         source: "/work/:slug(anuraaga|kolkata-odyssey|banyan-bistro)",

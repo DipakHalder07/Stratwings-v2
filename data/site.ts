@@ -66,7 +66,6 @@ export const SITE_CONFIG = {
     { label: "About", href: "/about" },
     { label: "Culture", href: "/culture" },
     { label: "Blog", href: "/journal" },
-    { label: "Pricing", href: "/pricing" },
   ] satisfies NavLinkItem[],
   footerNav: {
     agency: [
@@ -79,7 +78,6 @@ export const SITE_CONFIG = {
     resources: [
       { label: "Blog & Insights", href: "/journal" },
       { label: "Wings of the Month", href: "/wings-of-the-month" },
-      { label: "Pricing & Quote Calculator", href: "/pricing" },
       { label: "Free Brand Audit", href: "/audit", badge: "Free" },
       { label: "FAQs", href: "/faq" },
       { label: "Contact Us", href: "/contact" },

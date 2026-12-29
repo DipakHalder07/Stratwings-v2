@@ -78,7 +78,6 @@ src/
 │   ├── work/             # PortfolioExplorer, ClientMediaShowcase, ClientResultsSection, ClientGallerySection
 │   ├── forms/            # AuditForm, ContactForm
 │   ├── careers/          # CareersClientSection
-│   ├── pricing/          # QuoteCalculator
 │   ├── journal/          # JournalExplorer, ShareButtons
 │   └── ui/               # Button, ElongatedArrow
 └── lib/                  # gsap.ts, email/resend.ts, utils.ts, structured-data.ts

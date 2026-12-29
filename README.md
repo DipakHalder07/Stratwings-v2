@@ -50,8 +50,8 @@ All placeholder metrics, sample team names, video URLs, and stock/placeholder vi
    - Add `data/monthly/YYYY-MM.json` and prepend it in `src/lib/cms/monthly.ts`. This updates the Announcement Bar, Home spotlight, and `/culture` Employee of the Month archive simultaneously.
 4. **Publish a New Journal Post or `Wings of the Month`:**
    - Drop a new `.mdx` file into `content/journal/`. Reading time, Table of Contents, related posts, sitemap, and OG cards generate automatically.
-5. **Verify Team, Offices, Stats & Pricing:**
-   - Confirm real entries in `data/team.ts`, `data/site.ts`, `data/stats.ts`, `data/pricing.ts`, and `data/careers.ts`.
+5. **Verify Team, Offices, & Stats:**
+   - Confirm real entries in `data/team.ts`, `data/site.ts`, `data/stats.ts`, and `data/careers.ts`.
 6. **External Videos Only:**
    - Keep showreel, reels, and documentary URLs hosted on YouTube, Vimeo, Bunny, or Cloudinary in `data/home.ts` and `data/clients.ts`—never commit large MP4s to the repository.
 

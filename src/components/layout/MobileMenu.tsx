@@ -51,7 +51,6 @@ const ABOUT_LINKS = [
   { label: "How We Work", href: "/about" },
   { label: "Our Culture", href: "/culture" },
   { label: "Meet The Team", href: "/team" },
-  { label: "Pricing & Calculator", href: "/pricing" },
   { label: "Contact & Studio", href: "/contact" },
 ];
 

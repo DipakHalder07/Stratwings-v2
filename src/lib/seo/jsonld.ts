@@ -47,7 +47,6 @@ export function buildWebSiteJsonLd() {
       `${siteUrl}/work`,
       `${siteUrl}/work/videos`,
       `${siteUrl}/services`,
-      `${siteUrl}/pricing`,
       `${siteUrl}/about`,
       `${siteUrl}/llms.txt`,
     ],

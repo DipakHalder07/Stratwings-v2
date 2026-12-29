@@ -58,6 +58,51 @@ export const TEAM_GROUP_PHOTO: MediaAsset = {
   objectPosition: "top",
 };
 
+export const ONE_YEAR_PARTY_GALLERY: MediaAsset[] = [
+  {
+    src: "/images/team/one-year-team.jpg",
+    alt: "The Stratwings team at the 1 year party",
+    width: 1800,
+    height: 1200,
+    caption: "The whole team",
+  },
+  {
+    src: "/images/team/one-year-cake.jpg",
+    alt: "The Stratwings team cutting the 1 year cake",
+    width: 1800,
+    height: 1200,
+    caption: "Cutting the cake",
+  },
+  {
+    src: "/images/team/one-year-award.jpg",
+    alt: "A teammate receiving an award from the founders",
+    width: 1800,
+    height: 1200,
+    caption: "Team awards",
+  },
+  {
+    src: "/images/team/one-year-cheer.jpg",
+    alt: "The Stratwings team cheering beside the cake",
+    width: 1800,
+    height: 1200,
+    caption: "One year done",
+  },
+  {
+    src: "/images/team/one-year-friends.jpg",
+    alt: "Stratwings teammates posing together at the party",
+    width: 1800,
+    height: 1200,
+    caption: "Party mode",
+  },
+  {
+    src: "/images/team/one-year-pose.jpg",
+    alt: "Stratwings teammates striking a pose at the party",
+    width: 1800,
+    height: 1200,
+    caption: "Strike a pose",
+  },
+];
+
 export const OFFICE_AND_EVENT_GALLERY: MediaAsset[] = [
   {
     src: "/images/cases/shree-shyam-reel-2.jpg",

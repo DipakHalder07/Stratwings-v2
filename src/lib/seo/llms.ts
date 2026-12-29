@@ -3,7 +3,6 @@ import { CLIENTS } from "@data/clients";
 import { AGENCY_FAQ_CATEGORIES } from "@data/faqs";
 import { AGENCY_SHOWREEL } from "@data/home";
 import { getAllNutshellEditions } from "@data/nutshell";
-import { CALCULATOR_SERVICES, PRICING_PACKAGES } from "@data/pricing";
 import { SERVICES } from "@data/services";
 import { SITE_CONFIG } from "@data/site";
 import { TEAM_MEMBERS } from "@data/team";
@@ -54,7 +53,6 @@ export async function buildLlmsIndexMarkdown(): Promise<string> {
     `- [Brand Identity & Social Posts](${siteUrl}/work/brand-posts): Visual identities, packaging, bridal lookbooks, and social campaign systems.`,
     `- [All Services](${siteUrl}/services): Overview of all 8 digital marketing services.`,
     `- [About Stratwings](${siteUrl}/about): Studio values, story, Co-Founders letter, and team culture in Siliguri.`,
-    `- [Pricing & Quote Calculator](${siteUrl}/pricing): Monthly digital marketing packages (INR) and custom project scoping calculator.`,
     `- [Free Digital Marketing Audit](${siteUrl}/audit): Complimentary 15-point content, branding, website, and lead-flow review within 48 hours.`,
     `- [Frequently Asked Questions](${siteUrl}/faq): Answers on shoots across India, onboarding timelines, ad-account ownership, and retainers.`,
     `- [Contact Studio](${siteUrl}/contact): Direct inquiry brief, email, phone, and WhatsApp channels.`,
@@ -83,7 +81,7 @@ export async function buildLlmsIndexMarkdown(): Promise<string> {
     "",
     "## Optional",
     "",
-    `- [Full Knowledge Base (llms-full.txt)](${siteUrl}/llms-full.txt): Complete structured text export including full case studies, FAQs, pricing tiers, deliverables, and blog articles.`,
+    `- [Full Knowledge Base (llms-full.txt)](${siteUrl}/llms-full.txt): Complete structured text export including full case studies, FAQs, deliverables, and blog articles.`,
     `- [Sitemap XML](${siteUrl}/sitemap.xml): Full canonical URL index.`,
   ];
 
@@ -150,24 +148,7 @@ export async function buildLlmsFullMarkdown(): Promise<string> {
     lines.push("");
   }
 
-  lines.push("## 3. Monthly Retainer Tiers & Project Scoping (INR)", "");
-  for (const pkg of PRICING_PACKAGES) {
-    lines.push(`### ${pkg.name} — ${pkg.monthlyInrLabel}`);
-    lines.push(`- Overview: ${pkg.tagline}`);
-    lines.push(`- Ideal For: ${pkg.idealFor}`);
-    lines.push(`- Included: ${pkg.features.join(" | ")}`);
-    lines.push("");
-  }
-
-  lines.push("### Indicative Service Ranges", "");
-  for (const calc of CALCULATOR_SERVICES) {
-    lines.push(
-      `- **${calc.label}** (${calc.billingType}): INR ${calc.minInr.toLocaleString("en-IN")} – ${calc.maxInr.toLocaleString("en-IN")} — ${calc.description}`
-    );
-  }
-  lines.push("");
-
-  lines.push("## 4. Client Case Studies & Filmography", "");
+  lines.push("## 3. Client Case Studies & Filmography", "");
   for (const client of CLIENTS) {
     lines.push(`### ${client.name} (${siteUrl}/work/${client.slug})`);
     lines.push(`- Industry: ${client.industryLabel}`);
@@ -201,7 +182,7 @@ export async function buildLlmsFullMarkdown(): Promise<string> {
     lines.push("");
   }
 
-  lines.push("## 5. Frequently Asked Questions", "");
+  lines.push("## 4. Frequently Asked Questions", "");
   for (const category of AGENCY_FAQ_CATEGORIES) {
     lines.push(`### ${category.title}`);
     for (const item of category.items) {
@@ -210,7 +191,7 @@ export async function buildLlmsFullMarkdown(): Promise<string> {
     lines.push("");
   }
 
-  lines.push("## 6. Wings of the Month Editions", "");
+  lines.push("## 5. Wings of the Month Editions", "");
   for (const edition of editions) {
     lines.push(
       `- [${edition.displayMonth}: ${edition.title}](${siteUrl}/wings-of-the-month/${edition.slug}): ${edition.excerpt}`
@@ -218,7 +199,7 @@ export async function buildLlmsFullMarkdown(): Promise<string> {
   }
   lines.push("");
 
-  lines.push("## 7. Published Blog Playbooks", "");
+  lines.push("## 6. Published Blog Playbooks", "");
   for (const post of posts) {
     const cleanBody = post.content
       .replace(/^#+\s*/gm, "#### ")

@@ -28,7 +28,7 @@ export default function TermsPage() {
               1. Indicative Estimates &amp; Scopes
             </h2>
             <p className="mt-2">
-              Pricing tiers and Quote Calculator ranges shown on this website are indicative
+              Any prices shown on this website are indicative
               estimates only and do not constitute a binding quote. Final deliverables,
               timelines, and fees are governed solely by a signed Statement of Work (SOW).
             </p>

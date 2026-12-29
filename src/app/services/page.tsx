@@ -53,8 +53,8 @@ export default async function ServicesOverviewPage() {
         actions={
           <>
             <Button asChild variant="primary" size="md">
-              <Link href="/pricing">
-                <span>Estimate Project Cost</span>
+              <Link href="/contact">
+                <span>Contact Us</span>
                 <ElongatedArrow />
               </Link>
             </Button>

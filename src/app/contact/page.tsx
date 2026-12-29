@@ -24,12 +24,12 @@ const STACK_PHOTOS = [
     alt: "The Stratwings team in Siliguri",
   },
   {
-    src: "/images/real/grand-casa-bartenders.jpg",
-    alt: "Bartenders at The Grand Casa, filmed by Stratwings",
+    src: "/images/team/one-year-team.jpg",
+    alt: "The Stratwings team at the 1 year party",
   },
   {
-    src: "/images/real/istana-film-evening.jpg",
-    alt: "Guests on an evening out at Istana, filmed by Stratwings",
+    src: "/images/team/one-year-cake.jpg",
+    alt: "The Stratwings team cutting the 1 year cake",
   },
 ];
 

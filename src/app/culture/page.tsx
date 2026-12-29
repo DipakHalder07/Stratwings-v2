@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   OFFICE_AND_EVENT_GALLERY,
+  ONE_YEAR_PARTY_GALLERY,
   PEOPLE_MILESTONES,
   TEAM_GROUP_PHOTO,
   type PeopleMilestone,
@@ -111,6 +112,8 @@ export default async function CulturePage() {
           }
         />
       </div>
+
+      <ClientGallerySection title="Our 1 year party" images={ONE_YEAR_PARTY_GALLERY} />
 
       {/* Employee of the Month archive (live from /data/monthly/*.json) */}
       <section className="bg-white pt-10 pb-16 md:pt-14 md:pb-20">
