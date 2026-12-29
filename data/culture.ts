@@ -75,8 +75,8 @@ export const OFFICE_AND_EVENT_GALLERY: MediaAsset[] = [
   {
     src: "/images/real/grand-casa-rooftop.jpg",
     alt: "Rooftop hospitality commercial production at Grand Casa Siliguri",
-    width: 1280,
-    height: 720,
+    width: 1400,
+    height: 934,
     caption: "Grand Casa rooftop evening shoot in Siliguri",
   },
   {
