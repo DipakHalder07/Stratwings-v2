@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Image from "next/image";
+import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { SITE_CONFIG } from "@data/site";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { buildWhatsAppUrl } from "@/lib/utils";
@@ -7,6 +8,7 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from "@/lib/seo/jsonld";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { Button } from "@/components/ui/button";
 import Booker from "@/components/shared/CalBooker";
 
 export const metadata = createPageMetadata({
@@ -16,30 +18,44 @@ export const metadata = createPageMetadata({
   path: "/contact",
 });
 
-const STUDIO_SHOWCASE_FRAMES = [
+const STACK_PHOTOS = [
   {
-    src: "/images/cases/hashtag-film-1.jpg",
-    alt: "Blue craft cocktail filmed by Stratwings at Hashtag Siliguri",
-    credit: "Shot by Stratwings Motion Studio",
+    src: "/images/team/stratwings-team-group.jpg",
+    alt: "The Stratwings team in Siliguri",
   },
   {
-    src: "/images/cases/nouri-still-2.jpg",
-    alt: "Nouri Restaurant storefront filmed by Stratwings in Siliguri",
-    credit: "Produced by Stratwings Editorial",
+    src: "/images/real/grand-casa-bartenders.jpg",
+    alt: "Bartenders at The Grand Casa, filmed by Stratwings",
   },
   {
-    src: "/images/cases/nsj-showroom-film-poster.jpg",
-    alt: "NS Jewellers showroom filmed by Stratwings",
-    credit: "Shot by Stratwings Motion Studio",
+    src: "/images/real/istana-film-evening.jpg",
+    alt: "Guests on an evening out at Istana, filmed by Stratwings",
   },
 ];
 
-const OFFICE_IMAGES: Record<string, { src: string; alt: string }> = {
-  siliguri: {
-    src: "/images/team/stratwings-team-group.jpg",
-    alt: "The Stratwings team at the Siliguri studio",
+const CONTACT_CHANNELS = [
+  {
+    label: "WhatsApp",
+    value: SITE_CONFIG.phoneDisplay,
+    href: buildWhatsAppUrl(),
+    icon: MessageCircle,
+    external: true,
   },
-};
+  {
+    label: "Call",
+    value: SITE_CONFIG.phoneDisplay,
+    href: `tel:${SITE_CONFIG.phoneRaw}`,
+    icon: Phone,
+    external: false,
+  },
+  {
+    label: "Email",
+    value: SITE_CONFIG.email,
+    href: `mailto:${SITE_CONFIG.email}`,
+    icon: Mail,
+    external: false,
+  },
+];
 
 export default function ContactPage() {
   return (
@@ -53,194 +69,123 @@ export default function ContactPage() {
       <JsonLd
         data={buildWebPageJsonLd({
           type: "ContactPage",
-          name: "Contact Stratwings Siliguri Studio",
+          name: "Contact Stratwings Siliguri",
           description:
             "Start a brand film, commercial shoot, 3D CGI reel, or creative project with Stratwings.",
           path: "/contact",
         })}
       />
-      {/* 1. Split Hero: Minimalist Underline Form Left + Full-Bleed Studio Imagery Right */}
-      <section className="relative z-[1] bg-white text-black">
-        <div className="flex flex-col-reverse lg:flex-row lg:items-start">
-          {/* Left Column: Heading + Editorial Brief Form */}
-          <div className="w-full px-[5%] pb-16 pt-10 lg:w-[60%] lg:pr-[7vw] lg:pb-24 lg:pt-12">
-            <h1 className="text-[24px] font-bold leading-[1.2] text-black sm:text-[30px]">
-              Drop Us A Message
+      {/* 1. Message form beside an edge-to-edge photo stack */}
+      <section className="relative z-[1] bg-white">
+        <div className="flex flex-col-reverse lg:flex-row">
+          <div className="w-full px-[5%] pt-10 pb-16 lg:w-[60%] lg:pt-14 lg:pr-[6vw] lg:pb-20">
+            <h1 className="font-display text-[30px] font-bold leading-[1.15] tracking-[-0.025em] text-ink sm:text-[38px]">
+              Drop us a message
             </h1>
-
-            <p data-gsap-hero-fade className="mt-4 max-w-xl text-[15px] leading-[1.6] text-black sm:text-base">
-              We&apos;re excited to work with you soon! Please drop an email with your details &amp;
-              requirements to{" "}
-              <a
-                href={`mailto:${SITE_CONFIG.email}`}
-                className="font-bold text-black underline underline-offset-4"
-              >
-                {SITE_CONFIG.email}
-              </a>
-              .
+            <p data-gsap-hero-fade className="mt-3 text-base text-ink-secondary">
+              We reply within one business day.
             </p>
-            <p data-gsap-hero-fade className="mt-2 max-w-xl text-[15px] leading-[1.6] text-black sm:text-base">
-              You can also fill this form &amp; we&apos;ll get back in 1 business day.
-            </p>
-
             <div data-gsap-hero-fade className="mt-10">
-              <Suspense fallback={<div className="h-[580px] bg-[#f4f4f4]" />}>
+              <Suspense fallback={<div className="h-[580px] rounded-[20px] bg-subtle" />}>
                 <ContactForm />
               </Suspense>
             </div>
+            <ul className="mt-12 divide-y divide-line border-y border-line">
+              {CONTACT_CHANNELS.map(({ label, value, href, icon: Icon, external }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="flex items-center gap-4 py-4 text-ink hover:text-accent-ink"
+                  >
+                    <Icon className="h-5 w-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                    <span className="text-[15px] text-ink-secondary">{label}</span>
+                    <span className="ml-auto text-right text-[15px] font-semibold">{value}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Right Column: Clean Edge-to-Edge Studio Showcase Photography */}
-          <div className="w-full shrink-0 bg-black lg:w-[40%]">
-            {STUDIO_SHOWCASE_FRAMES.map((frame, idx) => (
-              <figure
-                key={frame.src}
-                data-gsap-clip={idx > 0 ? "" : undefined}
-                className={
-                  idx > 0
-                    ? "relative hidden aspect-[808/632] w-full overflow-hidden lg:block"
-                    : "relative aspect-[808/632] w-full overflow-hidden"
-                }
+          {/* On desktop the photos share the column height, so the stack always ends level with the form */}
+          <div className="flex w-full shrink-0 flex-col lg:w-[40%]">
+            {STACK_PHOTOS.map((photo, idx) => (
+              <div
+                key={photo.src}
+                className={`relative aspect-[808/632] w-full overflow-hidden bg-subtle lg:aspect-auto lg:min-h-[380px] lg:flex-1 ${
+                  idx > 0 ? "hidden lg:block" : ""
+                }`}
               >
                 <Image
-                  src={frame.src}
-                  alt={frame.alt}
+                  src={photo.src}
+                  alt={photo.alt}
                   fill
                   loading={idx === 0 ? "eager" : "lazy"}
                   sizes="(min-width: 1024px) 40vw, 100vw"
                   className="object-cover"
                 />
-                <figcaption className="absolute right-[3%] bottom-[3%] z-[1] text-xs font-normal text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]">
-                  {frame.credit}
-                </figcaption>
-              </figure>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 2. Clean Bordered Offices & Direct Channels (Schbang Contact Row Pattern) */}
-      <section id="offices" className="relative z-[1] bg-white px-[5%] pb-16 lg:pb-24">
-        <div data-gsap-children className="divide-y divide-black/15 border-t border-black/15">
-          {SITE_CONFIG.offices.map((office) => {
-            const media = OFFICE_IMAGES[office.id] ?? {
-              src: "/images/team/stratwings-team-group.jpg",
-              alt: `${office.city} office studio visual`,
-            };
-
-            return (
-              <div
-                key={office.id}
-                className="grid grid-cols-1 gap-6 py-10 md:grid-cols-12 md:items-center md:gap-8 lg:py-14"
-              >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#e6e5e5] md:col-span-3">
-                  <Image
-                    src={media.src}
-                    alt={media.alt}
-                    fill
-                    loading="lazy"
-                    sizes="(min-width: 768px) 22vw, 90vw"
-                    className="object-cover"
-                  />
-                </div>
-
-                <div className="md:col-span-3">
-                  <h2 className="text-[28px] font-bold leading-[1.2] text-black lg:text-[36.8px]">
-                    {office.city}
-                  </h2>
-                </div>
-
-                <div className="md:col-span-3">
-                  <address className="not-italic text-sm leading-[1.6] text-black lg:text-[15px]">
-                    {office.addressLine1}, {office.addressLine2}, {office.cityStateZip}
-                  </address>
-                </div>
-
-                <div className="flex flex-col items-start gap-1.5 md:col-span-3">
-                  <a
-                    href={`mailto:${SITE_CONFIG.email}`}
-                    className="text-sm font-bold text-black underline-offset-4 hover:underline lg:text-[15px]"
-                  >
-                    {SITE_CONFIG.email}
-                  </a>
-                  <a
-                    href={`tel:${SITE_CONFIG.phoneRaw}`}
-                    className="text-sm font-normal text-black underline-offset-4 hover:underline lg:text-[15px]"
-                  >
-                    {office.phone}
-                  </a>
-                  <a
-                    href={office.mapsQueryUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm font-normal text-black underline underline-offset-4 lg:text-[15px]"
-                  >
-                    Get Directions
-                  </a>
-                </div>
+      {/* 2. Contact address and map */}
+      <section id="offices" className="relative z-[1] scroll-mt-16 bg-subtle px-[5%] py-16 lg:py-20">
+        {SITE_CONFIG.offices.map((office) => (
+          <div key={office.id}>
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h2 className="type-display-2 text-ink">Contact us</h2>
+                <address className="mt-3 text-base leading-[1.6] text-ink-secondary not-italic">
+                  {office.addressLine1}, {office.addressLine2}, {office.cityStateZip}
+                </address>
               </div>
-            );
-          })}
-
-          {/* Direct WhatsApp, Calls & Discovery Scheduling Row */}
-          <div className="grid grid-cols-1 gap-6 py-10 md:grid-cols-12 md:items-center md:gap-8 lg:py-14">
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#e6e5e5] md:col-span-3">
-              <Image
-                src="/images/cases/shree-shyam-reel-6.jpg"
-                alt="First working day of the year at the Stratwings office"
-                fill
+              <Button asChild variant="outline" size="md" className="self-start sm:self-auto">
+                <a href={office.mapsQueryUrl} target="_blank" rel="noopener noreferrer">
+                  <MapPin className="size-4" aria-hidden="true" />
+                  Get Directions
+                </a>
+              </Button>
+            </div>
+            <div className="mt-8 h-[340px] overflow-hidden rounded-[20px] border border-line bg-white sm:h-[420px] lg:h-[460px]">
+              <iframe
+                src={office.mapsEmbedUrl}
+                title={`Map showing the Stratwings office in ${office.city}`}
                 loading="lazy"
-                sizes="(min-width: 768px) 22vw, 90vw"
-                className="object-cover"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                className="h-full w-full border-0"
               />
             </div>
-
-            <div className="md:col-span-3">
-              <h2 className="text-[28px] font-bold leading-[1.2] text-black lg:text-[36.8px]">
-                Direct
-              </h2>
-            </div>
-
-            <div className="md:col-span-3">
-              <p className="text-sm leading-[1.6] text-black lg:text-[15px]">
-                For new project briefs, WhatsApp conversations, or scheduling a 30-minute strategy
-                call (Monday to Saturday, 10:00 AM to 7:00 PM IST).
-              </p>
-            </div>
-
-            <div className="flex flex-col items-start gap-1.5 md:col-span-3">
-              <a
-                href={buildWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-bold text-black underline-offset-4 hover:underline lg:text-[15px]"
-              >
-                WhatsApp {SITE_CONFIG.phoneDisplay}
-              </a>
-              <a
-                href={`tel:${SITE_CONFIG.phoneRaw}`}
-                className="text-sm font-bold text-black underline-offset-4 hover:underline lg:text-[15px]"
-              >
-                Call {SITE_CONFIG.phoneDisplay}
-              </a>
-              <a
-                href="#book-call"
-                className="text-sm font-normal text-black underline underline-offset-4 lg:text-[15px]"
-              >
-                Schedule a Discovery Call
-              </a>
-            </div>
           </div>
-          {/* Embedded Cal.com Booker */}
-          <div id="book-call" className="scroll-mt-24 border-t border-[#e0e0e0] py-12 lg:py-16">
-            <div className="mb-8 max-w-2xl">
-              <h2 className="text-[28px] font-bold leading-[1.2] text-black lg:text-[36.8px]">
-                Book a Discovery Call
-              </h2>
-              <p className="mt-2 text-sm leading-[1.6] text-[#3F3F46] lg:text-[15px]">
-                Pick a date and time below to schedule a 1-1 strategy session with our team.
-              </p>
+        ))}
+      </section>
+
+      {/* 3. Discovery call */}
+      <section id="book-call" className="relative z-[1] scroll-mt-16 bg-white px-[5%] py-16 lg:py-20">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <h2 className="type-display-2 text-ink">Book a discovery call</h2>
+            <div className="mt-6 flex items-center gap-4">
+              <Image
+                src="/images/team/naman-agarwal.jpg"
+                alt="Naman Agarwal"
+                width={56}
+                height={56}
+                className="h-14 w-14 rounded-full object-cover object-top"
+              />
+              <div>
+                <p className="font-semibold text-ink">Naman Agarwal</p>
+                <p className="text-sm text-ink-secondary">CEO, Stratwings</p>
+              </div>
             </div>
+            <p className="mt-6 flex items-center gap-3 border-t border-line pt-6 text-[15px] text-ink">
+              <Clock className="h-5 w-5 shrink-0 text-ink-muted" strokeWidth={1.75} aria-hidden="true" />
+              Free 30-minute call
+            </p>
+          </div>
+          <div className="lg:col-span-8">
             <Booker />
           </div>
         </div>

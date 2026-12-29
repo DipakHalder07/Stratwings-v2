@@ -56,9 +56,9 @@ export const SITE_CONFIG = {
       cityStateZip: "Siliguri, West Bengal 734001",
       phone: "+91 85830 02501",
       mapsQueryUrl:
-        "https://www.google.com/maps/search/?api=1&query=Guru+Nanak+Sarani+Punjabi+Para+Siliguri+734001",
+        "https://www.google.com/maps/search/?api=1&query=Stratwings+Guru+Nanak+Sarani+Punjabi+Para+Siliguri+734001",
       mapsEmbedUrl:
-        "https://maps.google.com/maps?q=Punjabi+Para+Siliguri+West+Bengal+734001&t=&z=14&ie=UTF8&iwloc=&output=embed",
+        "https://maps.google.com/maps?q=Stratwings+Guru+Nanak+Sarani+Punjabi+Para+Siliguri+734001&t=&z=16&ie=UTF8&iwloc=&output=embed",
     },
   ] satisfies OfficeLocation[],
   primaryNav: [

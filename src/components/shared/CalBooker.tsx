@@ -6,12 +6,12 @@ import { CAL_EMBED_CONFIG, CAL_LINK, CAL_NAMESPACE } from "@/lib/cal";
 
 const INLINE_NAMESPACE = `${CAL_NAMESPACE}-inline`;
 
-async function applyCalTheme(namespace: string) {
+async function applyCalTheme(namespace: string, hideEventTypeDetails = false) {
   const cal = await getCalApi({ namespace });
   cal("ui", {
     theme: "light",
     layout: "month_view",
-    hideEventTypeDetails: false,
+    hideEventTypeDetails,
     cssVarsPerTheme: {
       light: { "cal-brand": "#111114" },
       dark: { "cal-brand": "#FFFFFF" },
@@ -49,11 +49,12 @@ export function CalEmbedInit() {
 /** Inline calendar. Cal.com resizes the iframe to its content, so no fixed height or scroll box. */
 export default function Booker() {
   React.useEffect(() => {
-    void applyCalTheme(INLINE_NAMESPACE);
+    // The contact page shows the host and call details beside the calendar
+    void applyCalTheme(INLINE_NAMESPACE, true);
   }, []);
 
   return (
-    <div className="min-h-[540px] w-full">
+    <div className="min-h-[390px] w-full sm:min-h-[540px]">
       <Cal
         namespace={INLINE_NAMESPACE}
         calLink={CAL_LINK}
