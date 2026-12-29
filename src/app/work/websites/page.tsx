@@ -26,7 +26,6 @@ export default function WebsitesPortfolioPage() {
       <section className="relative z-[1] flex flex-col items-start bg-white p-[5%]">
         <div className="overflow-hidden">
           <h1
-            data-gsap-line
             className="text-[24px] font-bold capitalize leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]"
           >
             Digital Flagships Built For Speed &amp; Conversion

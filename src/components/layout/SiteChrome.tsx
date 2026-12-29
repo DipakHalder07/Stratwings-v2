@@ -36,7 +36,7 @@ function PageContentShell({ children }: { children: React.ReactNode }) {
         { opacity: 0.7 },
         {
           opacity: 1,
-          duration: 0.28,
+          duration: 0.18,
           ease: "power2.out",
           clearProps: "opacity",
         }

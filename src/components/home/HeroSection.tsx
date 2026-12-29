@@ -29,7 +29,6 @@ export function HeroSection({ summaryLine, showreel }: HeroSectionProps) {
           <div className="flex flex-col justify-center gap-7 lg:col-span-7">
             <div className="space-y-4 md:space-y-5">
               <h1
-                data-gsap-split
                 className="font-display text-[36px] font-medium leading-[1.08] tracking-[-0.035em] text-[#0E0E11] sm:text-[46px] lg:text-[54px]"
               >
                 <span className="block text-balance">

@@ -4,7 +4,6 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight } from "lucide-react";
-import type { ClientCaseStudy } from "@/types/client";
 import type { ServiceDetail } from "@/types/service";
 import { StratwingsLogo } from "@/components/brand/StratwingsLogo";
 import { MegaMenu, type DesktopMenuKey } from "@/components/layout/MegaMenu";
@@ -15,7 +14,6 @@ import { cn } from "@/lib/utils";
 
 interface SiteHeaderProps {
   services: ServiceDetail[];
-  featuredClients: ClientCaseStudy[];
 }
 
 /** Exact slender chevron matching Schbang live header SVG (viewBox 0 0 12 8) */
@@ -39,10 +37,7 @@ function NavChevron({ rotated }: { rotated: boolean }) {
   );
 }
 
-export function SiteHeader({
-  services,
-  featuredClients,
-}: SiteHeaderProps) {
+export function SiteHeader({ services }: SiteHeaderProps) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = React.useState(false);
 
@@ -107,7 +102,7 @@ export function SiteHeader({
     };
   }, [activeMenu, mobileOpen, setActiveMenu, setMobileOpen]);
 
-  // Track scroll state: transparent at page top, crisp frosted white background on scroll
+  // Track scroll state: transparent at page top, solid white background on scroll
   React.useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 12);
@@ -159,11 +154,11 @@ export function SiteHeader({
       ref={headerRef}
       onMouseLeave={scheduleClose}
       className={cn(
-        "sticky top-0 z-50 w-full motion-safe:transition-[background-color,border-color,box-shadow] motion-safe:duration-300",
+        "sticky top-0 z-50 w-full motion-safe:transition-[background-color,border-color,box-shadow] motion-safe:duration-150",
         hasOpenMenu || mobileOpen
           ? "border-b border-transparent bg-white"
           : scrolled
-            ? "border-b border-line/70 bg-white/95 shadow-[0_6px_24px_-16px_rgba(14,14,17,0.12)] backdrop-blur-md"
+            ? "border-b border-line/70 bg-white shadow-[0_6px_24px_-16px_rgba(14,14,17,0.12)]"
             : "border-b border-transparent bg-transparent"
       )}
     >
@@ -215,24 +210,6 @@ export function SiteHeader({
 
             <button
               type="button"
-              aria-expanded={activeMenu === "resources"}
-              aria-controls="header-mega-panel"
-              onMouseEnter={() => handleHoverOpen("resources")}
-              onMouseLeave={scheduleClose}
-              onClick={() => handleTriggerClick("resources")}
-              className={cn(
-                "inline-flex items-center gap-2 py-1.5 text-[14px] font-medium cursor-pointer",
-                hasOpenMenu && activeMenu !== "resources"
-                  ? "text-black/35 hover:text-black"
-                  : "text-black"
-              )}
-            >
-              <span>Resources</span>
-              <NavChevron rotated={activeMenu === "resources"} />
-            </button>
-
-            <button
-              type="button"
               aria-expanded={activeMenu === "about"}
               aria-controls="header-mega-panel"
               onMouseEnter={() => handleHoverOpen("about")}
@@ -247,6 +224,24 @@ export function SiteHeader({
             >
               <span>About</span>
               <NavChevron rotated={activeMenu === "about"} />
+            </button>
+
+            <button
+              type="button"
+              aria-expanded={activeMenu === "resources"}
+              aria-controls="header-mega-panel"
+              onMouseEnter={() => handleHoverOpen("resources")}
+              onMouseLeave={scheduleClose}
+              onClick={() => handleTriggerClick("resources")}
+              className={cn(
+                "inline-flex items-center gap-2 py-1.5 text-[14px] font-medium cursor-pointer",
+                hasOpenMenu && activeMenu !== "resources"
+                  ? "text-black/35 hover:text-black"
+                  : "text-black"
+              )}
+            >
+              <span>Resources</span>
+              <NavChevron rotated={activeMenu === "resources"} />
             </button>
 
             <Link
@@ -320,7 +315,6 @@ export function SiteHeader({
       <div onMouseEnter={cancelClose} onMouseLeave={scheduleClose}>
         <MegaMenu
           activeMenu={activeMenu}
-          featuredClients={featuredClients}
           onClose={() => setActiveMenu(null)}
         />
       </div>

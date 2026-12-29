@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Montserrat, Playfair_Display, Sora } from "next/font/google";
 import { SITE_CONFIG } from "@data/site";
 import { getAllServices } from "@/lib/cms/services";
-import { getFeaturedClients } from "@/lib/cms/clients";
 import { getLatestMonthlyUpdate } from "@/lib/cms/monthly";
 import { getSiteUrl } from "@/lib/utils";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
@@ -106,9 +105,8 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const [services, featuredClients, latestMonthly] = await Promise.all([
+  const [services, latestMonthly] = await Promise.all([
     getAllServices(),
-    getFeaturedClients(),
     getLatestMonthlyUpdate(),
   ]);
 
@@ -138,10 +136,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
               />
             }
             header={
-              <SiteHeader
-                services={services}
-                featuredClients={featuredClients}
-              />
+              <SiteHeader services={services} />
             }
             footer={<SiteFooter />}
             floatingWidget={<DiscoveryCallWidget />}

@@ -72,6 +72,7 @@ export function PhoneMockup({
                 width={image.width}
                 height={image.height}
                 loading="eager"
+                fetchPriority="low"
                 sizes="272px"
                 className="h-full w-full object-cover"
               />

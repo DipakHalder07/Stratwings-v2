@@ -378,6 +378,7 @@ export function VideoPlayer({
             height={video.poster.height}
             priority={priority}
             loading="eager"
+            fetchPriority={priority ? "high" : "low"}
             onLoad={() => setPosterReady(true)}
             onError={() => setPosterReady(true)}
             sizes="(max-width: 768px) 100vw, (max-width: 1280px) 80vw, 1200px"

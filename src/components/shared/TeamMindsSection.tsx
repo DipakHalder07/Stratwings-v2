@@ -299,6 +299,7 @@ function FlipPortraitTile({
             alt={frontPhoto.alt}
             fill
             loading="eager"
+            fetchPriority="low"
             sizes={sizes}
             className="object-cover object-top"
           />
@@ -311,6 +312,7 @@ function FlipPortraitTile({
             alt={backPhoto.alt}
             fill
             loading="eager"
+            fetchPriority="low"
             sizes={sizes}
             className="object-cover object-top"
           />
@@ -625,6 +627,7 @@ export function TeamMindsSection({
                             alt={dup === 0 ? photo.alt : ""}
                             fill
                             loading="eager"
+                            fetchPriority="low"
                             sizes="33vw"
                             className="object-cover object-top"
                           />

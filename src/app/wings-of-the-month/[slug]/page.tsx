@@ -97,7 +97,7 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
             </Link>
           </div>
 
-          <h1 data-gsap-split className="font-display text-[26px] font-bold leading-[1.2] text-black sm:text-[36px] md:text-[42px] lg:text-[48px]">
+          <h1 className="font-display text-[26px] font-bold leading-[1.2] text-black sm:text-[36px] md:text-[42px] lg:text-[48px]">
             {edition.title}
           </h1>
 

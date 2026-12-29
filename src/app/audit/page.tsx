@@ -33,12 +33,12 @@ export default function AuditPage() {
           <div className="lg:col-span-5">
             <h1 className="type-hero text-ink">
               <span className="block overflow-hidden pb-[0.06em]">
-                <span data-gsap-line className="block">
+                <span className="block">
                   See what&apos;s quietly
                 </span>
               </span>
               <span className="block overflow-hidden pb-[0.06em]">
-                <span data-gsap-line className="block">
+                <span className="block">
                   leaking leads, for free.
                 </span>
               </span>

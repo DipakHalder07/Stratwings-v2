@@ -64,7 +64,7 @@ export default function ContactPage() {
         <div className="flex flex-col-reverse lg:flex-row lg:items-start">
           {/* Left Column: Heading + Editorial Brief Form */}
           <div className="w-full px-[5%] pb-16 pt-10 lg:w-[60%] lg:pr-[7vw] lg:pb-24 lg:pt-12">
-            <h1 data-gsap-split className="text-[24px] font-bold leading-[1.2] text-black sm:text-[30px]">
+            <h1 className="text-[24px] font-bold leading-[1.2] text-black sm:text-[30px]">
               Drop Us A Message
             </h1>
 

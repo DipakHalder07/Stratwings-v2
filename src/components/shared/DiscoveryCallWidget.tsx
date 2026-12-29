@@ -337,6 +337,7 @@ export function DiscoveryCallWidget() {
                     alt={settings.hostName}
                     fill
                     loading="eager"
+                    fetchPriority="low"
                     sizes="44px"
                     className="object-cover object-top"
                   />

@@ -22,7 +22,25 @@ async function applyCalTheme(namespace: string) {
 /** Mounted once in the header so every `CAL_POPUP_ATTRS` button opens the booking popup. */
 export function CalEmbedInit() {
   React.useEffect(() => {
-    void applyCalTheme(CAL_NAMESPACE);
+    // Third-party script: wait until the page is idle, or until a booking button is approached
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      stop();
+      void applyCalTheme(CAL_NAMESPACE);
+    };
+    const onIntent = (event: Event) => {
+      if (event.target instanceof Element && event.target.closest("[data-cal-link]")) start();
+    };
+    const intents = ["pointerover", "pointerdown", "focusin"] as const;
+    const timer = window.setTimeout(start, 3000);
+    const stop = () => {
+      window.clearTimeout(timer);
+      intents.forEach((name) => document.removeEventListener(name, onIntent));
+    };
+    intents.forEach((name) => document.addEventListener(name, onIntent, { passive: true }));
+    return stop;
   }, []);
 
   return null;

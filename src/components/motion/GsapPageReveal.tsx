@@ -9,10 +9,7 @@ interface GsapPageRevealProps {
   className?: string;
 }
 
-const RISE = 36;
-/** Any element the globals.css rule holds back before the start; used to see if it has lapsed. */
-const HELD_BACK =
-  "[data-gsap-line], [data-gsap-hero-fade], [data-gsap-split], [data-gsap-reveal], [data-gsap-stagger-item]";
+const RISE = 20;
 const CURTAIN_CLOSED = "inset(55% 0% 0% 0%)";
 const CURTAIN_OPEN = "inset(0% 0% 0% 0%)";
 
@@ -21,13 +18,12 @@ const useIsomorphicLayoutEffect =
   typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
 
 /**
- * Site-wide GSAP choreography wrapper. Until it starts, globals.css keeps the animated elements
- * transparent (`data-motion-root` without `data-motion-ready`) so they never show in their final
- * place first and then jump. That rule skips reduced motion and lapses by itself without JavaScript.
+ * Site-wide GSAP choreography wrapper. Everything on the first screen shows with the first paint and
+ * never waits for JavaScript; only content further down is held back and animates on scroll.
  *
  * Supported data attributes inside children:
- * - `data-gsap-line`: hero headline line inside an `overflow-hidden` parent, rises on load
- * - `data-gsap-hero-fade`: above-the-fold subtitle / CTA entrance
+ * - `data-gsap-hero-fade`: copy under the page title. Plain CSS in globals.css and never hidden.
+ *   Page titles (`h1`) take no reveal attribute at all, so they show with the first paint
  * - `data-gsap-hairline`: divider drawing left to right
  * - `data-gsap-split`: heading revealed line by line. Text only: reverting the split rebuilds the
  *   inner HTML, so never put it on an element holding links, buttons or components
@@ -46,45 +42,18 @@ export function GsapPageReveal({ children, className }: GsapPageRevealProps) {
     const { gsap, ScrollTrigger, SplitText } = getGsap();
     const mm = gsap.matchMedia();
 
-    // On a slow device the CSS failsafe may have shown the page already. Whatever the visitor can
-    // see by then stays put; only content further down still animates.
-    const held = root.querySelector(HELD_BACK);
-    const isLate =
-      !root.hasAttribute("data-motion-ready") &&
-      held !== null &&
-      getComputedStyle(held).opacity !== "0";
-    const canAnimate = (el: HTMLElement) =>
-      !isLate || el.getBoundingClientRect().top > window.innerHeight;
+    // Whatever the visitor can already see stays put, also when the browser restores a scroll position.
+    // Adding scrollY keeps this right on client navigation, before the page is scrolled to the top.
+    const canAnimate = (el: HTMLElement) => {
+      const { top, bottom } = el.getBoundingClientRect();
+      const isInView = top < window.innerHeight && bottom > 0;
+      return !isInView && top + window.scrollY > window.innerHeight;
+    };
     const all = (selector: string) =>
       Array.from(root.querySelectorAll<HTMLElement>(selector)).filter(canAnimate);
 
     mm.add("(prefers-reduced-motion: no-preference)", (context) => {
-      // 1. Hero, plays on load
-      const heroLines = all("[data-gsap-line]");
-      if (heroLines.length > 0) {
-        gsap.from(heroLines, {
-          yPercent: 105,
-          duration: 1,
-          stagger: 0.09,
-          ease: "expo.out",
-          clearProps: "transform",
-        });
-      }
-
-      const heroFades = all("[data-gsap-hero-fade]");
-      if (heroFades.length > 0) {
-        gsap.from(heroFades, {
-          y: 20,
-          opacity: 0,
-          duration: 0.8,
-          delay: 0.16,
-          stagger: 0.08,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-        });
-      }
-
-      // 2. One-shot entrances. An IntersectionObserver (not ScrollTrigger) starts them so a filter
+      // 1. One-shot entrances. An IntersectionObserver (not ScrollTrigger) starts them so a filter
       // or accordion that moves content can never leave a block waiting on a stale position.
       const splitHeadings = new Set(all("[data-gsap-split]"));
       const curtains = new Set(all("[data-gsap-clip]"));
@@ -103,8 +72,8 @@ export function GsapPageReveal({ children, className }: GsapPageRevealProps) {
         gsap.set(heading, { clearProps: "opacity" });
         gsap.from(split.lines, {
           yPercent: 120,
-          duration: 1,
-          stagger: 0.1,
+          duration: 0.6,
+          stagger: 0.06,
           ease: "expo.out",
           onComplete: () => split.revert(),
         });
@@ -114,8 +83,8 @@ export function GsapPageReveal({ children, className }: GsapPageRevealProps) {
         gsap.to(items, {
           y: 0,
           opacity: 1,
-          duration: 0.9,
-          stagger: 0.09,
+          duration: 0.5,
+          stagger: 0.05,
           ease: "power3.out",
           clearProps: "transform,opacity",
         });
@@ -124,14 +93,14 @@ export function GsapPageReveal({ children, className }: GsapPageRevealProps) {
       const playCurtain = (frame: HTMLElement) => {
         gsap.to(frame, {
           clipPath: CURTAIN_OPEN,
-          duration: 1.2,
+          duration: 0.7,
           ease: "expo.out",
           clearProps: "clipPath",
         });
       };
 
       const playHairline = (line: HTMLElement) => {
-        gsap.to(line, { scaleX: 1, duration: 1.1, ease: "expo.out", clearProps: "transform" });
+        gsap.to(line, { scaleX: 1, duration: 0.7, ease: "expo.out", clearProps: "transform" });
       };
 
       risers.forEach((el) => gsap.set(el, { y: RISE, opacity: 0 }));
@@ -156,13 +125,13 @@ export function GsapPageReveal({ children, className }: GsapPageRevealProps) {
             if (rising.length > 0) playRise(rising);
           });
         },
-        { rootMargin: "0px 0px -8% 0px" }
+        { rootMargin: "0px 0px -3% 0px" }
       );
       [splitHeadings, curtains, hairlines, risers].forEach((group) =>
         group.forEach((el) => observer.observe(el))
       );
 
-      // 3. Statements that light up word by word with the scroll
+      // 2. Statements that light up word by word with the scroll
       all("[data-gsap-words]").forEach((statement) => {
         const split = SplitText.create(statement, { type: "words" });
         gsap.fromTo(
@@ -196,14 +165,11 @@ export function GsapPageReveal({ children, className }: GsapPageRevealProps) {
       };
     });
 
-    // Starting states are set inline now, so the CSS that held them back can let go
-    root.setAttribute("data-motion-ready", "");
-
     return () => mm.revert();
   }, []);
 
   return (
-    <div ref={rootRef} data-motion-root className={cn(className)}>
+    <div ref={rootRef} className={cn(className)}>
       {children}
     </div>
   );

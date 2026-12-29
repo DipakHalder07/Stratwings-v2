@@ -2,7 +2,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 interface EditorialPageHeroProps {
-  /** Headline lines rendered inside overflow-hidden split-line masks for GSAP entrance */
+  /** Headline lines, each on its own row */
   lines: string[];
   subtitle?: React.ReactNode;
   align?: "left" | "center";
@@ -15,7 +15,7 @@ interface EditorialPageHeroProps {
 
 /**
  * Stark, airy agency page hero modeled after high-craft monochrome editorial rhythm:
- * generous top breathing room, bold split-line GSAP H1, crisp hairline divider, zero pill clutter.
+ * generous top breathing room, bold H1, crisp hairline divider, zero pill clutter.
  */
 export function EditorialPageHero({
   lines,
@@ -45,10 +45,8 @@ export function EditorialPageHero({
           <div className={cn(aside ? "lg:col-span-8" : "max-w-[960px]", isCentered && !aside ? "mx-auto" : "")}>
             <h1 className="type-hero text-ink">
               {lines.map((line, index) => (
-                <span key={`${line}-${index}`} className="block overflow-hidden pb-[0.06em]">
-                  <span data-gsap-line className="block">
-                    {line}
-                  </span>
+                <span key={`${line}-${index}`} className="block pb-[0.06em]">
+                  {line}
                 </span>
               ))}
             </h1>

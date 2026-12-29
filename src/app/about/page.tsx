@@ -84,7 +84,7 @@ export default function AboutPage() {
         <section className="relative z-[1] px-5 pt-16 pb-10 sm:px-9 sm:pt-24 sm:pb-12 lg:px-[72px]">
           <div className="grid w-full grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
             <div className="lg:col-span-7">
-              <h1 data-gsap-split className="font-display text-[34px] font-bold leading-[1.12] tracking-[-0.028em] text-black sm:text-[46px] lg:text-[54px]">
+              <h1 className="font-display text-[34px] font-bold leading-[1.12] tracking-[-0.028em] text-black sm:text-[46px] lg:text-[54px]">
                 Built by people who care{" "}
                 <span className="sm:block">about the work</span>
               </h1>

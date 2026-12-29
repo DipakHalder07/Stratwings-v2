@@ -63,6 +63,7 @@ function LogoCell({ logo, isCopy }: { logo: ClientLogoItem; isCopy: boolean }) {
           alt={isCopy ? "" : logo.name}
           fill
           loading="eager"
+          fetchPriority="low"
           sizes="140px"
           className={cn("object-contain", TONE_CLASSES[logo.logoTone])}
         />

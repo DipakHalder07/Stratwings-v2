@@ -141,7 +141,7 @@ async function JournalArticleContent({ params }: JournalArticleProps) {
 
       <article className="relative z-[1] bg-white px-[5%] text-black">
         <div className="mx-auto max-w-[80rem] pb-16 pt-16 md:pb-24 md:pt-24 lg:pt-28">
-          <h1 data-gsap-split className="text-[24px] font-semibold leading-[1.2] text-black sm:pb-5 sm:text-[2.25rem] sm:font-bold md:text-[2.75rem] lg:text-[48px]">
+          <h1 className="text-[24px] font-semibold leading-[1.2] text-black sm:pb-5 sm:text-[2.25rem] sm:font-bold md:text-[2.75rem] lg:text-[48px]">
             {post.title}
           </h1>
 
