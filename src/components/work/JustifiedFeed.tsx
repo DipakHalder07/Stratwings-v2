@@ -72,6 +72,8 @@ function smallRowHeight(ratios: number[]): string {
 interface JustifiedFeedProps<T> {
   items: T[];
   ratioOf: (item: T) => number;
+  /** Matching items get their own rows after everything else. */
+  isClosing?: (item: T) => boolean;
   /** Render one `<li>`; `index` counts across all rows. */
   renderItem: (item: T, index: number) => React.ReactNode;
 }
@@ -80,15 +82,25 @@ interface JustifiedFeedProps<T> {
  * Justified media rows: every card keeps its media's own aspect ratio, so nothing is cropped, while
  * each row still fills the full width at one shared height.
  */
-export function JustifiedFeed<T>({ items, ratioOf, renderItem }: JustifiedFeedProps<T>) {
+export function JustifiedFeed<T>({
+  items,
+  ratioOf,
+  isClosing,
+  renderItem,
+}: JustifiedFeedProps<T>) {
   const rows = React.useMemo(() => {
-    const packed = packJustifiedRows(items, ratioOf);
+    const packed = isClosing
+      ? [
+          ...packJustifiedRows(items.filter((item) => !isClosing(item)), ratioOf),
+          ...packJustifiedRows(items.filter(isClosing), ratioOf),
+        ]
+      : packJustifiedRows(items, ratioOf);
     return packed.map((row, rowIdx) => ({
       row,
       smallHeight: smallRowHeight(row.map(ratioOf)),
       start: packed.slice(0, rowIdx).reduce((sum, prev) => sum + prev.length, 0),
     }));
-  }, [items, ratioOf]);
+  }, [items, ratioOf, isClosing]);
 
   return (
     <div className="flex flex-col gap-3 lg:gap-[clamp(0.75rem,1.2vw,1.25rem)]">

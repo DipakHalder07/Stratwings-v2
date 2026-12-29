@@ -5,6 +5,7 @@ import {
   WEBSITE_PORTFOLIO,
   type WebsitePortfolioItem,
 } from "@data/portfolios";
+import { HOTEL_VIDEOS } from "@data/hotel-media";
 import { getReelFeedMeta } from "@/components/work/reel-meta";
 import type { MediaAsset, VideoAsset } from "@/types/common";
 
@@ -115,6 +116,20 @@ function buildAllWork(): MixedWorkItem[] {
     if (reelItems[i]) interleaved.push(reelItems[i]!);
     if (brandPostItems[i]) interleaved.push(brandPostItems[i]!);
     if (websiteItems[i]) interleaved.push(websiteItems[i]!);
+  }
+
+  // Hotel films always close the feed
+  for (const video of HOTEL_VIDEOS) {
+    const meta = getReelFeedMeta(video);
+    interleaved.push({
+      id: `all-${video.id}`,
+      kind: "video",
+      title: meta.title,
+      tag: meta.tag,
+      ctaLabel: video.poster.width > video.poster.height ? "Watch Film" : "Watch Reel",
+      video,
+      clientName: meta.clientName,
+    });
   }
 
   return interleaved;

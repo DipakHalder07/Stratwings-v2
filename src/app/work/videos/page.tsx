@@ -2,6 +2,7 @@ import {
   COMMERCIAL_VIDEOS,
   VERTICAL_REELS_PORTFOLIO,
 } from "@data/portfolios";
+import { HOTEL_VIDEOS } from "@data/hotel-media";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { ALL_WORK } from "@/components/work/all-work";
@@ -64,7 +65,7 @@ export default function VideosPortfolioPage() {
 
       <VideoPortfolioView
         commercialFilms={COMMERCIAL_VIDEOS}
-        reels={VERTICAL_REELS_PORTFOLIO}
+        reels={[...VERTICAL_REELS_PORTFOLIO, ...HOTEL_VIDEOS]}
       />
     </GsapPageReveal>
   );

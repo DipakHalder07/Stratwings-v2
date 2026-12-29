@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ALL_WORK, type MixedWorkItem } from "@/components/work/all-work";
+import { isHotelVideo } from "@data/hotel-media";
 import { Lightbox } from "@/components/shared/Lightbox";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import {
@@ -44,6 +45,8 @@ function mediaRatio(item: MixedWorkItem): number {
   const image = item.kind === "video" ? item.video.poster : item.image;
   return image.width / image.height;
 }
+
+const isHotelItem = (item: MixedWorkItem) => item.kind === "video" && isHotelVideo(item.video);
 
 export function PortfolioExplorer({
   clients,
@@ -157,6 +160,7 @@ export function PortfolioExplorer({
           <JustifiedFeed
             items={ALL_WORK}
             ratioOf={mediaRatio}
+            isClosing={isHotelItem}
             renderItem={(item, idx) =>
               item.kind === "website" ? (
                 <WebsiteFeedCard key={item.id} item={item.site} priority={idx < 4} />

@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import type { CommercialVideoItem } from "@data/portfolios";
+import { isHotelVideo } from "@data/hotel-media";
 import type { VideoAsset } from "@/types/common";
 import {
   CuetoneFeedCard,
@@ -31,6 +32,8 @@ interface UnifiedVideoFeedItem {
 const posterRatio = (item: UnifiedVideoFeedItem) =>
   item.video.poster.width / item.video.poster.height;
 
+const isHotelItem = (item: UnifiedVideoFeedItem) => isHotelVideo(item.video);
+
 export function VideoPortfolioView({
   commercialFilms,
   reels,
@@ -58,7 +61,7 @@ export function VideoPortfolioView({
           id: reel.id,
           title: meta.title,
           tag: meta.tag,
-          ctaLabel: "Watch Reel",
+          ctaLabel: reel.poster.width > reel.poster.height ? "Watch Film" : "Watch Reel",
           clientName: meta.clientName,
           video: reel,
         };
@@ -77,6 +80,7 @@ export function VideoPortfolioView({
         <JustifiedFeed
           items={feedItems}
           ratioOf={posterRatio}
+          isClosing={isHotelItem}
           renderItem={(item, idx) => (
             <CuetoneFeedCard
               key={item.id}

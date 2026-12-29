@@ -129,7 +129,59 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
             </p>
 
             <div className="mt-12 space-y-14">
-              {edition.highlights.map((item) => (
+              {edition.highlights.map((item) => {
+                const isSpotlight =
+                  item.heading.includes("STUDIO SPOTLIGHT") ||
+                  item.caseStudyHref === "/culture";
+
+                if (isSpotlight) {
+                  return (
+                    <section
+                      key={item.id}
+                      data-gsap-children
+                      className="border-t border-black/10 pt-8"
+                    >
+                      <div className="flex flex-col gap-4 rounded-[14px] border border-black/10 bg-[#FAFAFA] p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4">
+                        <div className="flex min-w-0 items-center gap-3.5">
+                          {item.image ? (
+                            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-[#efefef]">
+                              <SkeletonImage
+                                src={item.image.src}
+                                alt={item.image.alt}
+                                fill
+                                loading="eager"
+                                skeletonTone="light"
+                                skeletonSize="sm"
+                                sizes="56px"
+                                className="object-cover object-top"
+                              />
+                            </div>
+                          ) : null}
+                          <div className="min-w-0">
+                            <h3 className="truncate font-display text-[16px] font-bold leading-snug text-black sm:text-[17px]">
+                              {item.heading.replace(/^\d+\.\s*STUDIO SPOTLIGHT:\s*/i, "")}
+                            </h3>
+                            <p className="mt-0.5 line-clamp-1 text-[13px] text-[#55555E]">
+                              {item.body}
+                            </p>
+                          </div>
+                        </div>
+
+                        {item.caseStudyHref ? (
+                          <Link
+                            href={item.caseStudyHref}
+                            className="inline-flex shrink-0 items-center gap-1 self-start border-b border-black/45 pb-0.5 text-[13px] font-medium text-black hover:border-black sm:self-center"
+                          >
+                            <span>{item.caseStudyLabel ?? "Explore Studio Culture"}</span>
+                            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          </Link>
+                        ) : null}
+                      </div>
+                    </section>
+                  );
+                }
+
+                return (
                 <section key={item.id} data-gsap-children className="border-t border-black/10 pt-10">
                   <h3 className="font-display text-[20px] font-bold leading-[1.3] text-black sm:text-[26px]">
                     {item.heading}
@@ -231,7 +283,8 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
                     </div>
                   ) : null}
                 </section>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>

@@ -194,7 +194,10 @@ export function FilmTheatreModal({
     setCurrentTime(vid.currentTime);
   };
 
-  const label = clientName ? `${clientName} — ${video.title}` : video.title;
+  const label =
+    clientName && !video.title.startsWith(`${clientName}:`)
+      ? `${clientName} — ${video.title}`
+      : video.title;
 
   return createPortal(
     <div
