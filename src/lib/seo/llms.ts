@@ -53,7 +53,6 @@ export async function buildLlmsIndexMarkdown(): Promise<string> {
     `- [Brand Identity & Social Posts](${siteUrl}/work/brand-posts): Visual identities, packaging, bridal lookbooks, and social campaign systems.`,
     `- [All Services](${siteUrl}/services): Overview of all 8 digital marketing services.`,
     `- [About Stratwings](${siteUrl}/about): Studio values, story, Co-Founders letter, and team culture in Siliguri.`,
-    `- [Free Digital Marketing Audit](${siteUrl}/audit): Complimentary 15-point content, branding, website, and lead-flow review within 48 hours.`,
     `- [Frequently Asked Questions](${siteUrl}/faq): Answers on shoots across India, onboarding timelines, ad-account ownership, and retainers.`,
     `- [Contact Studio](${siteUrl}/contact): Direct inquiry brief, email, phone, and WhatsApp channels.`,
     "",

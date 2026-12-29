@@ -59,8 +59,8 @@ export default async function ServicesOverviewPage() {
               </Link>
             </Button>
             <Button asChild variant="outline" size="md">
-              <Link href="/audit">
-                <span>Request Free Audit</span>
+              <Link href="/work">
+                <span>View Our Work</span>
                 <ElongatedArrow />
               </Link>
             </Button>

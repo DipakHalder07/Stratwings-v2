@@ -78,7 +78,6 @@ export const SITE_CONFIG = {
     resources: [
       { label: "Blog & Insights", href: "/journal" },
       { label: "Wings of the Month", href: "/wings-of-the-month" },
-      { label: "Free Brand Audit", href: "/audit", badge: "Free" },
       { label: "FAQs", href: "/faq" },
       { label: "Contact Us", href: "/contact" },
     ] satisfies NavLinkItem[],

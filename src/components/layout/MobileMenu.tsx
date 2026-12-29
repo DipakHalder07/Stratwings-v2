@@ -88,7 +88,6 @@ export function MobileMenu({
       href: "/wings-of-the-month",
       liveDot: true,
     },
-    { label: "Free Brand Audit", href: "/audit" },
   ];
 
   return (

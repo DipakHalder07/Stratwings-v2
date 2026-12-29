@@ -17,7 +17,6 @@ const STATIC_ROUTES = [
   "/team",
   "/journal",
   "/wings-of-the-month",
-  "/audit",
   "/careers",
   "/contact",
   "/faq",
