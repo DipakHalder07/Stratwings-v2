@@ -3,17 +3,17 @@
   "displayMonth": "September 2026",
   "announcementText": "Wings of the Month, September: Pujo Storytelling & Local Maps Playbook",
   "journalSlug": "local-seo-siliguri-growth-guide",
-  "isSampleData": true,
+  "isSampleData": false,
   "employeeOfTheMonth": {
-    "name": "Ananya Bose",
-    "role": "Brand & Editorial Design Lead",
+    "name": "Ritika Bindal",
+    "role": "Business Manager",
     "office": "Siliguri",
     "photo": {
       "src": "/images/team/team-member-glasses.jpg",
-      "alt": "Stratwings studio spotlight portrait",
+      "alt": "Ritika Bindal, Business Manager at Stratwings",
       "width": 768,
       "height": 1024
     },
-    "citation": "Delivered complete visual identity, menu design, and carousel systems for two flagship hospitality launches back-to-back."
+    "citation": "Guided two flagship hospitality launches back-to-back while keeping campaign timelines and client growth targets on track."
   }
 }

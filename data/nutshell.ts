@@ -120,11 +120,11 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       },
       {
         id: "nov-employee",
-        heading: "5. STUDIO SPOTLIGHT: Celebrating Riya Sen (Employee of the Month)",
-        body: "November's studio honour goes to Riya Sen, Lead Reels Director and Creative Strategist in Siliguri, for directing three back-to-back hospitality shoots and unlocking a 3.4x lift in average 3-second hook retention across Q4 retainers.",
+        heading: "5. STUDIO SPOTLIGHT: Celebrating Saheli Karmakar (Employee of the Month)",
+        body: "November's studio honour goes to Saheli Karmakar, Brand Manager in Siliguri, for leading three back-to-back hospitality campaigns and unlocking stronger retention across Q4 retainers.",
         image: {
           src: "/images/team/team-member-blazer.jpg",
-          alt: "Stratwings studio spotlight portrait",
+          alt: "Saheli Karmakar, Brand Manager at Stratwings",
           aspect: "4/3",
           objectPosition: "top",
         },
@@ -179,11 +179,11 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       },
       {
         id: "oct-employee",
-        heading: "4. STUDIO SPOTLIGHT: Celebrating Devansh Kulkarni (Employee of the Month)",
-        body: "October honours go to Devansh Kulkarni, Head of Performance Media & Analytics in Siliguri, for maintaining profitable acquisition across festive hospitality accounts.",
+        heading: "4. STUDIO SPOTLIGHT: Celebrating Salas Barman (Employee of the Month)",
+        body: "October honours go to Salas Barman, Editor & Motion Designer in Siliguri, for crafting high-retention festive reels and crisp motion packages across our peak-season drops.",
         image: {
           src: "/images/team/team-member-tshirt.jpg",
-          alt: "Stratwings studio spotlight portrait",
+          alt: "Salas Barman, Editor & Motion Designer at Stratwings",
           aspect: "4/3",
           objectPosition: "top",
         },
@@ -242,11 +242,11 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       },
       {
         id: "sep-employee",
-        heading: "4. STUDIO SPOTLIGHT: Celebrating Ananya Bose (Employee of the Month)",
-        body: "Ananya Bose, Brand & Editorial Design Lead in Siliguri, delivered complete visual identities, print menu systems, and modular carousel templates across two flagship hospitality launches back-to-back.",
+        heading: "4. STUDIO SPOTLIGHT: Celebrating Ritika Bindal (Employee of the Month)",
+        body: "Ritika Bindal, Business Manager in Siliguri, guided two flagship hospitality launches back-to-back while keeping campaign timelines and client growth targets on track.",
         image: {
           src: "/images/team/team-member-glasses.jpg",
-          alt: "Stratwings studio spotlight portrait",
+          alt: "Ritika Bindal, Business Manager at Stratwings",
           aspect: "4/3",
           objectPosition: "top",
         },

@@ -43,6 +43,12 @@ export function buildWebSiteJsonLd() {
     publisher: {
       "@id": `${siteUrl}/#organization`,
     },
+    creator: {
+      "@type": "Organization",
+      "@id": "https://digitalgrove.in/#organization",
+      name: "Digital Grove",
+      url: "https://digitalgrove.in/",
+    },
     significantLink: [
       `${siteUrl}/work`,
       `${siteUrl}/work/videos`,

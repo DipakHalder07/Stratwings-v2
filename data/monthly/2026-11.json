@@ -3,17 +3,17 @@
   "displayMonth": "November 2026",
   "announcementText": "Wings of the Month, November: 4.8M+ combined reels views, Raag launch film & Employee of the Month",
   "journalSlug": "2026-11-month-in-a-nutshell",
-  "isSampleData": true,
+  "isSampleData": false,
   "employeeOfTheMonth": {
-    "name": "Riya Sen",
-    "role": "Lead Reels Director & Creative Strategist",
+    "name": "Saheli Karmakar",
+    "role": "Brand Manager",
     "office": "Siliguri",
     "photo": {
       "src": "/images/team/team-member-blazer.jpg",
-      "alt": "Stratwings studio spotlight portrait",
+      "alt": "Saheli Karmakar, Brand Manager at Stratwings",
       "width": 768,
       "height": 1024
     },
-    "citation": "Spearheaded three back-to-back hospitality shoots and unlocked a 3.4x jump in average 3-second reel retention across Q4 retainers."
+    "citation": "Led three back-to-back hospitality campaigns and unlocked stronger retention across Q4 retainers."
   }
 }

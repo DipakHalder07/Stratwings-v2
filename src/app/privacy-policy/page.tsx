@@ -6,7 +6,7 @@ import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 export const metadata = createPageMetadata({
   title: "Privacy Policy",
   description:
-    "How Stratwings, a digital marketing agency in Siliguri, collects, uses, and protects inquiry, audit, newsletter, and career application data.",
+    "How Stratwings, a digital marketing agency in Siliguri, collects, uses, and protects inquiry, newsletter, and career application data.",
   path: "/privacy-policy",
 });
 
@@ -15,7 +15,7 @@ export default function PrivacyPolicyPage() {
     <GsapPageReveal className="bg-canvas pb-20">
       <EditorialPageHero
         lines={["Privacy Policy"]}
-        subtitle={`${SITE_CONFIG.legalName} ("Stratwings", "we", "our") respects your privacy and handles business inquiry, audit, career, and newsletter information responsibly.`}
+        subtitle={`${SITE_CONFIG.legalName} ("Stratwings", "we", "our") respects your privacy and handles business inquiry, career, and newsletter information responsibly.`}
       />
 
       <div className="container-editorial max-w-4xl">
@@ -28,8 +28,8 @@ export default function PrivacyPolicyPage() {
               1. Information We Collect
             </h2>
             <p className="mt-2">
-              We collect only the details you voluntarily submit through our Contact, Free
-              Audit, Newsletter, or Careers forms, such as your name, email,
+              We collect only the details you voluntarily submit through our Contact,
+              Discovery Call, Newsletter, or Careers forms, such as your name, email,
               phone number, brand name, website/social handle, project brief, and uploaded
               resume files.
             </p>
@@ -41,7 +41,7 @@ export default function PrivacyPolicyPage() {
             </h2>
             <p className="mt-2">
               Your details are used strictly to respond to project inquiries, prepare your
-              requested brand audit or proposal, evaluate career applications, or send our
+              requested proposal, evaluate career applications, or send our
               monthly newsletter when explicitly requested. We never sell or rent your
               contact data to third-party brokers.
             </p>

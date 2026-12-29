@@ -40,7 +40,7 @@ export default function TermsPage() {
             </h2>
             <p className="mt-2">
               Marketing outcomes vary by market, ad budget, offer strength, and seasonality.
-              Case study examples and flagged sample metrics illustrate methodology rather
+              Case study examples and reported metrics illustrate methodology rather
               than guaranteed future performance.
             </p>
           </section>
