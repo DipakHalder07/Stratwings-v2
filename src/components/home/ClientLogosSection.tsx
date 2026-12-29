@@ -26,7 +26,7 @@ const LOGO_BOX: Record<string, string> = {
   specsbunker: "h-[39px] w-[81px] lg:h-[49px] lg:w-[102px]",
   nouri: "h-[29px] w-[87px] lg:h-[36px] lg:w-[108px]",
   summit: "h-[35px] w-[91px] lg:h-[43px] lg:w-[112px]",
-  "shree-shyam-sweets": "h-[83px] w-[83px] lg:h-[102px] lg:w-[102px] scale-[1.75]",
+  "shree-shyam-sweets": "h-[58px] w-[58px] lg:h-[72px] lg:w-[72px] scale-[1.15]",
   "gokul-fresh": "h-[54px] w-[58px] lg:h-[68px] lg:w-[70px] scale-[1.2]",
   "cosmos-preschool": "h-[41px] w-[92px] lg:h-[50px] lg:w-[116px]",
   "hirs-siliguri": "h-[38px] w-[95px] lg:h-[46px] lg:w-[120px]",

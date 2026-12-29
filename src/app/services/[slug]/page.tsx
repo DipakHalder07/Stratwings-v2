@@ -175,11 +175,24 @@ const SERVICE_SEO_TITLES: Record<string, string> = {
 };
 
 const LOGO_TONE_CLASSES: Record<ClientLogoItem["logoTone"], string> = {
-  "light-png": "object-contain brightness-0 opacity-65",
-  "gold-png": "object-contain brightness-0 opacity-65",
-  "white-png": "object-contain brightness-0 opacity-70",
-  "paper-jpg": "object-contain mix-blend-multiply grayscale contrast-150 opacity-75",
-  "dark-badge": "object-contain grayscale opacity-80 rounded-md",
+  "light-png": "object-contain brightness-0 opacity-75",
+  "gold-png": "object-contain brightness-0 opacity-75",
+  "white-png": "object-contain brightness-0 opacity-80",
+  "paper-jpg": "object-contain mix-blend-multiply grayscale contrast-150 opacity-85",
+  "dark-badge": "object-contain grayscale opacity-85 rounded-md",
+};
+
+/** Per-logo optical boxes so tall crests and wide wordmarks share equal visual weight. */
+const SHOWCASE_LOGO_BOX: Record<string, string> = {
+  tanishq: "h-[68px] w-[112px] sm:h-[78px] sm:w-[128px]",
+  "grand-casa": "h-[74px] w-[122px] sm:h-[86px] sm:w-[140px]",
+  specsbunker: "h-[58px] w-[118px] sm:h-[66px] sm:w-[136px]",
+  nouri: "h-[38px] w-[114px] sm:h-[44px] sm:w-[132px]",
+  summit: "h-[50px] w-[124px] sm:h-[58px] sm:w-[146px]",
+  "shree-shyam-sweets": "h-[76px] w-[76px] sm:h-[88px] sm:w-[88px]",
+  "gokul-fresh": "h-[72px] w-[76px] sm:h-[84px] sm:w-[88px]",
+  "cosmos-preschool": "h-[54px] w-[122px] sm:h-[64px] sm:w-[144px]",
+  "hirs-siliguri": "h-[50px] w-[126px] sm:h-[58px] sm:w-[148px]",
 };
 
 function buildFallbackCapabilities(service: ServiceDetail): SolutionAccordionItem[] {
@@ -313,17 +326,22 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
               {showcaseLogos.map((logo) => (
                 <li
                   key={logo.id}
-                  className="flex min-h-[82px] items-center justify-center sm:min-h-[103px]"
+                  className="flex min-h-[88px] items-center justify-center sm:min-h-[108px]"
                 >
-                  <span className="relative flex h-12 w-3/4 items-center justify-center sm:h-14 sm:w-4/5">
+                  <span
+                    className={cn(
+                      "relative flex items-center justify-center",
+                      SHOWCASE_LOGO_BOX[logo.id] ?? "h-14 w-3/4 sm:h-16 sm:w-4/5"
+                    )}
+                  >
                     {logo.logoSrc ? (
                       <Image
                         src={logo.logoSrc}
                         alt={logo.name}
                         fill
                         loading="eager"
-                        sizes="(min-width: 640px) 10vw, 30vw"
-                        className={cn("p-1", LOGO_TONE_CLASSES[logo.logoTone])}
+                        sizes="(min-width: 640px) 160px, 130px"
+                        className={LOGO_TONE_CLASSES[logo.logoTone]}
                       />
                     ) : (
                       <span className="text-sm font-bold tracking-tight text-black/65">

@@ -81,14 +81,31 @@ export function BrandPostPortfolioView({
           {logos.map((logo) => {
             const inner = (
               <div className="flex h-full flex-col items-center justify-between gap-4 p-6 sm:p-7">
-                <div className="relative h-14 w-full max-w-[140px]">
-                  <Image
-                    src={logo.logoSrc}
-                    alt={logo.name}
-                    fill
-                    sizes="140px"
-                    className={LOGO_TONE_CLASSES[logo.logoTone]}
-                  />
+                <div className="flex h-20 w-full items-center justify-center">
+                  <div
+                    className={cn(
+                      "relative",
+                      logo.id === "nouri"
+                        ? "h-10 w-[124px]"
+                        : logo.id === "shree-shyam-sweets" ||
+                            logo.id === "gokul-fresh" ||
+                            logo.id === "grand-casa" ||
+                            logo.id === "tanishq" ||
+                            logo.id === "istana" ||
+                            logo.id === "ns-jewellers" ||
+                            logo.id === "lod-siliguri"
+                          ? "h-[74px] w-[128px]"
+                          : "h-14 w-full max-w-[140px]"
+                    )}
+                  >
+                    <Image
+                      src={logo.logoSrc}
+                      alt={logo.name}
+                      fill
+                      sizes="140px"
+                      className={LOGO_TONE_CLASSES[logo.logoTone]}
+                    />
+                  </div>
                 </div>
                 <div className="text-center">
                   <p className="text-xs font-semibold text-black">{logo.name}</p>
