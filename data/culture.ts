@@ -60,11 +60,11 @@ export const TEAM_GROUP_PHOTO: MediaAsset = {
 
 export const OFFICE_AND_EVENT_GALLERY: MediaAsset[] = [
   {
-    src: "/images/real/chalsa-forest-location.jpg",
-    alt: "Stratwings production crew on location shooting commercial hospitality cinema",
-    width: 1600,
-    height: 672,
-    caption: "On location: Resort and commercial cinema production",
+    src: "/images/cases/shree-shyam-reel-2.jpg",
+    alt: "In-store shoot at Shree Shyam Sweets",
+    width: 1280,
+    height: 720,
+    caption: "Shree Shyam Sweets: In-store shoot",
   },
   {
     src: "/images/cases/specsbunker-film-1.jpg",
@@ -74,11 +74,11 @@ export const OFFICE_AND_EVENT_GALLERY: MediaAsset[] = [
     caption: "SpecsBunker: Festive commercial production",
   },
   {
-    src: "/images/real/grand-casa-rooftop.jpg",
-    alt: "Rooftop hospitality commercial production at Grand Casa Siliguri",
-    width: 1400,
-    height: 934,
-    caption: "Grand Casa rooftop evening shoot in Siliguri",
+    src: "/images/cases/nsj-showroom-film-poster.jpg",
+    alt: "NS Jewellers showroom film shoot",
+    width: 1280,
+    height: 720,
+    caption: "NS Jewellers: Showroom film",
   },
   {
     src: "/images/cases/gokul-store-table.jpg",

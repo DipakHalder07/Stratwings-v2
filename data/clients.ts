@@ -798,10 +798,10 @@ export const CLIENTS: ClientCaseStudy[] = [
     logoSubtext: "LUXURY HOTEL",
     accentHex: "#D97706",
     coverImage: {
-      src: "/images/real/grand-casa-lobby.jpg",
-      alt: "Grand Casa chandelier lobby shot by StratWings",
-      width: 1400,
-      height: 934,
+      src: "/images/real/grand-casa-dining.jpg",
+      alt: "Couple dining at Grand Casa, shot by StratWings",
+      width: 692,
+      height: 692,
     },
     headlineResult: "Grand Casa: Direct bookings up 64% in peak season",
     keyStat: {
@@ -837,18 +837,18 @@ export const CLIENTS: ClientCaseStudy[] = [
     stories: [],
     photoshootGallery: [
       {
-        src: "/images/real/grand-casa-lobby.jpg",
-        alt: "Grand Casa grand chandelier lobby photography by StratWings",
-        width: 1600,
-        height: 1066,
-        caption: "The Grand Casa: Main Lobby Architecture",
+        src: "/images/real/grand-casa-chef-counter.jpg",
+        alt: "Chef at the live counter in Grand Casa",
+        width: 690,
+        height: 690,
+        caption: "Grand Casa: Live Counter",
       },
       {
-        src: "/images/real/grand-casa-rooftop.jpg",
-        alt: "Grand Casa open-air garden rooftop venue",
-        width: 1600,
-        height: 1066,
-        caption: "The Grand Casa: Rooftop & Open-Air Events Deck",
+        src: "/images/real/grand-casa-bartenders.jpg",
+        alt: "Grand Casa bartenders pouring cocktails",
+        width: 692,
+        height: 692,
+        caption: "Grand Casa: Bar Team",
       },
     ],
     campaigns: [

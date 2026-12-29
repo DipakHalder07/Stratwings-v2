@@ -140,20 +140,15 @@ export function CaseStudyAllVideosSection({
   return (
     <section
       aria-label={`${clientName} ${mediaNoun} and ${postNoun}s`}
-      className="relative z-[1] bg-white px-[5%] pt-8 pb-12 text-black md:pt-10 md:pb-16"
+      className="relative z-[1] bg-white px-[5%] py-14 text-black md:py-16"
     >
-      <div className="mb-8 flex flex-col gap-2 border-t border-black/10 pt-10 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 data-gsap-split className="type-display-3 font-medium tracking-[-0.02em] text-black">
             {validCarousels.length > 0
               ? `${mediaNoun} & ${postNoun}s`
               : "Brand Films & Reels"}
           </h2>
-          <p data-gsap-reveal className="mt-1.5 text-[15px] text-[#55555E]">
-            {postNoun === "Post"
-              ? `Reels and campaign posts produced for ${clientName}.`
-              : `Every film, vertical reel, and campaign carousel produced for ${clientName}.`}
-          </p>
         </div>
         <p className="text-[14px] font-medium text-black/70">
           {countParts.join(" · ")}

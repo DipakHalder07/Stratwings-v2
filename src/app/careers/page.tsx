@@ -27,16 +27,16 @@ const GALLERY_ROW_ONE: GalleryFrame[] = [
     objectTop: true,
   },
   {
-    src: "/images/real/chalsa-showreel-poster.jpg",
-    alt: "Stratwings production crew on location shooting a resort film",
+    src: "/images/cases/shree-shyam-reel-2.jpg",
+    alt: "In-store shoot at Shree Shyam Sweets",
   },
   {
     src: "/images/cases/specsbunker-film-1.jpg",
     alt: "SpecsBunker festive Diwali commercial production frame",
   },
   {
-    src: "/images/real/grand-casa-rooftop.jpg",
-    alt: "On-location hospitality rooftop campaign shoot in Siliguri",
+    src: "/images/cases/raag-rhythm-film-poster.jpg",
+    alt: "Friends raising glasses in the Raag lounge film",
   },
   {
     src: "/images/cases/gokul-store-table.jpg",
@@ -50,16 +50,16 @@ const GALLERY_ROW_TWO: GalleryFrame[] = [
     alt: "On-site architectural interior production for Designwale",
   },
   {
-    src: "/images/real/grand-casa-lobby.jpg",
-    alt: "Architectural hotel campaign shoot produced by Stratwings",
+    src: "/images/cases/cosmos-film-3.jpg",
+    alt: "Children laughing in the Cosmos Global Pre-School film",
   },
   {
-    src: "/images/real/summit-enigma-poster.jpg",
-    alt: "Mountain resort commercial storytelling shoot in North Bengal",
+    src: "/images/cases/nsj-showroom-film-poster.jpg",
+    alt: "NS Jewellers showroom film shoot",
   },
   {
-    src: "/images/cases/hashtag-film-2.jpg",
-    alt: "Cocktail and pasta filmed at Hashtag Siliguri",
+    src: "/images/cases/bagan-bari-kitchen.jpg",
+    alt: "Father brewing chai in the Bagan Bari film",
   },
   {
     src: "/images/cases/hirs-film-1.jpg",
@@ -110,8 +110,7 @@ export default function CareersPage() {
               </span>
             </h1>
             <p data-gsap-hero-fade className="mx-auto mt-4 max-w-xl text-[15px] leading-[1.6] text-[#555555] sm:text-base">
-              Build standout brands, films, and websites with our Siliguri studio. Explore how we
-              work and send your application below.
+              Brands, films, and websites, made at our Siliguri studio.
             </p>
             <div data-gsap-hero-fade className="mt-7 flex justify-center">
               <a

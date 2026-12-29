@@ -70,8 +70,8 @@ const BANNER_ART: Record<string, BannerArt> = {
     label: "Direct room and banquet inquiries",
     logo: { src: "/images/brands/grand-casa.png", width: 759, height: 519 },
     photo: {
-      src: "/images/real/grand-casa-lobby.jpg",
-      alt: "Grand Casa chandelier lobby",
+      src: "/images/real/grand-casa-dining.jpg",
+      alt: "Couple dining at Grand Casa",
     },
   },
   "cosmos-preschool": {

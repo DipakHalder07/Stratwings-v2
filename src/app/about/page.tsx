@@ -22,10 +22,10 @@ const ABOUT_TEAM_PHOTOS: TeamStackPhoto[] = [
     objectPosition: "top",
   },
   {
-    id: "production-chalsa-set",
-    src: "/images/real/chalsa-showreel-poster.jpg",
-    alt: "Stratwings production crew on location shooting commercial hospitality cinema",
-    caption: "On Location · Commercial Film Production",
+    id: "shree-shyam-store-shoot",
+    src: "/images/cases/shree-shyam-reel-2.jpg",
+    alt: "In-store shoot at Shree Shyam Sweets",
+    caption: "Shree Shyam Sweets · In-Store Shoot",
     objectPosition: "center",
   },
   {

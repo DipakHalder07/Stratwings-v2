@@ -119,8 +119,7 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
             Send your portfolio &amp; resume
           </h2>
           <p data-gsap-reveal className="mt-4 text-[15px] leading-[1.6] text-[#66666E]">
-            Tell us what you&apos;ve built, shot, or scaled. Don&apos;t see your exact title?
-            Choose &ldquo;General Application&rdquo; and introduce yourself.
+            No matching role? Choose &ldquo;General Application&rdquo;.
           </p>
           <p data-gsap-reveal className="mt-5 text-sm text-[#66666E]">
             Or email your CV directly to{" "}

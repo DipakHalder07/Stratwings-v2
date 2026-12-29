@@ -25,36 +25,31 @@ const CULTURE_CARDS: CultureCard[] = [
   {
     id: "work-that-ships",
     title: "Work that actually ships",
-    description:
-      "You'll build and launch real campaigns, films, and websites for real clients. No endless decks stuck in folders; your work goes live and makes an impact.",
+    description: "Real campaigns, films, and websites for real clients.",
     icon: Rocket,
   },
   {
     id: "ownership-day-one",
     title: "Ownership from day one",
-    description:
-      "We trust you with responsibility early on. You won't just execute tasks; you'll contribute ideas, make decisions, and own outcomes.",
+    description: "Your ideas and your decisions, from the first week.",
     icon: ShieldCheck,
   },
   {
     id: "growth-along-challenges",
     title: "Growth along challenges",
-    description:
-      "You'll work on ambitious, high-craft projects that push your skills forward, supported by our Siliguri team that values learning and improvement.",
+    description: "Ambitious projects, with a team that helps you learn.",
     icon: TrendingUp,
   },
   {
     id: "clarity-and-respect",
     title: "We value clarity and respect",
-    description:
-      "Clear communication, realistic timelines, and mutual respect are non-negotiable here. We focus on doing good work without unnecessary chaos.",
+    description: "Clear briefs, realistic timelines, and no chaos.",
     icon: MessageSquare,
   },
   {
     id: "flexibility-real-life",
     title: "Flexibility that fits real life",
-    description:
-      "We care about results, not rigid schedules. Work in a way that lets you stay productive while maintaining balance outside of work.",
+    description: "We care about results, not rigid hours.",
     icon: Clock,
   },
 ];
@@ -93,7 +88,7 @@ export function WorkingAtStratwingsSection() {
     <section
       ref={sectionRef}
       aria-labelledby="working-at-stratwings-heading"
-      className="relative z-[1] border-t border-black/10 bg-white px-[5%] py-16 md:py-24"
+      className="relative z-[1] border-t border-black/10 bg-white px-[5%] py-14 md:py-20"
     >
       <div className="mx-auto max-w-[1440px]">
         <div
@@ -120,9 +115,9 @@ export function WorkingAtStratwingsSection() {
               <article
                 key={card.id}
                 data-culture-card
-                className="flex flex-col rounded-[4px] border border-black/10 bg-white p-7 sm:p-8"
+                className="flex flex-col rounded-[20px] border border-black/10 bg-white p-6 sm:p-7"
               >
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-[4px] bg-[#F2F3F5] text-black">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#F2F3F5] text-black">
                   <Icon
                     className="h-5 w-5"
                     strokeWidth={1.75}
@@ -130,10 +125,10 @@ export function WorkingAtStratwingsSection() {
                   />
                 </span>
 
-                <h3 className="mt-12 font-display text-[18px] font-bold leading-[1.3] tracking-[-0.015em] text-black">
+                <h3 className="mt-8 font-display text-[18px] font-bold leading-[1.3] tracking-[-0.015em] text-black">
                   {card.title}
                 </h3>
-                <p className="mt-2.5 text-[14px] leading-[1.6] text-[#66666E]">
+                <p className="mt-2.5 text-[15px] leading-[1.6] text-[#66666E]">
                   {card.description}
                 </p>
               </article>

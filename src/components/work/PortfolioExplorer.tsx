@@ -25,6 +25,7 @@ import {
 } from "@/components/work/FilmTheatreModal";
 import { DailyCreativityView } from "@/components/work/DailyCreativityView";
 import { CaseStudyBanner } from "@/components/work/CaseStudyBanner";
+import { formatHeadline } from "@/lib/utils";
 import { workTabButtonClass } from "@/components/work/WorkSubNav";
 import type { ClientCaseStudy } from "@/types/client";
 import type { IndustryItem } from "@/types/home";
@@ -70,14 +71,6 @@ function mediaRatio(item: MixedWorkItem): number {
   if (item.kind === "website") return WEBSITE_CARD_RATIO;
   const image = item.kind === "video" ? item.video.poster : item.image;
   return image.width / image.height;
-}
-
-/** Strips redundant leading `"Brand Name: "` prefix so the bold brand line isn't repeated. */
-function formatHeadline(headline: string, clientName: string): string {
-  const escaped = clientName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const stripped = headline.replace(new RegExp(`^${escaped}\\s*:\\s*`, "i"), "").trim();
-  if (!stripped) return headline;
-  return stripped.charAt(0).toUpperCase() + stripped.slice(1);
 }
 
 export function PortfolioExplorer({

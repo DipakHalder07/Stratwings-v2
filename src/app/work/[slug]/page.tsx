@@ -1,14 +1,13 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllClients, getClientAllVideos, getClientBySlug } from "@/lib/cms/clients";
 import { getAllServices } from "@/lib/cms/services";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd, buildVideoObjectJsonLd } from "@/lib/seo/jsonld";
+import { formatHeadline } from "@/lib/utils";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
-import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { getClientLogo } from "@/components/work/CaseStudyBanner";
 import { CaseStudyHeroVideo } from "@/components/work/CaseStudyHeroVideo";
 import { CaseStudyAllVideosSection } from "@/components/work/CaseStudyAllVideosSection";
@@ -58,9 +57,9 @@ const MAX_TITLE_LENGTH = 48;
 
 function ClientShowcaseSkeleton() {
   return (
-    <div className="bg-white px-[5%] pt-4 pb-12 sm:pt-6">
-      <div className="aspect-video w-full rounded-[20px] bg-[#f4f4f6] sm:aspect-[20/9]" />
-      <div className="mt-5 h-12 max-w-3xl rounded bg-[#f4f4f6]" />
+    <div className="grid gap-8 bg-white px-[5%] pt-8 pb-12 sm:pt-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+      <div className="h-40 rounded bg-subtle lg:col-span-4" />
+      <div className="aspect-video w-full rounded-[20px] bg-subtle lg:col-span-8" />
     </div>
   );
 }
@@ -83,8 +82,7 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
   // Ensure video poster is full-bleed and distinct from the hero cover image
   const needsPosterSwap =
     Boolean(client.documentaryVideo) &&
-    (client.documentaryVideo!.poster.src.includes("chalsa-showreel-poster") ||
-      client.documentaryVideo!.poster.src === client.coverImage.src);
+    client.documentaryVideo!.poster.src === client.coverImage.src;
 
   const landscapeExtra =
     extraGallery.find((img) => img.width >= img.height) ?? extraGallery[0] ?? null;
@@ -96,16 +94,6 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
     videoPosterOverride
   );
   const showcaseVideo = films[0] ?? null;
-
-  const closingPlate =
-    extraGallery.find((img) => img.src !== showcaseVideo?.poster.src) ??
-    client.bestPosts.find(
-      (p) =>
-        p.image.src !== client.coverImage.src &&
-        p.image.src !== showcaseVideo?.poster.src
-    )?.image ??
-    extraGallery[0] ??
-    null;
 
   return (
     <GsapPageReveal className="bg-white text-black">
@@ -128,10 +116,15 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
       ))}
 
       <article className="bg-white text-black">
-        {/* 1 & 2. Cuetone-Style Rounded Hero Film/Visual Stage + Display Headline */}
+        {/* 1. Brand, summary and project facts beside the film */}
         <CaseStudyHeroVideo
           clientName={client.name}
-          headline={client.headlineResult}
+          headline={formatHeadline(client.headlineResult, client.name)}
+          industry={client.industryLabel}
+          services={client.services.map((serviceSlug) => ({
+            title: serviceMap.get(serviceSlug)?.shortTitle ?? serviceSlug,
+            href: `/services/${serviceSlug}`,
+          }))}
           coverImage={client.coverImage}
           showcaseVideo={showcaseVideo}
           reels={reels}
@@ -139,109 +132,26 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
           accentHex={client.accentHex}
         />
 
-        {/* 3. Two-Column Services/Brief + Cuetone 3-Column Challenge / Solution / Results */}
-        <section className="relative z-[1] bg-white px-[5%] pt-6 pb-8">
-          <div className="flex flex-col gap-8 sm:flex-row">
-            {/* Left Metadata Column (Services & Industry) */}
-            <div data-gsap-children className="flex w-full flex-col items-start gap-6 sm:w-[30%]">
-              <div>
-                <h2 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#66666E]">
-                  Services
-                </h2>
-                <ul className="mt-2 space-y-1">
-                  {client.services.map((svcSlug) => {
-                    const svc = serviceMap.get(svcSlug);
-                    return (
-                      <li
-                        key={svcSlug}
-                        className="text-[15px] leading-[1.6] text-black"
-                      >
-                        <Link
-                          href={`/services/${svcSlug}`}
-                          className="text-black hover:underline underline-offset-4"
-                        >
-                          {svc?.title ?? svcSlug}
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-
-              <div>
-                <h2 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#66666E]">
-                  Industry
-                </h2>
-                <p className="mt-2 text-[15px] leading-[1.6] text-black">
-                  {client.industryLabel}
-                </p>
-              </div>
-            </div>
-
-            {/* Right Project Brief */}
-            <div data-gsap-children className="w-full sm:w-[70%]">
-              <h2 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#66666E]">
-                Project brief
-              </h2>
-              <p className="mt-2 max-w-3xl text-lg leading-[1.55] text-black sm:text-[22px]">
-                {client.brief}
-              </p>
-
-              {client.testimonial ? (
-                <p className="mt-6 text-[15px] italic leading-[1.6] text-[#444444]">
-                  &ldquo;{client.testimonial.quote}&rdquo; — {client.testimonial.author},{" "}
-                  {client.testimonial.role}
-                </p>
-              ) : null}
-            </div>
-          </div>
-
-          {/* Cuetone 3-Column Editorial Breakdown: Challenge · Solution · Results */}
-          <div data-gsap-children className="mt-12 grid grid-cols-1 gap-8 border-t border-black/10 pt-10 md:grid-cols-3 md:gap-10">
-            <div>
-              <h2 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#66666E]">
-                Challenge
-              </h2>
-              <p className="mt-3 text-[15px] leading-[1.65] text-black">
-                {client.challenge}
-              </p>
-            </div>
-
-            <div>
-              <h2 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#66666E]">
-                Solution
-              </h2>
-              <p className="mt-3 text-[15px] leading-[1.65] text-black">
-                {client.approach}
-              </p>
-            </div>
-
-            <div>
-              <h2 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#66666E]">
-                Results
-              </h2>
-              <ul className="mt-3 space-y-2 text-[15px] leading-[1.6] text-black">
-                {client.results.counters.map((counter) => (
-                  <li key={counter.label}>
-                    <strong className="font-semibold">
-                      {counter.prefix ?? ""}
-                      {counter.value}
-                      {counter.suffix}
-                    </strong>{" "}
-                    {counter.label.toLowerCase()}
-                  </li>
-                ))}
-                {client.campaigns.map((campaign) => (
-                  <li key={campaign.title} className="text-[#444444]">
-                    {campaign.outcome}
-                  </li>
-                ))}
-              </ul>
-            </div>
+        {/* 2. Short brief and key numbers. Challenge and approach stay in the data for llms.txt */}
+        <section className="relative z-[1] bg-subtle px-[5%] py-12 md:py-14">
+          <div data-gsap-children className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <p className="text-lg leading-[1.55] text-ink sm:text-xl lg:col-span-7">{client.brief}</p>
+            <dl className="grid grid-cols-2 gap-6 lg:col-span-5">
+              {client.results.counters.slice(0, 2).map((counter) => (
+                <div key={counter.label} className="flex flex-col-reverse justify-end">
+                  <dt className="mt-1.5 text-sm leading-snug text-ink-secondary">{counter.label}</dt>
+                  <dd className="font-display text-[32px] font-bold leading-none tracking-[-0.03em] text-ink sm:text-[40px]">
+                    {counter.prefix ?? ""}
+                    {counter.value}
+                    {counter.suffix}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
-        {/* 4b. Unified Brand Films, Reels & Carousels Showcase */}
+        {/* 3. Unified Brand Films, Reels & Carousels Showcase */}
         {allVideos.length > 0 || client.campaignCarousel || (client.campaignCarousels && client.campaignCarousels.length > 0) ? (
           <CaseStudyAllVideosSection
             clientName={client.name}
@@ -253,27 +163,6 @@ async function ClientShowcaseContent({ params }: ClientPageProps) {
             ]}
           />
         ) : null}
-
-        {/* 5. Closing Full-Width Showcase Plate Flowing Into Curved Footer */}
-        {closingPlate ? (
-          <div className="relative z-[1] bg-white px-[5%]">
-            <span data-gsap-clip className="relative mt-[5%] block overflow-hidden rounded-[20px] bg-[#e6e5e5] min-[1440px]:rounded-t-none">
-              <SkeletonImage
-                src={closingPlate.src}
-                alt={closingPlate.alt}
-                width={closingPlate.width}
-                height={closingPlate.height}
-                loading="lazy"
-                skeletonTone="light"
-                skeletonSize="md"
-                sizes="90vw"
-                className="aspect-video h-auto w-full rounded-[20px] object-cover min-[1440px]:rounded-t-none"
-              />
-            </span>
-          </div>
-        ) : (
-          <div className="h-8 bg-white" aria-hidden="true" />
-        )}
       </article>
     </GsapPageReveal>
   );

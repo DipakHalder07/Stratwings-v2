@@ -28,16 +28,16 @@ const STUDIO_SHOWCASE_FRAMES = [
     credit: "Produced by Stratwings Editorial",
   },
   {
-    src: "/images/real/grand-casa-lobby.jpg",
-    alt: "Hospitality architectural photography by Stratwings",
-    credit: "Directed by Stratwings Hospitality Pod",
+    src: "/images/cases/nsj-showroom-film-poster.jpg",
+    alt: "NS Jewellers showroom filmed by Stratwings",
+    credit: "Shot by Stratwings Motion Studio",
   },
 ];
 
 const OFFICE_IMAGES: Record<string, { src: string; alt: string }> = {
   siliguri: {
-    src: "/images/real/grand-casa-rooftop.jpg",
-    alt: "Stratwings Siliguri studio campaign production location",
+    src: "/images/team/stratwings-team-group.jpg",
+    alt: "The Stratwings team at the Siliguri studio",
   },
 };
 
@@ -124,7 +124,7 @@ export default function ContactPage() {
         <div data-gsap-children className="divide-y divide-black/15 border-t border-black/15">
           {SITE_CONFIG.offices.map((office) => {
             const media = OFFICE_IMAGES[office.id] ?? {
-              src: "/images/real/grand-casa-rooftop.jpg",
+              src: "/images/team/stratwings-team-group.jpg",
               alt: `${office.city} office studio visual`,
             };
 
@@ -186,8 +186,8 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 gap-6 py-10 md:grid-cols-12 md:items-center md:gap-8 lg:py-14">
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#e6e5e5] md:col-span-3">
               <Image
-                src="/images/real/chalsa-showreel-poster.jpg"
-                alt="Stratwings production camera crew on set"
+                src="/images/cases/shree-shyam-reel-6.jpg"
+                alt="First working day of the year at the Stratwings office"
                 fill
                 loading="lazy"
                 sizes="(min-width: 768px) 22vw, 90vw"

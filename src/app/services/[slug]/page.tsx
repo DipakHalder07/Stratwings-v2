@@ -21,7 +21,7 @@ import {
 } from "@/components/services/SolutionsAccordion";
 import type { ClientLogoItem } from "@/types/home";
 import type { ServiceDetail } from "@/types/service";
-import { cn } from "@/lib/utils";
+import { cn, formatHeadline } from "@/lib/utils";
 
 interface ServicePageProps {
   params: Promise<{ slug: string }>;
@@ -198,13 +198,6 @@ function buildFallbackCapabilities(service: ServiceDetail): SolutionAccordionIte
   }));
 
   return [...fromDeliverables, ...fromFaqs];
-}
-
-function formatHeadline(headline: string, clientName: string): string {
-  const escaped = clientName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const stripped = headline.replace(new RegExp(`^${escaped}\\s*:\\s*`, "i"), "").trim();
-  if (!stripped) return headline;
-  return stripped.charAt(0).toUpperCase() + stripped.slice(1);
 }
 
 export async function generateStaticParams() {
