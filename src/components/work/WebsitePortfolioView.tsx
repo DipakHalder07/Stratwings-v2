@@ -72,10 +72,10 @@ export function WebsitePortfolioView({ items }: WebsitePortfolioViewProps) {
                 )}
               >
                 <div>
-                  <h2 className="text-xl leading-[1.3] font-bold text-black sm:text-2xl">
+                  <h2 className="text-[17px] leading-[1.3] font-bold text-black sm:text-2xl">
                     {item.brand}
                   </h2>
-                  <p className="mt-1 text-[15px] text-[#555555]">{item.title}</p>
+                  <p className="mt-0.5 text-[13px] text-[#555555] sm:mt-1 sm:text-[15px]">{item.title}</p>
                 </div>
 
                 <div className="-mt-1.5 -mr-2.5 flex shrink-0">

@@ -4,6 +4,7 @@ import {
 } from "@data/portfolios";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
+import { ALL_WORK } from "@/components/work/all-work";
 import { WorkSubNav } from "@/components/work/WorkSubNav";
 import { VideoPortfolioView } from "@/components/work/VideoPortfolioView";
 import { JsonLd } from "@/components/shared/JsonLd";
@@ -52,14 +53,14 @@ export default function VideosPortfolioPage() {
       <section className="relative z-[1] flex flex-col items-start bg-white p-[5%]">
         <div className="overflow-hidden">
           <h1
-            className="text-[24px] font-bold capitalize leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]"
+            className="text-[20px] font-bold capitalize leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]"
           >
             Films &amp; Short-Form Motion Engineered To Hold Attention
           </h1>
         </div>
       </section>
 
-      <WorkSubNav active="videos" />
+      <WorkSubNav active="videos" allCount={ALL_WORK.length} />
 
       <VideoPortfolioView
         commercialFilms={COMMERCIAL_VIDEOS}

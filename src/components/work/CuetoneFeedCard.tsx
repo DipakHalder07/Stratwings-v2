@@ -212,6 +212,18 @@ export function CuetoneFeedCard({
           />
         ) : null}
 
+        {/* Phones have no hover preview, so videos carry a play button there */}
+        {kind === "video" ? (
+          <span
+            aria-hidden="true"
+            className="absolute top-1/2 left-1/2 z-[5] flex size-[clamp(1.875rem,10cqw,2.25rem)] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-white/25 backdrop-blur-md sm:hidden"
+          >
+            <svg viewBox="0 0 24 24" className="ml-[6%] size-[46%] fill-white">
+              <path d="M7 4.6v14.8a1 1 0 0 0 1.52.85l12-7.4a1 1 0 0 0 0-1.7l-12-7.4A1 1 0 0 0 7 4.6z" />
+            </svg>
+          </span>
+        ) : null}
+
         {/* Cuetone `.feed` overlay (smooth slide-and-fade on desktop hover/focus; only while pressed on touch) */}
         <div className="feed-overlay">
           {/* `.feed__top`: Progress bars + crisp white Stratwings badge + exact Reels/Carousel SVG */}

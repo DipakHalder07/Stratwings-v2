@@ -3,13 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import {
-  BRAND_POST_PORTFOLIO,
-  COMMERCIAL_VIDEOS,
-  VERTICAL_REELS_PORTFOLIO,
-  WEBSITE_PORTFOLIO,
-  type WebsitePortfolioItem,
-} from "@data/portfolios";
+import { ALL_WORK, type MixedWorkItem } from "@/components/work/all-work";
 import { Lightbox } from "@/components/shared/Lightbox";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import {
@@ -18,7 +12,6 @@ import {
 } from "@/components/work/CuetoneFeedCard";
 import { WEBSITE_CARD_RATIO, WebsiteFeedCard } from "@/components/work/WebsiteFeedCard";
 import { JustifiedFeed } from "@/components/work/JustifiedFeed";
-import { getReelFeedMeta } from "@/components/work/reel-meta";
 import {
   FilmTheatreModal,
   type SourceRect,
@@ -26,7 +19,7 @@ import {
 import { DailyCreativityView } from "@/components/work/DailyCreativityView";
 import { CaseStudyBanner } from "@/components/work/CaseStudyBanner";
 import { formatHeadline } from "@/lib/utils";
-import { workTabButtonClass } from "@/components/work/WorkSubNav";
+import { WorkSubNav } from "@/components/work/WorkSubNav";
 import type { ClientCaseStudy } from "@/types/client";
 import type { IndustryItem } from "@/types/home";
 import type { ServiceDetail } from "@/types/service";
@@ -44,27 +37,6 @@ interface PortfolioExplorerProps {
   industries: IndustryItem[];
   services: ServiceDetail[];
 }
-
-type MixedWorkItem =
-  | {
-      id: string;
-      kind: "video";
-      title: string;
-      tag: string;
-      ctaLabel: string;
-      video: VideoAsset;
-      clientName: string;
-    }
-  | {
-      id: string;
-      kind: "photo";
-      title: string;
-      tag: string;
-      ctaLabel: string;
-      image: MediaAsset;
-      slides?: MediaAsset[];
-    }
-  | { id: string; kind: "website"; site: WebsitePortfolioItem };
 
 /** Width divided by height of the image a card shows at rest. */
 function mediaRatio(item: MixedWorkItem): number {
@@ -115,102 +87,11 @@ export function PortfolioExplorer({
     });
   }, [clients, activeIndustry, activeService]);
 
-  // "All" tab combines Commercial Films + Vertical Reels + Brand & Posts + Websites in one unified feed
-  const allWork = React.useMemo(() => {
-    const seenSrc = new Set<string>();
-    const seenVideoUrl = new Set<string>();
-
-    const filmItems: MixedWorkItem[] = [];
-    for (const item of COMMERCIAL_VIDEOS) {
-      if (seenSrc.has(item.video.poster.src) || seenVideoUrl.has(item.video.url)) continue;
-      seenSrc.add(item.video.poster.src);
-      seenVideoUrl.add(item.video.url);
-      filmItems.push({
-        id: item.id,
-        kind: "video",
-        title: item.title,
-        tag: item.client.toLowerCase().replace(/[^a-z0-9]+/g, ""),
-        ctaLabel: "Watch Film",
-        video: item.video,
-        clientName: item.client,
-      });
-    }
-
-    const reelItems: MixedWorkItem[] = [];
-    for (const reel of VERTICAL_REELS_PORTFOLIO) {
-      if (seenSrc.has(reel.poster.src) || seenVideoUrl.has(reel.url)) continue;
-      seenSrc.add(reel.poster.src);
-      seenVideoUrl.add(reel.url);
-      const meta = getReelFeedMeta(reel);
-      reelItems.push({
-        id: `all-${reel.id}`,
-        kind: "video",
-        title: meta.title,
-        tag: meta.tag,
-        ctaLabel: "Watch Reel",
-        video: reel,
-        clientName: meta.clientName,
-      });
-    }
-
-    const brandPostItems: MixedWorkItem[] = [];
-    for (const post of BRAND_POST_PORTFOLIO) {
-      if (post.src.includes("-cover.") || seenSrc.has(post.src)) continue;
-      seenSrc.add(post.src);
-      const primary: MediaAsset = {
-        src: post.src,
-        alt: post.alt,
-        width: post.width,
-        height: post.height,
-      };
-      brandPostItems.push({
-        id: `all-${post.id}`,
-        kind: "photo",
-        title: post.title,
-        tag: post.client.toLowerCase().replace(/[^a-z0-9]+/g, ""),
-        ctaLabel: post.slides ? `View ${post.slides.length} Slides` : "View Creative",
-        image: primary,
-        // Only genuine multi-slide posts cycle on hover
-        slides: post.slides,
-      });
-      if (brandPostItems.length >= 6) break;
-    }
-
-    const websiteItems: MixedWorkItem[] = [];
-    for (const site of WEBSITE_PORTFOLIO) {
-      if (seenSrc.has(site.image.src)) continue;
-      seenSrc.add(site.image.src);
-      websiteItems.push({
-        id: `all-${site.id}`,
-        kind: "website",
-        site,
-      });
-      if (websiteItems.length >= 3) break;
-    }
-
-    // Round-robin media types so rows mix films, reels, banners, and websites
-    const interleaved: MixedWorkItem[] = [];
-    const maxLen = Math.max(
-      filmItems.length,
-      reelItems.length,
-      brandPostItems.length,
-      websiteItems.length
-    );
-    for (let i = 0; i < maxLen; i++) {
-      if (filmItems[i]) interleaved.push(filmItems[i]!);
-      if (reelItems[i]) interleaved.push(reelItems[i]!);
-      if (brandPostItems[i]) interleaved.push(brandPostItems[i]!);
-      if (websiteItems[i]) interleaved.push(websiteItems[i]!);
-    }
-
-    return interleaved;
-  }, []);
-
   const allPhotoAssets = React.useMemo<MediaAsset[]>(() => {
-    return allWork
+    return ALL_WORK
       .filter((item): item is Extract<MixedWorkItem, { kind: "photo" }> => item.kind === "photo")
       .map((item) => item.image);
-  }, [allWork]);
+  }, []);
 
   const resetAllFilters = () => {
     const params = new URLSearchParams(searchParams.toString());
@@ -235,100 +116,37 @@ export function PortfolioExplorer({
       <section className="relative z-[1] mx-auto flex w-full max-w-[1440px] flex-col items-start bg-white p-[5%]">
         <div className="overflow-hidden">
           <h1
-            className="text-[24px] font-bold capitalize leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]"
+            className="text-[20px] font-bold capitalize leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]"
           >
             {headingByTab[activeTab]}
           </h1>
         </div>
       </section>
 
-      {/* Consistent Left-Aligned Work Navigation Bar */}
-      <div className="relative z-[1] bg-white px-[5%]">
-        <nav
-          aria-label="Work type"
-          className="flex flex-col gap-3 py-2 sm:flex-row sm:items-center sm:justify-between sm:py-4"
-        >
-          <ul className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-            <li>
-              <Link
-                href="/work"
-                scroll={false}
-                aria-current={activeTab === "all" ? "page" : undefined}
-                className={workTabButtonClass(activeTab === "all")}
-              >
-                All
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/work/videos"
-                className={workTabButtonClass(false)}
-              >
-                Videos
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/work?type=daily-creativity"
-                scroll={false}
-                aria-current={activeTab === "daily-creativity" ? "page" : undefined}
-                className={workTabButtonClass(activeTab === "daily-creativity")}
-              >
-                Daily Creativity
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/work/websites"
-                className={workTabButtonClass(false)}
-              >
-                Websites
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/work/brand-posts"
-                className={workTabButtonClass(false)}
-              >
-                Brand &amp; Posts
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/work?type=casestudy"
-                scroll={false}
-                aria-current={activeTab === "casestudy" ? "page" : undefined}
-                className={workTabButtonClass(activeTab === "casestudy")}
-              >
-                Casestudy
-              </Link>
-            </li>
-          </ul>
-
-          {hasActiveFacet && activeTab === "casestudy" ? (
-            <div className="flex flex-wrap items-center gap-3 text-sm text-[#3F3F46]">
-              <span>
-                Showing{" "}
-                <strong className="font-semibold text-black tabular-nums">
-                  {filteredClients.length}
-                </strong>{" "}
-                {filteredClients.length === 1 ? "casestudy" : "casestudies"}
-                {activeIndustry !== "all" ? ` in ${activeIndustryName}` : ""}
-                {activeService !== "all"
-                  ? ` · ${serviceTitleMap.get(activeService) ?? activeService}`
-                  : ""}
-              </span>
-              <button
-                type="button"
-                onClick={resetAllFilters}
-                className="font-medium text-black underline underline-offset-4 cursor-pointer"
-              >
-                Show all
-              </button>
-            </div>
-          ) : null}
-        </nav>
-      </div>
+      <WorkSubNav active={activeTab} allCount={ALL_WORK.length}>
+        {hasActiveFacet && activeTab === "casestudy" ? (
+          <div className="flex flex-wrap items-center gap-3 text-sm text-[#3F3F46]">
+            <span>
+              Showing{" "}
+              <strong className="font-semibold text-black tabular-nums">
+                {filteredClients.length}
+              </strong>{" "}
+              {filteredClients.length === 1 ? "casestudy" : "casestudies"}
+              {activeIndustry !== "all" ? ` in ${activeIndustryName}` : ""}
+              {activeService !== "all"
+                ? ` · ${serviceTitleMap.get(activeService) ?? activeService}`
+                : ""}
+            </span>
+            <button
+              type="button"
+              onClick={resetAllFilters}
+              className="font-medium text-black underline underline-offset-4 cursor-pointer"
+            >
+              Show all
+            </button>
+          </div>
+        ) : null}
+      </WorkSubNav>
 
       {/* Active Work View */}
       <section
@@ -337,7 +155,7 @@ export function PortfolioExplorer({
       >
         {activeTab === "all" ? (
           <JustifiedFeed
-            items={allWork}
+            items={ALL_WORK}
             ratioOf={mediaRatio}
             renderItem={(item, idx) =>
               item.kind === "website" ? (
