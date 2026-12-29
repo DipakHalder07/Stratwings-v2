@@ -137,14 +137,14 @@ export const TEAM_MEMBERS: TeamMember[] = [
     needsVerification: false,
   },
   {
-    id: "prince-aggrawal",
-    name: "Prince Aggrawal",
+    id: "prince-agarwal",
+    name: "Prince Agarwal",
     role: "Video Editor",
     department: "Creative & Reels",
     office: "Siliguri",
     photo: {
       src: "/images/team/team-member-crossed-arms.jpg",
-      alt: "Prince Aggrawal, Video Editor at Stratwings",
+      alt: "Prince Agarwal, Video Editor at Stratwings",
       width: 768,
       height: 920,
     },
