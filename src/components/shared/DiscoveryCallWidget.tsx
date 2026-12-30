@@ -68,6 +68,23 @@ export function DiscoveryCallWidget() {
   const [selectedDateIso, setSelectedDateIso] = React.useState<string>("");
   const [settings, setSettings] = React.useState<WidgetSettings>(FALLBACK_SETTINGS);
   const [isOverFooter, setIsOverFooter] = React.useState(false);
+  const [isInHero, setIsInHero] = React.useState(true);
+
+  // Hide floating booking launcher while the homepage hero section is in view
+  React.useEffect(() => {
+    if (isHidden || pathname !== "/") return;
+    const hero = document.querySelector("[data-hero-section]");
+    if (!hero) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setIsInHero(Boolean(entries[0]?.isIntersecting));
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, [isHidden, pathname]);
 
   // Hide floating booking launcher whenever the page footer enters view
   React.useEffect(() => {
@@ -150,15 +167,21 @@ export function DiscoveryCallWidget() {
       setIsOpen(true);
     };
 
+    const isPastHero = () => {
+      const hero = document.querySelector("[data-hero-section]");
+      if (!hero) return window.scrollY > 220;
+      return hero.getBoundingClientRect().bottom <= 80;
+    };
+
     const handleScroll = () => {
-      if (window.scrollY > 220) {
+      if (isPastHero()) {
         tryAutoOpen();
         window.removeEventListener("scroll", handleScroll);
       }
     };
 
     const initialCheckTimer = window.setTimeout(() => {
-      if (window.scrollY > 220) {
+      if (isPastHero()) {
         tryAutoOpen();
         window.removeEventListener("scroll", handleScroll);
       }
@@ -309,10 +332,12 @@ export function DiscoveryCallWidget() {
     handleClose();
   };
 
+  const hideInHero = pathname === "/" && isInHero;
+
   return (
     <div
       className={
-        isOverFooter && !isOpen && !isClosing
+        (isOverFooter || hideInHero) && !isOpen && !isClosing
           ? "fixed right-5 bottom-5 z-40 hidden flex-col items-end"
           : "fixed right-5 bottom-5 z-40 flex flex-col items-end"
       }
