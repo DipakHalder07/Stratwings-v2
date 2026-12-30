@@ -125,7 +125,7 @@ export function WorkingAtStratwingsSection() {
                   />
                 </span>
 
-                <h3 className="mt-8 font-display text-[18px] font-bold leading-[1.3] tracking-[-0.015em] text-black">
+                <h3 className="mt-8 font-display text-[18px] font-medium leading-[1.3] tracking-[-0.02em] text-ink">
                   {card.title}
                 </h3>
                 <p className="mt-2.5 text-[15px] leading-[1.6] text-[#66666E]">

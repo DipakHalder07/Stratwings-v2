@@ -104,10 +104,7 @@ export default function CareersPage() {
             <h1 className="type-hero text-ink">
               Build the Work You&apos;ll
               <span className="block">
-                Be{" "}
-                <span className="font-serif font-normal italic tracking-[-0.01em]">
-                  Proud Of
-                </span>
+                Be <span className="text-[#2257EB]">Proud Of</span>
               </span>
             </h1>
             <p data-gsap-hero-fade className="mx-auto mt-4 max-w-xl text-[15px] leading-[1.6] text-[#555555] sm:text-base">

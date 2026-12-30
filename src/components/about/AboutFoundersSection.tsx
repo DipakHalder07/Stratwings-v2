@@ -38,20 +38,16 @@ export function AboutFoundersSection() {
     <section
       ref={sectionRef}
       aria-labelledby="about-founders-heading"
-      className="relative z-[1] bg-white px-5 py-16 sm:px-9 md:py-24 lg:px-[72px]"
+      className="relative z-[1] bg-white py-16 md:py-24"
     >
-      <div className="w-full">
-        {/* Centered Editorial Heading mixing Bold Sans + Italic Serif */}
+      <div className="container-editorial">
+        {/* Centered Editorial Heading matching unified Sora display scale */}
         <h2
           data-gsap-split
           id="about-founders-heading"
-          className="text-center font-display text-[32px] font-bold leading-[1.15] tracking-[-0.025em] text-black sm:text-[42px] lg:text-[50px]"
+          className="type-display-2 text-center text-ink"
         >
-          Our{" "}
-          <span className="font-serif font-normal italic tracking-[-0.01em]">
-            founders
-          </span>{" "}
-          lead the work
+          Our <span className="text-[#2257EB]">founders</span> lead the work
         </h2>
 
         {/* Symmetric 3-Column Row: Co-Founder 1 · Dark Market Stat Card · Co-Founder 2 */}
@@ -72,7 +68,7 @@ export function AboutFoundersSection() {
               />
             </div>
             <div className="mt-4">
-              <h3 className="font-display text-[18px] font-bold leading-snug text-black sm:text-[19px]">
+              <h3 className="font-display text-[18px] font-medium leading-snug tracking-[-0.02em] text-ink sm:text-[19px]">
                 Naman Agarwal
               </h3>
               <p className="mt-0.5 text-sm text-[#66666E]">CEO</p>
@@ -82,10 +78,10 @@ export function AboutFoundersSection() {
           {/* Center Editorial Dark Stat Square matching reference layout */}
           <div data-founder-card className="flex flex-col">
             <div className="flex aspect-square w-full flex-col items-center justify-center rounded-[16px] bg-[#161619] p-8 text-center text-white">
-              <span className="font-display text-[48px] font-bold leading-none tracking-[-0.03em] sm:text-[52px] lg:text-[60px]">
+              <span className="font-display text-[48px] font-medium leading-none tracking-[-0.035em] sm:text-[52px] lg:text-[60px]">
                 3+
               </span>
-              <span className="mt-3 font-serif text-[26px] font-normal italic leading-tight text-white sm:text-[28px] lg:text-[32px]">
+              <span className="mt-3 font-display text-[22px] font-medium leading-tight tracking-[-0.02em] text-white sm:text-[24px] lg:text-[28px]">
                 Years
               </span>
               <span className="mt-1.5 text-sm text-white/75 sm:text-[15px]">
@@ -103,13 +99,13 @@ export function AboutFoundersSection() {
             >
               <span
                 aria-hidden="true"
-                className="select-none font-display text-[92px] font-bold leading-none tracking-[-0.04em] text-black sm:text-[104px] lg:text-[124px]"
+                className="select-none font-display text-[92px] font-medium leading-none tracking-[-0.04em] text-ink sm:text-[104px] lg:text-[124px]"
               >
                 A
               </span>
             </div>
             <div className="mt-4">
-              <h3 className="font-display text-[18px] font-bold leading-snug text-black sm:text-[19px]">
+              <h3 className="font-display text-[18px] font-medium leading-snug tracking-[-0.02em] text-ink sm:text-[19px]">
                 Ayusman Goswami
               </h3>
               <p className="mt-0.5 text-sm text-[#66666E]">CTO</p>

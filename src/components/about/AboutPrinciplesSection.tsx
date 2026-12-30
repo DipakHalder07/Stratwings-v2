@@ -130,12 +130,12 @@ export function AboutPrinciplesSection({
     <section
       ref={sectionRef}
       aria-label="Our Principles"
-      className="relative z-[1] bg-white px-5 py-16 sm:px-9 md:py-24 lg:px-[72px]"
+      className="relative z-[1] bg-white py-16 md:py-24"
     >
-      <div className="w-full">
+      <div className="container-editorial">
         {/* Centered clean heading + simplified subtitle */}
         <div className="mx-auto max-w-2xl text-center">
-          <h2 data-gsap-split className="font-display text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-black sm:text-[40px] lg:text-[46px]">
+          <h2 data-gsap-split className="type-display-2 text-ink">
             {title}
           </h2>
           <p data-gsap-reveal className="mt-3.5 text-[15px] leading-[1.6] text-[#555555] sm:text-base">
@@ -160,7 +160,7 @@ export function AboutPrinciplesSection({
                   <Icon className="h-5 w-5" aria-hidden={true} />
                 </span>
 
-                <h3 className="mt-6 font-display text-[17px] font-bold leading-snug text-black">
+                <h3 className="mt-6 font-display text-[17px] font-medium leading-snug tracking-[-0.02em] text-ink">
                   {item.title}
                 </h3>
 

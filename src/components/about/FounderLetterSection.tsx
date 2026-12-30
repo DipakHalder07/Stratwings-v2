@@ -148,7 +148,7 @@ export function FounderLetterSection() {
         {/* Clean centered heading (zero preheading/eyebrow above h2) */}
         <h2
           id="founder-letter-heading"
-          className="text-center font-display text-[32px] font-bold leading-[1.14] tracking-[-0.025em] text-black sm:text-[42px] lg:text-[46px]"
+          className="type-display-2 text-center text-ink"
         >
           From our founder to you
         </h2>

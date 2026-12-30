@@ -140,7 +140,7 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
               className="rounded-[4px] border border-black/10 bg-[#FAFAFA] p-6 sm:p-8"
             >
               <CheckCircle2 className="h-6 w-6 text-black" aria-hidden="true" />
-              <h3 className="mt-3 font-display text-xl font-bold text-black">
+              <h3 className="mt-3 font-display text-xl font-medium tracking-[-0.02em] text-ink">
                 Application Sent!
               </h3>
               <p className="mt-1.5 text-[15px] leading-[1.6] text-[#555555]">{feedback}</p>
