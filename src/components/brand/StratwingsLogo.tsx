@@ -19,32 +19,40 @@ const BOTTOM_WING_PATH =
 
 const MARK_TONES: Record<
   StratwingsMarkTone,
-  { topFill: string; centerFill: string; bottomFill: string }
+  {
+    top: [string, string];
+    center: [string, string];
+    bottom: [string, string];
+  }
 > = {
   dark: {
-    topFill: "#07112B",
-    centerFill: "#1747D6",
-    bottomFill: "#85C1FF",
+    top: ["#06102B", "#0F2460"],
+    center: ["#1540C8", "#2563EB"],
+    bottom: ["#60B6FF", "#93D5FF"],
   },
   light: {
-    topFill: "#102357",
-    centerFill: "#256EEB",
-    bottomFill: "#93C5FD",
+    top: ["#0F2460", "#1D4ED8"],
+    center: ["#2563EB", "#3B82F6"],
+    bottom: ["#7DD3FC", "#BAE6FD"],
   },
   "on-accent": {
-    topFill: "#07112B",
-    centerFill: "#4A93F2",
-    bottomFill: "#DBEAFE",
+    top: ["#06102B", "#0F2460"],
+    center: ["#38BDF8", "#60A5FA"],
+    bottom: ["#DBEAFE", "#FFFFFF"],
   },
 };
 
 /**
  * StratWings geometric folded-S monogram:
- * very dark top wing, StratWings royal-blue center overlap, light blue bottom wing.
+ * deep midnight-cobalt top wing, rich royal-blue center overlap, luminous sky-blue bottom wing.
  */
 export function StratwingsMark({ tone = "dark", className }: StratwingsMarkProps) {
-  const clipId = React.useId();
-  const { topFill, centerFill, bottomFill } = MARK_TONES[tone];
+  const uid = React.useId();
+  const clipId = `${uid}-clip`;
+  const topGradId = `${uid}-top`;
+  const centerGradId = `${uid}-center`;
+  const bottomGradId = `${uid}-bottom`;
+  const palette = MARK_TONES[tone];
 
   return (
     <svg
@@ -57,20 +65,32 @@ export function StratwingsMark({ tone = "dark", className }: StratwingsMarkProps
         <clipPath id={clipId}>
           <path d={TOP_WING_PATH} />
         </clipPath>
+        <linearGradient id={topGradId} x1="38" y1="2" x2="76" y2="28" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor={palette.top[0]} />
+          <stop offset="100%" stopColor={palette.top[1]} />
+        </linearGradient>
+        <linearGradient id={centerGradId} x1="0" y1="0" x2="38" y2="20" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor={palette.center[0]} />
+          <stop offset="100%" stopColor={palette.center[1]} />
+        </linearGradient>
+        <linearGradient id={bottomGradId} x1="0" y1="8" x2="38" y2="32" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor={palette.bottom[0]} />
+          <stop offset="100%" stopColor={palette.bottom[1]} />
+        </linearGradient>
       </defs>
 
-      {/* Top wing — very dark */}
-      <path d={TOP_WING_PATH} fill={topFill} />
+      {/* Top wing — deep midnight cobalt */}
+      <path d={TOP_WING_PATH} fill={`url(#${topGradId})`} />
 
-      {/* Bottom wing — light blue */}
+      {/* Bottom wing — luminous sky azure */}
       <g transform="translate(38, 16)">
-        <path d={BOTTOM_WING_PATH} fill={bottomFill} />
+        <path d={BOTTOM_WING_PATH} fill={`url(#${bottomGradId})`} />
       </g>
 
-      {/* Exact center intersection — royal blue */}
+      {/* Exact center intersection — rich royal blue */}
       <g clipPath={`url(#${clipId})`}>
         <g transform="translate(38, 16)">
-          <path d={BOTTOM_WING_PATH} fill={centerFill} />
+          <path d={BOTTOM_WING_PATH} fill={`url(#${centerGradId})`} />
         </g>
       </g>
     </svg>
