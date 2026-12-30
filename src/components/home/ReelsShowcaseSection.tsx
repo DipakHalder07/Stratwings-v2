@@ -165,17 +165,17 @@ export function ReelsShowcaseSection({ reels }: ReelsShowcaseSectionProps) {
         />
       </div>
 
-      {/* Full-bleed horizontal iPhone rail feathered cleanly into white canvas */}
-      <div className="relative z-10">
+      {/* Container-aligned horizontal iPhone rail (centered swipe rail on mobile) */}
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] sm:px-9 lg:px-[4.5rem]">
         <div
           ref={railRef}
-          className="relative flex snap-x snap-proximity overflow-x-auto overscroll-x-contain px-[calc(50%-min(162px,42vw))] py-2 pb-4 [scrollbar-width:none] sm:gap-6 sm:px-9 sm:[mask-image:linear-gradient(to_right,transparent_0%,black_3.5%,black_90%,transparent_100%)] md:snap-none lg:px-[max(4.5rem,calc((100vw-1440px)/2+4.5rem))] [&::-webkit-scrollbar]:hidden"
+          className="relative flex snap-x snap-proximity overflow-x-auto overscroll-x-contain px-[calc(50%-min(162px,42vw))] py-2 pb-4 [scrollbar-width:none] sm:-mx-[3px] sm:gap-5 sm:px-[3px] md:snap-none [&::-webkit-scrollbar]:hidden"
         >
           {reels.map((item) => (
             <div
               key={item.video.id}
               data-reel-card
-              className="flex w-[min(324px,84vw)] shrink-0 snap-center flex-col items-center sm:w-[272px] sm:snap-start"
+              className="flex w-[min(324px,84vw)] shrink-0 snap-center flex-col items-center sm:w-[calc((100%-20px)/2)] sm:snap-start md:w-[calc((100%-40px)/3)] lg:w-[calc((100%-60px)/4)] xl:w-[calc((100%-80px)/5)]"
             >
               <div data-reel-phone className="w-full">
                 <PhoneMockup video={item.video} className="max-w-none" />
