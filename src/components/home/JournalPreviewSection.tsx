@@ -90,20 +90,13 @@ export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
               {latestEdition.excerpt}
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-5">
+            <div className="mt-7">
               <Button asChild variant="primary" size="lg">
                 <Link href={`/wings-of-the-month/${latestEdition.slug}`}>
                   <span>Read the edition</span>
                   <ElongatedArrow />
                 </Link>
               </Button>
-              <Link
-                href="/wings-of-the-month"
-                className="inline-flex items-center gap-2 border-b border-black/50 pb-1 font-display text-sm font-medium text-ink hover:border-black"
-              >
-                <span>All Editions</span>
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </Link>
             </div>
           </div>
         </article>

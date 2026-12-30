@@ -640,8 +640,8 @@ export function TeamMindsSection({
           />
         </div>
 
-        <div className="relative z-10 mx-auto mt-6 flex max-w-[340px] justify-center">
-          <Button type="button" variant="primary" size="md" {...CAL_POPUP_ATTRS}>
+        <div className="relative z-10 mt-6">
+          <Button type="button" variant="primary" size="md" {...CAL_POPUP_ATTRS} className="w-full">
             Schedule a call
           </Button>
         </div>
