@@ -53,7 +53,7 @@ const PLATFORM_MARKS: Record<string, PlatformMark> = {
     wordmark: "Next.js",
     shapes: [
       {
-        fill: "#000000",
+        fill: "currentColor",
         d: "M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z",
       },
     ],
@@ -87,13 +87,13 @@ export function PlatformLogo({ id }: { id: string }) {
   if (!mark) return null;
 
   return (
-    <span className="flex items-center gap-3" aria-hidden="true">
+    <span className="flex items-center gap-3 text-ink" aria-hidden="true">
       <svg viewBox="0 0 24 24" className="size-9 shrink-0">
         {mark.shapes.map((shape) => (
           <path key={shape.fill} fill={shape.fill} d={shape.d} />
         ))}
       </svg>
-      <span className="whitespace-nowrap font-display text-[22px] font-bold leading-none tracking-[-0.02em] text-[#0E0E11]">
+      <span className="whitespace-nowrap font-display text-[22px] font-bold leading-none tracking-[-0.02em] text-ink">
         {mark.wordmark}
       </span>
     </span>

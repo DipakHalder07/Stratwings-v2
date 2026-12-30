@@ -25,6 +25,7 @@ export function PhoneMockup({
 }: PhoneMockupProps) {
   return (
     <div
+      data-theme-fixed
       className={cn(
         "relative mx-auto w-full max-w-[272px] select-none",
         className

@@ -28,8 +28,9 @@ export function EditorialBanner({
 }: EditorialBannerProps) {
   return (
     <div
+      data-theme-fixed
       className={cn(
-        "@container relative aspect-video w-full overflow-hidden ring-1 ring-black/[0.06] select-none",
+        "@container relative aspect-video w-full overflow-hidden ring-1 ring-black/[0.06] dark:ring-white/10 select-none",
         className
       )}
     >

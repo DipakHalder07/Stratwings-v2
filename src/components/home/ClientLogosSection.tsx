@@ -11,17 +11,17 @@ interface ClientLogosSectionProps {
 }
 
 const WRAPPER_BLEND: Partial<Record<ClientLogoItem["logoTone"], string>> = {
-  "paper-jpg": "mix-blend-multiply",
-  "dark-badge": "mix-blend-multiply",
+  "paper-jpg": "mix-blend-multiply dark:mix-blend-screen",
+  "dark-badge": "mix-blend-multiply dark:mix-blend-screen",
 };
 
 const TONE_CLASSES: Record<ClientLogoItem["logoTone"], string> = {
-  "light-png": "brightness-0 opacity-90",
-  "gold-png": "brightness-0 opacity-90",
-  "white-png": "brightness-0 opacity-90",
-  "paper-jpg": "grayscale contrast-150 opacity-90",
-  // Turns the dark badge into dark artwork that blends cleanly onto the #F4F4F2 tile
-  "dark-badge": "grayscale invert contrast-[1.8] opacity-90",
+  "light-png": "brightness-0 opacity-90 dark:invert dark:opacity-90",
+  "gold-png": "brightness-0 opacity-90 dark:invert dark:opacity-90",
+  "white-png": "brightness-0 opacity-90 dark:invert dark:opacity-90",
+  "paper-jpg": "grayscale contrast-150 opacity-90 dark:invert dark:contrast-[1.6] dark:opacity-90",
+  // Turns the dark badge into dark artwork on light tiles, and light artwork on dark tiles
+  "dark-badge": "grayscale invert contrast-[1.8] opacity-90 dark:invert-0 dark:contrast-[1.5] dark:opacity-90",
 };
 
 /** Balanced optical box per logo inside compact light-neutral sliding tiles. */
@@ -57,7 +57,7 @@ const LOGO_BOX: Record<string, string> = {
 };
 
 const CELL_CLASSES =
-  "flex h-[84px] w-[144px] shrink-0 items-center justify-center bg-[#F4F4F2] lg:h-[112px] lg:w-[208px]";
+  "flex h-[84px] w-[144px] shrink-0 items-center justify-center bg-[#F4F4F2] dark:bg-[#111624] lg:h-[112px] lg:w-[208px]";
 
 function LogoCell({ logo, isCopy }: { logo: ClientLogoItem; isCopy: boolean }) {
   return (

@@ -154,6 +154,7 @@ export function ServicesSection() {
               <span>{pillar.headline}</span>
               <Link
                 href={pillar.href}
+                data-theme-fixed
                 aria-label={`Explore ${pillar.headline}`}
                 className="ml-3 inline-flex h-8 items-center justify-center rounded-full bg-white px-3 align-middle text-[#0E0E11] hover:bg-[#DCE6FF] sm:ml-4 sm:h-10 sm:px-5 lg:h-12 lg:px-6"
               >

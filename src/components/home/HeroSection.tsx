@@ -24,7 +24,7 @@ export function HeroSection({ summaryLine, showreel }: HeroSectionProps) {
   return (
     <section
       data-hero-section
-      className="relative isolate z-0 -mt-16 overflow-x-clip bg-white pt-16 lg:-mt-[67.6px] lg:pt-[67.6px]"
+      className="relative isolate z-0 -mt-16 overflow-x-clip bg-white pt-16 dark:bg-[#07090F] lg:-mt-[67.6px] lg:pt-[67.6px]"
     >
       <HeroWeatherBackground />
       <div className="container-editorial pt-8 pb-10 md:pt-12 md:pb-14 lg:pt-14 lg:pb-16">
@@ -90,7 +90,7 @@ export function HeroSection({ summaryLine, showreel }: HeroSectionProps) {
       </div>
 
       {/* Outlined kinetic ticker below the hero split */}
-      <div className="flex overflow-clip border-t border-black/8 py-4 md:py-6">
+      <div className="flex overflow-clip border-t border-black/8 py-4 dark:border-white/10 md:py-6">
         <Marquee
           ariaLabel="Stratwings brand manifesto ticker"
           reverse
@@ -102,7 +102,7 @@ export function HeroSection({ summaryLine, showreel }: HeroSectionProps) {
             <span key={phrase} className="flex items-center gap-[30px]">
               <StratwingsMark
                 tone="mono"
-                className="h-auto w-7 shrink-0 animate-spin-slow md:w-9"
+                className="h-auto w-7 shrink-0 animate-spin-slow dark:invert md:w-9"
               />
               <span className="type-outline-marquee uppercase whitespace-nowrap">
                 {phrase}

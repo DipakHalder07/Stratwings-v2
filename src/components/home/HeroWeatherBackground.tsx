@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useThemeMode } from "@/components/layout/ThemeToggle";
 import { HeroAuroraCanvas } from "@/components/home/hero-weather/HeroAuroraCanvas";
 import { HeroPrecipitationCanvas } from "@/components/home/hero-weather/HeroPrecipitationCanvas";
 import { HeroSunRaysCanvas } from "@/components/home/hero-weather/HeroSunRaysCanvas";
@@ -39,6 +40,7 @@ function stepTowards(current: number, target: number, step: number): number {
 }
 
 export function HeroWeatherBackground() {
+  const isDark = useThemeMode() === "dark";
   const containerRef = React.useRef<HTMLDivElement>(null);
   const [scene, setScene] = React.useState<WeatherScene>("aurora");
   const [hasShownSun, setHasShownSun] = React.useState(false);
@@ -163,16 +165,16 @@ export function HeroWeatherBackground() {
       data-scene={scene}
       className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
     >
-      {/* Subtle permanent Stratwings royal-blue ambient top gradient */}
+      {/* Subtle permanent Stratwings royal-blue ambient top gradient (light mode only; dark mode relies on the live weather layers) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(ellipse_80%_65%_at_50%_-12%,rgba(34,87,235,0.14),rgba(59,130,246,0.06)_48%,transparent_76%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(ellipse_80%_65%_at_50%_-12%,rgba(34,87,235,0.14),rgba(59,130,246,0.06)_48%,transparent_76%)] dark:hidden"
       />
 
       {/* Top 600px Atmospheric Canopy (Aurora, Sky + Drifting Clouds, Sun Orbs) */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[600px]">
         {/* Layer 1: Aurora WebGL2 Canvas */}
-        <HeroAuroraCanvas level={drivers.level} dim={drivers.dim} active={isInView} />
+        <HeroAuroraCanvas level={drivers.level} dim={drivers.dim} active={isInView} isDark={isDark} />
 
         {/* Layer 4: Sky Tint + 5 Drifting CSS Clouds */}
         <div
@@ -181,7 +183,7 @@ export function HeroWeatherBackground() {
           }`}
           style={{ transitionDuration: "1200ms" }}
         >
-          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(212_232_255),rgb(235_245_255/0.75)_45%,transparent)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(212_232_255),rgb(235_245_255/0.75)_45%,transparent)] dark:bg-[linear-gradient(to_bottom,rgb(30_41_59/0.55),rgb(23_32_48/0.3)_45%,transparent)]" />
           <div
             className={`absolute inset-0 transition-opacity duration-[1200ms] ${
               showSun ? "opacity-40" : "opacity-100"
@@ -200,17 +202,17 @@ export function HeroWeatherBackground() {
                   } as React.CSSProperties
                 }
               >
-                <span className="absolute left-6 top-8 h-14 w-40 rounded-full bg-white/90 blur-md" />
-                <span className="absolute left-20 top-2 h-20 w-28 rounded-full bg-white/95 blur-md" />
-                <span className="absolute left-36 top-7 h-14 w-28 rounded-full bg-white/90 blur-md" />
+                <span className="absolute left-6 top-8 h-14 w-40 rounded-full bg-white/90 blur-md dark:bg-slate-400/10 dark:blur-lg" />
+                <span className="absolute left-20 top-2 h-20 w-28 rounded-full bg-white/95 blur-md dark:bg-slate-300/10 dark:blur-lg" />
+                <span className="absolute left-36 top-7 h-14 w-28 rounded-full bg-white/90 blur-md dark:bg-slate-400/10 dark:blur-lg" />
               </div>
             ))}
           </div>
         </div>
 
-        {/* Layer 5b: Sun Breathing Radial Orbs */}
+        {/* Layer 5b: Sun Breathing Radial Orbs (light mode only; dark mode renders cool volumetric moonlight shafts) */}
         <div
-          className={`pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_55%,transparent)] transition-opacity ease-in-out ${
+          className={`pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_55%,transparent)] transition-opacity ease-in-out dark:hidden ${
             showSun ? "opacity-100" : "opacity-0"
           }`}
           style={{ transitionDuration: "1200ms" }}
@@ -228,7 +230,7 @@ export function HeroWeatherBackground() {
         }`}
         style={{ transitionDuration: "1200ms" }}
       >
-        <HeroPrecipitationCanvas mode="rain" shown={showRain} visible={isInView} />
+        <HeroPrecipitationCanvas mode="rain" shown={showRain} visible={isInView} isDark={isDark} />
       </div>
 
       {/* Layer 3: Snow 2D Canvas */}
@@ -238,13 +240,13 @@ export function HeroWeatherBackground() {
         }`}
         style={{ transitionDuration: "1200ms" }}
       >
-        <HeroPrecipitationCanvas mode="snow" shown={showSnow} visible={isInView} />
+        <HeroPrecipitationCanvas mode="snow" shown={showSnow} visible={isInView} isDark={isDark} />
       </div>
 
       {/* Layer 5a: Sun Volumetric God Rays WebGL2 Canvas (lazy-mounted on first sun scene) */}
       {hasShownSun ? (
         <div className="pointer-events-none absolute inset-0">
-          <HeroSunRaysCanvas rays={drivers.rays} active={isInView} />
+          <HeroSunRaysCanvas rays={drivers.rays} active={isInView} isDark={isDark} />
         </div>
       ) : null}
     </div>

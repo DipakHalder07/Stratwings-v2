@@ -7,6 +7,7 @@ import { getSiteUrl } from "@/lib/utils";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { getAnnouncementScript } from "@/lib/announcement";
+import { getThemeInitScript } from "@/lib/theme";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteChrome } from "@/components/layout/SiteChrome";
@@ -116,9 +117,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${sora.variable} ${montserrat.variable} ${playfair.variable} antialiased`}
     >
-      <body className="flex min-h-screen flex-col bg-white text-ink">
+      <body className="flex min-h-screen flex-col bg-canvas text-ink">
         <script
-          dangerouslySetInnerHTML={{ __html: getAnnouncementScript(latestMonthly.displayMonth) }}
+          dangerouslySetInnerHTML={{
+            __html: `${getThemeInitScript()}${getAnnouncementScript(latestMonthly.displayMonth)}`,
+          }}
         />
         <a
           href="#main-content"

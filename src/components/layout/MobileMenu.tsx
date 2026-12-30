@@ -24,7 +24,7 @@ function MenuChevron({ rotated }: { rotated: boolean }) {
       viewBox="0 0 12 8"
       aria-hidden="true"
       className={cn(
-        "w-3 shrink-0 text-black transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        "w-3 shrink-0 text-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
         rotated && "rotate-180"
       )}
     >
@@ -103,7 +103,7 @@ export function MobileMenu({
           exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
           transition={{ duration: 0.24, ease: PANEL_EASE }}
           style={{ height: "calc(100dvh - var(--mobile-menu-top, 4rem))" }}
-          className="absolute inset-x-0 top-full z-40 flex flex-col border-t border-black/10 bg-white text-black lg:hidden"
+          className="absolute inset-x-0 top-full z-40 flex flex-col border-t border-line bg-white text-ink dark:bg-[#07090F] lg:hidden"
         >
           {/* Scrollable navigation matching Desktop editorial typography & spacing */}
           <nav
@@ -287,7 +287,7 @@ export function MobileMenu({
           </nav>
 
           {/* Clean single primary Book a Call CTA + subtle studio metadata line matching Desktop */}
-          <div className="shrink-0 border-t border-black/10 bg-white px-5 pt-4 pb-6 sm:px-9">
+          <div className="shrink-0 border-t border-line bg-white px-5 pt-4 pb-6 dark:bg-[#07090F] sm:px-9">
             <Button
               type="button"
               variant="primary"

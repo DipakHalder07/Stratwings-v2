@@ -44,6 +44,7 @@ export function MenuBanner({ banner }: { banner: MenuBannerContent }) {
 
   return (
     <div
+      data-theme-fixed
       className="@container relative aspect-video w-full overflow-hidden rounded-xl"
       style={{ backgroundColor: banner.background }}
     >
@@ -60,14 +61,14 @@ export function MenuBanner({ banner }: { banner: MenuBannerContent }) {
       <p
         className={cn(
           "absolute inset-y-0 left-[6cqw] flex flex-col items-start justify-center font-display text-[7cqw] leading-[1.16] font-bold tracking-[-0.04em] whitespace-nowrap",
-          isDark ? "text-white" : "text-ink"
+          isDark ? "text-white" : "text-[#0E0E11]"
         )}
       >
         {leadLines.map((line) => (
           <span key={line}>{line}</span>
         ))}
         <span
-          className={cn("mt-[0.8cqw] -ml-[1.2cqw] px-[1.2cqw] pb-[0.5cqw]", isDark ? "text-ink" : "text-white")}
+          className={cn("mt-[0.8cqw] -ml-[1.2cqw] px-[1.2cqw] pb-[0.5cqw]", isDark ? "text-[#0E0E11]" : "text-white")}
           style={{ backgroundColor: banner.highlight }}
         >
           {banner.lines.at(-1)}

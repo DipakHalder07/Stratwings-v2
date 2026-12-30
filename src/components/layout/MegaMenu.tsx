@@ -58,7 +58,7 @@ export function MegaMenu({ activeMenu, onClose }: MegaMenuProps) {
       role="region"
       aria-label={`${shownMenu} menu`}
       className={cn(
-        "absolute inset-x-0 top-full z-40 hidden bg-white motion-safe:transition-opacity motion-safe:duration-150 lg:block",
+        "absolute inset-x-0 top-full z-40 hidden bg-white dark:bg-[#0B0F1A] motion-safe:transition-opacity motion-safe:duration-150 lg:block",
         isOpen
           ? "visible border-b border-line opacity-100"
           : "pointer-events-none invisible border-b-0 opacity-0"
@@ -73,7 +73,7 @@ export function MegaMenu({ activeMenu, onClose }: MegaMenuProps) {
                   <Link
                     href={item.href}
                     onClick={onClose}
-                    className="inline-flex h-9 items-center gap-2.5 font-display text-[20px] font-semibold tracking-[-0.015em] text-black hover:text-black/65"
+                    className="inline-flex h-9 items-center gap-2.5 font-display text-[20px] font-semibold tracking-[-0.015em] text-ink hover:text-ink/65"
                   >
                     {item.label}
                     {item.liveDot ? (

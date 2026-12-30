@@ -6,6 +6,7 @@ interface HeroPrecipitationCanvasProps {
   mode: "rain" | "snow";
   shown: boolean;
   visible: boolean;
+  isDark: boolean;
 }
 
 interface RainDrop {
@@ -41,9 +42,22 @@ const LIGHT_PALETTE = {
   waterBottom: "rgb(120 170 225 / 0.55)",
   surface: "rgb(96 150 215 / 0.7)",
   flake: "148 163 184",
+  puffAlpha: 0.65,
   snowTop: "rgb(255 255 255)",
   snowBottom: "rgb(226 232 240)",
   snowEdge: "rgb(148 163 184 / 0.55)",
+};
+
+const DARK_PALETTE = {
+  drop: "203 213 225",
+  waterTop: "rgb(59 100 160 / 0.28)",
+  waterBottom: "rgb(30 58 110 / 0.5)",
+  surface: "rgb(147 190 245 / 0.55)",
+  flake: "241 245 249",
+  puffAlpha: 0.8,
+  snowTop: "rgb(226 232 240 / 0.92)",
+  snowBottom: "rgb(148 163 184 / 0.55)",
+  snowEdge: "rgb(255 255 255 / 0.5)",
 };
 
 const COL_STEP = 6;
@@ -52,20 +66,22 @@ export const HeroPrecipitationCanvas = React.memo(function HeroPrecipitationCanv
   mode,
   shown,
   visible,
+  isDark,
 }: HeroPrecipitationCanvasProps) {
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
-  const stateRef = React.useRef({ shown, visible, hideAt: 0 });
+  const stateRef = React.useRef({ shown, visible, isDark, hideAt: 0 });
 
   React.useEffect(() => {
     const prevShown = stateRef.current.shown;
     stateRef.current.shown = shown;
     stateRef.current.visible = visible;
+    stateRef.current.isDark = isDark;
     if (prevShown && !shown) {
       stateRef.current.hideAt = performance.now() + 2600;
     } else if (shown) {
       stateRef.current.hideAt = 0;
     }
-  }, [shown, visible]);
+  }, [shown, visible, isDark]);
 
   React.useEffect(() => {
     const canvas = canvasRef.current;
@@ -259,6 +275,7 @@ export const HeroPrecipitationCanvas = React.memo(function HeroPrecipitationCanv
       }
 
       const isMobile = mobileMq.matches;
+      const palette = st.isDark ? DARK_PALETTE : LIGHT_PALETTE;
       ctx.clearRect(0, 0, width, height);
 
       if (mode === "rain") {
@@ -295,7 +312,7 @@ export const HeroPrecipitationCanvas = React.memo(function HeroPrecipitationCanv
             continue;
           }
 
-          ctx.strokeStyle = `rgb(${LIGHT_PALETTE.drop} / ${d.alpha.toFixed(2)})`;
+          ctx.strokeStyle = `rgb(${palette.drop} / ${d.alpha.toFixed(2)})`;
           ctx.beginPath();
           ctx.moveTo(d.x, d.y);
           ctx.lineTo(d.x + 0.12 * d.length, d.y - d.length);
@@ -313,7 +330,7 @@ export const HeroPrecipitationCanvas = React.memo(function HeroPrecipitationCanv
             splashes.splice(i, 1);
             continue;
           }
-          ctx.fillStyle = `rgb(${LIGHT_PALETTE.drop} / ${(s.life * 0.5).toFixed(2)})`;
+          ctx.fillStyle = `rgb(${palette.drop} / ${(s.life * 0.5).toFixed(2)})`;
           ctx.fillRect(s.x, s.y, 1.4, 1.4);
         }
 
@@ -340,8 +357,8 @@ export const HeroPrecipitationCanvas = React.memo(function HeroPrecipitationCanv
           }
 
           const grad = ctx.createLinearGradient(0, height - waterDepth - 6, 0, height);
-          grad.addColorStop(0, LIGHT_PALETTE.waterTop);
-          grad.addColorStop(1, LIGHT_PALETTE.waterBottom);
+          grad.addColorStop(0, palette.waterTop);
+          grad.addColorStop(1, palette.waterBottom);
 
           ctx.beginPath();
           ctx.moveTo(0, height);
@@ -369,7 +386,7 @@ export const HeroPrecipitationCanvas = React.memo(function HeroPrecipitationCanv
             ctx.quadraticCurveTo(x0, y0, xm, ym);
           }
           ctx.lineTo(width, height - waterDepth + waveU[cols - 1]);
-          ctx.strokeStyle = LIGHT_PALETTE.surface;
+          ctx.strokeStyle = palette.surface;
           ctx.lineWidth = 1.2;
           ctx.stroke();
         }
@@ -416,7 +433,7 @@ export const HeroPrecipitationCanvas = React.memo(function HeroPrecipitationCanv
           }
 
           const alpha = Math.min(0.95, 0.45 + 0.12 * f.radius);
-          ctx.fillStyle = `rgb(${LIGHT_PALETTE.flake} / ${alpha.toFixed(2)})`;
+          ctx.fillStyle = `rgb(${palette.flake} / ${alpha.toFixed(2)})`;
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
           ctx.fill();
@@ -470,7 +487,7 @@ export const HeroPrecipitationCanvas = React.memo(function HeroPrecipitationCanv
               puffs.splice(i, 1);
               continue;
             }
-            ctx.fillStyle = `rgb(${LIGHT_PALETTE.flake} / ${(p.life * 0.65).toFixed(2)})`;
+            ctx.fillStyle = `rgb(${palette.flake} / ${(p.life * palette.puffAlpha).toFixed(2)})`;
             ctx.beginPath();
             ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2);
             ctx.fill();
@@ -483,8 +500,8 @@ export const HeroPrecipitationCanvas = React.memo(function HeroPrecipitationCanv
 
           if (maxSnow > 0.3) {
             const grad = ctx.createLinearGradient(0, height - maxSnow, 0, height);
-            grad.addColorStop(0, LIGHT_PALETTE.snowTop);
-            grad.addColorStop(1, LIGHT_PALETTE.snowBottom);
+            grad.addColorStop(0, palette.snowTop);
+            grad.addColorStop(1, palette.snowBottom);
 
             ctx.beginPath();
             ctx.moveTo(0, height);
@@ -512,7 +529,7 @@ export const HeroPrecipitationCanvas = React.memo(function HeroPrecipitationCanv
               ctx.quadraticCurveTo(x0, y0, xm, ym);
             }
             ctx.lineTo(width, height - snowH[cols - 1]);
-            ctx.strokeStyle = LIGHT_PALETTE.snowEdge;
+            ctx.strokeStyle = palette.snowEdge;
             ctx.lineWidth = 1;
             ctx.stroke();
           }

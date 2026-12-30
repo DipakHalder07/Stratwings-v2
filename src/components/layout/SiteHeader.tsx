@@ -8,6 +8,7 @@ import type { ServiceDetail } from "@/types/service";
 import { StratwingsLogo } from "@/components/brand/StratwingsLogo";
 import { MegaMenu, type DesktopMenuKey } from "@/components/layout/MegaMenu";
 import { MobileMenu } from "@/components/layout/MobileMenu";
+import { ThemeToggle, useThemeMode } from "@/components/layout/ThemeToggle";
 import { CalEmbedInit } from "@/components/shared/CalBooker";
 import { CAL_POPUP_ATTRS } from "@/lib/cal";
 import { cn } from "@/lib/utils";
@@ -39,6 +40,7 @@ function NavChevron({ rotated }: { rotated: boolean }) {
 
 export function SiteHeader({ services }: SiteHeaderProps) {
   const pathname = usePathname();
+  const isDark = useThemeMode() === "dark";
   const [scrolled, setScrolled] = React.useState(false);
 
   const [openMenuState, setOpenMenuState] = React.useState<{
@@ -156,9 +158,9 @@ export function SiteHeader({ services }: SiteHeaderProps) {
       className={cn(
         "sticky top-0 z-50 w-full motion-safe:transition-[background-color,box-shadow] motion-safe:duration-150",
         hasOpenMenu || mobileOpen
-          ? "border-b-0 bg-white shadow-none"
+          ? "border-b-0 bg-white shadow-none dark:bg-[#0B0F1A]"
           : scrolled
-            ? "border-b border-line/70 bg-white/95 backdrop-blur-md shadow-[0_6px_24px_-16px_rgba(14,14,17,0.12)]"
+            ? "border-b border-line/70 bg-white/95 backdrop-blur-md shadow-[0_6px_24px_-16px_rgba(14,14,17,0.12)] dark:bg-[#07090F]/90 dark:shadow-[0_6px_24px_-16px_rgba(0,0,0,0.65)]"
             : "border-b-0 bg-transparent shadow-none"
       )}
     >
@@ -169,7 +171,7 @@ export function SiteHeader({ services }: SiteHeaderProps) {
           aria-label="Stratwings Home"
           className="inline-flex h-9 shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
-          <StratwingsLogo tone="dark" size="md" showDot={false} />
+          <StratwingsLogo tone={isDark ? "light" : "dark"} size="md" showDot={false} />
         </Link>
 
         {/* Desktop Nav — tight text-only hover targets with clean gap-10 spacing */}
@@ -181,10 +183,10 @@ export function SiteHeader({ services }: SiteHeaderProps) {
               className={cn(
                 "inline-flex items-center py-1.5 text-[14px] font-medium",
                 hasOpenMenu
-                  ? "text-black/35 hover:text-black"
+                  ? "text-ink/40 hover:text-ink"
                   : pathname.startsWith("/work")
-                    ? "text-black"
-                    : "text-black hover:text-black/65"
+                    ? "text-ink"
+                    : "text-ink hover:text-ink/65"
               )}
             >
               Work
@@ -200,8 +202,8 @@ export function SiteHeader({ services }: SiteHeaderProps) {
               className={cn(
                 "inline-flex items-center gap-2 py-1.5 text-[14px] font-medium cursor-pointer",
                 hasOpenMenu && activeMenu !== "solutions"
-                  ? "text-black/35 hover:text-black"
-                  : "text-black"
+                  ? "text-ink/40 hover:text-ink"
+                  : "text-ink"
               )}
             >
               <span>Solutions</span>
@@ -218,8 +220,8 @@ export function SiteHeader({ services }: SiteHeaderProps) {
               className={cn(
                 "inline-flex items-center gap-2 py-1.5 text-[14px] font-medium cursor-pointer",
                 hasOpenMenu && activeMenu !== "about"
-                  ? "text-black/35 hover:text-black"
-                  : "text-black"
+                  ? "text-ink/40 hover:text-ink"
+                  : "text-ink"
               )}
             >
               <span>About</span>
@@ -236,8 +238,8 @@ export function SiteHeader({ services }: SiteHeaderProps) {
               className={cn(
                 "inline-flex items-center gap-2 py-1.5 text-[14px] font-medium cursor-pointer",
                 hasOpenMenu && activeMenu !== "resources"
-                  ? "text-black/35 hover:text-black"
-                  : "text-black"
+                  ? "text-ink/40 hover:text-ink"
+                  : "text-ink"
               )}
             >
               <span>Resources</span>
@@ -250,66 +252,70 @@ export function SiteHeader({ services }: SiteHeaderProps) {
               className={cn(
                 "inline-flex items-center py-1.5 text-[14px] font-medium",
                 hasOpenMenu
-                  ? "text-black/35 hover:text-black"
+                  ? "text-ink/40 hover:text-ink"
                   : pathname.startsWith("/careers")
-                    ? "text-black"
-                    : "text-black hover:text-black/65"
+                    ? "text-ink"
+                    : "text-ink hover:text-ink/65"
               )}
             >
               Careers
             </Link>
           </nav>
 
-          {/* Primary dark pill header CTA — opens Cal.com popup modal in-place */}
+          {/* Theme toggle + primary header CTA — opens Cal.com popup modal in-place */}
+          <ThemeToggle className="ml-7" />
           <Button
             type="button"
             variant="primary"
             size="md"
             {...CAL_POPUP_ATTRS}
             onMouseEnter={() => setActiveMenu(null)}
-            className="ml-8"
+            className="ml-3"
           >
             Book a Call
           </Button>
         </div>
         <CalEmbedInit />
 
-        {/* Minimalist 2-line hamburger toggle morphing cleanly into an X */}
-        <button
-          type="button"
-          onClick={() => {
-            const rect = headerRef.current?.getBoundingClientRect();
-            if (rect && headerRef.current) {
-              headerRef.current.style.setProperty(
-                "--mobile-menu-top",
-                `${Math.max(0, Math.floor(rect.bottom))}px`
-              );
-            }
-            setMobileOpen(!mobileOpen);
-          }}
-          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-nav-drawer"
-          className="relative -mr-2.5 inline-flex h-11 w-11 items-center justify-center lg:hidden cursor-pointer"
-        >
-          <span
-            aria-hidden="true"
-            className="relative flex h-[10px] w-[22px] flex-col justify-between"
+        {/* Mobile Theme Toggle + Minimalist 2-line hamburger toggle morphing cleanly into an X */}
+        <div className="flex items-center gap-2 lg:hidden">
+          <ThemeToggle className="h-9 w-9" />
+          <button
+            type="button"
+            onClick={() => {
+              const rect = headerRef.current?.getBoundingClientRect();
+              if (rect && headerRef.current) {
+                headerRef.current.style.setProperty(
+                  "--mobile-menu-top",
+                  `${Math.max(0, Math.floor(rect.bottom))}px`
+                );
+              }
+              setMobileOpen(!mobileOpen);
+            }}
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
+            className="relative -mr-2.5 inline-flex h-11 w-11 items-center justify-center cursor-pointer"
           >
             <span
-              className={cn(
-                "block h-[1.75px] w-full origin-center bg-black transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                mobileOpen && "translate-y-[4.1px] rotate-45"
-              )}
-            />
-            <span
-              className={cn(
-                "block h-[1.75px] w-full origin-center bg-black transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                mobileOpen && "-translate-y-[4.1px] -rotate-45"
-              )}
-            />
-          </span>
-        </button>
+              aria-hidden="true"
+              className="relative flex h-[10px] w-[22px] flex-col justify-between"
+            >
+              <span
+                className={cn(
+                  "block h-[1.75px] w-full origin-center bg-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                  mobileOpen && "translate-y-[4.1px] rotate-45"
+                )}
+              />
+              <span
+                className={cn(
+                  "block h-[1.75px] w-full origin-center bg-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                  mobileOpen && "-translate-y-[4.1px] -rotate-45"
+                )}
+              />
+            </span>
+          </button>
+        </div>
       </div>
 
       {/* Unified Seamless Full-Width Visual Mega Menu Panel */}

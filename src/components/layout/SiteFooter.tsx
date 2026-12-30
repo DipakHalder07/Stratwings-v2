@@ -5,14 +5,14 @@ import { SocialPlatformIcon } from "@/components/ui/SocialIcons";
 
 export function SiteFooter() {
   return (
-    // The first 2px stay white: on fractional page heights a dark edge shows as a hairline above the curve
-    <div className="relative z-10 bg-[linear-gradient(to_bottom,white_2px,#07090F_2px)]">
-      {/* Curved white bottom transition into deep obsidian footer without GPU sticky overlap */}
+    // The first 2px stay white in light mode so fractional page heights never show a seam above the curve
+    <div className="relative z-10 bg-[linear-gradient(to_bottom,white_2px,#07090F_2px)] dark:bg-[#07090F]">
+      {/* Curved white bottom transition in light mode; seamless obsidian divider in dark mode */}
       <div
         aria-hidden="true"
-        className="h-8 w-full rounded-b-[2rem] bg-white md:h-12 md:rounded-b-[3rem]"
+        className="h-8 w-full rounded-b-[2rem] bg-white dark:h-px dark:rounded-none dark:bg-white/10 md:h-12 md:rounded-b-[3rem] dark:md:h-px dark:md:rounded-none"
       />
-      <footer className="relative isolate overflow-hidden bg-[#07090F] text-white">
+      <footer data-theme-fixed className="relative isolate overflow-hidden bg-[#07090F] text-white">
         {/* Atmospheric bottom-rising StratWings blue aurora glow */}
         <div
           aria-hidden="true"

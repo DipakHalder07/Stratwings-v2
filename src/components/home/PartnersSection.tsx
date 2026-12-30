@@ -137,7 +137,7 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
             aria-current={idx === activeIdx ? "true" : undefined}
             className={cn(
               "h-1.5 rounded-full cursor-pointer",
-              idx === activeIdx ? "w-6 bg-ink" : "w-1.5 bg-[#D4D8DD]"
+              idx === activeIdx ? "w-6 bg-ink" : "w-1.5 bg-[#D4D8DD] dark:bg-white/25"
             )}
           />
         ))}

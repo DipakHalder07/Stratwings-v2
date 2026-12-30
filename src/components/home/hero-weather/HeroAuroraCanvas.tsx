@@ -6,6 +6,7 @@ interface HeroAuroraCanvasProps {
   level: number;
   dim: number;
   active: boolean;
+  isDark: boolean;
 }
 
 const VERTEX_SHADER = `#version 300 es
@@ -154,6 +155,7 @@ void main() {
 `;
 
 const LIGHT_STOPS = ["#eff6ff", "#2257eb", "#60a5fa", "#eff6ff"];
+const DARK_STOPS = ["#242834", "#44526e", "#242834"];
 
 function hexToLinearRgb(hex: string): [number, number, number] {
   const clean = hex.replace("#", "");
@@ -224,15 +226,16 @@ export const HeroAuroraCanvas = React.memo(function HeroAuroraCanvas({
   level,
   dim,
   active,
+  isDark,
 }: HeroAuroraCanvasProps) {
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
-  const driversRef = React.useRef({ level, dim, active });
+  const driversRef = React.useRef({ level, dim, active, isDark });
   const startRef = React.useRef<(() => void) | null>(null);
 
   React.useEffect(() => {
-    driversRef.current = { level, dim, active };
+    driversRef.current = { level, dim, active, isDark };
     if (active) startRef.current?.();
-  }, [level, dim, active]);
+  }, [level, dim, active, isDark]);
 
   React.useEffect(() => {
     const canvas = canvasRef.current;
@@ -298,7 +301,8 @@ export const HeroAuroraCanvas = React.memo(function HeroAuroraCanvas({
       lightMode: gl.getUniformLocation(program, "uLightMode"),
     };
 
-    const stopsFlat = stopsToOklchFlat(LIGHT_STOPS);
+    const lightStopsFlat = stopsToOklchFlat(LIGHT_STOPS);
+    const darkStopsFlat = stopsToOklchFlat(DARK_STOPS);
     const dpr = 0.5;
     let width = 0;
     let height = 0;
@@ -361,7 +365,7 @@ export const HeroAuroraCanvas = React.memo(function HeroAuroraCanvas({
       const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
       lastTs = ts;
 
-      const { level: lvl, dim: dm, active: isVis } = driversRef.current;
+      const { level: lvl, dim: dm, active: isVis, isDark: dark } = driversRef.current;
 
       if (!reducedMotion) {
         elapsed += dt;
@@ -387,8 +391,8 @@ export const HeroAuroraCanvas = React.memo(function HeroAuroraCanvas({
         gl.bindVertexArray(vao);
         gl.uniform2f(loc.resolution, width, height);
         gl.uniform1f(loc.time, elapsed);
-        gl.uniform3fv(loc.stops, stopsFlat);
-        gl.uniform1i(loc.stopCount, LIGHT_STOPS.length);
+        gl.uniform3fv(loc.stops, dark ? darkStopsFlat : lightStopsFlat);
+        gl.uniform1i(loc.stopCount, dark ? DARK_STOPS.length : LIGHT_STOPS.length);
         gl.uniform1f(loc.amplitude, 1.0);
         gl.uniform1f(loc.blend, 0.5);
         gl.uniform1f(loc.height, 0.45);
@@ -400,7 +404,7 @@ export const HeroAuroraCanvas = React.memo(function HeroAuroraCanvas({
         gl.uniform3f(loc.pointer, pointer.x, pointer.y, pointer.reach);
         gl.uniform1f(loc.reveal, reveal);
         gl.uniform1f(loc.opacity, opacity);
-        gl.uniform1f(loc.lightMode, 1.0);
+        gl.uniform1f(loc.lightMode, dark ? 0.0 : 1.0);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
 

@@ -334,10 +334,10 @@ function GhostTile({
       className={cn(
         "aspect-[3/3.55] w-full rounded-[10px]",
         direction === "up"
-          ? "bg-gradient-to-t from-[#F2F2F5] via-[#F7F7F9]/65 to-transparent"
+          ? "bg-gradient-to-t from-[#F2F2F5] via-[#F7F7F9]/65 to-transparent dark:from-[#151B2B] dark:via-[#111624]/65 dark:to-transparent"
           : subtle
-            ? "bg-gradient-to-b from-[#F4F4F6]/70 via-[#F8F8FA]/35 to-transparent"
-            : "bg-gradient-to-b from-[#F2F2F5] via-[#F7F7F9]/75 to-[#FAFAFB]/25"
+            ? "bg-gradient-to-b from-[#F4F4F6]/70 via-[#F8F8FA]/35 to-transparent dark:from-[#151B2B]/70 dark:via-[#111624]/35 dark:to-transparent"
+            : "bg-gradient-to-b from-[#F2F2F5] via-[#F7F7F9]/75 to-[#FAFAFB]/25 dark:from-[#151B2B] dark:via-[#111624]/75 dark:to-[#0E131F]/25"
       )}
     />
   );
@@ -491,16 +491,16 @@ export function TeamMindsSection({
           ))}
         </div>
 
-        {/* Soft top white feather dissolving top ghost tiles & edge portraits smoothly */}
+        {/* Soft top feather dissolving top ghost tiles & edge portraits smoothly */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28 bg-gradient-to-b from-white via-white/70 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28 bg-gradient-to-b from-white via-white/70 to-transparent dark:from-[#07090F] dark:via-[#07090F]/75"
         />
 
-        {/* Subtle bottom white feather over bottom edge while keeping Col 1/2/6/7 portraits crisp */}
+        {/* Subtle bottom feather over bottom edge while keeping Col 1/2/6/7 portraits crisp */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-white via-white/80 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-white via-white/80 to-transparent dark:from-[#07090F] dark:via-[#07090F]/85"
         />
 
         {/* Centered Headline, Subtitle & Primary Schedule CTA cradled between top arch & bottom wings */}
@@ -550,11 +550,11 @@ export function TeamMindsSection({
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-24 bg-gradient-to-b from-white via-white/70 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-24 bg-gradient-to-b from-white via-white/70 to-transparent dark:from-[#07090F] dark:via-[#07090F]/75"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-white via-white/85 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-white via-white/85 to-transparent dark:from-[#07090F] dark:via-[#07090F]/85"
         />
 
         <div className="absolute inset-x-0 bottom-14 z-20 mx-auto flex max-w-[430px] flex-col items-center px-6 text-center">
@@ -629,14 +629,14 @@ export function TeamMindsSection({
             ))}
           </div>
 
-          {/* Seamless top & bottom white feathering with -1px overlap to prevent 1px seams */}
+          {/* Seamless top & bottom feathering with -1px overlap to prevent 1px seams */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-px inset-x-0 z-10 h-20 bg-gradient-to-b from-white via-white/85 to-transparent"
+            className="pointer-events-none absolute -top-px inset-x-0 z-10 h-20 bg-gradient-to-b from-white via-white/85 to-transparent dark:from-[#07090F] dark:via-[#07090F]/85"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-px inset-x-0 z-10 h-20 bg-gradient-to-t from-white via-white/90 to-transparent"
+            className="pointer-events-none absolute -bottom-px inset-x-0 z-10 h-20 bg-gradient-to-t from-white via-white/90 to-transparent dark:from-[#07090F] dark:via-[#07090F]/90"
           />
         </div>
 

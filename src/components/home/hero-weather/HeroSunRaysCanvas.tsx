@@ -5,6 +5,7 @@ import * as React from "react";
 interface HeroSunRaysCanvasProps {
   rays: number;
   active: boolean;
+  isDark: boolean;
 }
 
 const VERTEX_SHADER = `#version 300 es
@@ -151,21 +152,24 @@ function compileShader(
   return shader;
 }
 
-const COLOR_A = hexToRgb01("#ffd27a");
-const COLOR_B = hexToRgb01("#ffe9c2");
+const LIGHT_COLOR_A = hexToRgb01("#ffd27a");
+const LIGHT_COLOR_B = hexToRgb01("#ffe9c2");
+const DARK_COLOR_A = hexToRgb01("#eaebff");
+const DARK_COLOR_B = hexToRgb01("#edf0f5");
 
 export const HeroSunRaysCanvas = React.memo(function HeroSunRaysCanvas({
   rays,
   active,
+  isDark,
 }: HeroSunRaysCanvasProps) {
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
-  const stateRef = React.useRef({ rays, active });
+  const stateRef = React.useRef({ rays, active, isDark });
   const startRef = React.useRef<(() => void) | null>(null);
 
   React.useEffect(() => {
-    stateRef.current = { rays, active };
+    stateRef.current = { rays, active, isDark };
     if (active) startRef.current?.();
-  }, [rays, active]);
+  }, [rays, active, isDark]);
 
   React.useEffect(() => {
     const canvas = canvasRef.current;
@@ -301,10 +305,10 @@ export const HeroSunRaysCanvas = React.memo(function HeroSunRaysCanvas({
       const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
       lastTs = ts;
 
-      const { rays: rayLevel, active: isVis } = stateRef.current;
+      const { rays: rayLevel, active: isVis, isDark: dark } = stateRef.current;
 
       if (!reducedMotion) {
-        elapsed += dt * 2.5 * 0.4;
+        elapsed += dt * (dark ? 1.5 : 2.5) * 0.4;
         introElapsed = Math.min(1.6, introElapsed + dt);
       }
 
@@ -316,7 +320,9 @@ export const HeroSunRaysCanvas = React.memo(function HeroSunRaysCanvas({
 
       const revealRaw = Math.min(1, introElapsed / 1.6);
       const reveal = 1 - (1 - revealRaw) ** 3;
-      const opacity = rayLevel * 0.42;
+      const opacity = rayLevel * (dark ? 1.0 : 0.42);
+      const cA = dark ? DARK_COLOR_A : LIGHT_COLOR_A;
+      const cB = dark ? DARK_COLOR_B : LIGHT_COLOR_B;
 
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
@@ -326,20 +332,20 @@ export const HeroSunRaysCanvas = React.memo(function HeroSunRaysCanvas({
         gl.bindVertexArray(vao);
         gl.uniform2f(loc.resolution, width, height);
         gl.uniform1f(loc.time, elapsed);
-        gl.uniform3f(loc.colorA, COLOR_A[0], COLOR_A[1], COLOR_A[2]);
-        gl.uniform3f(loc.colorB, COLOR_B[0], COLOR_B[1], COLOR_B[2]);
-        gl.uniform1f(loc.blend, 0.55);
+        gl.uniform3f(loc.colorA, cA[0], cA[1], cA[2]);
+        gl.uniform3f(loc.colorB, cB[0], cB[1], cB[2]);
+        gl.uniform1f(loc.blend, dark ? 0.7 : 0.55);
         gl.uniform1f(loc.intensity, 1.6 * 0.75);
-        gl.uniform1f(loc.spread, 3.4 * 0.225);
-        gl.uniform1f(loc.density, 12.0);
-        gl.uniform1f(loc.sharpness, 0.8);
+        gl.uniform1f(loc.spread, (dark ? 3.0 : 3.4) * 0.225);
+        gl.uniform1f(loc.density, dark ? 5.0 : 12.0);
+        gl.uniform1f(loc.sharpness, dark ? 0.5 : 0.8);
         gl.uniform1f(loc.falloff, 1.1);
-        gl.uniform1f(loc.glow, 1.2);
+        gl.uniform1f(loc.glow, dark ? 1.4 * 1.2 : 1.2);
         gl.uniform1f(loc.saturation, 1.0);
-        gl.uniform1f(loc.dust, 0.5);
+        gl.uniform1f(loc.dust, dark ? 0.47 : 0.5);
         gl.uniform1f(loc.opacity, opacity);
         gl.uniform1f(loc.reveal, reveal);
-        gl.uniform1f(loc.light, 1.0);
+        gl.uniform1f(loc.light, dark ? 0.0 : 1.0);
         gl.uniform3f(loc.frame, 0.0, 0.0, 0.0);
         gl.uniform1f(loc.aim, spring.aim);
         gl.uniform3f(loc.focus, spring.focusAngle, 0.35, spring.focusStrength);

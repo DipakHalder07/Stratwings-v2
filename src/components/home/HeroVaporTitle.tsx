@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useThemeMode } from "@/components/layout/ThemeToggle";
 import { cn } from "@/lib/utils";
 
 type VaporPhase = "still" | "in" | "out";
@@ -21,9 +22,15 @@ function getPhaseDurationMs(lines: readonly [string, string]): number {
   return 26 * lines.join("").length + 140 + 900;
 }
 
-function blueGradientHex(t: number): string {
-  // Smooth horizontal gradient from deep Stratwings royal blue (#1D4ED8) to bright azure (#3B82F6)
+function blueGradientHex(t: number, isDark: boolean): string {
+  // Smooth horizontal gradient from deep Stratwings royal blue to bright azure (lifted in dark mode for crisp contrast)
   const clamped = Math.max(0, Math.min(1, t));
+  if (isDark) {
+    const r = Math.round(96 + (147 - 96) * clamped);
+    const g = Math.round(165 + (197 - 165) * clamped);
+    const b = Math.round(250 + (253 - 250) * clamped);
+    return `rgb(${r} ${g} ${b})`;
+  }
   const r = Math.round(29 + (59 - 29) * clamped);
   const g = Math.round(78 + (130 - 78) * clamped);
   const b = Math.round(216 + (246 - 216) * clamped);
@@ -33,9 +40,11 @@ function blueGradientHex(t: number): string {
 function VaporLines({
   lines,
   phase,
+  isDark,
 }: {
   lines: readonly [string, string];
   phase: VaporPhase;
+  isDark: boolean;
 }) {
   let charIndex = 0;
 
@@ -59,7 +68,7 @@ function VaporLines({
                     const posInLine = lineCharPos++;
                     const colorStyle =
                       lineIdx === 1
-                        ? { color: blueGradientHex(posInLine / lineLen) }
+                        ? { color: blueGradientHex(posInLine / lineLen, isDark) }
                         : undefined;
                     const animStyle =
                       phase === "still"
@@ -101,6 +110,7 @@ function VaporLines({
 }
 
 export function HeroVaporTitle() {
+  const isDark = useThemeMode() === "dark";
   const headingRef = React.useRef<HTMLHeadingElement>(null);
   const [phraseIdx, setPhraseIdx] = React.useState(0);
   const [phase, setPhase] = React.useState<VaporPhase>("still");
@@ -165,11 +175,11 @@ export function HeroVaporTitle() {
             key={lines.join(" ")}
             className="invisible col-start-1 row-start-1 select-none"
           >
-            <VaporLines lines={lines} phase="still" />
+            <VaporLines lines={lines} phase="still" isDark={isDark} />
           </span>
         ))}
         <span key={phraseIdx} className="col-start-1 row-start-1">
-          <VaporLines lines={activeLines} phase={phase} />
+          <VaporLines lines={activeLines} phase={phase} isDark={isDark} />
         </span>
       </span>
     </h1>

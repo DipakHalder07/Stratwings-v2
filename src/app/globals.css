@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:is(.dark, .dark *));
 
 :root {
   /* Core Surfaces — crisp stark white editorial canvas matching high-contrast agency minimalism */
@@ -28,6 +29,27 @@
 
   /* Motion */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg-canvas: #07090f;
+  --bg-surface: #0e131f;
+  --bg-subtle: #151b2b;
+  --bg-dark: #04060a;
+  --bg-dark-elevated: #111624;
+
+  --ink-primary: #f5f7fb;
+  --ink-secondary: #b4bece;
+  --ink-muted: #8b96aa;
+
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-dark: rgba(255, 255, 255, 0.16);
+
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent-ink: #60a5fa;
+  --accent-soft: rgba(34, 87, 235, 0.18);
 }
 
 @theme inline {
@@ -131,6 +153,10 @@
   font-weight: 700;
   color: transparent;
   -webkit-text-stroke: 1px #000000;
+}
+
+html.dark .type-outline-marquee {
+  -webkit-text-stroke: 1px rgba(245, 247, 251, 0.78);
 }
 
 @keyframes stratwings-spin-slow {
@@ -299,7 +325,13 @@ html[data-custom-cursor] [data-cursor-arrow] {
 }
 
 .sw-liquid-fill {
-  transform: translateY(118%);
+  transform: translateY(112%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sw-liquid-wave {
+    animation: sw-wave-shift 2.8s linear infinite;
+  }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -361,6 +393,11 @@ html[data-custom-cursor] [data-cursor-arrow] {
     background-color: #eff6ff;
   }
 
+  html.dark .sw-btn-chrome:hover .sw-chrome-inner,
+  html.dark .sw-btn-chrome:focus-visible .sw-chrome-inner {
+    background-color: #16223b;
+  }
+
   .sw-liquid-fill {
     transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -372,7 +409,7 @@ html[data-custom-cursor] [data-cursor-arrow] {
 
   .sw-btn-liquid:hover .sw-liquid-wave,
   .sw-btn-liquid:focus-visible .sw-liquid-wave {
-    animation: sw-wave-shift 1.8s linear infinite;
+    animation-duration: 1.5s;
   }
 }
 
@@ -474,5 +511,47 @@ html[data-announcement="dismissed"] .announcement-bar {
   from {
     transform: translateY(10px);
   }
+}
+
+/* Dark mode baseline fallbacks (specificity 0,1,1 so explicit dark:* utilities at 0,2,0 always win) */
+html.dark :where(.bg-white:not([data-theme-fixed]):not([data-theme-fixed] *):not(.sw-btn-primary):not(.sw-btn-primary *)) {
+  background-color: var(--bg-canvas);
+}
+
+html.dark :where(.bg-\[\#FAFAFB\], .bg-\[\#F8F9FB\], .bg-\[\#F4F4F5\], .bg-\[\#F4F4F6\], .bg-\[\#F2F3F5\], .bg-\[\#F4F4F2\], .bg-\[\#EFECE6\]):not([data-theme-fixed]):not([data-theme-fixed] *) {
+  background-color: var(--bg-surface);
+}
+
+html.dark :where(.text-black, .text-\[\#0E0E11\], .text-\[\#0B0B0E\], .text-\[\#0A0A0A\], .text-\[\#121212\], .text-\[\#18181B\], .text-\[\#0E172A\]):not([data-theme-fixed]):not([data-theme-fixed] *) {
+  color: var(--ink-primary);
+}
+
+html.dark :where(.text-\[\#27272A\], .text-\[\#3F3F46\], .text-\[\#444444\], .text-\[\#52525B\], .text-\[\#555555\]):not([data-theme-fixed]):not([data-theme-fixed] *) {
+  color: var(--ink-secondary);
+}
+
+html.dark :where(.text-\[\#66666E\], .text-\[\#6B6B76\], .text-\[\#6E6D77\], .text-\[\#71717A\], .text-\[\#838383\]):not([data-theme-fixed]):not([data-theme-fixed] *) {
+  color: var(--ink-muted);
+}
+
+html.dark :where(.border-black\/8, .border-black\/10, .border-black\/15, .border-black\/20, .border-black\/30, .border-black\/45, .border-black\/50, .border-\[\#D4D8DD\]):not([data-theme-fixed]):not([data-theme-fixed] *) {
+  border-color: var(--border-subtle);
+}
+
+html.dark :where(.divide-black\/10):not([data-theme-fixed]):not([data-theme-fixed] *) > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--border-subtle);
+}
+
+html.dark :where(input, textarea, select):not([data-theme-fixed]):not([data-theme-fixed] *) {
+  color: var(--ink-primary);
+}
+
+html.dark :where(input::placeholder, textarea::placeholder):not([data-theme-fixed]):not([data-theme-fixed] *) {
+  color: var(--ink-muted);
+}
+
+html.dark :where(select option) {
+  background-color: #0e131f;
+  color: #f5f7fb;
 }
 

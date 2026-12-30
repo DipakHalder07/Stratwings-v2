@@ -161,13 +161,13 @@ export function WorkSubNav({ active, allCount, children }: WorkSubNavProps) {
         >
           <ul
             ref={listRef}
-            className="relative flex w-fit items-center gap-0.5 rounded-full bg-[#F4F4F5] p-1"
+            className="relative flex w-fit items-center gap-0.5 rounded-full bg-[#F4F4F5] p-1 dark:bg-[#141926]"
           >
-            {/* Sliding active white pill */}
+            {/* Sliding active pill */}
             <span
               ref={pillRef}
               aria-hidden="true"
-              className="pointer-events-none absolute top-1 bottom-1 left-0 rounded-full bg-white opacity-0 shadow-[0_1px_3px_rgb(0_0_0/0.08),0_1px_2px_rgb(0_0_0/0.04)]"
+              className="pointer-events-none absolute top-1 bottom-1 left-0 rounded-full bg-white opacity-0 shadow-[0_1px_3px_rgb(0_0_0/0.08),0_1px_2px_rgb(0_0_0/0.04)] dark:bg-[#263149] dark:ring-1 dark:ring-white/12 dark:shadow-[0_2px_8px_rgb(0_0_0/0.45)]"
             />
             {PORTFOLIO_LINKS.map((item) => {
               const isActive = item.key === active;
@@ -183,20 +183,22 @@ export function WorkSubNav({ active, allCount, children }: WorkSubNavProps) {
                     className={cn(
                       "relative z-10 flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-sm outline-none sm:px-3 cursor-pointer select-none",
                       isActive
-                        ? "text-[#0A0A0A]"
-                        : "text-[#52525B] hover:text-[#0A0A0A]"
+                        ? "text-[#0A0A0A] dark:text-white"
+                        : "text-[#52525B] hover:text-[#0A0A0A] dark:text-[#9AA4B8] dark:hover:text-white"
                     )}
                   >
                     <Icon
                       className={cn(
                         "size-3.5 shrink-0 stroke-[1.75]",
-                        isActive ? "text-[#0A0A0A]" : "text-[#52525B]"
+                        isActive
+                          ? "text-[#0A0A0A] dark:text-white"
+                          : "text-[#52525B] dark:text-[#9AA4B8]"
                       )}
                       aria-hidden="true"
                     />
                     <span>{item.label}</span>
                     {typeof count === "number" ? (
-                      <span className="text-xs tabular-nums text-[#71717A]">
+                      <span className="text-xs tabular-nums text-[#71717A] dark:text-[#7D879C]">
                         {count}
                       </span>
                     ) : null}

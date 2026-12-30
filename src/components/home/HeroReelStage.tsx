@@ -36,7 +36,7 @@ export function HeroReelStage({ showreel }: HeroReelStageProps) {
 
   return (
     <div className="relative mx-auto w-full max-w-[348px] sm:max-w-[350px] lg:mx-0 lg:max-w-[360px]">
-      <div className="relative z-10 aspect-[9/16] w-full overflow-hidden rounded-[24px] bg-[#EFECE6] ring-1 ring-black/8 shadow-[0_28px_64px_-20px_rgba(14,14,17,0.22)]">
+      <div className="relative z-10 aspect-[9/16] w-full overflow-hidden rounded-tl-[72px] rounded-tr-[14px] rounded-br-[72px] rounded-bl-[14px] bg-[#EFECE6] ring-1 ring-black/8 shadow-[0_28px_64px_-20px_rgba(14,14,17,0.22)] sm:rounded-tl-[84px] sm:rounded-tr-[16px] sm:rounded-br-[84px] sm:rounded-bl-[16px] dark:bg-[#0E131F] dark:ring-white/12 dark:shadow-[0_28px_64px_-20px_rgba(0,0,0,0.75)]">
         {!posterReady ? (
           <LogoSkeleton
             tone="dark"

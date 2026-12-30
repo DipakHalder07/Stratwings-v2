@@ -146,7 +146,7 @@ export function ReelsShowcaseSection({ reels }: ReelsShowcaseSectionProps) {
                   type="button"
                   onClick={() => nudgeRail(-1)}
                   aria-label="Scroll reels left"
-                  className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-black/15 bg-white text-ink shadow-sm hover:border-black/40 hover:bg-[#F4F4F6]"
+                  className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-black/15 bg-white text-ink shadow-sm hover:border-black/40 hover:bg-[#F4F4F6] dark:border-white/15 dark:bg-[#111624] dark:hover:border-white/35 dark:hover:bg-[#182035]"
                 >
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -154,7 +154,7 @@ export function ReelsShowcaseSection({ reels }: ReelsShowcaseSectionProps) {
                   type="button"
                   onClick={() => nudgeRail(1)}
                   aria-label="Scroll reels right"
-                  className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-black/15 bg-white text-ink shadow-sm hover:border-black/40 hover:bg-[#F4F4F6]"
+                  className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-black/15 bg-white text-ink shadow-sm hover:border-black/40 hover:bg-[#F4F4F6] dark:border-white/15 dark:bg-[#111624] dark:hover:border-white/35 dark:hover:bg-[#182035]"
                 >
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -190,7 +190,7 @@ export function ReelsShowcaseSection({ reels }: ReelsShowcaseSectionProps) {
             type="button"
             onClick={() => nudgeRail(-1)}
             aria-label="Scroll reels left"
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-black/15 bg-white text-ink shadow-sm"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-black/15 bg-white text-ink shadow-sm dark:border-white/15 dark:bg-[#111624]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -198,7 +198,7 @@ export function ReelsShowcaseSection({ reels }: ReelsShowcaseSectionProps) {
             type="button"
             onClick={() => nudgeRail(1)}
             aria-label="Scroll reels right"
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-black/15 bg-white text-ink shadow-sm"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-black/15 bg-white text-ink shadow-sm dark:border-white/15 dark:bg-[#111624]"
           >
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>

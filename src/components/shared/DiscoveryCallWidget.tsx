@@ -348,7 +348,7 @@ export function DiscoveryCallWidget() {
           ref={popupRef}
           role="dialog"
           aria-label="Book your 1-1 Discovery call"
-          className="mb-3 w-[352px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-[18px] border border-black/10 bg-white text-black shadow-[0_24px_60px_-16px_rgba(14,14,17,0.22),0_4px_14px_-4px_rgba(14,14,17,0.08)]"
+          className="mb-3 w-[352px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-[18px] border border-black/10 bg-white text-black shadow-[0_24px_60px_-16px_rgba(14,14,17,0.22),0_4px_14px_-4px_rgba(14,14,17,0.08)] dark:border-white/12 dark:bg-[#0F1422] dark:text-white dark:shadow-[0_24px_60px_-16px_rgba(0,0,0,0.75)]"
         >
           {/* Host Profile Header */}
           <div
@@ -370,7 +370,7 @@ export function DiscoveryCallWidget() {
                 </div>
                 <span
                   aria-label="Available now"
-                  className="absolute -top-0.5 right-0 h-3 w-3 rounded-full border-2 border-white bg-[#16A34A]"
+                  className="absolute -top-0.5 right-0 h-3 w-3 rounded-full border-2 border-white bg-[#16A34A] dark:border-[#0F1422]"
                 />
               </div>
               <div>
@@ -433,8 +433,8 @@ export function DiscoveryCallWidget() {
                         onClick={() => setSelectedDateIso(d.iso)}
                         className={`flex cursor-pointer flex-col items-center justify-center rounded-[12px] py-2.5 text-center ${
                           selected
-                            ? "border-2 border-[#2257EB] bg-[#2257EB]/[0.05] text-black"
-                            : "border border-black/15 bg-white text-black hover:border-black/40"
+                            ? "border-2 border-[#2257EB] bg-[#2257EB]/[0.05] text-black dark:border-[#3B82F6] dark:bg-[#2257EB]/20 dark:text-white"
+                            : "border border-black/15 bg-white text-black hover:border-black/40 dark:border-white/15 dark:bg-[#151B2D] dark:text-white dark:hover:border-white/35"
                         }`}
                       >
                         <span className="text-[12px] font-medium text-[#555555]">{d.weekday}</span>

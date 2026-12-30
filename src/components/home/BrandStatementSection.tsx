@@ -65,7 +65,7 @@ export function BrandStatementSection() {
       {/* Subtle geometric line-art watermark */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[28%] bottom-0 -z-10 overflow-hidden opacity-55"
+        className="pointer-events-none absolute inset-x-0 top-[28%] bottom-0 -z-10 overflow-hidden text-[#E4E4E4] opacity-55 dark:text-white/10"
       >
         <svg
           ref={waveRef}
@@ -74,16 +74,16 @@ export function BrandStatementSection() {
           preserveAspectRatio="xMidYMid slice"
           className="h-full w-[calc(100%+120px)] -ml-[60px] will-change-transform"
         >
-          <line x1="0" y1="150" x2="1800" y2="150" stroke="#E4E4E4" strokeWidth="1.2" />
-          <circle cx="190" cy="150" r="118" stroke="#E4E4E4" strokeWidth="1.2" />
-          <circle cx="460" cy="150" r="118" stroke="#E4E4E4" strokeWidth="1.2" />
+          <line x1="0" y1="150" x2="1800" y2="150" stroke="currentColor" strokeWidth="1.2" />
+          <circle cx="190" cy="150" r="118" stroke="currentColor" strokeWidth="1.2" />
+          <circle cx="460" cy="150" r="118" stroke="currentColor" strokeWidth="1.2" />
           <path
             d="M578 150C578 85 630 32 695 32C755 32 790 78 855 78C920 78 955 32 1015 32C1080 32 1132 85 1132 150C1132 215 1080 268 1015 268C955 268 920 222 855 222C790 222 755 268 695 268C630 268 578 215 578 150Z"
-            stroke="#E4E4E4"
+            stroke="currentColor"
             strokeWidth="1.2"
           />
-          <circle cx="1285" cy="150" r="118" stroke="#E4E4E4" strokeWidth="1.2" />
-          <circle cx="1555" cy="150" r="118" stroke="#E4E4E4" strokeWidth="1.2" />
+          <circle cx="1285" cy="150" r="118" stroke="currentColor" strokeWidth="1.2" />
+          <circle cx="1555" cy="150" r="118" stroke="currentColor" strokeWidth="1.2" />
         </svg>
       </div>
 
@@ -97,7 +97,7 @@ export function BrandStatementSection() {
           <div
             ref={arrowRef}
             aria-hidden="true"
-            className="mt-10 hidden size-44 text-black will-change-transform lg:block"
+            className="mt-10 hidden size-44 text-ink will-change-transform lg:block"
           >
             <svg viewBox="0 0 100 100" fill="none" className="size-full">
               <path

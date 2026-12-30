@@ -265,7 +265,7 @@ export function ContactForm() {
                       "flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[5px] border peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#2257EB]",
                       checked
                         ? "border-[#2257EB] bg-[#2257EB] text-white"
-                        : "border-black/30 bg-white text-transparent"
+                        : "border-black/30 bg-white text-transparent dark:border-white/30 dark:bg-[#0F1422]"
                     )}
                   >
                     <Check className="h-3 w-3 stroke-[3]" />

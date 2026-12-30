@@ -11,17 +11,17 @@ const buttonVariants = cva(
         primary:
           "sw-btn-primary overflow-hidden bg-gradient-to-r from-[#1D4ED8] via-[#2257EB] to-[#3B82F6] p-1.5 text-white",
         chrome:
-          "sw-btn-chrome isolate overflow-hidden text-[#0E172A]",
+          "sw-btn-chrome isolate overflow-hidden text-[#0E172A] dark:text-white",
         accent:
-          "sw-btn-chrome isolate overflow-hidden text-[#0E172A]",
+          "sw-btn-chrome isolate overflow-hidden text-[#0E172A] dark:text-white",
         dark:
           "sw-btn-primary overflow-hidden bg-gradient-to-r from-[#1D4ED8] via-[#2257EB] to-[#3B82F6] p-1.5 text-white",
         outline:
-          "sw-btn-liquid overflow-hidden border border-[#2257EB]/25 bg-white text-[#0E172A] hover:border-[#2257EB]/50",
+          "sw-btn-liquid overflow-hidden border border-[#2257EB]/25 bg-white text-[#0E172A] hover:border-[#2257EB]/50 dark:border-[#3B82F6]/45 dark:bg-[#0D1322] dark:text-white dark:hover:border-[#60A5FA]",
         outlineDark:
           "border border-white/25 bg-white/[0.06] text-white hover:border-white/50 hover:bg-white/[0.12]",
         subtle:
-          "bg-[#0A0A0A]/[0.05] text-[#0A0A0A] hover:bg-[#0A0A0A]/[0.09]",
+          "bg-[#0A0A0A]/[0.05] text-[#0A0A0A] hover:bg-[#0A0A0A]/[0.09] dark:bg-white/[0.08] dark:text-white dark:hover:bg-white/[0.14]",
         ghost:
           "bg-transparent text-ink hover:bg-subtle/70",
         ghostDark:
@@ -153,7 +153,7 @@ function ChromeRimInner({ children }: { children: React.ReactNode }) {
       />
       <span
         aria-hidden="true"
-        className="sw-chrome-inner pointer-events-none absolute inset-[2px] z-[2] rounded-tl-[18px] rounded-tr-[3px] rounded-br-[18px] rounded-bl-[3px] bg-white"
+        className="sw-chrome-inner pointer-events-none absolute inset-[2px] z-[2] rounded-tl-[18px] rounded-tr-[3px] rounded-br-[18px] rounded-bl-[3px] bg-white dark:bg-[#0D1322]"
       />
       <span
         aria-hidden="true"
@@ -173,7 +173,7 @@ function LiquidWaveInner({ children }: { children: React.ReactNode }) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
       >
-        <span className="sw-liquid-fill absolute inset-0 bg-gradient-to-t from-[#BFDBFE] via-[#DBEAFE] to-[#EFF6FF] text-[#EFF6FF]">
+        <span className="sw-liquid-fill absolute inset-0 bg-gradient-to-t from-[#BFDBFE] via-[#DBEAFE] to-[#EFF6FF] text-[#EFF6FF] dark:from-[#1D4ED8] dark:via-[#2563EB] dark:to-[#3B82F6] dark:text-[#3B82F6]">
           <svg
             viewBox="0 0 240 24"
             preserveAspectRatio="none"
