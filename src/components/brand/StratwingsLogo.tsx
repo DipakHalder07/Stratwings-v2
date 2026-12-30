@@ -4,7 +4,7 @@ import * as React from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-export type StratwingsMarkTone = "dark" | "light" | "on-accent";
+export type StratwingsMarkTone = "dark" | "light" | "on-accent" | "mono";
 
 interface StratwingsMarkProps {
   tone?: StratwingsMarkTone;
@@ -18,7 +18,7 @@ const BOTTOM_WING_PATH =
   "M 37.105469 10.613281 C 37.660156 12.144531 38.035156 13.902344 38.066406 15.628906 C 38.097656 17.355469 37.832031 19.019531 37.332031 20.558594 C 37.316406 20.59375 37.316406 20.625 37.300781 20.65625 C 35.300781 26.441406 29.820312 30.773438 23.328125 30.972656 L 1.203125 31.367188 L 0.667969 1.199219 L 22.773438 0.804688 C 29.316406 0.769531 34.949219 4.835938 37.105469 10.613281 Z";
 
 const MARK_TONES: Record<
-  StratwingsMarkTone,
+  Exclude<StratwingsMarkTone, "mono">,
   {
     top: [string, string];
     center: [string, string];
@@ -44,10 +44,28 @@ const MARK_TONES: Record<
 
 /**
  * StratWings geometric folded-S monogram:
- * deep midnight-cobalt top wing, rich royal-blue center overlap, luminous sky-blue bottom wing.
+ * deep midnight-cobalt top wing, rich royal-blue center overlap, luminous sky-blue bottom wing
+ * (or classic monochrome black/translucent grey when `tone="mono"`).
  */
 export function StratwingsMark({ tone = "dark", className }: StratwingsMarkProps) {
   const uid = React.useId();
+
+  if (tone === "mono") {
+    return (
+      <svg
+        aria-hidden="true"
+        viewBox="37.5 1 40 47.5"
+        fill="none"
+        className={cn("shrink-0", className)}
+      >
+        <path d={TOP_WING_PATH} fill="#000000" />
+        <g transform="translate(38, 16)">
+          <path d={BOTTOM_WING_PATH} fill="#ABABAB" fillOpacity={0.61} />
+        </g>
+      </svg>
+    );
+  }
+
   const clipId = `${uid}-clip`;
   const topGradId = `${uid}-top`;
   const centerGradId = `${uid}-center`;

@@ -38,7 +38,7 @@ export function EditorialBanner({
           className="flex w-[43%] shrink-0 flex-col justify-between p-[5cqw] text-[#0E0E11]"
           style={{ backgroundColor: `color-mix(in srgb, ${accentHex} 12%, #FFFFFF)` }}
         >
-          <StratwingsMark className="h-[min(8cqw,64px)] w-[min(6.8cqw,54px)]" />
+          <StratwingsMark tone="mono" className="h-[min(8cqw,64px)] w-[min(6.8cqw,54px)]" />
           <div>
             <p className="font-display text-[min(5.8cqw,60px)] leading-[1.08] font-bold tracking-[-0.04em] text-balance">
               {heading}

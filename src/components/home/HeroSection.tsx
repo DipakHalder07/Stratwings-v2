@@ -101,7 +101,7 @@ export function HeroSection({ summaryLine, showreel }: HeroSectionProps) {
           {TICKER_PHRASES.map((phrase) => (
             <span key={phrase} className="flex items-center gap-[30px]">
               <StratwingsMark
-                tone="dark"
+                tone="mono"
                 className="h-auto w-7 shrink-0 animate-spin-slow md:w-9"
               />
               <span className="type-outline-marquee uppercase whitespace-nowrap">
