@@ -4,7 +4,7 @@ import * as React from "react";
 import { useSearchParams } from "next/navigation";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, MessageCircle } from "lucide-react";
+import { Check, CheckCircle2, MessageCircle } from "lucide-react";
 import { INDUSTRIES } from "@data/industries";
 import { SERVICES } from "@data/services";
 import { contactSchema, type ContactFormValues } from "@/lib/validation/forms";
@@ -63,7 +63,22 @@ export function ContactForm() {
     },
   });
 
-  const selectedService = useWatch({ control, name: "service" });
+  const selectedServiceRaw = useWatch({ control, name: "service" }) || "";
+  const selectedServices = React.useMemo(
+    () =>
+      selectedServiceRaw
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean),
+    [selectedServiceRaw]
+  );
+
+  const toggleService = (slug: string) => {
+    const next = selectedServices.includes(slug)
+      ? selectedServices.filter((item) => item !== slug)
+      : [...selectedServices, slug];
+    setValue("service", next.join(", "), { shouldValidate: true });
+  };
 
   const onSubmit = async (values: ContactFormValues) => {
     setServerError(null);
@@ -224,42 +239,53 @@ export function ContactForm() {
           </div>
         </div>
 
-        {/* Interactive Service Pill Selector (synced with #contact-service input) */}
-        <div className="pt-2">
-          <label
-            htmlFor="contact-service"
-            className="block text-[15px] font-medium text-black"
-          >
-            Which service are you most interested in? <span className="text-[#2257EB]">*</span>
-          </label>
+        {/* Multi-Select Service Checkbox Grid (synced with #contact-service input) */}
+        <fieldset className="pt-2">
+          <legend className="block text-[15px] font-medium text-black">
+            Which services are you interested in? <span className="text-[#2257EB]">*</span>
+          </legend>
           <input id="contact-service" type="hidden" {...register("service")} />
-          <div
-            role="radiogroup"
-            aria-label="Primary Service"
-            className="mt-3.5 flex flex-wrap gap-2.5"
-          >
+          <div className="mt-3.5 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
             {SERVICES.map((svc) => {
-              const active = selectedService === svc.slug;
+              const checked = selectedServices.includes(svc.slug);
               return (
-                <button
+                <label
                   key={svc.slug}
-                  type="button"
-                  role="radio"
-                  aria-checked={active}
-                  onClick={() => setValue("service", svc.slug, { shouldValidate: true })}
-                  className={cn(
-                    "rounded-full border px-4 py-2 text-sm cursor-pointer",
-                    active
-                      ? "border-[#2257EB] bg-gradient-to-r from-[#1D4ED8] to-[#3B82F6] font-medium text-white"
-                      : "border-[#2257EB]/20 bg-white text-[#0E172A] hover:border-[#2257EB]/50"
-                  )}
+                  className="inline-flex cursor-pointer items-center gap-3 select-none"
                 >
-                  {svc.title}
-                </button>
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => toggleService(svc.slug)}
+                    className="peer sr-only"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[5px] border peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#2257EB]",
+                      checked
+                        ? "border-[#2257EB] bg-[#2257EB] text-white"
+                        : "border-black/30 bg-white text-transparent"
+                    )}
+                  >
+                    <Check className="h-3 w-3 stroke-[3]" />
+                  </span>
+                  <span
+                    className={cn(
+                      "text-[15px] leading-snug",
+                      checked ? "font-medium text-black" : "text-[#27272A]"
+                    )}
+                  >
+                    {svc.title}
+                  </span>
+                </label>
               );
             })}
           </div>
-        </div>
+          {errors.service ? (
+            <p className="mt-2 text-xs text-accent-ink">{errors.service.message}</p>
+          ) : null}
+        </fieldset>
 
         <div className="grid gap-7 sm:grid-cols-2">
           <div>
