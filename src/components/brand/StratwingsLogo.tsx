@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -10,20 +11,40 @@ interface StratwingsMarkProps {
   className?: string;
 }
 
+const TOP_WING_PATH =
+  "M 39.542969 22.253906 C 39.015625 20.710938 38.671875 18.945312 38.671875 17.21875 C 38.671875 15.496094 38.964844 13.832031 39.492188 12.304688 C 39.507812 12.269531 39.507812 12.238281 39.523438 12.207031 C 41.628906 6.457031 47.183594 2.222656 53.679688 2.140625 L 75.804688 2.140625 L 75.804688 32.316406 L 53.695312 32.316406 C 47.152344 32.234375 41.597656 28.066406 39.542969 22.253906 Z";
+
+const BOTTOM_WING_PATH =
+  "M 37.105469 10.613281 C 37.660156 12.144531 38.035156 13.902344 38.066406 15.628906 C 38.097656 17.355469 37.832031 19.019531 37.332031 20.558594 C 37.316406 20.59375 37.316406 20.625 37.300781 20.65625 C 35.300781 26.441406 29.820312 30.773438 23.328125 30.972656 L 1.203125 31.367188 L 0.667969 1.199219 L 22.773438 0.804688 C 29.316406 0.769531 34.949219 4.835938 37.105469 10.613281 Z";
+
 const MARK_TONES: Record<
   StratwingsMarkTone,
-  { primaryFill: string; secondaryFill: string; secondaryOpacity: number }
+  { topFill: string; centerFill: string; bottomFill: string }
 > = {
-  dark: { primaryFill: "#000000", secondaryFill: "#ABABAB", secondaryOpacity: 0.61 },
-  light: { primaryFill: "#FFFFFF", secondaryFill: "#A9A7B2", secondaryOpacity: 0.62 },
-  "on-accent": { primaryFill: "#FFFFFF", secondaryFill: "#FFFFFF", secondaryOpacity: 0.62 },
+  dark: {
+    topFill: "#07112B",
+    centerFill: "#1747D6",
+    bottomFill: "#85C1FF",
+  },
+  light: {
+    topFill: "#102357",
+    centerFill: "#256EEB",
+    bottomFill: "#93C5FD",
+  },
+  "on-accent": {
+    topFill: "#07112B",
+    centerFill: "#4A93F2",
+    bottomFill: "#DBEAFE",
+  },
 };
 
 /**
- * Official StratWings geometric folded-S monogram (extracted from stratwings.com/assets/img/logo/logo-dark.svg).
+ * StratWings geometric folded-S monogram:
+ * very dark top wing, StratWings royal-blue center overlap, light blue bottom wing.
  */
 export function StratwingsMark({ tone = "dark", className }: StratwingsMarkProps) {
-  const { primaryFill, secondaryFill, secondaryOpacity } = MARK_TONES[tone];
+  const clipId = React.useId();
+  const { topFill, centerFill, bottomFill } = MARK_TONES[tone];
 
   return (
     <svg
@@ -32,16 +53,25 @@ export function StratwingsMark({ tone = "dark", className }: StratwingsMarkProps
       fill="none"
       className={cn("shrink-0", className)}
     >
-      <path
-        d="M 39.542969 22.253906 C 39.015625 20.710938 38.671875 18.945312 38.671875 17.21875 C 38.671875 15.496094 38.964844 13.832031 39.492188 12.304688 C 39.507812 12.269531 39.507812 12.238281 39.523438 12.207031 C 41.628906 6.457031 47.183594 2.222656 53.679688 2.140625 L 75.804688 2.140625 L 75.804688 32.316406 L 53.695312 32.316406 C 47.152344 32.234375 41.597656 28.066406 39.542969 22.253906 Z"
-        fill={primaryFill}
-      />
+      <defs>
+        <clipPath id={clipId}>
+          <path d={TOP_WING_PATH} />
+        </clipPath>
+      </defs>
+
+      {/* Top wing — very dark */}
+      <path d={TOP_WING_PATH} fill={topFill} />
+
+      {/* Bottom wing — light blue */}
       <g transform="translate(38, 16)">
-        <path
-          d="M 37.105469 10.613281 C 37.660156 12.144531 38.035156 13.902344 38.066406 15.628906 C 38.097656 17.355469 37.832031 19.019531 37.332031 20.558594 C 37.316406 20.59375 37.316406 20.625 37.300781 20.65625 C 35.300781 26.441406 29.820312 30.773438 23.328125 30.972656 L 1.203125 31.367188 L 0.667969 1.199219 L 22.773438 0.804688 C 29.316406 0.769531 34.949219 4.835938 37.105469 10.613281 Z"
-          fill={secondaryFill}
-          fillOpacity={secondaryOpacity}
-        />
+        <path d={BOTTOM_WING_PATH} fill={bottomFill} />
+      </g>
+
+      {/* Exact center intersection — royal blue */}
+      <g clipPath={`url(#${clipId})`}>
+        <g transform="translate(38, 16)">
+          <path d={BOTTOM_WING_PATH} fill={centerFill} />
+        </g>
       </g>
     </svg>
   );
@@ -56,8 +86,8 @@ interface StratwingsLogoProps {
 }
 
 /**
- * Official StratWings geometric folded-S monogram (extracted from stratwings.com/assets/img/logo/logo-dark.svg)
- * paired with the StratWings wordmark and smooth scroll-driven compact collapse.
+ * StratWings geometric folded-S monogram paired with the wordmark
+ * and smooth scroll-driven compact collapse.
  */
 export function StratwingsLogo({
   tone = "dark",
@@ -83,7 +113,6 @@ export function StratwingsLogo({
         className
       )}
     >
-      {/* Official StratWings Folded-S Emblem (true vector geometry) */}
       <StratwingsMark
         tone={tone}
         className={cn(
@@ -94,7 +123,6 @@ export function StratwingsLogo({
         )}
       />
 
-      {/* Smooth horizontal collapse into compact monogram on scroll */}
       <AnimatePresence initial={false}>
         {!compact ? (
           <motion.span
