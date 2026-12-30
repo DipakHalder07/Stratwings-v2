@@ -84,42 +84,42 @@
   }
 }
 
-/* Fluid Sora typography & spacing scale */
+/* Fluid Sora display & heading scale — unified to the Hero heading's medium weight & tight tracking */
 .type-hero {
   font-family: var(--font-display);
-  font-size: clamp(2.15rem, 3.755vw, 3.38rem);
-  line-height: 1.1;
-  letter-spacing: 0.01em;
-  font-weight: 700;
+  font-size: clamp(2.25rem, 3.75vw, 3.375rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 500;
 }
 
 .type-display-1 {
   font-family: var(--font-display);
-  font-size: clamp(2.05rem, 3.66vw, 3.29375rem);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  font-weight: 700;
+  font-size: clamp(2.125rem, 3.5vw, 3.125rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 500;
 }
 
 .type-display-2 {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.23vw, 2.91rem);
-  line-height: 1.14;
-  letter-spacing: -0.01em;
-  font-weight: 700;
+  font-size: clamp(1.875rem, 2.9vw, 2.625rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 500;
 }
 
 .type-display-3 {
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, 1.71vw, 1.54rem);
-  line-height: 1.5;
-  letter-spacing: 0;
-  font-weight: 600;
+  font-size: clamp(1.25rem, 1.65vw, 1.5rem);
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+  font-weight: 500;
 }
 
 .type-lead {
-  font-size: clamp(1rem, 1.3vw, 1.17rem);
-  line-height: 1.5;
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 1.55;
 }
 
 /* Outlined display stroke for hero kinetic ticker (24px -> 30px) */

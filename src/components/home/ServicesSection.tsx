@@ -150,7 +150,7 @@ export function ServicesSection() {
           </div>
 
           <div data-stack-content className="flex flex-col items-center will-change-transform">
-            <h2 className="max-w-[900px] font-display text-[34px] leading-[1.08] font-semibold tracking-[-0.035em] text-balance text-white sm:text-[52px] lg:text-[72px]">
+            <h2 className="max-w-[900px] font-display text-[34px] leading-[1.08] font-medium tracking-[-0.035em] text-balance text-white sm:text-[48px] lg:text-[62px]">
               <span>{pillar.headline}</span>
               <Link
                 href={pillar.href}

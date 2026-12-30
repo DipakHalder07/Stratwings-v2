@@ -24,7 +24,7 @@ export default async function JournalPage() {
         ])}
       />
       <section className="container-editorial relative z-[1] flex flex-col items-start bg-white pt-10 pb-8 sm:pt-14">
-        <h1 className="text-[28px] font-bold leading-[1.2] text-black sm:text-[37px] sm:leading-[1.3] lg:text-[48px] xl:leading-[1.2]">
+        <h1 className="type-hero text-ink">
           Blog
         </h1>
         <p data-gsap-hero-fade className="mt-3 max-w-2xl text-[15px] leading-[1.6] text-[#555555] sm:text-base">

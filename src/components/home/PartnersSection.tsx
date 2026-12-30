@@ -98,7 +98,7 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
                 <span className="flex h-16 items-center justify-center">
                   <PlatformLogo id={partner.id} />
                 </span>
-                <h3 className="font-display text-lg font-bold text-ink xl:text-xl">
+                <h3 className="font-display text-lg font-medium tracking-[-0.02em] text-ink xl:text-xl">
                   {partner.name}
                 </h3>
                 <p className="max-w-xs text-sm leading-relaxed text-ink">

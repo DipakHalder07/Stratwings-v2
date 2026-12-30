@@ -53,9 +53,7 @@ export default function VideosPortfolioPage() {
       ))}
       <section className="container-editorial relative z-[1] flex flex-col items-start bg-white pt-10 pb-5 sm:pt-14 sm:pb-6">
         <div className="overflow-hidden">
-          <h1
-            className="font-display text-[32px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0E0E11] sm:text-[42px] lg:text-[48px]"
-          >
+          <h1 className="type-hero text-ink">
             Videos.
           </h1>
         </div>

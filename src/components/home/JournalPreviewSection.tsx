@@ -50,10 +50,7 @@ export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
   return (
     <section ref={sectionRef} className="relative z-[1] bg-white py-16 md:py-24">
       <div className="container-editorial">
-        <h2
-          data-gsap-split
-          className="font-display text-[36px] font-bold leading-[1.1] text-ink sm:text-[42px] lg:text-[46.56px]"
-        >
+        <h2 data-gsap-split className="type-display-2 text-ink">
           Trending now
         </h2>
 
@@ -76,7 +73,7 @@ export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
           </Link>
 
           <div data-gsap-children className="flex flex-col items-start">
-            <h3 className="font-display text-[32px] font-bold leading-[1.1] text-ink sm:text-[42px] xl:text-[52px]">
+            <h3 className="font-display text-[28px] font-medium leading-[1.12] tracking-[-0.03em] text-ink sm:text-[34px] xl:text-[38px]">
               <Link
                 href={`/wings-of-the-month/${latestEdition.slug}`}
                 data-cursor-text="Read Edition"
@@ -104,7 +101,7 @@ export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
         {/* Bottom 2-column Blog articles strip cleanly separated from Wings of the Month */}
         <div className="mt-12 border-t border-[#D4D8DD] pt-8 md:mt-14">
           <div data-gsap-reveal className="mb-4 flex items-end justify-between gap-4">
-            <h3 className="font-display text-xl font-bold text-ink sm:text-2xl">
+            <h3 className="type-display-3 text-ink">
               From the Blog
             </h3>
             <Link
@@ -142,7 +139,7 @@ export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
                   />
 
                   <div className="min-w-0 flex-1">
-                    <h4 className="font-display text-lg font-bold leading-snug text-ink sm:text-xl">
+                    <h4 className="font-display text-lg font-medium leading-snug tracking-[-0.02em] text-ink sm:text-xl">
                       {post.title}
                     </h4>
                     <p className="mt-1.5 text-xs font-medium text-ink-muted">

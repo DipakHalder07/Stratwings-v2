@@ -115,7 +115,7 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
         {/* Left 1/3 column aligned with WorkingAtStratwingsSection heading spine */}
         <div className="lg:col-span-4 lg:pr-6">
-          <h2 data-gsap-split className="font-display text-[32px] font-bold leading-[1.14] tracking-[-0.025em] text-black sm:text-[38px] lg:text-[42px]">
+          <h2 data-gsap-split className="type-display-2 text-ink">
             Send your portfolio &amp; resume
           </h2>
           <p data-gsap-reveal className="mt-4 text-[15px] leading-[1.6] text-[#66666E]">

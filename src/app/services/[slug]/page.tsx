@@ -309,7 +309,7 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
           {/* Left Sticky Intro & Client Logo Grid */}
         <div className="w-full sm:w-1/2">
           <div className="sm:sticky sm:top-20">
-            <h1 className="text-[24px] font-bold capitalize leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]">
+            <h1 className="type-hero capitalize text-ink">
               {displayHeadline}
             </h1>
 

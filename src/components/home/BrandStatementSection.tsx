@@ -90,7 +90,7 @@ export function BrandStatementSection() {
       <div className="container-editorial relative flex flex-col gap-8 lg:flex-row lg:gap-0">
         {/* Left column: bold title + 176px scroll-rotated architectural arrow */}
         <div className="relative lg:w-[34%] lg:shrink-0">
-          <h2 data-gsap-split className="type-display-2 font-bold leading-[1.4] text-black">
+          <h2 data-gsap-split className="type-display-2 text-ink">
             What defines us
           </h2>
 
@@ -111,7 +111,7 @@ export function BrandStatementSection() {
 
         {/* Right column: two-tier manifesto copy + pill CTA */}
         <div className="flex flex-col items-start gap-8 lg:gap-10">
-          <h3 data-gsap-words className="type-display-3 font-semibold leading-[1.5] text-[#121212]">
+          <h3 data-gsap-words className="type-display-3 text-ink">
             We’re marketers, storytellers, designers, developers, and filmmakers
             focused on one thing: growing your brand.
           </h3>

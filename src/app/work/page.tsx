@@ -34,7 +34,7 @@ export default async function WorkPage() {
           <div className="container-editorial bg-white pb-16">
             {/* Real heading and links so crawlers get content before the client explorer loads */}
             <div className="pt-10 pb-5 sm:pt-14 sm:pb-6">
-              <h1 className="font-display text-[32px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0E0E11] sm:text-[42px] lg:text-[48px]">
+              <h1 className="type-hero text-ink">
                 Works.
               </h1>
             </div>

@@ -100,7 +100,7 @@ export function WorkingAtStratwingsSection() {
             <h2
               data-gsap-split
               id="working-at-stratwings-heading"
-              className="font-display text-[32px] font-bold leading-[1.14] tracking-[-0.025em] text-black sm:text-[38px] lg:text-[42px]"
+              className="type-display-2 text-ink"
             >
               What working at{" "}
               <span className="lg:block">Stratwings looks</span>{" "}

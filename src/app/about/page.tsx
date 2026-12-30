@@ -84,7 +84,7 @@ export default function AboutPage() {
         <section className="relative z-[1] px-5 pt-16 pb-10 sm:px-9 sm:pt-24 sm:pb-12 lg:px-[72px]">
           <div className="grid w-full grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
             <div className="lg:col-span-7">
-              <h1 className="font-display text-[34px] font-bold leading-[1.12] tracking-[-0.028em] text-black sm:text-[46px] lg:text-[54px]">
+              <h1 className="type-hero text-ink">
                 Built by people who care{" "}
                 <span className="sm:block">about the work</span>
               </h1>
@@ -117,7 +117,7 @@ export default function AboutPage() {
       {/* 3. Asymmetric 29% / 70% Mission Narrative Split */}
       <section className="relative z-[1] bg-white px-5 pt-6 pb-[5%] sm:px-9 sm:pt-10 lg:px-[72px]">
         <div className="flex w-full flex-col gap-[25px] md:flex-row md:gap-0">
-          <h2 data-gsap-split className="text-xl font-bold leading-[1.6] text-black md:w-[29%] md:shrink-0 lg:text-[26px]">
+          <h2 data-gsap-split className="type-display-3 text-ink md:w-[29%] md:shrink-0">
             Our mission: bringing flagship creative craft and measurable growth across India.
           </h2>
 

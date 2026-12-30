@@ -79,7 +79,7 @@ export default function ContactPage() {
       <section className="relative z-[1] bg-white">
         <div className="container-editorial flex flex-col-reverse gap-10 py-10 sm:py-14 lg:flex-row lg:gap-14 lg:py-16">
           <div className="w-full lg:w-[60%]">
-            <h1 className="font-display text-[30px] font-bold leading-[1.15] tracking-[-0.025em] text-ink sm:text-[38px]">
+            <h1 className="type-hero text-ink">
               Drop us a message
             </h1>
             <p data-gsap-hero-fade className="mt-3 text-base text-ink-secondary">

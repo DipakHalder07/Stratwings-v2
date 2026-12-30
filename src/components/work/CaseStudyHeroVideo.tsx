@@ -76,7 +76,7 @@ export function CaseStudyHeroVideo({
   return (
     <section className="container-editorial relative z-[1] grid gap-8 bg-white pt-8 pb-12 sm:pt-10 lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-16">
       <div className="lg:col-span-4">
-        <h1 className="font-display text-[28px] font-bold leading-[1.15] tracking-[-0.025em] text-ink sm:text-[34px]">
+        <h1 className="type-display-2 text-ink">
           {clientName}
         </h1>
         <p className="mt-3 text-[17px] leading-[1.5] text-ink-secondary">{headline}</p>

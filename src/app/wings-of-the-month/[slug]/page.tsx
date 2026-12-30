@@ -97,7 +97,7 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
             </Link>
           </div>
 
-          <h1 className="font-display text-[26px] font-bold leading-[1.2] text-black sm:text-[36px] md:text-[42px] lg:text-[48px]">
+          <h1 className="type-display-1 text-ink">
             {edition.title}
           </h1>
 
@@ -121,7 +121,7 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
 
           {/* Clean Centered Editorial Highlights Column */}
           <div className="mt-10 sm:px-[10%] md:mt-14 lg:mt-16">
-            <h2 data-gsap-split className="font-display text-[22px] font-bold leading-[1.3] text-black sm:text-[28px]">
+            <h2 data-gsap-split className="type-display-3 text-ink">
               {edition.introHeading}
             </h2>
             <p data-gsap-reveal className="mt-4 text-[15px] leading-[1.7] text-[#222222] sm:text-base">
@@ -297,7 +297,7 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
       >
         <div className="container-editorial">
           <div className="mb-8 flex items-end justify-between gap-4">
-            <h2 data-gsap-split className="font-display text-[24px] font-bold text-black sm:text-[32px]">
+            <h2 data-gsap-split className="type-display-2 text-ink">
               More Editions
             </h2>
             <Link

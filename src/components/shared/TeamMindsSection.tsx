@@ -505,7 +505,7 @@ export function TeamMindsSection({
 
         {/* Centered Headline, Subtitle & Primary Schedule CTA cradled between top arch & bottom wings */}
         <div className="absolute inset-x-0 top-[56%] z-20 mx-auto flex max-w-[460px] -translate-y-1/2 flex-col items-center px-4 text-center xl:top-[55%] xl:max-w-[540px]">
-          <Heading className="font-display text-[42px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0B0B0E] xl:text-[54px]">
+          <Heading className="type-display-2 text-ink">
             The minds behind
             <br />
             the work
@@ -558,7 +558,7 @@ export function TeamMindsSection({
         />
 
         <div className="absolute inset-x-0 bottom-14 z-20 mx-auto flex max-w-[430px] flex-col items-center px-6 text-center">
-          <Heading className="font-display text-[40px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0B0B0E]">
+          <Heading className="type-display-2 text-ink">
             The minds behind
             <br />
             the work
@@ -576,7 +576,7 @@ export function TeamMindsSection({
       {/* Mobile (<768px): Top Copy + 3-Col Staggered Portrait Wall */}
       <div className="container-editorial md:hidden">
         <div className="max-w-[460px]">
-          <Heading className="font-display text-[32px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0B0B0E]">
+          <Heading className="type-display-2 text-ink">
             The minds behind
             <br />
             the work
