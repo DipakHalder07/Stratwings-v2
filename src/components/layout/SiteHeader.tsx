@@ -167,7 +167,7 @@ export function SiteHeader({ services }: SiteHeaderProps) {
         <Link
           href="/"
           aria-label="Stratwings Home"
-          className="inline-flex h-[30px] shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="inline-flex h-9 shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           <StratwingsLogo tone="dark" size="md" showDot={false} />
         </Link>

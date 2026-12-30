@@ -119,15 +119,17 @@ export function StratwingsLogo({
   const prefersReducedMotion = useReducedMotion();
 
   const sizeClasses = {
-    sm: "text-lg tracking-[-0.03em]",
-    md: "text-[22px] tracking-[-0.04em]",
-    lg: "text-3xl sm:text-4xl tracking-[-0.04em]",
+    sm: "text-[20px] tracking-[-0.04em]",
+    md: "text-[24px] sm:text-[26px] tracking-[-0.045em]",
+    lg: "text-[34px] sm:text-[42px] tracking-[-0.045em]",
   }[size];
+
+  const wordmarkGap = size === "sm" ? 8 : size === "lg" ? 12 : 10;
 
   return (
     <span
       className={cn(
-        "inline-flex items-center font-display font-extrabold leading-none select-none",
+        "inline-flex items-center font-display font-bold leading-none select-none",
         sizeClasses,
         tone === "dark" ? "text-ink" : "text-on-dark",
         className
@@ -137,9 +139,9 @@ export function StratwingsLogo({
         tone={tone}
         className={cn(
           "transition-[width,height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-          size === "sm" && "h-5 w-4",
-          size === "md" && (compact ? "h-[26px] w-[22px]" : "h-[23px] w-[19px]"),
-          size === "lg" && "h-8 w-7"
+          size === "sm" && "h-6 w-5",
+          size === "md" && (compact ? "h-[30px] w-[26px]" : "h-[28px] w-[24px]"),
+          size === "lg" && "h-10 w-[34px]"
         )}
       />
 
@@ -148,7 +150,7 @@ export function StratwingsLogo({
           <motion.span
             key="stratwings-wordmark"
             initial={prefersReducedMotion ? false : { width: 0, opacity: 0, marginLeft: 0 }}
-            animate={{ width: "auto", opacity: 1, marginLeft: 8 }}
+            animate={{ width: "auto", opacity: 1, marginLeft: wordmarkGap }}
             exit={prefersReducedMotion ? undefined : { width: 0, opacity: 0, marginLeft: 0 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="inline-block overflow-hidden whitespace-nowrap"
