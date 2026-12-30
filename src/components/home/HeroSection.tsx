@@ -24,7 +24,7 @@ export function HeroSection({ summaryLine, showreel }: HeroSectionProps) {
   return (
     <section
       data-hero-section
-      className="relative isolate z-0 -mt-16 overflow-x-clip rounded-b-[1.25rem] bg-white pt-16 md:rounded-b-[3rem] lg:-mt-[67.6px] lg:pt-[67.6px]"
+      className="relative isolate z-0 -mt-16 overflow-x-clip bg-white pt-16 lg:-mt-[67.6px] lg:pt-[67.6px]"
     >
       <HeroWeatherBackground />
       <div className="container-editorial pt-8 pb-10 md:pt-12 md:pb-14 lg:pt-14 lg:pb-16">

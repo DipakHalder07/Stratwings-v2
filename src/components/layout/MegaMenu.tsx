@@ -58,8 +58,10 @@ export function MegaMenu({ activeMenu, onClose }: MegaMenuProps) {
       role="region"
       aria-label={`${shownMenu} menu`}
       className={cn(
-        "absolute inset-x-0 top-full z-40 hidden border-b border-line bg-white motion-safe:transition-opacity motion-safe:duration-150 lg:block",
-        isOpen ? "visible opacity-100" : "invisible opacity-0"
+        "absolute inset-x-0 top-full z-40 hidden bg-white motion-safe:transition-opacity motion-safe:duration-150 lg:block",
+        isOpen
+          ? "visible border-b border-line opacity-100"
+          : "pointer-events-none invisible border-b-0 opacity-0"
       )}
     >
       <div className="mx-auto flex w-full max-w-[1440px] items-start gap-8 px-[72px] pt-4 pb-10">

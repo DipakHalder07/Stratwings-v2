@@ -161,7 +161,7 @@ export function HeroWeatherBackground() {
       ref={containerRef}
       aria-hidden="true"
       data-scene={scene}
-      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-b-[1.25rem] md:rounded-b-[3rem]"
+      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
     >
       {/* Subtle permanent Stratwings royal-blue ambient top gradient */}
       <div

@@ -102,10 +102,10 @@ export function SiteHeader({ services }: SiteHeaderProps) {
     };
   }, [activeMenu, mobileOpen, setActiveMenu, setMobileOpen]);
 
-  // Track scroll state: transparent at page top, solid white background on scroll
+  // Track scroll state: completely transparent & borderless at page top, solid frosted white + border once scrolled
   React.useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 12);
+      setScrolled(window.scrollY > 48);
     };
 
     handleScroll();
@@ -154,9 +154,9 @@ export function SiteHeader({ services }: SiteHeaderProps) {
       ref={headerRef}
       onMouseLeave={scheduleClose}
       className={cn(
-        "sticky top-0 z-50 w-full motion-safe:transition-[background-color,border-color,box-shadow] motion-safe:duration-150",
+        "sticky top-0 z-50 w-full motion-safe:transition-[background-color,box-shadow] motion-safe:duration-150",
         hasOpenMenu || mobileOpen
-          ? "border-b border-transparent bg-white"
+          ? "border-b-0 bg-white shadow-none"
           : scrolled
             ? "border-b border-line/70 bg-white/95 backdrop-blur-md shadow-[0_6px_24px_-16px_rgba(14,14,17,0.12)]"
             : "border-b-0 bg-transparent shadow-none"
