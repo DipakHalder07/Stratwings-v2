@@ -158,8 +158,8 @@ export function SiteHeader({ services }: SiteHeaderProps) {
         hasOpenMenu || mobileOpen
           ? "border-b border-transparent bg-white"
           : scrolled
-            ? "border-b border-line/70 bg-white shadow-[0_6px_24px_-16px_rgba(14,14,17,0.12)]"
-            : "border-b border-transparent bg-transparent"
+            ? "border-b border-line/70 bg-white/95 backdrop-blur-md shadow-[0_6px_24px_-16px_rgba(14,14,17,0.12)]"
+            : "border-b-0 bg-transparent shadow-none"
       )}
     >
       <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between px-5 sm:px-9 lg:h-[67.6px] lg:px-[72px]">

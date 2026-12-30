@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Marquee } from "@/components/shared/Marquee";
 import { HeroReelStage } from "@/components/home/HeroReelStage";
+import { HeroVaporTitle } from "@/components/home/HeroVaporTitle";
+import { HeroWeatherBackground } from "@/components/home/HeroWeatherBackground";
 import { StratwingsMark } from "@/components/brand/StratwingsLogo";
 import { Button } from "@/components/ui/button";
 
@@ -21,23 +23,15 @@ const TICKER_PHRASES = [
 export function HeroSection({ summaryLine, showreel }: HeroSectionProps) {
   return (
     <section
-      className="relative z-0 overflow-x-clip rounded-b-[1.25rem] bg-white md:rounded-b-[3rem]"
+      className="relative isolate z-0 -mt-16 overflow-x-clip rounded-b-[1.25rem] bg-white pt-16 md:rounded-b-[3rem] lg:-mt-[67.6px] lg:pt-[67.6px]"
     >
+      <HeroWeatherBackground />
       <div className="container-editorial pt-8 pb-10 md:pt-12 md:pb-14 lg:pt-14 lg:pb-16">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Minimal Editorial Statement + CTAs */}
           <div className="flex flex-col justify-center gap-7 lg:col-span-7">
             <div className="space-y-4 md:space-y-5">
-              <h1
-                className="font-display text-[36px] font-medium leading-[1.08] tracking-[-0.035em] text-[#0E0E11] sm:text-[46px] lg:text-[54px]"
-              >
-                <span className="block text-balance">
-                  Digital marketing &amp; films
-                </span>
-                <span className="block text-balance text-[#71717A]">
-                  for brands ready to soar.
-                </span>
-              </h1>
+              <HeroVaporTitle />
 
               <p
                 data-gsap-hero-fade

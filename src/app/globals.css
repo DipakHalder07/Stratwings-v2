@@ -255,8 +255,93 @@ html[data-custom-cursor] [data-cursor-arrow] {
   .animate-marquee-reverse,
   .animate-spin-slow,
   .animate-skeleton-shimmer,
-  .animate-skeleton-mark {
+  .animate-skeleton-mark,
+  .hero-cloud,
+  .hero-sun,
+  .vapor-in,
+  .vapor-out {
     animation: none !important;
+  }
+}
+
+/* Poulo-matched character vaporize / materialize hero text animation */
+.vapor-in {
+  animation-name: vapor-in;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+}
+
+.vapor-out {
+  animation-name: vapor-out;
+  animation-timing-function: cubic-bezier(0.55, 0, 0.75, 0.4);
+  animation-fill-mode: both;
+}
+
+@keyframes vapor-in {
+  0% {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translate(var(--vapor-x, 0), 0.35em) scale(1.35);
+  }
+  60% {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: none;
+  }
+}
+
+@keyframes vapor-out {
+  0% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translate(var(--vapor-drift-x, 0.3em), var(--vapor-drift-y, -0.6em)) scale(1.2);
+  }
+}
+
+/* Poulo-matched 5-scene Hero Weather animations */
+.hero-cloud {
+  scale: var(--cloud-scale, 1);
+  animation: hero-cloud-drift linear infinite paused;
+}
+
+[data-scene="clouds"] .hero-cloud,
+[data-scene="sun"] .hero-cloud {
+  animation-play-state: running;
+}
+
+@keyframes hero-cloud-drift {
+  0% {
+    translate: -25vw;
+  }
+  to {
+    translate: 110vw;
+  }
+}
+
+.hero-sun {
+  animation: hero-sun-breathe 8s ease-in-out infinite alternate paused;
+}
+
+[data-scene="sun"] .hero-sun {
+  animation-play-state: running;
+}
+
+@keyframes hero-sun-breathe {
+  0% {
+    opacity: 0.85;
+    scale: 0.94;
+  }
+  to {
+    opacity: 1;
+    scale: 1.04;
   }
 }
 
