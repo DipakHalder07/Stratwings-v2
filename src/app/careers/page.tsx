@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { OPEN_ROLES } from "@data/careers";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { WorkingAtStratwingsSection } from "@/components/careers/WorkingAtStratwingsSection";
@@ -114,13 +114,9 @@ export default function CareersPage() {
               Brands, films, and websites, made at our Siliguri studio.
             </p>
             <div data-gsap-hero-fade className="mt-7 flex justify-center">
-              <a
-                href="#apply"
-                className="inline-flex h-12 items-center justify-center gap-2.5 rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-7 font-display text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] cursor-pointer"
-              >
-                <span>Apply Now</span>
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </a>
+              <Button asChild variant="primary" size="md">
+                <a href="#apply">Apply Now</a>
+              </Button>
             </div>
           </div>
         </section>

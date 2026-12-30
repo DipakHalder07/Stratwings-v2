@@ -2,9 +2,8 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { getGsap } from "@/lib/gsap";
 import { CAL_POPUP_ATTRS } from "@/lib/cal";
 import { cn } from "@/lib/utils";
@@ -515,14 +514,9 @@ export function TeamMindsSection({
             A crew of directors, cinematographers, editors and strategists bringing
             brand stories from first concept to final cut.
           </p>
-          <button
-            type="button"
-            {...CAL_POPUP_ATTRS}
-            className={cn(buttonVariants({ variant: "primary", size: "md" }), "mt-7")}
-          >
-            <span>Schedule a call</span>
-            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-          </button>
+          <Button type="button" variant="primary" size="md" {...CAL_POPUP_ATTRS} className="mt-7">
+            Schedule a call
+          </Button>
         </div>
       </div>
 
@@ -573,14 +567,9 @@ export function TeamMindsSection({
             A crew of directors, cinematographers, editors and strategists bringing
             brand stories from first concept to final cut.
           </p>
-          <button
-            type="button"
-            {...CAL_POPUP_ATTRS}
-            className={cn(buttonVariants({ variant: "primary", size: "md" }), "mt-6")}
-          >
-            <span>Schedule a call</span>
-            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-          </button>
+          <Button type="button" variant="primary" size="md" {...CAL_POPUP_ATTRS} className="mt-6">
+            Schedule a call
+          </Button>
         </div>
       </div>
 
@@ -652,14 +641,9 @@ export function TeamMindsSection({
         </div>
 
         <div className="relative z-10 mx-auto mt-6 flex max-w-[340px] justify-center">
-          <button
-            type="button"
-            {...CAL_POPUP_ATTRS}
-            className={cn(buttonVariants({ variant: "primary", size: "md" }))}
-          >
-            <span>Schedule a call</span>
-            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-          </button>
+          <Button type="button" variant="primary" size="md" {...CAL_POPUP_ATTRS}>
+            Schedule a call
+          </Button>
         </div>
       </div>
     </section>

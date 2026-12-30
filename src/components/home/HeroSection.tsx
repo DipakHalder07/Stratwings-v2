@@ -46,24 +46,24 @@ export function HeroSection({ summaryLine, showreel }: HeroSectionProps) {
 
             <div
               data-gsap-hero-fade
-              className="grid grid-cols-2 gap-2.5 pt-1 sm:flex sm:flex-wrap sm:items-center sm:gap-4"
+              className="grid grid-cols-2 gap-3 pt-1 sm:flex sm:flex-wrap sm:items-center sm:gap-3"
             >
               <Button
                 asChild
-                variant="primary"
-                size="lg"
-                className="w-full px-3 text-[13px] sm:w-auto sm:px-7 sm:text-[14.5px]"
+                variant="chrome"
+                size="md"
+                className="w-full px-5 text-[13px] sm:w-auto sm:text-sm"
               >
                 <Link href="/work">
-                  Explore Our Work
-                  <ArrowUpRight className="size-3.5 sm:size-4" aria-hidden="true" />
+                  <span>Explore Our Work</span>
+                  <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
                 </Link>
               </Button>
               <Button
                 asChild
                 variant="outline"
-                size="lg"
-                className="w-full px-3 text-[13px] sm:w-auto sm:px-7 sm:text-[14.5px]"
+                size="md"
+                className="w-full px-5 text-[13px] sm:w-auto sm:text-sm"
               >
                 <Link href="/contact">Book a Call</Link>
               </Button>

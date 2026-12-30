@@ -2,6 +2,24 @@
 
 import * as React from "react";
 import Link from "next/link";
+import {
+  Asterisk,
+  Component,
+  Film,
+  Globe,
+  LayoutGrid,
+  Sparkles,
+  type LucideIcon,
+} from "lucide-react";
+import {
+  BRAND_POST_PORTFOLIO,
+  COMMERCIAL_VIDEOS,
+  VERTICAL_REELS_PORTFOLIO,
+  WEBSITE_PORTFOLIO,
+} from "@data/portfolios";
+import { HOTEL_VIDEOS } from "@data/hotel-media";
+import { CLIENTS } from "@data/clients";
+import { DAILY_CREATIVITY_COUNT } from "@/components/work/DailyCreativityView";
 import { cn } from "@/lib/utils";
 
 export type ActivePortfolioSection =
@@ -19,75 +37,174 @@ interface WorkSubNavProps {
   children?: React.ReactNode;
 }
 
+const VIDEOS_COUNT =
+  COMMERCIAL_VIDEOS.length + VERTICAL_REELS_PORTFOLIO.length + HOTEL_VIDEOS.length;
+
 const PORTFOLIO_LINKS: Array<{
   key: ActivePortfolioSection;
   label: string;
   href: string;
+  icon: LucideIcon;
+  count?: number;
 }> = [
-  { key: "all", label: "All", href: "/work" },
-  { key: "videos", label: "Videos", href: "/work/videos" },
-  { key: "daily-creativity", label: "Daily Creativity", href: "/work?type=daily-creativity" },
-  { key: "casestudy", label: "Case Studies", href: "/work?type=casestudy" },
-  { key: "websites", label: "Websites", href: "/work/websites" },
-  { key: "brand-posts", label: "Brand Identity", href: "/work/brand-posts" },
+  { key: "all", label: "All", href: "/work", icon: Asterisk },
+  { key: "videos", label: "Videos", href: "/work/videos", icon: Film, count: VIDEOS_COUNT },
+  {
+    key: "daily-creativity",
+    label: "Daily Creativity",
+    href: "/work?type=daily-creativity",
+    icon: Sparkles,
+    count: DAILY_CREATIVITY_COUNT,
+  },
+  {
+    key: "casestudy",
+    label: "Case Studies",
+    href: "/work?type=casestudy",
+    icon: LayoutGrid,
+    count: CLIENTS.length,
+  },
+  {
+    key: "websites",
+    label: "Websites",
+    href: "/work/websites",
+    icon: Globe,
+    count: WEBSITE_PORTFOLIO.length,
+  },
+  {
+    key: "brand-posts",
+    label: "Brand Identity",
+    href: "/work/brand-posts",
+    icon: Component,
+    count: BRAND_POST_PORTFOLIO.length,
+  },
 ];
 
-/** Flat pills on phones, the site's standard buttons from `sm` up. */
-function workTabButtonClass(isActive: boolean): string {
-  return cn(
-    "inline-flex h-10 items-center justify-center rounded-full border px-3.5 text-[13px] font-medium whitespace-nowrap cursor-pointer sm:h-auto sm:text-sm sm:rounded-[10px] sm:px-6 sm:py-2.5 sm:leading-[1.4]",
-    isActive
-      ? "border-[#0E0E11] bg-[#0E0E11] text-white sm:border-[#2B2B31] sm:bg-gradient-to-b sm:from-[#2B2B31] sm:to-[#111114] sm:shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)]"
-      : "border-black/20 bg-white text-black hover:border-black sm:shadow-[0_2px_6px_-2px_rgba(0,0,0,0.06)]"
-  );
-}
+/** Preserves previous pill position across route transitions so the active pill glides continuously. */
+let lastPillRect: { left: number; width: number } | null = null;
 
-/** Work filters: one swipeable row that fades out at the right edge on phones, wrapped from `sm` up. */
+/** Segmented pill bar with smooth sliding active indicator and zero vertical shift across tabs. */
 export function WorkSubNav({ active, allCount, children }: WorkSubNavProps) {
+  const scrollWrapRef = React.useRef<HTMLDivElement>(null);
   const listRef = React.useRef<HTMLUListElement>(null);
+  const pillRef = React.useRef<HTMLSpanElement>(null);
 
-  // Later tabs start off-screen on phones, so bring the current one into the row
   React.useLayoutEffect(() => {
     const list = listRef.current;
-    const current = list?.querySelector<HTMLElement>("[aria-current]");
-    if (!list || !current) return;
-    const listBox = list.getBoundingClientRect();
-    const box = current.getBoundingClientRect();
-    list.scrollLeft += box.left - listBox.left - (listBox.width - box.width) / 2;
+    const pill = pillRef.current;
+    const current = list?.querySelector<HTMLElement>("[aria-current='page']");
+    if (!list || !pill || !current) return;
+
+    const targetLeft = current.offsetLeft;
+    const targetWidth = current.offsetWidth;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let rafId = 0;
+
+    const setImmediate = (left: number, width: number) => {
+      pill.style.transition = "none";
+      pill.style.width = `${width}px`;
+      pill.style.transform = `translate3d(${left}px, 0, 0)`;
+      pill.style.opacity = "1";
+    };
+
+    if (
+      lastPillRect &&
+      !reduceMotion &&
+      (lastPillRect.left !== targetLeft || lastPillRect.width !== targetWidth)
+    ) {
+      setImmediate(lastPillRect.left, lastPillRect.width);
+      // Force layout flush so browser animates cleanly from previous tab to current tab
+      void pill.offsetWidth;
+      rafId = window.requestAnimationFrame(() => {
+        pill.style.transition =
+          "transform 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1)";
+        pill.style.width = `${targetWidth}px`;
+        pill.style.transform = `translate3d(${targetLeft}px, 0, 0)`;
+      });
+    } else {
+      setImmediate(targetLeft, targetWidth);
+    }
+
+    lastPillRect = { left: targetLeft, width: targetWidth };
+
+    const scroller = scrollWrapRef.current;
+    if (scroller && scroller.scrollWidth > scroller.clientWidth) {
+      const targetScroll =
+        targetLeft - (scroller.clientWidth - targetWidth) / 2;
+      scroller.scrollTo({
+        left: Math.max(0, targetScroll),
+        behavior: reduceMotion ? "auto" : "smooth",
+      });
+    }
+
+    const onResize = () => {
+      const left = current.offsetLeft;
+      const width = current.offsetWidth;
+      setImmediate(left, width);
+      lastPillRect = { left, width };
+    };
+    window.addEventListener("resize", onResize);
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", onResize);
+    };
   }, [active]);
 
   return (
     <div className="container-editorial relative z-[1] bg-white">
       <nav
         aria-label="Work type"
-        className="flex flex-col gap-3 pt-2 pb-5 sm:flex-row sm:items-center sm:justify-between sm:py-4"
+        className="flex flex-col gap-3 pt-1 pb-6 lg:flex-row lg:items-center lg:justify-between lg:py-4 lg:pb-8"
       >
-        <ul
-          ref={listRef}
-          className="-mx-[5vw] flex items-center gap-2 overflow-x-auto pr-14 pl-[5vw] [mask-image:linear-gradient(to_right,black_calc(100%-3.5rem),transparent)] [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-2.5 sm:overflow-visible sm:px-0 sm:[mask-image:none] [&::-webkit-scrollbar]:hidden"
+        <div
+          ref={scrollWrapRef}
+          className="max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {PORTFOLIO_LINKS.map((item) => {
-            const isActive = item.key === active;
-            return (
-              <li key={item.key} className="shrink-0">
-                <Link
-                  href={item.href}
-                  scroll={item.href.startsWith("/work?") || item.key === "all" ? false : undefined}
-                  aria-current={isActive ? "page" : undefined}
-                  className={workTabButtonClass(isActive)}
-                >
-                  {item.label}
-                  {item.key === "all" ? (
-                    <span className={cn("ml-1", isActive ? "text-white/70" : "text-black/60")}>
-                      ({allCount})
-                    </span>
-                  ) : null}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-        {children}
+          <ul
+            ref={listRef}
+            className="relative flex w-fit items-center gap-0.5 rounded-full bg-[#0A0A0A]/[0.04] p-1"
+          >
+            {/* Sliding active white pill */}
+            <span
+              ref={pillRef}
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1 bottom-1 left-0 rounded-full bg-white opacity-0 shadow-[0_1px_3px_rgb(0_0_0/0.12)]"
+            />
+            {PORTFOLIO_LINKS.map((item) => {
+              const isActive = item.key === active;
+              const Icon = item.icon;
+              const count = item.key === "all" ? allCount : item.count;
+
+              return (
+                <li key={item.key} className="shrink-0">
+                  <Link
+                    href={item.href}
+                    scroll={false}
+                    aria-current={isActive ? "page" : undefined}
+                    className={cn(
+                      "relative z-10 flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-sm outline-none sm:px-3 cursor-pointer select-none",
+                      isActive
+                        ? "text-[#0A0A0A]"
+                        : "text-[#0A0A0A]/60 hover:text-[#0A0A0A]"
+                    )}
+                  >
+                    <Icon
+                      className="size-3.5 shrink-0 stroke-[1.75]"
+                      aria-hidden="true"
+                    />
+                    <span>{item.label}</span>
+                    {typeof count === "number" ? (
+                      <span className="text-xs tabular-nums text-[#0A0A0A]/45">
+                        {count}
+                      </span>
+                    ) : null}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        {children ? <div className="flex shrink-0 items-center gap-3">{children}</div> : null}
       </nav>
     </div>
   );

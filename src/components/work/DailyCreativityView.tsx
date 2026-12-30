@@ -66,6 +66,8 @@ const BANNER_SETS: BannerSet[] = [
   },
 ];
 
+export const DAILY_CREATIVITY_COUNT = BANNER_SETS.length;
+
 const WIDE = { cell: "lg:col-span-6", slide: "w-full lg:w-[calc((100%-0.75rem)/2)]" };
 const SINGLE = { cell: "lg:col-span-4", slide: "w-full" };
 const LAST = {

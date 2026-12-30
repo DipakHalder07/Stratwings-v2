@@ -25,18 +25,14 @@ export default function BrandPostsPortfolioPage() {
           { name: "Brand Identity & Social Posts", path: "/work/brand-posts" },
         ])}
       />
-      <section className="container-editorial relative z-[1] flex flex-col items-start bg-white pt-10 pb-8 sm:pt-14 sm:pb-10">
+      <section className="container-editorial relative z-[1] flex flex-col items-start bg-white pt-10 pb-5 sm:pt-14 sm:pb-6">
         <div className="overflow-hidden">
           <h1
-            className="text-[20px] font-bold capitalize leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]"
+            className="font-display text-[32px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0E0E11] sm:text-[42px] lg:text-[48px]"
           >
-            Brand Worlds, Editorial Feeds &amp; Social Systems
+            Brand Identity.
           </h1>
         </div>
-        <p className="mt-4 max-w-2xl text-sm leading-[1.6] text-[#444444] sm:text-base">
-          Visual identities, hospitality print collateral, bridal lookbooks, and high-saving social
-          campaigns crafted for unmistakable recall.
-        </p>
       </section>
 
       <WorkSubNav active="brand-posts" allCount={ALL_WORK.length} />

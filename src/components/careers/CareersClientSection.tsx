@@ -4,7 +4,7 @@ import * as React from "react";
 import { CheckCircle2, Upload } from "lucide-react";
 import type { CareerRole } from "@data/careers";
 import { SITE_CONFIG } from "@data/site";
-import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
+import { Button } from "@/components/ui/button";
 
 interface CareersClientSectionProps {
   roles: CareerRole[];
@@ -317,16 +317,14 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
               ) : null}
 
               <div className="sm:col-span-2">
-                <button
+                <Button
                   type="submit"
+                  variant="primary"
+                  size="md"
                   disabled={status === "submitting"}
-                  className="inline-flex h-12 items-center justify-center gap-2.5 rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-8 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] disabled:opacity-50 cursor-pointer"
                 >
-                  <span>
-                    {status === "submitting" ? "Uploading Application..." : "Submit Application"}
-                  </span>
-                  <ElongatedArrow />
-                </button>
+                  {status === "submitting" ? "Uploading Application..." : "Submit Application"}
+                </Button>
               </div>
             </form>
           )}

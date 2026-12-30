@@ -21,6 +21,7 @@ import { DailyCreativityView } from "@/components/work/DailyCreativityView";
 import { CaseStudyBanner } from "@/components/work/CaseStudyBanner";
 import { formatHeadline } from "@/lib/utils";
 import { WorkSubNav } from "@/components/work/WorkSubNav";
+import { Button } from "@/components/ui/button";
 import type { ClientCaseStudy } from "@/types/client";
 import type { IndustryItem } from "@/types/home";
 import type { ServiceDetail } from "@/types/service";
@@ -108,18 +109,18 @@ export function PortfolioExplorer({
     industries.find((i) => i.slug === activeIndustry)?.name ?? activeIndustry;
 
   const headingByTab: Record<WorkTab, string> = {
-    all: "Digital Marketing, Films & Campaigns",
-    "daily-creativity": "Our Work Is Bringing Ideas To Life",
-    casestudy: "Explore Our Latest Work",
+    all: "Works.",
+    "daily-creativity": "Daily Creativity.",
+    casestudy: "Case Studies.",
   };
 
   return (
     <GsapPageReveal className="bg-white text-black">
       {/* Minimal Editorial Title */}
-      <section className="container-editorial relative z-[1] flex flex-col items-start bg-white pt-10 pb-8 sm:pt-14 sm:pb-10">
+      <section className="container-editorial relative z-[1] flex flex-col items-start bg-white pt-10 pb-5 sm:pt-14 sm:pb-6">
         <div className="overflow-hidden">
           <h1
-            className="text-[20px] font-bold capitalize leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]"
+            className="font-display text-[32px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0E0E11] sm:text-[42px] lg:text-[48px]"
           >
             {headingByTab[activeTab]}
           </h1>
@@ -154,7 +155,7 @@ export function PortfolioExplorer({
       {/* Active Work View */}
       <section
         aria-label={headingByTab[activeTab]}
-        className="container-editorial relative z-[1] bg-white pb-16 md:pb-24"
+        className="container-editorial relative z-[1] min-h-[60vh] bg-white pb-16 md:pb-24"
       >
         {activeTab === "all" ? (
           <JustifiedFeed
@@ -262,13 +263,9 @@ function EmptyWorkState({ onReset }: { onReset: () => void }) {
       <p className="mx-auto mt-2 max-w-md text-sm text-[#3F3F46]">
         Reset the active filter to browse all StratWings case studies and creative campaigns.
       </p>
-      <button
-        type="button"
-        onClick={onReset}
-        className="mt-6 inline-flex items-center justify-center rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-7 py-3.5 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] cursor-pointer"
-      >
+      <Button type="button" variant="primary" size="md" onClick={onReset} className="mt-6">
         Show All Work
-      </button>
+      </Button>
     </div>
   );
 }

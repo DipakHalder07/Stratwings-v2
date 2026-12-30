@@ -144,7 +144,7 @@ export function BrandPostPortfolioView({
             Feed Creatives, Carousels &amp; Campaign Artwork
           </h2>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0 lg:flex-nowrap">
+          <div className="flex w-fit max-w-full flex-wrap items-center gap-0.5 rounded-full bg-[#0A0A0A]/[0.04] p-1 shrink-0 lg:flex-nowrap">
             {POST_FILTERS.map((tab) => {
               const active = filter === tab;
               return (
@@ -158,13 +158,19 @@ export function BrandPostPortfolioView({
                     setActiveCarousel(null);
                   }}
                   className={cn(
-                    "rounded-[10px] border px-4 py-2 text-xs font-medium cursor-pointer sm:text-sm",
+                    "relative flex h-8 items-center rounded-full px-3 text-sm cursor-pointer select-none",
                     active
-                      ? "border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)]"
-                      : "border-black/20 bg-white text-black shadow-[0_2px_6px_-2px_rgba(0,0,0,0.06)] hover:border-black"
+                      ? "text-[#0A0A0A]"
+                      : "text-[#0A0A0A]/60 hover:text-[#0A0A0A]"
                   )}
                 >
-                  {tab}
+                  {active ? (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.12)]"
+                    />
+                  ) : null}
+                  <span className="relative">{tab}</span>
                 </button>
               );
             })}

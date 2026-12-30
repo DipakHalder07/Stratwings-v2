@@ -33,9 +33,9 @@ export default async function WorkPage() {
         fallback={
           <div className="container-editorial bg-white pb-16">
             {/* Real heading and links so crawlers get content before the client explorer loads */}
-            <div className="py-12">
-              <h1 className="text-[20px] font-bold capitalize leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]">
-                Digital Marketing, Films &amp; Campaigns
+            <div className="pt-10 pb-5 sm:pt-14 sm:pb-6">
+              <h1 className="font-display text-[32px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0E0E11] sm:text-[42px] lg:text-[48px]">
+                Works.
               </h1>
             </div>
             <ul className="sr-only">

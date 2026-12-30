@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { CAL_POPUP_ATTRS } from "@/lib/cal";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
@@ -97,21 +97,13 @@ export default function AboutPage() {
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    {...CAL_POPUP_ATTRS}
-                    className="inline-flex h-12 items-center justify-center gap-2.5 rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-6 font-display text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] cursor-pointer"
-                  >
-                    <span>Book a Call</span>
-                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  </button>
+                  <Button type="button" variant="primary" size="md" {...CAL_POPUP_ATTRS}>
+                    Book a Call
+                  </Button>
 
-                  <Link
-                    href="/careers"
-                    className="inline-flex h-12 items-center justify-center rounded-[10px] border border-black/15 bg-white px-6 font-display text-sm font-medium text-black hover:border-black cursor-pointer"
-                  >
-                    View Open Positions
-                  </Link>
+                  <Button asChild variant="outline" size="md">
+                    <Link href="/careers">View Open Positions</Link>
+                  </Button>
                 </div>
               </div>
             </div>

@@ -472,7 +472,7 @@ export function AgencyDashboardClient() {
             <button
               type="submit"
               disabled={authSubmitting}
-              className="inline-flex h-12 w-full items-center justify-center rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-6 font-display text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] disabled:opacity-50 cursor-pointer"
+              className="inline-flex h-11 w-full items-center justify-center rounded-full bg-[#171717] px-6 font-display text-sm font-medium text-[#FAFAFA] hover:bg-[#262626] disabled:opacity-50 cursor-pointer"
             >
               {authSubmitting ? "Signing in..." : "Open Agency Dashboard"}
             </button>
@@ -770,7 +770,7 @@ export function AgencyDashboardClient() {
                 setManualDate(new Date().toISOString().slice(0, 10));
                 setShowAddBooking(true);
               }}
-              className="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[8px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-4 font-display text-xs font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] hover:from-[#36363D] hover:to-[#18181D] cursor-pointer"
+              className="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#171717] px-4 font-display text-xs font-medium text-[#FAFAFA] hover:bg-[#262626] cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Log Call</span>
@@ -908,7 +908,7 @@ export function AgencyDashboardClient() {
                   </button>
                   <button
                     type="submit"
-                    className="h-10 rounded-[8px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-5 text-xs font-medium text-white cursor-pointer"
+                    className="h-10 rounded-full bg-[#171717] px-5 text-xs font-medium text-[#FAFAFA] hover:bg-[#262626] cursor-pointer"
                   >
                     Save Call
                   </button>
@@ -1656,7 +1656,7 @@ export function AgencyDashboardClient() {
                   <button
                     type="submit"
                     disabled={savingSettings}
-                    className="inline-flex h-11 items-center justify-center rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-6 font-display text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D] disabled:opacity-50 cursor-pointer"
+                    className="inline-flex h-11 items-center justify-center rounded-full bg-[#171717] px-6 font-display text-sm font-medium text-[#FAFAFA] hover:bg-[#262626] disabled:opacity-50 cursor-pointer"
                   >
                     {savingSettings ? "Saving..." : "Save Widget Settings"}
                   </button>

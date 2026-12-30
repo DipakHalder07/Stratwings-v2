@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { getCalApi } from "@calcom/embed-react";
 import { Calendar, ChevronDown, X } from "lucide-react";
 import { SITE_CONFIG } from "@data/site";
+import { Button } from "@/components/ui/button";
 import { CAL_EMBED_CONFIG, CAL_NAMESPACE, toCalLink } from "@/lib/cal";
 import { getGsap } from "@/lib/gsap";
 import type { WidgetSettings } from "@/lib/agency/store";
@@ -423,13 +424,15 @@ export function DiscoveryCallWidget() {
 
               {/* Primary CTA Button */}
               <div data-widget-stagger>
-                <button
+                <Button
                   type="button"
+                  variant="primary"
+                  size="md"
                   onClick={() => void handleSchedule()}
-                  className="font-display mt-5 inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-[10px] border border-[#2B2B31] bg-gradient-to-b from-[#2B2B31] to-[#111114] px-5 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-8px_rgba(0,0,0,0.48)] hover:from-[#36363D] hover:to-[#18181D]"
+                  className="mt-5 w-full"
                 >
                   {settings.ctaLabel}
-                </button>
+                </Button>
               </div>
             </div>
           </div>

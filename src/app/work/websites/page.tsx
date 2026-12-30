@@ -24,12 +24,12 @@ export default function WebsitesPortfolioPage() {
           { name: "Websites", path: "/work/websites" },
         ])}
       />
-      <section className="container-editorial relative z-[1] flex flex-col items-start bg-white pt-10 pb-8 sm:pt-14 sm:pb-10">
+      <section className="container-editorial relative z-[1] flex flex-col items-start bg-white pt-10 pb-5 sm:pt-14 sm:pb-6">
         <div className="overflow-hidden">
           <h1
-            className="text-[20px] font-bold leading-[1.2] text-black sm:text-[37px] sm:leading-[1.4] md:text-[36px] lg:text-[48px] xl:leading-[1.3]"
+            className="font-display text-[32px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0E0E11] sm:text-[42px] lg:text-[48px]"
           >
-            Websites we&apos;ve built
+            Websites.
           </h1>
         </div>
       </section>
