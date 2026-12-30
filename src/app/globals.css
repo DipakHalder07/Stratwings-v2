@@ -358,7 +358,7 @@ html[data-custom-cursor] [data-cursor-arrow] {
 
   .sw-btn-chrome:hover .sw-chrome-inner,
   .sw-btn-chrome:focus-visible .sw-chrome-inner {
-    background-color: #f4f4f5;
+    background-color: #eff6ff;
   }
 
   .sw-liquid-fill {

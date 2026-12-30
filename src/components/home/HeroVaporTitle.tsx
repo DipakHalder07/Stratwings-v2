@@ -21,6 +21,15 @@ function getPhaseDurationMs(lines: readonly [string, string]): number {
   return 26 * lines.join("").length + 140 + 900;
 }
 
+function blueGradientHex(t: number): string {
+  // Smooth horizontal gradient from deep Stratwings royal blue (#1D4ED8) to bright azure (#3B82F6)
+  const clamped = Math.max(0, Math.min(1, t));
+  const r = Math.round(29 + (59 - 29) * clamped);
+  const g = Math.round(78 + (130 - 78) * clamped);
+  const b = Math.round(216 + (246 - 216) * clamped);
+  return `rgb(${r} ${g} ${b})`;
+}
+
 function VaporLines({
   lines,
   phase,
@@ -32,47 +41,61 @@ function VaporLines({
 
   return (
     <>
-      {lines.map((line, lineIdx) => (
-        <span
-          key={`${lineIdx}-${line}`}
-          className={cn("block text-balance", lineIdx === 1 && "text-[#71717A]")}
-        >
-          {line.split(" ").map((word, wordIdx) => (
-            <React.Fragment key={`${wordIdx}-${word}`}>
-              {wordIdx > 0 ? " " : null}
-              <span className="inline-block whitespace-nowrap">
-                {[...word].map((ch) => {
-                  const idx = charIndex++;
-                  const style: React.CSSProperties | undefined =
-                    phase === "still"
-                      ? undefined
-                      : ({
-                          "--vapor-x": `${((seededNoise(idx + 1) - 0.5) * 0.5).toFixed(2)}em`,
-                          "--vapor-drift-x": `${(0.1 + 0.5 * seededNoise(idx + 7)).toFixed(2)}em`,
-                          "--vapor-drift-y": `${(-0.35 - 0.55 * seededNoise(idx + 13)).toFixed(2)}em`,
-                          animationDuration: "900ms",
-                          animationDelay: `${Math.round(26 * idx + 140 * seededNoise(idx + 3))}ms`,
-                        } as React.CSSProperties);
+      {lines.map((line, lineIdx) => {
+        const lineLen = Math.max(1, line.replace(/\s+/g, "").length - 1);
+        let lineCharPos = 0;
 
-                  return (
-                    <span
-                      key={idx}
-                      className={cn(
-                        "inline-block",
-                        phase === "in" && "vapor-in",
-                        phase === "out" && "vapor-out"
-                      )}
-                      style={style}
-                    >
-                      {ch}
-                    </span>
-                  );
-                })}
-              </span>
-            </React.Fragment>
-          ))}
-        </span>
-      ))}
+        return (
+          <span
+            key={`${lineIdx}-${line}`}
+            className="block text-balance"
+          >
+            {line.split(" ").map((word, wordIdx) => (
+              <React.Fragment key={`${wordIdx}-${word}`}>
+                {wordIdx > 0 ? " " : null}
+                <span className="inline-block whitespace-nowrap">
+                  {[...word].map((ch) => {
+                    const idx = charIndex++;
+                    const posInLine = lineCharPos++;
+                    const colorStyle =
+                      lineIdx === 1
+                        ? { color: blueGradientHex(posInLine / lineLen) }
+                        : undefined;
+                    const animStyle =
+                      phase === "still"
+                        ? undefined
+                        : ({
+                            "--vapor-x": `${((seededNoise(idx + 1) - 0.5) * 0.5).toFixed(2)}em`,
+                            "--vapor-drift-x": `${(0.1 + 0.5 * seededNoise(idx + 7)).toFixed(2)}em`,
+                            "--vapor-drift-y": `${(-0.35 - 0.55 * seededNoise(idx + 13)).toFixed(2)}em`,
+                            animationDuration: "900ms",
+                            animationDelay: `${Math.round(26 * idx + 140 * seededNoise(idx + 3))}ms`,
+                          } as React.CSSProperties);
+                    const style =
+                      colorStyle || animStyle
+                        ? ({ ...colorStyle, ...animStyle } as React.CSSProperties)
+                        : undefined;
+
+                    return (
+                      <span
+                        key={idx}
+                        className={cn(
+                          "inline-block",
+                          phase === "in" && "vapor-in",
+                          phase === "out" && "vapor-out"
+                        )}
+                        style={style}
+                      >
+                        {ch}
+                      </span>
+                    );
+                  })}
+                </span>
+              </React.Fragment>
+            ))}
+          </span>
+        );
+      })}
     </>
   );
 }

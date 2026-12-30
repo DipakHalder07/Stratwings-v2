@@ -153,7 +153,7 @@ void main() {
 }
 `;
 
-const LIGHT_STOPS = ["#ffffff", "#9aa0ad", "#ffffff"];
+const LIGHT_STOPS = ["#eff6ff", "#2257eb", "#60a5fa", "#eff6ff"];
 
 function hexToLinearRgb(hex: string): [number, number, number] {
   const clean = hex.replace("#", "");

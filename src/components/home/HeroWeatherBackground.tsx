@@ -163,6 +163,12 @@ export function HeroWeatherBackground() {
       data-scene={scene}
       className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-b-[1.25rem] md:rounded-b-[3rem]"
     >
+      {/* Subtle permanent Stratwings royal-blue ambient top gradient */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(ellipse_80%_65%_at_50%_-12%,rgba(34,87,235,0.14),rgba(59,130,246,0.06)_48%,transparent_76%)]"
+      />
+
       {/* Top 600px Atmospheric Canopy (Aurora, Sky + Drifting Clouds, Sun Orbs) */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[600px]">
         {/* Layer 1: Aurora WebGL2 Canvas */}
@@ -175,7 +181,7 @@ export function HeroWeatherBackground() {
           }`}
           style={{ transitionDuration: "1200ms" }}
         >
-          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(224_240_253),rgb(239_247_254/0.7)_45%,transparent)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(212_232_255),rgb(235_245_255/0.75)_45%,transparent)]" />
           <div
             className={`absolute inset-0 transition-opacity duration-[1200ms] ${
               showSun ? "opacity-40" : "opacity-100"

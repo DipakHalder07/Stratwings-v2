@@ -38,8 +38,8 @@ export function JournalExplorer({ posts }: JournalExplorerProps) {
                 className={cn(
                   "rounded-full border px-4 py-2 text-xs font-medium cursor-pointer sm:text-sm",
                   active
-                    ? "border-[#171717] bg-[#171717] text-[#FAFAFA]"
-                    : "border-[#E5E5E5] bg-white text-[#0A0A0A] hover:border-[#A3A3A3]"
+                    ? "border-[#2257EB] bg-gradient-to-r from-[#1D4ED8] to-[#3B82F6] text-white"
+                    : "border-[#2257EB]/20 bg-white text-[#0E172A] hover:border-[#2257EB]/50"
                 )}
               >
                 {cat}

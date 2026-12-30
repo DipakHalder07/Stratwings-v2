@@ -9,15 +9,15 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "sw-btn-primary overflow-hidden bg-[#171717] p-1.5 text-[#FAFAFA]",
+          "sw-btn-primary overflow-hidden bg-gradient-to-r from-[#1D4ED8] via-[#2257EB] to-[#3B82F6] p-1.5 text-white",
         chrome:
-          "sw-btn-chrome isolate overflow-hidden text-[#0A0A0A]",
+          "sw-btn-chrome isolate overflow-hidden text-[#0E172A]",
         accent:
-          "sw-btn-chrome isolate overflow-hidden text-[#0A0A0A]",
+          "sw-btn-chrome isolate overflow-hidden text-[#0E172A]",
         dark:
-          "sw-btn-primary overflow-hidden bg-[#171717] p-1.5 text-[#FAFAFA]",
+          "sw-btn-primary overflow-hidden bg-gradient-to-r from-[#1D4ED8] via-[#2257EB] to-[#3B82F6] p-1.5 text-white",
         outline:
-          "sw-btn-liquid overflow-hidden border border-[#E5E5E5] bg-white text-[#0A0A0A]",
+          "sw-btn-liquid overflow-hidden border border-[#2257EB]/25 bg-white text-[#0E172A] hover:border-[#2257EB]/50",
         outlineDark:
           "border border-white/25 bg-white/[0.06] text-white hover:border-white/50 hover:bg-white/[0.12]",
         subtle:
@@ -99,7 +99,7 @@ function PrimarySwipeInner({
       <span
         aria-hidden="true"
         className={cn(
-          "sw-pill-capsule pointer-events-none absolute z-10 overflow-hidden rounded-full bg-[#F4F4F5] text-[#171717]",
+          "sw-pill-capsule pointer-events-none absolute z-10 overflow-hidden rounded-full bg-white text-[#2257EB]",
           insetClass
         )}
       >
@@ -140,7 +140,7 @@ function ChromeRimInner({ children }: { children: React.ReactNode }) {
     <>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-[-18%] z-0 w-[136%] rounded-[inherit] bg-[linear-gradient(105deg,#111_0%,#737373_14%,#fafafa_26%,#525252_38%,#0a0a0a_50%,#a3a3a3_64%,#fff_75%,#404040_87%,#111_100%)]"
+        className="pointer-events-none absolute inset-y-0 left-[-18%] z-0 w-[136%] rounded-[inherit] bg-[linear-gradient(105deg,#1e3a8a_0%,#2257eb_16%,#dbeafe_28%,#3b82f6_42%,#0f172a_54%,#60a5fa_68%,#eff6ff_78%,#1d4ed8_89%,#1e3a8a_100%)]"
       />
       <span
         aria-hidden="true"
@@ -168,7 +168,7 @@ function LiquidWaveInner({ children }: { children: React.ReactNode }) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
       >
-        <span className="sw-liquid-fill absolute inset-0 bg-[#E6F3FD] text-[#E6F3FD]">
+        <span className="sw-liquid-fill absolute inset-0 bg-gradient-to-t from-[#BFDBFE] via-[#DBEAFE] to-[#EFF6FF] text-[#EFF6FF]">
           <svg
             viewBox="0 0 240 24"
             preserveAspectRatio="none"

@@ -161,7 +161,7 @@ export function WorkSubNav({ active, allCount, children }: WorkSubNavProps) {
         >
           <ul
             ref={listRef}
-            className="relative flex w-fit items-center gap-0.5 rounded-full bg-[#0A0A0A]/[0.04] p-1"
+            className="relative flex w-fit items-center gap-0.5 rounded-full bg-[#2257EB]/[0.06] p-1"
           >
             {/* Sliding active white pill */}
             <span
@@ -188,7 +188,10 @@ export function WorkSubNav({ active, allCount, children }: WorkSubNavProps) {
                     )}
                   >
                     <Icon
-                      className="size-3.5 shrink-0 stroke-[1.75]"
+                      className={cn(
+                        "size-3.5 shrink-0 stroke-[1.75]",
+                        isActive ? "text-[#2257EB]" : "text-[#0A0A0A]/55"
+                      )}
                       aria-hidden="true"
                     />
                     <span>{item.label}</span>
