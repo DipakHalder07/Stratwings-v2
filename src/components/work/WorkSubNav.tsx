@@ -161,13 +161,13 @@ export function WorkSubNav({ active, allCount, children }: WorkSubNavProps) {
         >
           <ul
             ref={listRef}
-            className="relative flex w-fit items-center gap-0.5 rounded-full bg-[#2257EB]/[0.06] p-1"
+            className="relative flex w-fit items-center gap-0.5 rounded-full bg-[#F4F4F5] p-1"
           >
             {/* Sliding active white pill */}
             <span
               ref={pillRef}
               aria-hidden="true"
-              className="pointer-events-none absolute top-1 bottom-1 left-0 rounded-full bg-white opacity-0 shadow-[0_1px_3px_rgb(0_0_0/0.12)]"
+              className="pointer-events-none absolute top-1 bottom-1 left-0 rounded-full bg-white opacity-0 shadow-[0_1px_3px_rgb(0_0_0/0.08),0_1px_2px_rgb(0_0_0/0.04)]"
             />
             {PORTFOLIO_LINKS.map((item) => {
               const isActive = item.key === active;
@@ -184,19 +184,19 @@ export function WorkSubNav({ active, allCount, children }: WorkSubNavProps) {
                       "relative z-10 flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-sm outline-none sm:px-3 cursor-pointer select-none",
                       isActive
                         ? "text-[#0A0A0A]"
-                        : "text-[#0A0A0A]/60 hover:text-[#0A0A0A]"
+                        : "text-[#52525B] hover:text-[#0A0A0A]"
                     )}
                   >
                     <Icon
                       className={cn(
                         "size-3.5 shrink-0 stroke-[1.75]",
-                        isActive ? "text-[#2257EB]" : "text-[#0A0A0A]/55"
+                        isActive ? "text-[#0A0A0A]" : "text-[#52525B]"
                       )}
                       aria-hidden="true"
                     />
                     <span>{item.label}</span>
                     {typeof count === "number" ? (
-                      <span className="text-xs tabular-nums text-[#0A0A0A]/45">
+                      <span className="text-xs tabular-nums text-[#71717A]">
                         {count}
                       </span>
                     ) : null}
