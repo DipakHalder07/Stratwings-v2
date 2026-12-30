@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-display font-medium tracking-[-0.01em] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none",
+  "relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-tl-[20px] rounded-tr-[5px] rounded-br-[20px] rounded-bl-[5px] font-display font-medium tracking-[-0.01em] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none",
   {
     variants: {
       variant: {
@@ -28,7 +28,7 @@ const buttonVariants = cva(
           "bg-transparent text-on-dark hover:bg-white/[0.08]",
       },
       size: {
-        sm: "h-9 px-4 text-[13px]",
+        sm: "h-9 rounded-tl-[16px] rounded-tr-[4px] rounded-br-[16px] rounded-bl-[4px] px-4 text-[13px]",
         md: "h-11 px-5 text-sm",
         lg: "h-12 px-6 text-sm",
         icon: "h-10 w-10 rounded-full",
@@ -38,17 +38,17 @@ const buttonVariants = cva(
       {
         variant: ["primary", "dark"],
         size: "sm",
-        className: "h-9 p-1 text-[13px] [--pill-size:28px]",
+        className: "h-9 p-1 text-[13px] [--pill-size:28px] [--pill-inset:4px]",
       },
       {
         variant: ["primary", "dark"],
         size: "md",
-        className: "h-11 p-1.5 text-sm [--pill-size:32px]",
+        className: "h-11 p-1.5 text-sm [--pill-size:32px] [--pill-inset:6px]",
       },
       {
         variant: ["primary", "dark"],
         size: "lg",
-        className: "h-12 p-1.5 text-sm [--pill-size:36px]",
+        className: "h-12 p-1.5 text-sm [--pill-size:36px] [--pill-inset:6px]",
       },
     ],
     defaultVariants: {
@@ -86,6 +86,10 @@ function PrimarySwipeInner({
   size?: "sm" | "md" | "lg" | "icon" | null;
 }) {
   const insetClass = size === "sm" ? "inset-y-1 left-1" : "inset-y-1.5 left-1.5";
+  const capsuleRadius =
+    size === "sm"
+      ? "rounded-tl-[12px] rounded-tr-[2px] rounded-br-[12px] rounded-bl-[2px]"
+      : "rounded-tl-[14px] rounded-tr-[2px] rounded-br-[14px] rounded-bl-[2px]";
   const labelPadding =
     size === "sm"
       ? "pl-[36px] pr-3"
@@ -99,8 +103,9 @@ function PrimarySwipeInner({
       <span
         aria-hidden="true"
         className={cn(
-          "sw-pill-capsule pointer-events-none absolute z-10 overflow-hidden rounded-full bg-white text-[#2257EB]",
-          insetClass
+          "sw-pill-capsule pointer-events-none absolute z-10 overflow-hidden bg-white text-[#2257EB]",
+          insetClass,
+          capsuleRadius
         )}
       >
         <span className="sw-pill-single absolute inset-0 grid place-items-center">
@@ -148,11 +153,11 @@ function ChromeRimInner({ children }: { children: React.ReactNode }) {
       />
       <span
         aria-hidden="true"
-        className="sw-chrome-inner pointer-events-none absolute inset-[2px] z-[2] rounded-[inherit] bg-white"
+        className="sw-chrome-inner pointer-events-none absolute inset-[2px] z-[2] rounded-tl-[18px] rounded-tr-[3px] rounded-br-[18px] rounded-bl-[3px] bg-white"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-[2px] z-[3] rounded-[inherit] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(0,0,0,0.16)]"
+        className="pointer-events-none absolute inset-[2px] z-[3] rounded-tl-[18px] rounded-tr-[3px] rounded-br-[18px] rounded-bl-[3px] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(0,0,0,0.16)]"
       />
       <span className="relative z-10 inline-flex items-center justify-center gap-2">
         {children}

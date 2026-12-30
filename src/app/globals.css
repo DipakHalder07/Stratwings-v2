@@ -323,7 +323,7 @@ html[data-custom-cursor] [data-cursor-arrow] {
 
   .sw-btn-primary:hover .sw-pill-capsule,
   .sw-btn-primary:focus-visible .sw-pill-capsule {
-    width: calc(100% - 12px);
+    width: calc(100% - var(--pill-inset, 6px) * 2);
   }
 
   .sw-btn-primary:hover .sw-pill-single,
