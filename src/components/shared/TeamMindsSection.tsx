@@ -454,7 +454,7 @@ export function TeamMindsSection({
       className={cn("relative overflow-hidden bg-white py-14 md:py-0", className)}
     >
       {/* Desktop (>=1024px): 7-Column Staggered Mosaic with Bottom Wings */}
-      <div className="relative mx-auto hidden max-w-[1440px] px-3 lg:block lg:pb-12 xl:px-4 xl:pb-16">
+      <div className="container-editorial relative hidden lg:block lg:pb-12 xl:pb-16">
         <div
           style={{ gridTemplateColumns: "repeat(7, minmax(0, 1fr))" }}
           className="grid gap-3 xl:gap-3.5"
@@ -504,13 +504,13 @@ export function TeamMindsSection({
         />
 
         {/* Centered Headline, Subtitle & Primary Schedule CTA cradled between top arch & bottom wings */}
-        <div className="absolute inset-x-0 top-[56%] z-20 mx-auto flex max-w-[560px] -translate-y-1/2 flex-col items-center px-6 text-center xl:top-[55%]">
-          <Heading className="font-display text-[48px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0B0B0E] xl:text-[58px]">
+        <div className="absolute inset-x-0 top-[56%] z-20 mx-auto flex max-w-[460px] -translate-y-1/2 flex-col items-center px-4 text-center xl:top-[55%] xl:max-w-[540px]">
+          <Heading className="font-display text-[42px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0B0B0E] xl:text-[54px]">
             The minds behind
             <br />
             the work
           </Heading>
-          <p className="mt-4 max-w-[490px] text-[16px] leading-[1.55] text-[#71717A] xl:text-[17px]">
+          <p className="mt-4 max-w-[460px] text-[15px] leading-[1.55] text-[#71717A] xl:text-[17px]">
             A crew of directors, cinematographers, editors and strategists bringing
             brand stories from first concept to final cut.
           </p>
@@ -521,7 +521,7 @@ export function TeamMindsSection({
       </div>
 
       {/* Tablet (768px..1023px): Symmetrical 5-Column Staggered Arch with 3D Flips */}
-      <div className="relative mx-auto hidden h-[700px] max-w-5xl px-4 md:block lg:hidden">
+      <div className="container-editorial relative hidden h-[700px] md:block lg:hidden">
         <div className="grid grid-cols-5 gap-3">
           {TABLET_COLUMNS.map((col) => (
             <div key={col.id} className={cn("flex flex-col gap-3", col.offsetClass)}>
@@ -574,8 +574,8 @@ export function TeamMindsSection({
       </div>
 
       {/* Mobile (<768px): Top Copy + 3-Col Staggered Portrait Wall */}
-      <div className="px-5 md:hidden">
-        <div className="mx-auto max-w-[420px]">
+      <div className="container-editorial md:hidden">
+        <div className="max-w-[460px]">
           <Heading className="font-display text-[32px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0B0B0E]">
             The minds behind
             <br />
@@ -587,7 +587,7 @@ export function TeamMindsSection({
           </p>
         </div>
 
-        <div className="relative mx-auto mt-6 h-[430px] max-w-[420px] overflow-hidden">
+        <div className="relative mt-6 h-[430px] overflow-hidden">
           <div className="grid grid-cols-3 gap-2.5">
             {[
               { dir: "down" as const, items: [P.m01, P.m04, P.m07, P.m10, P.m13] },

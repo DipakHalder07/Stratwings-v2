@@ -99,7 +99,7 @@ function LogoRow({ logos, reverse = false }: { logos: ClientLogoItem[]; reverse?
   );
 }
 
-/** Two full-width rows of client logos gliding in opposite directions. */
+/** Two container-aligned rows of client logos gliding in opposite directions. */
 export function ClientLogosSection({ logos }: ClientLogosSectionProps) {
   return (
     <section aria-label="Brands we work with" className="relative z-[1] bg-white pb-8 md:pb-12">
@@ -117,10 +117,10 @@ export function ClientLogosSection({ logos }: ClientLogosSectionProps) {
           }
           className="mb-7 md:mb-10"
         />
-      </div>
-      <div data-gsap-children className="border-t border-line">
-        <LogoRow logos={logos.filter((_, idx) => idx % 2 === 0)} />
-        <LogoRow logos={logos.filter((_, idx) => idx % 2 === 1)} reverse />
+        <div data-gsap-children className="overflow-hidden border-x border-t border-line">
+          <LogoRow logos={logos.filter((_, idx) => idx % 2 === 0)} />
+          <LogoRow logos={logos.filter((_, idx) => idx % 2 === 1)} reverse />
+        </div>
       </div>
     </section>
   );
