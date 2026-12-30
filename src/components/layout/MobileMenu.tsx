@@ -50,7 +50,7 @@ const ABOUT_LINKS = [
   { label: "How We Work", href: "/about" },
   { label: "Our Culture", href: "/culture" },
   { label: "Meet The Team", href: "/team" },
-  { label: "Contact & Studio", href: "/contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const PANEL_EASE = [0.22, 1, 0.36, 1] as const;

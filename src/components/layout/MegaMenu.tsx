@@ -26,7 +26,7 @@ const MENU_LINKS: Record<MenuKey, { label: string; href: string; liveDot?: boole
     { label: "Our Culture", href: "/culture" },
     { label: "All Services", href: "/services" },
     { label: "Meet The Team", href: "/team" },
-    { label: "Contact & Studio", href: "/contact" },
+    { label: "Contact", href: "/contact" },
   ],
   resources: [
     { label: "Blog", href: "/journal" },
