@@ -9,15 +9,15 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "poulo-btn-primary overflow-hidden bg-[#171717] p-1.5 text-[#FAFAFA]",
+          "sw-btn-primary overflow-hidden bg-[#171717] p-1.5 text-[#FAFAFA]",
         chrome:
-          "poulo-btn-chrome isolate overflow-hidden text-[#0A0A0A]",
+          "sw-btn-chrome isolate overflow-hidden text-[#0A0A0A]",
         accent:
-          "poulo-btn-chrome isolate overflow-hidden text-[#0A0A0A]",
+          "sw-btn-chrome isolate overflow-hidden text-[#0A0A0A]",
         dark:
-          "poulo-btn-primary overflow-hidden bg-[#171717] p-1.5 text-[#FAFAFA]",
+          "sw-btn-primary overflow-hidden bg-[#171717] p-1.5 text-[#FAFAFA]",
         outline:
-          "poulo-btn-liquid overflow-hidden border border-[#E5E5E5] bg-white text-[#0A0A0A]",
+          "sw-btn-liquid overflow-hidden border border-[#E5E5E5] bg-white text-[#0A0A0A]",
         outlineDark:
           "border border-white/25 bg-white/[0.06] text-white hover:border-white/50 hover:bg-white/[0.12]",
         subtle:
@@ -99,18 +99,18 @@ function PrimarySwipeInner({
       <span
         aria-hidden="true"
         className={cn(
-          "poulo-pill-capsule pointer-events-none absolute z-10 overflow-hidden rounded-full bg-[#F4F4F5] text-[#171717]",
+          "sw-pill-capsule pointer-events-none absolute z-10 overflow-hidden rounded-full bg-[#F4F4F5] text-[#171717]",
           insetClass
         )}
       >
-        <span className="poulo-pill-single absolute inset-0 grid place-items-center">
+        <span className="sw-pill-single absolute inset-0 grid place-items-center">
           <DotChevron className={iconSize} />
         </span>
         <span className="absolute inset-0 flex items-center justify-around px-3">
           {TRAIL_STEPS.map((step, i) => (
             <span
               key={i}
-              className="poulo-pill-chevron inline-grid place-items-center"
+              className="sw-pill-chevron inline-grid place-items-center"
               style={
                 {
                   "--ch-op": step.op,
@@ -125,7 +125,7 @@ function PrimarySwipeInner({
       </span>
       <span
         className={cn(
-          "poulo-pill-label relative z-0 inline-flex items-center justify-center gap-2 whitespace-nowrap",
+          "sw-pill-label relative z-0 inline-flex items-center justify-center gap-2 whitespace-nowrap",
           labelPadding
         )}
       >
@@ -144,11 +144,11 @@ function ChromeRimInner({ children }: { children: React.ReactNode }) {
       />
       <span
         aria-hidden="true"
-        className="poulo-chrome-sheen pointer-events-none absolute inset-y-0 left-[-58%] z-[1] w-[52%] bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.55)_48%,transparent)] opacity-60 blur-[3px] mix-blend-screen"
+        className="sw-chrome-sheen pointer-events-none absolute inset-y-0 left-[-58%] z-[1] w-[52%] bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.55)_48%,transparent)] opacity-60 blur-[3px] mix-blend-screen"
       />
       <span
         aria-hidden="true"
-        className="poulo-chrome-inner pointer-events-none absolute inset-[2px] z-[2] rounded-[inherit] bg-white"
+        className="sw-chrome-inner pointer-events-none absolute inset-[2px] z-[2] rounded-[inherit] bg-white"
       />
       <span
         aria-hidden="true"
@@ -168,12 +168,12 @@ function LiquidWaveInner({ children }: { children: React.ReactNode }) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
       >
-        <span className="poulo-liquid-fill absolute inset-0 bg-[#E6F3FD] text-[#E6F3FD]">
+        <span className="sw-liquid-fill absolute inset-0 bg-[#E6F3FD] text-[#E6F3FD]">
           <svg
             viewBox="0 0 240 24"
             preserveAspectRatio="none"
             aria-hidden="true"
-            className="poulo-liquid-wave absolute -top-5 left-0 h-6 w-[200%]"
+            className="sw-liquid-wave absolute -top-5 left-0 h-6 w-[200%]"
           >
             <path
               d="M0 12C20 2 40 2 60 12s40 10 60 0 40-10 60 0 40 10 60 0v12H0Z"

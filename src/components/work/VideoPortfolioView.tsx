@@ -5,9 +5,9 @@ import type { CommercialVideoItem } from "@data/portfolios";
 import { isHotelVideo } from "@data/hotel-media";
 import type { VideoAsset } from "@/types/common";
 import {
-  CuetoneFeedCard,
-  type CuetoneCardSourceRect,
-} from "@/components/work/CuetoneFeedCard";
+  PortfolioFeedCard,
+  type PortfolioCardSourceRect,
+} from "@/components/work/PortfolioFeedCard";
 import { JustifiedFeed } from "@/components/work/JustifiedFeed";
 import { getReelFeedMeta } from "@/components/work/reel-meta";
 import {
@@ -82,7 +82,7 @@ export function VideoPortfolioView({
           ratioOf={posterRatio}
           isClosing={isHotelItem}
           renderItem={(item, idx) => (
-            <CuetoneFeedCard
+            <PortfolioFeedCard
               key={item.id}
               title={item.title}
               tag={item.tag}
@@ -94,7 +94,7 @@ export function VideoPortfolioView({
               imageHeight={item.video.poster.height}
               videoUrl={item.video.url}
               priority={idx < 4}
-              onSelect={(rect: CuetoneCardSourceRect) =>
+              onSelect={(rect: PortfolioCardSourceRect) =>
                 setActiveFilm({
                   video: item.video,
                   clientName: item.clientName,
@@ -106,7 +106,7 @@ export function VideoPortfolioView({
         />
       </section>
 
-      {/* Cuetone Fullscreen Cinema Theatre Player */}
+      {/* Fullscreen Cinema Theatre Player */}
       <FilmTheatreModal
         video={activeFilm?.video ?? null}
         clientName={activeFilm?.clientName}

@@ -14,21 +14,6 @@ export const contactSchema = z.object({
 
 export type ContactFormValues = z.infer<typeof contactSchema>;
 
-export const auditSchema = z.object({
-  brandTarget: z
-    .string()
-    .trim()
-    .min(3, "Enter your website URL or @instagram handle.")
-    .max(200),
-  email: z.string().trim().email("Please enter a valid work or personal email."),
-  goal: z.string().trim().min(3, "Please select or describe your primary growth goal.").max(200),
-  phone: z.string().trim().max(25).optional().or(z.literal("")),
-  notes: z.string().trim().max(1500).optional().or(z.literal("")),
-  website: z.string().max(0).optional(), // Honeypot field
-});
-
-export type AuditFormValues = z.infer<typeof auditSchema>;
-
 export const careersMetaSchema = z.object({
   role: z.string().trim().min(2, "Role is required.").max(120),
   name: z.string().trim().min(2, "Full name is required.").max(100),

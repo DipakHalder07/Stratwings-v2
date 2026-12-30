@@ -14,7 +14,7 @@ interface SolutionsAccordionProps {
 }
 
 /**
- * Schbang-matched minimal hairline accordion:
+ * Minimal hairline accordion:
  * Smoothly expands CSS grid rows on click and rotates the trailing chevron behind motion preferences,
  * with zero hover scale or movement.
  */

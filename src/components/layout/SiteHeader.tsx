@@ -16,7 +16,7 @@ interface SiteHeaderProps {
   services: ServiceDetail[];
 }
 
-/** Exact slender chevron matching Schbang live header SVG (viewBox 0 0 12 8) */
+/** Slender header dropdown chevron SVG (viewBox 0 0 12 8) */
 function NavChevron({ rotated }: { rotated: boolean }) {
   return (
     <svg

@@ -52,7 +52,7 @@ const P: Record<string, MosaicPhoto> = {
 const ALL_PORTRAITS: MosaicPhoto[] = Object.values(P);
 
 /**
- * 7-column Flowtrix-matched staggered arch top-to-bottom:
+ * 7-column staggered portrait arch top-to-bottom:
  * - Top edge: Col 1 & 7 open with full rounded top portraits; Col 2..6 open with staggered upward-fading ghost tiles.
  * - Mid arch: Cradles centered "The minds behind the work" + subtitle + "Schedule a call" CTA.
  * - Bottom wings: Col 1, Col 2, Col 6, and Col 7 extend smoothly below the CTA before feathering to white.
@@ -573,7 +573,7 @@ export function TeamMindsSection({
         </div>
       </div>
 
-      {/* Mobile (<768px): Flowtrix Pixel-Matched Top Copy + 3-Col Staggered Portrait Wall */}
+      {/* Mobile (<768px): Top Copy + 3-Col Staggered Portrait Wall */}
       <div className="px-5 md:hidden">
         <div className="mx-auto max-w-[420px]">
           <Heading className="font-display text-[32px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0B0B0E]">

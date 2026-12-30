@@ -28,7 +28,7 @@ function formatSeconds(sec: number): string {
 }
 
 /**
- * Fullscreen black cinema theatre player matching Cuetone's `.ft` player:
+ * Fullscreen black cinema theatre player:
  * FLIP-expands `.ft__box` smoothly from clicked preview card rect to full viewport,
  * with top bar (title + Close ×) and bottom bar (Play/Pause, tabular time, scrubber, Sound toggle).
  */
@@ -91,7 +91,7 @@ export function FilmTheatreModal({
     });
   }, [onClose, originRect]);
 
-  // Cuetone FLIP entrance from clicked card rect + keyboard controls
+  // FLIP entrance from clicked card rect + keyboard controls
   React.useEffect(() => {
     if (!video) return;
     isClosingRef.current = false;

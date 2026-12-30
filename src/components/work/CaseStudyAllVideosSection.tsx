@@ -4,9 +4,9 @@ import * as React from "react";
 import type { MediaAsset, VideoAsset } from "@/types/common";
 import { Lightbox } from "@/components/shared/Lightbox";
 import {
-  CuetoneFeedCard,
-  type CuetoneCardSourceRect,
-} from "@/components/work/CuetoneFeedCard";
+  PortfolioFeedCard,
+  type PortfolioCardSourceRect,
+} from "@/components/work/PortfolioFeedCard";
 import { JustifiedFeed } from "@/components/work/JustifiedFeed";
 import { getReelFeedMeta } from "@/components/work/reel-meta";
 import {
@@ -160,7 +160,7 @@ export function CaseStudyAllVideosSection({
         ratioOf={mediaRatio}
         renderItem={(item, idx) =>
           item.kind === "video" ? (
-            <CuetoneFeedCard
+            <PortfolioFeedCard
               key={item.id}
               title={item.title}
               tag={item.tag}
@@ -172,7 +172,7 @@ export function CaseStudyAllVideosSection({
               imageHeight={item.video.poster.height}
               videoUrl={item.video.url}
               priority={idx < 4}
-              onSelect={(rect: CuetoneCardSourceRect) =>
+              onSelect={(rect: PortfolioCardSourceRect) =>
                 setActiveFilm({
                   video: item.video,
                   originRect: rect,
@@ -180,7 +180,7 @@ export function CaseStudyAllVideosSection({
               }
             />
           ) : (
-            <CuetoneFeedCard
+            <PortfolioFeedCard
               key={item.id}
               title={item.title}
               tag={item.tag}

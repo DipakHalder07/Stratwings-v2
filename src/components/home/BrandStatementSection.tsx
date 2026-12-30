@@ -62,7 +62,7 @@ export function BrandStatementSection() {
       ref={sectionRef}
       className="relative isolate z-[1] overflow-hidden bg-white py-16 md:py-24 lg:py-[10%]"
     >
-      {/* Subtle geometric line-art watermark matching Schbang's architectural loops */}
+      {/* Subtle geometric line-art watermark */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-[28%] bottom-0 -z-10 overflow-hidden opacity-55"
@@ -109,7 +109,7 @@ export function BrandStatementSection() {
           </div>
         </div>
 
-        {/* Right column: two-tier manifesto copy + static pill CTA matching Schbang layout */}
+        {/* Right column: two-tier manifesto copy + pill CTA */}
         <div className="flex flex-col items-start gap-8 lg:gap-10">
           <h3 data-gsap-words className="type-display-3 font-semibold leading-[1.5] text-[#121212]">
             We’re marketers, storytellers, designers, developers, and filmmakers

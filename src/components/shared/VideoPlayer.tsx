@@ -17,7 +17,7 @@ interface VideoPlayerProps {
   autoPlayMutedLoop?: boolean;
   /** Clean edge-to-edge phone frame mode: no browser control bar, frosted minimal play button, zero badges/vignette */
   cleanPhoneFrame?: boolean;
-  /** Clean Schbang hero showreel mode: borderless edge-to-edge film without badges, gradient vignette, or captions */
+  /** Clean hero showreel mode: borderless edge-to-edge film without badges, gradient vignette, or captions */
   cleanCinemaHero?: boolean;
   /** Responsive aspect override when cleanCinemaHero is enabled */
   customAspectClass?: string;

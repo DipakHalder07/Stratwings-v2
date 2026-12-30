@@ -34,7 +34,7 @@ const REEL_CLIENT_BY_ID: Record<string, string> = {
 
 /**
  * Extracts consistent client name, clean card title, and hashtag for vertical Reels
- * shown inside Cuetone bento feed cards and the fullscreen FilmTheatreModal.
+ * shown inside portfolio feed cards and the fullscreen FilmTheatreModal.
  */
 export function getReelFeedMeta(reel: VideoAsset): ReelFeedMeta {
   const colonIdx = reel.title.indexOf(":");

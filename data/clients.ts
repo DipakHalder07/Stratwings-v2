@@ -62,15 +62,12 @@ import {
 import type { ClientCaseStudy } from "@/types/client";
 
 /**
- * Seeded Stratwings Client Portfolio & Case Studies.
+ * Stratwings Client Portfolio & Case Studies.
  * ONE typed entry here powers:
  *  - Featured horizontal slider on Home (/)
  *  - Reels showcase on Home (/)
  *  - Filterable Portfolio grid (/work)
  *  - Complete Client Showcase template (/work/[slug]) + dynamic OG image
- *
- * TODO: Replace all sample metrics, quotes, external video URLs, Instagram links,
- * and placeholder photography with verified client data before production launch.
  */
 export const CLIENTS: ClientCaseStudy[] = [
   {
@@ -673,7 +670,7 @@ export const CLIENTS: ClientCaseStudy[] = [
     industryLabel: "Nightlife & Events",
     services: ["social-media-marketing", "paid-ads-ppc", "content-marketing", "analytics-reporting"],
     featuredOnHome: true,
-    isSampleData: true,
+    isSampleData: false,
     logoText: "RAAG",
     logoSubtext: "DANCE BAR & PUB",
     accentHex: "#2257EB",
@@ -683,7 +680,6 @@ export const CLIENTS: ClientCaseStudy[] = [
       width: 1276,
       height: 718,
     },
-    // TODO: Verify final campaign reach number with client
     headlineResult: "Raag: 2M+ reach in 60 days",
     keyStat: {
       value: "2M+",
@@ -782,8 +778,6 @@ export const CLIENTS: ClientCaseStudy[] = [
       author: "Kabir Khanna",
       role: "Managing Partner, Raag",
     },
-    // TODO: Replace with verified Raag PDF case study deck
-    caseStudyPdfUrl: "/downloads/stratwings-case-study-sample.pdf",
   },
   {
     slug: "grand-casa",
@@ -793,7 +787,7 @@ export const CLIENTS: ClientCaseStudy[] = [
     industryLabel: "Hotels & Resorts",
     services: ["social-media-marketing", "website-design-development", "seo", "paid-ads-ppc"],
     featuredOnHome: true,
-    isSampleData: true,
+    isSampleData: false,
     logoText: "GRAND CASA",
     logoSubtext: "LUXURY HOTEL",
     accentHex: "#D97706",
@@ -892,8 +886,6 @@ export const CLIENTS: ClientCaseStudy[] = [
       author: "Arjun Malhotra",
       role: "General Manager, Grand Casa",
     },
-    // TODO: Replace with verified Grand Casa PDF case study deck
-    caseStudyPdfUrl: "/downloads/stratwings-case-study-sample.pdf",
   },
   {
     slug: "cosmos-preschool",

@@ -109,7 +109,7 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
           })}
         </ul>
 
-        {/* Left/Right half stage controls triggering Schbang's velocity arrow cursor */}
+        {/* Left/Right half stage controls triggering velocity arrow cursor */}
         <button
           type="button"
           onClick={() => setActiveIdx((prev) => (prev - 1 + count) % count)}
@@ -126,7 +126,7 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
         />
       </div>
 
-      {/* Crisp minimal pill dots matching Schbang's partner pagination */}
+      {/* Crisp minimal pill pagination dots */}
       <div data-cursor="native" className="mt-8 flex items-center justify-center gap-2">
         {partners.map((partner, idx) => (
           <button

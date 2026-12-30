@@ -143,7 +143,7 @@ function drawParticles(
 }
 
 /**
- * Interactive Schbang-matched ASCII particle canvas wordmark in the sticky dark footer.
+ * Interactive ASCII particle canvas wordmark in the sticky dark footer.
  * Uses a 3x3 sub-cell spring field over a geometric Sora 300 glyph atlas with organic
  * drift, pointer wave scatter, click burst before routing to /contact, and reduced-motion safety.
  */

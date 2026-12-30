@@ -30,7 +30,7 @@ export function useHasFinePointer(): boolean {
 }
 
 /**
- * Schbang-matched contextual floating cursor:
+ * Contextual floating cursor:
  * 1) Marquee pill (`z-[1010]`) over `[data-cursor-text]` targets
  *    ("Play Reel", "Close", "View More", "View Trending Story", "Contact Us")
  * 2) Velocity-squish arrow circle (`z-[250]`, `←` / `→`) over `[data-cursor-arrow]`

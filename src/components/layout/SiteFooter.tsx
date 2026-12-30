@@ -18,7 +18,7 @@ export function SiteFooter() {
           <FooterWordmarkArt />
         </div>
 
-        {/* Bottom social, links & India attribution bar matching Schbang */}
+        {/* Bottom social, links & India attribution bar */}
         <div className="container-editorial mt-12 md:mt-16">
           <div className="relative z-[1] flex flex-col items-center gap-6 border-t border-white/30 py-8 lg:flex-row lg:justify-between">
             <ul className="flex items-center gap-5">

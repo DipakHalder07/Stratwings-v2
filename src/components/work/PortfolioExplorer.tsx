@@ -8,9 +8,9 @@ import { isHotelVideo } from "@data/hotel-media";
 import { Lightbox } from "@/components/shared/Lightbox";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import {
-  CuetoneFeedCard,
-  type CuetoneCardSourceRect,
-} from "@/components/work/CuetoneFeedCard";
+  PortfolioFeedCard,
+  type PortfolioCardSourceRect,
+} from "@/components/work/PortfolioFeedCard";
 import { WEBSITE_CARD_RATIO, WebsiteFeedCard } from "@/components/work/WebsiteFeedCard";
 import { JustifiedFeed } from "@/components/work/JustifiedFeed";
 import {
@@ -166,7 +166,7 @@ export function PortfolioExplorer({
               item.kind === "website" ? (
                 <WebsiteFeedCard key={item.id} item={item.site} priority={idx < 4} />
               ) : (
-                <CuetoneFeedCard
+                <PortfolioFeedCard
                   key={item.id}
                   title={item.title}
                   tag={item.tag}
@@ -183,7 +183,7 @@ export function PortfolioExplorer({
                   }
                   videoUrl={item.kind === "video" ? item.video.url : undefined}
                   priority={idx < 4}
-                  onSelect={(rect: CuetoneCardSourceRect) => {
+                  onSelect={(rect: PortfolioCardSourceRect) => {
                     if (item.kind === "video") {
                       setActiveFilm({
                         video: item.video,

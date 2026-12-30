@@ -348,7 +348,7 @@ export function ShowreelModal({ video, hasFinePointer, onClose }: ShowreelModalP
         />
       )}
 
-      {/* Frosted HUD overlay matching Schbang's minimal cinema controls */}
+      {/* Frosted HUD overlay with minimal cinema controls */}
       <div
         className={`pointer-events-none absolute inset-0 z-20 ${
           hudVisible ? "opacity-100" : "opacity-0"

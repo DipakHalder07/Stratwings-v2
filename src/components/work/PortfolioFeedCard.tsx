@@ -6,16 +6,16 @@ import type { MediaAsset } from "@/types/common";
 import { StratwingsMark } from "@/components/brand/StratwingsLogo";
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { cn } from "@/lib/utils";
-import "./cuetone-feed.css";
+import "./portfolio-feed.css";
 
-export interface CuetoneCardSourceRect {
+export interface PortfolioCardSourceRect {
   top: number;
   left: number;
   width: number;
   height: number;
 }
 
-interface CuetoneFeedCardProps {
+interface PortfolioFeedCardProps {
   title: string;
   tag: string;
   kind: "video" | "photo";
@@ -28,7 +28,7 @@ interface CuetoneFeedCardProps {
   slides?: MediaAsset[];
   videoUrl?: string;
   priority?: boolean;
-  onSelect: (rect: CuetoneCardSourceRect, slideIndex: number) => void;
+  onSelect: (rect: PortfolioCardSourceRect, slideIndex: number) => void;
 }
 
 const STORY_SEGMENT_MS = 2600;
@@ -37,11 +37,11 @@ const HOVER_INTENT_MS = 140;
 export const MAX_CARD_HEIGHT_PX = 840;
 
 /**
- * Shared Cuetone `.feed` bento card used across `/work`, `/work/videos` and case studies.
+ * Shared `.feed-card` bento card used across `/work`, `/work/videos` and case studies.
  * At rest a card is a single optimized still. The video (or the extra gallery stills) mounts only
  * while the card is hovered or keyboard-focused, so a long feed never loads or decodes many videos.
  */
-export function CuetoneFeedCard({
+export function PortfolioFeedCard({
   title,
   tag,
   kind,
@@ -54,7 +54,7 @@ export function CuetoneFeedCard({
   videoUrl,
   priority = false,
   onSelect,
-}: CuetoneFeedCardProps) {
+}: PortfolioFeedCardProps) {
   const containerRef = React.useRef<HTMLButtonElement>(null);
   const hoverTimerRef = React.useRef<number | null>(null);
   const videoFillRef = React.useRef<HTMLSpanElement>(null);
@@ -224,9 +224,9 @@ export function CuetoneFeedCard({
           </span>
         ) : null}
 
-        {/* Cuetone `.feed` overlay (smooth slide-and-fade on desktop hover/focus; only while pressed on touch) */}
+        {/* Feed card overlay (smooth slide-and-fade on desktop hover/focus; only while pressed on touch) */}
         <div className="feed-overlay">
-          {/* `.feed__top`: Progress bars + crisp white Stratwings badge + exact Reels/Carousel SVG */}
+          {/* Top bar: progress segments + Stratwings badge + format icon */}
           <div className="feed-top absolute inset-x-0 top-0 z-10 grid gap-[0.7rem] px-3.5 pt-3 sm:px-[clamp(1rem,1.9vw,2rem)]">
             {kind === "video" ? (
               <div aria-hidden="true" className="feed-progress flex h-[3px] gap-1">
@@ -291,7 +291,7 @@ export function CuetoneFeedCard({
             </div>
           </div>
 
-          {/* `.feed__cap`: Uppercase heavy title + hashtag */}
+          {/* Caption: title + hashtag */}
           <div className="feed-cap absolute bottom-4 left-3.5 right-3.5 z-10 grid justify-items-start gap-[0.35rem] sm:bottom-[clamp(1.1rem,2vw,2rem)] sm:left-[clamp(1rem,1.9vw,2rem)] sm:right-[clamp(1rem,1.9vw,2rem)]">
             <h3 className="font-display text-[clamp(0.95rem,3.4cqw,1.2rem)] font-semibold leading-[1.25] tracking-[-0.01em] text-white [text-wrap:balance]">
               {title}

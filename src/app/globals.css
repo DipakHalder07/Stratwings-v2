@@ -84,7 +84,7 @@
   }
 }
 
-/* Schbang-calibrated fluid Sora typography & spacing scale */
+/* Fluid Sora typography & spacing scale */
 .type-hero {
   font-family: var(--font-display);
   font-size: clamp(2.15rem, 3.755vw, 3.38rem);
@@ -122,7 +122,7 @@
   line-height: 1.5;
 }
 
-/* Outlined display stroke for kinetic ticker matching Schbang hero marquee (24px -> 30px) */
+/* Outlined display stroke for hero kinetic ticker (24px -> 30px) */
 .type-outline-marquee {
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 2.083vw, 1.875rem);
@@ -260,23 +260,23 @@ html[data-custom-cursor] [data-cursor-arrow] {
   .hero-sun,
   .vapor-in,
   .vapor-out,
-  .poulo-liquid-wave {
+  .sw-liquid-wave {
     animation: none !important;
   }
 
-  .poulo-pill-capsule,
-  .poulo-pill-single,
-  .poulo-pill-label,
-  .poulo-pill-chevron,
-  .poulo-chrome-sheen,
-  .poulo-chrome-inner,
-  .poulo-liquid-fill {
+  .sw-pill-capsule,
+  .sw-pill-single,
+  .sw-pill-label,
+  .sw-pill-chevron,
+  .sw-chrome-sheen,
+  .sw-chrome-inner,
+  .sw-liquid-fill {
     transition: none !important;
   }
 }
 
-/* Poulo-matched pill button hover animations (strictly hover-capable + reduced-motion safe) */
-@keyframes poulo-wave-shift {
+/* Pill button hover animations (hover-capable + reduced-motion safe) */
+@keyframes sw-wave-shift {
   from {
     transform: translateX(0%);
   }
@@ -285,98 +285,98 @@ html[data-custom-cursor] [data-cursor-arrow] {
   }
 }
 
-.poulo-pill-capsule {
+.sw-pill-capsule {
   width: var(--pill-size, 32px);
 }
 
-.poulo-pill-chevron {
+.sw-pill-chevron {
   opacity: 0;
   transform: translateX(-6px);
 }
 
-.poulo-chrome-sheen {
+.sw-chrome-sheen {
   transform: skewX(-12deg) translateX(0%);
 }
 
-.poulo-liquid-fill {
+.sw-liquid-fill {
   transform: translateY(118%);
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .poulo-pill-capsule {
+  .sw-pill-capsule {
     transition: width 380ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .poulo-pill-single {
+  .sw-pill-single {
     transition: opacity 160ms ease;
   }
 
-  .poulo-pill-label {
+  .sw-pill-label {
     transition: opacity 200ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .poulo-pill-chevron {
+  .sw-pill-chevron {
     transition:
       opacity 240ms ease var(--ch-delay, 0ms),
       transform 300ms cubic-bezier(0.22, 1, 0.36, 1) var(--ch-delay, 0ms);
   }
 
-  .poulo-btn-primary:hover .poulo-pill-capsule,
-  .poulo-btn-primary:focus-visible .poulo-pill-capsule {
+  .sw-btn-primary:hover .sw-pill-capsule,
+  .sw-btn-primary:focus-visible .sw-pill-capsule {
     width: calc(100% - 12px);
   }
 
-  .poulo-btn-primary:hover .poulo-pill-single,
-  .poulo-btn-primary:focus-visible .poulo-pill-single {
+  .sw-btn-primary:hover .sw-pill-single,
+  .sw-btn-primary:focus-visible .sw-pill-single {
     opacity: 0;
   }
 
-  .poulo-btn-primary:hover .poulo-pill-label,
-  .poulo-btn-primary:focus-visible .poulo-pill-label {
+  .sw-btn-primary:hover .sw-pill-label,
+  .sw-btn-primary:focus-visible .sw-pill-label {
     opacity: 0;
     transform: translateX(6px);
   }
 
-  .poulo-btn-primary:hover .poulo-pill-chevron,
-  .poulo-btn-primary:focus-visible .poulo-pill-chevron {
+  .sw-btn-primary:hover .sw-pill-chevron,
+  .sw-btn-primary:focus-visible .sw-pill-chevron {
     opacity: var(--ch-op, 1);
     transform: translateX(0);
   }
 
-  .poulo-chrome-sheen {
+  .sw-chrome-sheen {
     transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .poulo-chrome-inner {
+  .sw-chrome-inner {
     transition: background-color 220ms ease;
   }
 
-  .poulo-btn-chrome:hover .poulo-chrome-sheen,
-  .poulo-btn-chrome:focus-visible .poulo-chrome-sheen {
+  .sw-btn-chrome:hover .sw-chrome-sheen,
+  .sw-btn-chrome:focus-visible .sw-chrome-sheen {
     transform: skewX(-12deg) translateX(360%);
   }
 
-  .poulo-btn-chrome:hover .poulo-chrome-inner,
-  .poulo-btn-chrome:focus-visible .poulo-chrome-inner {
+  .sw-btn-chrome:hover .sw-chrome-inner,
+  .sw-btn-chrome:focus-visible .sw-chrome-inner {
     background-color: #f4f4f5;
   }
 
-  .poulo-liquid-fill {
+  .sw-liquid-fill {
     transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .poulo-btn-liquid:hover .poulo-liquid-fill,
-  .poulo-btn-liquid:focus-visible .poulo-liquid-fill {
+  .sw-btn-liquid:hover .sw-liquid-fill,
+  .sw-btn-liquid:focus-visible .sw-liquid-fill {
     transform: translateY(0%);
   }
 
-  .poulo-btn-liquid:hover .poulo-liquid-wave,
-  .poulo-btn-liquid:focus-visible .poulo-liquid-wave {
-    animation: poulo-wave-shift 1.8s linear infinite;
+  .sw-btn-liquid:hover .sw-liquid-wave,
+  .sw-btn-liquid:focus-visible .sw-liquid-wave {
+    animation: sw-wave-shift 1.8s linear infinite;
   }
 }
 
-/* Poulo-matched character vaporize / materialize hero text animation */
+/* Character vaporize / materialize hero text animation */
 .vapor-in {
   animation-name: vapor-in;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
@@ -418,7 +418,7 @@ html[data-custom-cursor] [data-cursor-arrow] {
   }
 }
 
-/* Poulo-matched 5-scene Hero Weather animations */
+/* 5-scene Hero Weather animations */
 .hero-cloud {
   scale: var(--cloud-scale, 1);
   animation: hero-cloud-drift linear infinite paused;

@@ -33,8 +33,8 @@ This repository powers the official website for **Stratwings** (`stratwings-webs
   - `transition-transform`, `transition-all`, `transition-colors`, `transition-opacity`, `duration-*` paired with `hover:` / `group-hover:` states
   - Sliding hover background fills (`translate-y-full ... group-hover:translate-y-0`) or hover drop-shadow swells (`hover:shadow-*`)
 - Static instant color/border/opacity styling is acceptable on controls/links where needed for affordance, **with zero movement, zero scale, and zero transition animation on hover**.
-- **Scoped Exception (Portfolio `.feed-card` bento cards only)**: Inside `src/components/work/CuetoneFeedCard.tsx` and `src/components/work/cuetone-feed.css`, Cuetone-style staggered slide-and-fade overlay reveals (`opacity`, `translate`, and `Like`/`Share` button feedback) are permitted when gated inside `@media (hover: hover)` and disabled under `@media (prefers-reduced-motion: reduce)`.
-- **Scoped Exception (`poulo.site` pill buttons)**: Inside `src/components/ui/button.tsx` and `.poulo-btn-*` rules in `src/app/globals.css`, `poulo.site`-matched pill button hover interactions (expanding left dot-chevron capsule on primary pills, metallic rim sheen sweep on chrome pills, and rising liquid wave fill on outline pills) are permitted when gated inside `@media (hover: hover) and (prefers-reduced-motion: no-preference)` and disabled under `@media (prefers-reduced-motion: reduce)`.
+- **Scoped Exception (Portfolio `.feed-card` bento cards only)**: Inside `src/components/work/PortfolioFeedCard.tsx` and `src/components/work/portfolio-feed.css`, staggered slide-and-fade overlay reveals (`opacity`, `translate`, and `Like`/`Share` button feedback) are permitted when gated inside `@media (hover: hover)` and disabled under `@media (prefers-reduced-motion: reduce)`.
+- **Scoped Exception (Pill buttons)**: Inside `src/components/ui/button.tsx` and `.sw-btn-*` rules in `src/app/globals.css`, pill button hover interactions (expanding left dot-chevron capsule on primary pills, metallic rim sheen sweep on chrome pills, and rising liquid wave fill on outline pills) are permitted when gated inside `@media (hover: hover) and (prefers-reduced-motion: no-preference)` and disabled under `@media (prefers-reduced-motion: reduce)`.
 - State transitions driven by **scroll** or **click toggles** (such as sticky header show/hide, mobile accordion open/close, lightbox/modal mount) are permitted when gated behind `prefers-reduced-motion: no-preference`.
 
 ### No Preheading / Eyebrow Text Anywhere
@@ -61,7 +61,7 @@ This repository powers the official website for **Stratwings** (`stratwings-webs
   - Accent: `--accent` (`#FF4D1C`), `--accent-ink` (`#C9330A`)
 - **Typography** ([`src/app/layout.tsx`](src/app/layout.tsx) + [`src/app/globals.css`](src/app/globals.css)):
   - Unified display & body geometric font: `Sora` (`--font-sora`)
-  - Fluid scales calibrated to `schbang.com`: `.type-hero` (`54.08px` @ desktop), `.type-display-1` (`52.7px`), `.type-display-2` (`46.56px`), `.type-display-3` (`24.64px`), `.type-lead` (`18.72px`), `.type-outline-marquee`
+  - Fluid display scales: `.type-hero` (`54.08px` @ desktop), `.type-display-1` (`52.7px`), `.type-display-2` (`46.56px`), `.type-display-3` (`24.64px`), `.type-lead` (`18.72px`), `.type-outline-marquee`
   - **Do NOT rename or conflict `.type-*` classes with Tailwind utilities** (`tailwind-merge` safe).
 
 ---

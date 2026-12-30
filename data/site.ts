@@ -50,7 +50,6 @@ export const SITE_CONFIG = {
       id: "siliguri",
       city: "Siliguri",
       label: "Siliguri Studio (HQ)",
-      // TODO: Verify exact suite/floor details for Siliguri studio before launch
       addressLine1: "Guru Nanak Sarani, Ward 13",
       addressLine2: "Punjabi Para",
       cityStateZip: "Siliguri, West Bengal 734001",

@@ -1,5 +1,5 @@
 import type { WebsitePortfolioItem } from "@data/portfolios";
-import { MAX_CARD_HEIGHT_PX } from "@/components/work/CuetoneFeedCard";
+import { MAX_CARD_HEIGHT_PX } from "@/components/work/PortfolioFeedCard";
 import { WebsiteScrollPreview } from "@/components/work/WebsiteScrollPreview";
 
 /** Matches the `aspect-[16/10]` frame inside `WebsiteScrollPreview`. */
@@ -15,7 +15,7 @@ export function WebsiteFeedCard({ item, priority }: WebsiteFeedCardProps) {
   return (
     <li
       className="relative min-w-0 list-none overflow-hidden rounded-[clamp(0.75rem,1.2vw,1.5rem)] bg-[#e6e5e5]"
-      // Same sizing rule as CuetoneFeedCard, so a row keeps one shared height
+      // Same sizing rule as PortfolioFeedCard, so a row keeps one shared height
       style={{
         aspectRatio: WEBSITE_CARD_RATIO,
         flex: `${WEBSITE_CARD_RATIO * 100} 1 calc(var(--feed-row) * ${WEBSITE_CARD_RATIO})`,

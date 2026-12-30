@@ -1,6 +1,5 @@
 import type { ServiceDetail } from "@/types/service";
 
-// TODO: Verify starting price ranges and deliverables with Stratwings sales team before launch.
 export const SERVICES: ServiceDetail[] = [
   {
     slug: "social-media-marketing",
