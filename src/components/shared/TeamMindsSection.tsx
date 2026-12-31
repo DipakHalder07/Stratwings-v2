@@ -471,7 +471,7 @@ export function TeamMindsSection({
         </div>
 
         {/* Desktop (>=1024px): Primary 7-Column Staggered Mosaic */}
-        <div className="relative hidden lg:block">
+        <div className="relative hidden overflow-hidden lg:block lg:pb-10 xl:pb-12">
           <div
             style={{ gridTemplateColumns: "repeat(7, minmax(0, 1fr))" }}
             className="grid gap-3 xl:gap-3.5"
@@ -510,11 +510,11 @@ export function TeamMindsSection({
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28 bg-gradient-to-b from-white via-white/70 to-transparent dark:from-[#07090F] dark:via-[#07090F]/75"
+            className="pointer-events-none absolute inset-x-0 -top-px z-10 h-32 bg-gradient-to-b from-white from-15% via-white/75 to-transparent dark:from-[#07090F] dark:from-15% dark:via-[#07090F]/80"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-white via-white/80 to-transparent dark:from-[#07090F] dark:via-[#07090F]/85"
+            className="pointer-events-none absolute inset-x-0 -bottom-px z-10 h-36 bg-gradient-to-t from-white from-25% via-white/85 via-55% to-transparent dark:from-[#07090F] dark:from-25% dark:via-[#07090F]/85 dark:via-55%"
           />
         </div>
 
