@@ -5,6 +5,7 @@ import { useReducedMotion } from "framer-motion";
 import type { MediaAsset } from "@/types/common";
 import { StratwingsMark } from "@/components/brand/StratwingsLogo";
 import { SkeletonImage } from "@/components/shared/SkeletonImage";
+import { useWorkItemLike } from "@/lib/work-likes-client";
 import { cn } from "@/lib/utils";
 import "./portfolio-feed.css";
 
@@ -16,6 +17,7 @@ export interface PortfolioCardSourceRect {
 }
 
 interface PortfolioFeedCardProps {
+  itemId?: string;
   title: string;
   tag: string;
   kind: "video" | "photo";
@@ -35,6 +37,7 @@ const STORY_SEGMENT_MS = 2600;
 const HOVER_INTENT_MS = 140;
 /** Keeps a lone vertical card, or a film on a very wide screen, from outgrowing the viewport. */
 export const MAX_CARD_HEIGHT_PX = 840;
+const SPARK_ANGLES = [0, 60, 120, 180, 240, 300];
 
 /**
  * Shared `.feed-card` bento card used across `/work`, `/work/videos` and case studies.
@@ -42,6 +45,7 @@ export const MAX_CARD_HEIGHT_PX = 840;
  * while the card is hovered or keyboard-focused, so a long feed never loads or decodes many videos.
  */
 export function PortfolioFeedCard({
+  itemId,
   title,
   tag,
   kind,
@@ -57,6 +61,7 @@ export function PortfolioFeedCard({
 }: PortfolioFeedCardProps) {
   const containerRef = React.useRef<HTMLButtonElement>(null);
   const hoverTimerRef = React.useRef<number | null>(null);
+  const sparkTimerRef = React.useRef<number | null>(null);
   const videoFillRef = React.useRef<HTMLSpanElement>(null);
   const prefersReducedMotion = useReducedMotion();
   const [isActive, setIsActive] = React.useState(false);
@@ -65,6 +70,24 @@ export function PortfolioFeedCard({
   const [isVideoReady, setIsVideoReady] = React.useState(false);
   const [showExtraSlides, setShowExtraSlides] = React.useState(false);
   const [activeSlide, setActiveSlide] = React.useState(0);
+  const [sparking, setSparking] = React.useState(false);
+
+  const stableId = React.useMemo(
+    () =>
+      itemId ||
+      `${kind}-${tag}-${title}`
+        .toLowerCase()
+        .replace(/[^a-z0-9-]+/g, "-")
+        .slice(0, 140),
+    [itemId, kind, tag, title]
+  );
+
+  const { liked, count, toggle: toggleLike } = useWorkItemLike({
+    itemId: stableId,
+    itemTitle: title,
+    itemTag: tag,
+    itemKind: kind,
+  });
 
   const photoSlides = React.useMemo<MediaAsset[]>(() => {
     if (slides && slides.length > 0) return slides;
@@ -110,9 +133,8 @@ export function PortfolioFeedCard({
 
   React.useEffect(() => {
     return () => {
-      if (hoverTimerRef.current) {
-        window.clearTimeout(hoverTimerRef.current);
-      }
+      if (hoverTimerRef.current) window.clearTimeout(hoverTimerRef.current);
+      if (sparkTimerRef.current) window.clearTimeout(sparkTimerRef.current);
     };
   }, []);
 
@@ -125,6 +147,16 @@ export function PortfolioFeedCard({
         : { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight },
       activeSlide
     );
+  };
+
+  const handleLikeClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    if (!liked && !prefersReducedMotion) {
+      setSparking(true);
+      if (sparkTimerRef.current) window.clearTimeout(sparkTimerRef.current);
+      sparkTimerRef.current = window.setTimeout(() => setSparking(false), 620);
+    }
+    void toggleLike();
   };
 
   return (
@@ -292,7 +324,7 @@ export function PortfolioFeedCard({
           </div>
 
           {/* Caption: title + hashtag */}
-          <div className="feed-cap absolute bottom-4 left-3.5 right-3.5 z-10 grid justify-items-start gap-[0.35rem] sm:bottom-[clamp(1.1rem,2vw,2rem)] sm:left-[clamp(1rem,1.9vw,2rem)] sm:right-[clamp(1rem,1.9vw,2rem)]">
+          <div className="feed-cap absolute bottom-4 left-3.5 right-16 z-10 grid justify-items-start gap-[0.35rem] sm:bottom-[clamp(1.1rem,2vw,2rem)] sm:left-[clamp(1rem,1.9vw,2rem)] sm:right-20">
             <h3 className="font-display text-[clamp(0.95rem,3.4cqw,1.2rem)] font-semibold leading-[1.25] tracking-[-0.01em] text-white [text-wrap:balance]">
               {title}
             </h3>
@@ -300,7 +332,41 @@ export function PortfolioFeedCard({
           </div>
         </div>
       </button>
+
+      {/* Sibling Like Action Rail (avoids nested button inside button) */}
+      <div className="feed-rail pointer-events-none absolute right-3 bottom-4 z-20 flex flex-col items-center gap-1.5 sm:right-[clamp(0.9rem,1.8vw,1.75rem)] sm:bottom-[clamp(1rem,2vw,1.85rem)]">
+        <button
+          type="button"
+          onClick={handleLikeClick}
+          aria-pressed={liked}
+          aria-label={liked ? `Unlike ${title}` : `Like ${title}`}
+          className={cn(
+            "feed-act pointer-events-auto relative flex h-10 min-w-10 cursor-pointer items-center justify-center gap-1 rounded-full border border-white/25 bg-black/40 px-2.5 text-white backdrop-blur-md",
+            liked && "is-liked !opacity-100 !translate-x-0"
+          )}
+        >
+          {SPARK_ANGLES.map((angle) => (
+            <span
+              key={angle}
+              aria-hidden="true"
+              className={cn("feed-spark", sparking && "is-go")}
+              style={{ "--a": `${angle}deg` } as React.CSSProperties}
+            />
+          ))}
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            className="h-[1.15rem] w-[1.15rem] shrink-0 fill-none stroke-white [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2]"
+          >
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+          </svg>
+          {count > 0 ? (
+            <span className="text-[11px] font-semibold tabular-nums text-white">
+              {count}
+            </span>
+          ) : null}
+        </button>
+      </div>
     </li>
   );
 }
-

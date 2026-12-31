@@ -84,6 +84,7 @@ export function VideoPortfolioView({
           renderItem={(item, idx) => (
             <PortfolioFeedCard
               key={item.id}
+              itemId={item.id}
               title={item.title}
               tag={item.tag}
               kind="video"

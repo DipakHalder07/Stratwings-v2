@@ -8,7 +8,6 @@ import {
   readAgencyStore,
   saveAgencySettings,
   updateAgencyApplicationStatus,
-  updateAgencyAudit,
   updateAgencyLeadStatus,
   updateDiscoveryBooking,
 } from "@/lib/agency/store";
@@ -24,12 +23,6 @@ const patchSchema = z.discriminatedUnion("type", [
     type: z.literal("lead"),
     id: z.string().min(1),
     status: z.enum(["new", "contacted", "proposal", "won", "lost"]).optional(),
-  }),
-  z.object({
-    type: z.literal("audit"),
-    id: z.string().min(1),
-    status: z.enum(["pending", "in_review", "sent"]).optional(),
-    notes: z.string().max(600).optional(),
   }),
   z.object({
     type: z.literal("application"),
@@ -50,7 +43,14 @@ const patchSchema = z.discriminatedUnion("type", [
 ]);
 
 const deleteSchema = z.object({
-  type: z.enum(["booking", "lead", "audit", "application"]),
+  type: z.enum([
+    "booking",
+    "lead",
+    "application",
+    "dev_like",
+    "dev_comment",
+    "work_like",
+  ]),
   id: z.string().min(1),
 });
 
@@ -151,21 +151,6 @@ export async function PATCH(request: Request) {
     const result = await updateAgencyLeadStatus(payload.id, payload.status);
     if (!result.found) {
       return NextResponse.json({ error: "Lead not found." }, { status: 404 });
-    }
-    return NextResponse.json({
-      ok: true,
-      data: result.data,
-      storageMode: getStorageMode(),
-    });
-  }
-
-  if (payload.type === "audit") {
-    const result = await updateAgencyAudit(payload.id, {
-      status: payload.status,
-      notes: payload.notes,
-    });
-    if (!result.found) {
-      return NextResponse.json({ error: "Audit not found." }, { status: 404 });
     }
     return NextResponse.json({
       ok: true,

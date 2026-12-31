@@ -3,16 +3,19 @@ import path from "node:path";
 import { SITE_CONFIG } from "@data/site";
 import {
   isMysqlConfigured,
+  mysqlDeleteDevLikeByVisitor,
   mysqlDeleteRecord,
+  mysqlDeleteWorkLikeByVisitor,
   mysqlInsertApplication,
-  mysqlInsertAudit,
   mysqlInsertBooking,
+  mysqlInsertDevComment,
+  mysqlInsertDevLike,
   mysqlInsertLead,
+  mysqlInsertWorkLike,
   mysqlReadAgencyStore,
   mysqlSaveSettings,
   mysqlSyncCalBooking,
   mysqlUpdateApplicationStatus,
-  mysqlUpdateAudit,
   mysqlUpdateBooking,
   mysqlUpdateLeadStatus,
 } from "@/lib/agency/mysql";
@@ -20,7 +23,6 @@ import {
 export type StorageMode = "mysql" | "local";
 export type BookingStatus = "scheduled" | "completed" | "rescheduled" | "cancelled";
 export type LeadStatus = "new" | "contacted" | "proposal" | "won" | "lost";
-export type AuditStatus = "pending" | "in_review" | "sent";
 export type ApplicationStatus = "new" | "shortlisted" | "interview" | "hired" | "archived";
 
 export interface DiscoveryBooking {
@@ -52,17 +54,6 @@ export interface AgencyLead {
   createdAt: string;
 }
 
-export interface AgencyAuditRequest {
-  id: string;
-  brandTarget: string;
-  email: string;
-  phone: string;
-  goal: string;
-  notes: string;
-  status: AuditStatus;
-  createdAt: string;
-}
-
 export interface AgencyCareerApplication {
   id: string;
   role: string;
@@ -74,6 +65,29 @@ export interface AgencyCareerApplication {
   resumeName: string;
   note: string;
   status: ApplicationStatus;
+  createdAt: string;
+}
+
+export interface DevSiteLike {
+  id: string;
+  visitorId: string;
+  createdAt: string;
+}
+
+export interface DevSiteComment {
+  id: string;
+  name: string;
+  comment: string;
+  createdAt: string;
+}
+
+export interface WorkLikeEntry {
+  id: string;
+  itemId: string;
+  itemTitle: string;
+  itemTag: string;
+  itemKind: "video" | "photo" | "website";
+  visitorId: string;
   createdAt: string;
 }
 
@@ -91,8 +105,10 @@ export interface WidgetSettings {
 export interface AgencyStoreData {
   bookings: DiscoveryBooking[];
   leads: AgencyLead[];
-  audits: AgencyAuditRequest[];
   applications: AgencyCareerApplication[];
+  devLikes: DevSiteLike[];
+  devComments: DevSiteComment[];
+  workLikes: WorkLikeEntry[];
   settings: WidgetSettings;
 }
 
@@ -112,8 +128,10 @@ function buildInitialSeed(): AgencyStoreData {
   return {
     bookings: [],
     leads: [],
-    audits: [],
     applications: [],
+    devLikes: [],
+    devComments: [],
+    workLikes: [],
     settings: DEFAULT_SETTINGS,
   };
 }
@@ -149,8 +167,10 @@ async function readLocalStore(): Promise<AgencyStoreData> {
       memoryStore = {
         bookings: Array.isArray(parsed.bookings) ? parsed.bookings : [],
         leads: Array.isArray(parsed.leads) ? parsed.leads : [],
-        audits: Array.isArray(parsed.audits) ? parsed.audits : [],
         applications: Array.isArray(parsed.applications) ? parsed.applications : [],
+        devLikes: Array.isArray(parsed.devLikes) ? parsed.devLikes : [],
+        devComments: Array.isArray(parsed.devComments) ? parsed.devComments : [],
+        workLikes: Array.isArray(parsed.workLikes) ? parsed.workLikes : [],
         settings: {
           ...DEFAULT_SETTINGS,
           ...(parsed.settings ?? {}),
@@ -229,8 +249,6 @@ export async function addDiscoveryBooking(
 
 /**
  * Mirrors a Cal.com booking event. Safe to call repeatedly for the same event.
- * Unlike the other writers, a MySQL failure throws so the webhook reports it
- * instead of saving the booking somewhere the dashboard will not read.
  */
 export async function syncCalBooking(
   booking: Omit<DiscoveryBooking, "id" | "createdAt" | "source"> & { uid: string },
@@ -243,7 +261,6 @@ export async function syncCalBooking(
     source: "widget",
     createdAt: new Date().toISOString(),
   };
-  // A reschedule gets a new uid on Cal.com: move the existing row rather than adding a second one
   const matchId =
     entry.status === "rescheduled" && previousUid ? `cal-${previousUid}` : entry.id;
 
@@ -347,58 +364,6 @@ export async function updateAgencyLeadStatus(
   return { found: true, data: store };
 }
 
-export async function addAgencyAudit(
-  audit: Omit<AgencyAuditRequest, "id" | "createdAt" | "status">
-): Promise<AgencyAuditRequest> {
-  const entry: AgencyAuditRequest = {
-    ...audit,
-    id: `au-${Date.now().toString(36)}`,
-    status: "pending",
-    createdAt: new Date().toISOString(),
-  };
-
-  if (isMysqlConfigured()) {
-    try {
-      await mysqlInsertAudit(entry, DEFAULT_SETTINGS, buildInitialSeed);
-      lastActiveMode = "mysql";
-      return entry;
-    } catch (error) {
-      console.error("[Agency Store] MySQL insert audit failed:", error);
-    }
-  }
-
-  lastActiveMode = "local";
-  const store = await readLocalStore();
-  store.audits.unshift(entry);
-  await writeLocalStore(store);
-  return entry;
-}
-
-export async function updateAgencyAudit(
-  id: string,
-  updates: { status?: AuditStatus; notes?: string }
-): Promise<{ found: boolean; data: AgencyStoreData }> {
-  if (isMysqlConfigured()) {
-    try {
-      await mysqlUpdateAudit(id, updates, DEFAULT_SETTINGS, buildInitialSeed);
-      const data = await mysqlReadAgencyStore(DEFAULT_SETTINGS, buildInitialSeed);
-      lastActiveMode = "mysql";
-      return { found: data.audits.some((a) => a.id === id), data };
-    } catch (error) {
-      console.error("[Agency Store] MySQL update audit failed:", error);
-    }
-  }
-
-  lastActiveMode = "local";
-  const store = await readLocalStore();
-  const item = store.audits.find((a) => a.id === id);
-  if (!item) return { found: false, data: store };
-  if (updates.status) item.status = updates.status;
-  if (typeof updates.notes === "string") item.notes = updates.notes;
-  await writeLocalStore(store);
-  return { found: true, data: store };
-}
-
 export async function addAgencyApplication(
   application: Omit<AgencyCareerApplication, "id" | "createdAt" | "status">
 ): Promise<AgencyCareerApplication> {
@@ -450,6 +415,131 @@ export async function updateAgencyApplicationStatus(
   return { found: true, data: store };
 }
 
+export async function toggleDevSiteLike(
+  visitorId: string,
+  action: "like" | "unlike"
+): Promise<{ liked: boolean; likeCount: number }> {
+  const entry: DevSiteLike = {
+    id: `dl-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+    visitorId,
+    createdAt: new Date().toISOString(),
+  };
+
+  if (isMysqlConfigured()) {
+    try {
+      if (action === "like") {
+        await mysqlInsertDevLike(entry, DEFAULT_SETTINGS, buildInitialSeed);
+      } else {
+        await mysqlDeleteDevLikeByVisitor(visitorId, DEFAULT_SETTINGS, buildInitialSeed);
+      }
+      const data = await mysqlReadAgencyStore(DEFAULT_SETTINGS, buildInitialSeed);
+      lastActiveMode = "mysql";
+      return { liked: action === "like", likeCount: data.devLikes.length };
+    } catch (error) {
+      console.error("[Agency Store] MySQL toggle dev like failed:", error);
+    }
+  }
+
+  lastActiveMode = "local";
+  const store = await readLocalStore();
+  if (action === "like") {
+    if (!store.devLikes.some((l) => l.visitorId === visitorId)) {
+      store.devLikes.unshift(entry);
+    }
+  } else {
+    store.devLikes = store.devLikes.filter((l) => l.visitorId !== visitorId);
+  }
+  await writeLocalStore(store);
+  return { liked: action === "like", likeCount: store.devLikes.length };
+}
+
+export async function addDevSiteComment(input: {
+  name: string;
+  comment: string;
+}): Promise<{ entry: DevSiteComment; commentCount: number }> {
+  const entry: DevSiteComment = {
+    id: `dc-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+    name: input.name.trim() || "Anonymous",
+    comment: input.comment.trim(),
+    createdAt: new Date().toISOString(),
+  };
+
+  if (isMysqlConfigured()) {
+    try {
+      await mysqlInsertDevComment(entry, DEFAULT_SETTINGS, buildInitialSeed);
+      const data = await mysqlReadAgencyStore(DEFAULT_SETTINGS, buildInitialSeed);
+      lastActiveMode = "mysql";
+      return { entry, commentCount: data.devComments.length };
+    } catch (error) {
+      console.error("[Agency Store] MySQL insert dev comment failed:", error);
+    }
+  }
+
+  lastActiveMode = "local";
+  const store = await readLocalStore();
+  store.devComments.unshift(entry);
+  await writeLocalStore(store);
+  return { entry, commentCount: store.devComments.length };
+}
+
+export async function toggleWorkLike(input: {
+  itemId: string;
+  itemTitle: string;
+  itemTag: string;
+  itemKind: "video" | "photo" | "website";
+  visitorId: string;
+  action: "like" | "unlike";
+}): Promise<{ liked: boolean; count: number }> {
+  const entry: WorkLikeEntry = {
+    id: `wl-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+    itemId: input.itemId,
+    itemTitle: input.itemTitle,
+    itemTag: input.itemTag,
+    itemKind: input.itemKind,
+    visitorId: input.visitorId,
+    createdAt: new Date().toISOString(),
+  };
+
+  if (isMysqlConfigured()) {
+    try {
+      if (input.action === "like") {
+        await mysqlInsertWorkLike(entry, DEFAULT_SETTINGS, buildInitialSeed);
+      } else {
+        await mysqlDeleteWorkLikeByVisitor(
+          input.itemId,
+          input.visitorId,
+          DEFAULT_SETTINGS,
+          buildInitialSeed
+        );
+      }
+      const data = await mysqlReadAgencyStore(DEFAULT_SETTINGS, buildInitialSeed);
+      lastActiveMode = "mysql";
+      const count = data.workLikes.filter((w) => w.itemId === input.itemId).length;
+      return { liked: input.action === "like", count };
+    } catch (error) {
+      console.error("[Agency Store] MySQL toggle work like failed:", error);
+    }
+  }
+
+  lastActiveMode = "local";
+  const store = await readLocalStore();
+  if (input.action === "like") {
+    const exists = store.workLikes.some(
+      (w) => w.itemId === input.itemId && w.visitorId === input.visitorId
+    );
+    if (!exists) {
+      store.workLikes.unshift(entry);
+    }
+  } else {
+    store.workLikes = store.workLikes.filter(
+      (w) => !(w.itemId === input.itemId && w.visitorId === input.visitorId)
+    );
+  }
+  await writeLocalStore(store);
+  const count = store.workLikes.filter((w) => w.itemId === input.itemId).length;
+  return { liked: input.action === "like", count };
+}
+
 export async function saveAgencySettings(
   updates: Partial<WidgetSettings>
 ): Promise<AgencyStoreData> {
@@ -480,14 +570,16 @@ export async function saveAgencySettings(
 }
 
 export async function deleteAgencyRecord(
-  type: "booking" | "lead" | "audit" | "application",
+  type: "booking" | "lead" | "application" | "dev_like" | "dev_comment" | "work_like",
   id: string
 ): Promise<AgencyStoreData> {
   const tableMap = {
     booking: "sw_bookings",
     lead: "sw_leads",
-    audit: "sw_audits",
     application: "sw_applications",
+    dev_like: "sw_dev_likes",
+    dev_comment: "sw_dev_comments",
+    work_like: "sw_work_likes",
   } as const;
 
   if (isMysqlConfigured()) {
@@ -505,10 +597,14 @@ export async function deleteAgencyRecord(
   const store = await readLocalStore();
   if (type === "booking") store.bookings = store.bookings.filter((b) => b.id !== id);
   if (type === "lead") store.leads = store.leads.filter((l) => l.id !== id);
-  if (type === "audit") store.audits = store.audits.filter((a) => a.id !== id);
   if (type === "application") {
     store.applications = store.applications.filter((a) => a.id !== id);
   }
+  if (type === "dev_like") store.devLikes = store.devLikes.filter((l) => l.id !== id);
+  if (type === "dev_comment") {
+    store.devComments = store.devComments.filter((c) => c.id !== id);
+  }
+  if (type === "work_like") store.workLikes = store.workLikes.filter((w) => w.id !== id);
   await writeLocalStore(store);
   return store;
 }

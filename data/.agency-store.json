@@ -1,8 +1,10 @@
 {
   "bookings": [],
   "leads": [],
-  "audits": [],
   "applications": [],
+  "devLikes": [],
+  "devComments": [],
+  "workLikes": [],
   "settings": {
     "enabled": true,
     "hostName": "Naman Agarwal",

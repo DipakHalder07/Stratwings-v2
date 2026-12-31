@@ -168,6 +168,7 @@ export function PortfolioExplorer({
               ) : (
                 <PortfolioFeedCard
                   key={item.id}
+                  itemId={item.id}
                   title={item.title}
                   tag={item.tag}
                   kind={item.kind}

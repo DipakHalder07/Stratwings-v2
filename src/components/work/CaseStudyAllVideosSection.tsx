@@ -162,6 +162,7 @@ export function CaseStudyAllVideosSection({
           item.kind === "video" ? (
             <PortfolioFeedCard
               key={item.id}
+              itemId={item.id}
               title={item.title}
               tag={item.tag}
               kind="video"
@@ -182,6 +183,7 @@ export function CaseStudyAllVideosSection({
           ) : (
             <PortfolioFeedCard
               key={item.id}
+              itemId={item.id}
               title={item.title}
               tag={item.tag}
               kind="photo"

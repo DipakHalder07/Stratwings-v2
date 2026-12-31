@@ -1,15 +1,16 @@
 import mysql, { type Pool, type ResultSetHeader, type RowDataPacket } from "mysql2/promise";
 import type {
-  AgencyAuditRequest,
   AgencyCareerApplication,
   AgencyLead,
   AgencyStoreData,
   ApplicationStatus,
-  AuditStatus,
   BookingStatus,
+  DevSiteComment,
+  DevSiteLike,
   DiscoveryBooking,
   LeadStatus,
   WidgetSettings,
+  WorkLikeEntry,
 } from "@/lib/agency/store";
 
 declare global {
@@ -104,21 +105,6 @@ async function ensureSchema(
       `);
 
       await pool.execute(`
-        CREATE TABLE IF NOT EXISTS sw_audits (
-          id VARCHAR(64) NOT NULL PRIMARY KEY,
-          brand_target VARCHAR(255) NOT NULL,
-          email VARCHAR(190) NOT NULL,
-          phone VARCHAR(48) NOT NULL DEFAULT '',
-          goal VARCHAR(255) NOT NULL DEFAULT '',
-          notes TEXT NOT NULL,
-          status ENUM('pending', 'in_review', 'sent') NOT NULL DEFAULT 'pending',
-          created_at VARCHAR(40) NOT NULL,
-          INDEX idx_sw_audits_status (status),
-          INDEX idx_sw_audits_created (created_at)
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
-      `);
-
-      await pool.execute(`
         CREATE TABLE IF NOT EXISTS sw_applications (
           id VARCHAR(64) NOT NULL PRIMARY KEY,
           role VARCHAR(160) NOT NULL,
@@ -137,6 +123,41 @@ async function ensureSchema(
       `);
 
       await pool.execute(`
+        CREATE TABLE IF NOT EXISTS sw_dev_likes (
+          id VARCHAR(64) NOT NULL PRIMARY KEY,
+          visitor_id VARCHAR(120) NOT NULL,
+          created_at VARCHAR(40) NOT NULL,
+          UNIQUE KEY uq_sw_dev_likes_visitor (visitor_id),
+          INDEX idx_sw_dev_likes_created (created_at)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+      `);
+
+      await pool.execute(`
+        CREATE TABLE IF NOT EXISTS sw_dev_comments (
+          id VARCHAR(64) NOT NULL PRIMARY KEY,
+          name VARCHAR(120) NOT NULL DEFAULT 'Anonymous',
+          comment TEXT NOT NULL,
+          created_at VARCHAR(40) NOT NULL,
+          INDEX idx_sw_dev_comments_created (created_at)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+      `);
+
+      await pool.execute(`
+        CREATE TABLE IF NOT EXISTS sw_work_likes (
+          id VARCHAR(64) NOT NULL PRIMARY KEY,
+          item_id VARCHAR(160) NOT NULL,
+          item_title VARCHAR(255) NOT NULL,
+          item_tag VARCHAR(120) NOT NULL DEFAULT '',
+          item_kind ENUM('video', 'photo', 'website') NOT NULL DEFAULT 'video',
+          visitor_id VARCHAR(120) NOT NULL,
+          created_at VARCHAR(40) NOT NULL,
+          UNIQUE KEY uq_sw_work_likes_item_visitor (item_id, visitor_id),
+          INDEX idx_sw_work_likes_item (item_id),
+          INDEX idx_sw_work_likes_created (created_at)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+      `);
+
+      await pool.execute(`
         CREATE TABLE IF NOT EXISTS sw_widget_settings (
           id TINYINT UNSIGNED NOT NULL PRIMARY KEY,
           enabled TINYINT(1) NOT NULL DEFAULT 1,
@@ -150,7 +171,7 @@ async function ensureSchema(
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
       `);
 
-      // Seed initial settings + starter records ONLY on brand-new DB (when sw_widget_settings has no row yet)
+      // Seed initial settings + starter records ONLY on brand-new DB
       const [existingSettings] = await pool.query<RowDataPacket[]>(
         "SELECT id FROM sw_widget_settings WHERE id = 1 LIMIT 1"
       );
@@ -216,15 +237,6 @@ async function ensureSchema(
           );
         }
 
-        for (const a of seed.audits) {
-          await pool.execute(
-            `INSERT IGNORE INTO sw_audits
-             (id, brand_target, email, phone, goal, notes, status, created_at)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-            [a.id, a.brandTarget, a.email, a.phone, a.goal, a.notes, a.status, a.createdAt]
-          );
-        }
-
         for (const ap of seed.applications) {
           await pool.execute(
             `INSERT IGNORE INTO sw_applications
@@ -247,7 +259,6 @@ async function ensureSchema(
         }
       }
     })().catch((err) => {
-      // Allow retry if transient startup connection failed
       globalThis.__stratwingsMysqlSchemaReady = undefined;
       throw err;
     });
@@ -286,17 +297,6 @@ interface LeadRow extends RowDataPacket {
   created_at: string;
 }
 
-interface AuditRow extends RowDataPacket {
-  id: string;
-  brand_target: string;
-  email: string;
-  phone: string;
-  goal: string;
-  notes: string;
-  status: AuditStatus;
-  created_at: string;
-}
-
 interface ApplicationRow extends RowDataPacket {
   id: string;
   role: string;
@@ -308,6 +308,29 @@ interface ApplicationRow extends RowDataPacket {
   resume_name: string;
   note: string;
   status: ApplicationStatus;
+  created_at: string;
+}
+
+interface DevLikeRow extends RowDataPacket {
+  id: string;
+  visitor_id: string;
+  created_at: string;
+}
+
+interface DevCommentRow extends RowDataPacket {
+  id: string;
+  name: string;
+  comment: string;
+  created_at: string;
+}
+
+interface WorkLikeRow extends RowDataPacket {
+  id: string;
+  item_id: string;
+  item_title: string;
+  item_tag: string;
+  item_kind: "video" | "photo" | "website";
+  visitor_id: string;
   created_at: string;
 }
 
@@ -328,20 +351,23 @@ export async function mysqlReadAgencyStore(
 ): Promise<AgencyStoreData> {
   const pool = await ensureSchema(defaultSettings, seedFactory);
 
-  const [[bookingRows], [leadRows], [auditRows], [appRows], [settingsRows]] =
-    await Promise.all([
-      pool.query<BookingRow[]>(
-        "SELECT * FROM sw_bookings ORDER BY created_at DESC"
-      ),
-      pool.query<LeadRow[]>("SELECT * FROM sw_leads ORDER BY created_at DESC"),
-      pool.query<AuditRow[]>("SELECT * FROM sw_audits ORDER BY created_at DESC"),
-      pool.query<ApplicationRow[]>(
-        "SELECT * FROM sw_applications ORDER BY created_at DESC"
-      ),
-      pool.query<SettingsRow[]>(
-        "SELECT * FROM sw_widget_settings WHERE id = 1 LIMIT 1"
-      ),
-    ]);
+  const [
+    [bookingRows],
+    [leadRows],
+    [appRows],
+    [devLikeRows],
+    [devCommentRows],
+    [workLikeRows],
+    [settingsRows],
+  ] = await Promise.all([
+    pool.query<BookingRow[]>("SELECT * FROM sw_bookings ORDER BY created_at DESC"),
+    pool.query<LeadRow[]>("SELECT * FROM sw_leads ORDER BY created_at DESC"),
+    pool.query<ApplicationRow[]>("SELECT * FROM sw_applications ORDER BY created_at DESC"),
+    pool.query<DevLikeRow[]>("SELECT * FROM sw_dev_likes ORDER BY created_at DESC"),
+    pool.query<DevCommentRow[]>("SELECT * FROM sw_dev_comments ORDER BY created_at DESC"),
+    pool.query<WorkLikeRow[]>("SELECT * FROM sw_work_likes ORDER BY created_at DESC"),
+    pool.query<SettingsRow[]>("SELECT * FROM sw_widget_settings WHERE id = 1 LIMIT 1"),
+  ]);
 
   const sRow = settingsRows[0];
   let parsedSlots = defaultSettings.timeSlots;
@@ -384,16 +410,6 @@ export async function mysqlReadAgencyStore(
       status: r.status,
       createdAt: r.created_at,
     })),
-    audits: auditRows.map((r) => ({
-      id: r.id,
-      brandTarget: r.brand_target,
-      email: r.email,
-      phone: r.phone,
-      goal: r.goal,
-      notes: r.notes,
-      status: r.status,
-      createdAt: r.created_at,
-    })),
     applications: appRows.map((r) => ({
       id: r.id,
       role: r.role,
@@ -405,6 +421,26 @@ export async function mysqlReadAgencyStore(
       resumeName: r.resume_name,
       note: r.note,
       status: r.status,
+      createdAt: r.created_at,
+    })),
+    devLikes: devLikeRows.map((r) => ({
+      id: r.id,
+      visitorId: r.visitor_id,
+      createdAt: r.created_at,
+    })),
+    devComments: devCommentRows.map((r) => ({
+      id: r.id,
+      name: r.name,
+      comment: r.comment,
+      createdAt: r.created_at,
+    })),
+    workLikes: workLikeRows.map((r) => ({
+      id: r.id,
+      itemId: r.item_id,
+      itemTitle: r.item_title,
+      itemTag: r.item_tag,
+      itemKind: r.item_kind,
+      visitorId: r.visitor_id,
       createdAt: r.created_at,
     })),
     settings: sRow
@@ -474,7 +510,6 @@ export async function mysqlSyncCalBooking(
     if (result.affectedRows > 0) return;
   }
 
-  // The no-op update absorbs repeat deliveries without hiding other insert errors
   await pool.execute(
     `INSERT INTO sw_bookings
      (id, name, email, phone, company, date_iso, date_label, time_slot, notes, status, source, created_at)
@@ -524,7 +559,13 @@ export async function mysqlUpdateBooking(
 }
 
 export async function mysqlDeleteRecord(
-  table: "sw_bookings" | "sw_leads" | "sw_audits" | "sw_applications",
+  table:
+    | "sw_bookings"
+    | "sw_leads"
+    | "sw_applications"
+    | "sw_dev_likes"
+    | "sw_dev_comments"
+    | "sw_work_likes",
   id: string,
   defaultSettings: WidgetSettings,
   seedFactory: () => AgencyStoreData
@@ -569,55 +610,6 @@ export async function mysqlUpdateLeadStatus(
   await pool.execute("UPDATE sw_leads SET status = ? WHERE id = ?", [status, id]);
 }
 
-export async function mysqlInsertAudit(
-  entry: AgencyAuditRequest,
-  defaultSettings: WidgetSettings,
-  seedFactory: () => AgencyStoreData
-): Promise<void> {
-  const pool = await ensureSchema(defaultSettings, seedFactory);
-  await pool.execute(
-    `INSERT INTO sw_audits
-     (id, brand_target, email, phone, goal, notes, status, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-    [
-      entry.id,
-      entry.brandTarget,
-      entry.email,
-      entry.phone,
-      entry.goal,
-      entry.notes,
-      entry.status,
-      entry.createdAt,
-    ]
-  );
-}
-
-export async function mysqlUpdateAudit(
-  id: string,
-  updates: { status?: AuditStatus; notes?: string },
-  defaultSettings: WidgetSettings,
-  seedFactory: () => AgencyStoreData
-): Promise<void> {
-  const pool = await ensureSchema(defaultSettings, seedFactory);
-  if (updates.status && typeof updates.notes === "string") {
-    await pool.execute("UPDATE sw_audits SET status = ?, notes = ? WHERE id = ?", [
-      updates.status,
-      updates.notes,
-      id,
-    ]);
-  } else if (updates.status) {
-    await pool.execute("UPDATE sw_audits SET status = ? WHERE id = ?", [
-      updates.status,
-      id,
-    ]);
-  } else if (typeof updates.notes === "string") {
-    await pool.execute("UPDATE sw_audits SET notes = ? WHERE id = ?", [
-      updates.notes,
-      id,
-    ]);
-  }
-}
-
 export async function mysqlInsertApplication(
   entry: AgencyCareerApplication,
   defaultSettings: WidgetSettings,
@@ -657,6 +649,76 @@ export async function mysqlUpdateApplicationStatus(
   ]);
 }
 
+export async function mysqlInsertDevLike(
+  entry: DevSiteLike,
+  defaultSettings: WidgetSettings,
+  seedFactory: () => AgencyStoreData
+): Promise<void> {
+  const pool = await ensureSchema(defaultSettings, seedFactory);
+  await pool.execute(
+    `INSERT IGNORE INTO sw_dev_likes (id, visitor_id, created_at)
+     VALUES (?, ?, ?)`,
+    [entry.id, entry.visitorId, entry.createdAt]
+  );
+}
+
+export async function mysqlDeleteDevLikeByVisitor(
+  visitorId: string,
+  defaultSettings: WidgetSettings,
+  seedFactory: () => AgencyStoreData
+): Promise<void> {
+  const pool = await ensureSchema(defaultSettings, seedFactory);
+  await pool.execute("DELETE FROM sw_dev_likes WHERE visitor_id = ?", [visitorId]);
+}
+
+export async function mysqlInsertDevComment(
+  entry: DevSiteComment,
+  defaultSettings: WidgetSettings,
+  seedFactory: () => AgencyStoreData
+): Promise<void> {
+  const pool = await ensureSchema(defaultSettings, seedFactory);
+  await pool.execute(
+    `INSERT INTO sw_dev_comments (id, name, comment, created_at)
+     VALUES (?, ?, ?, ?)`,
+    [entry.id, entry.name, entry.comment, entry.createdAt]
+  );
+}
+
+export async function mysqlInsertWorkLike(
+  entry: WorkLikeEntry,
+  defaultSettings: WidgetSettings,
+  seedFactory: () => AgencyStoreData
+): Promise<void> {
+  const pool = await ensureSchema(defaultSettings, seedFactory);
+  await pool.execute(
+    `INSERT IGNORE INTO sw_work_likes
+     (id, item_id, item_title, item_tag, item_kind, visitor_id, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    [
+      entry.id,
+      entry.itemId,
+      entry.itemTitle,
+      entry.itemTag,
+      entry.itemKind,
+      entry.visitorId,
+      entry.createdAt,
+    ]
+  );
+}
+
+export async function mysqlDeleteWorkLikeByVisitor(
+  itemId: string,
+  visitorId: string,
+  defaultSettings: WidgetSettings,
+  seedFactory: () => AgencyStoreData
+): Promise<void> {
+  const pool = await ensureSchema(defaultSettings, seedFactory);
+  await pool.execute(
+    "DELETE FROM sw_work_likes WHERE item_id = ? AND visitor_id = ?",
+    [itemId, visitorId]
+  );
+}
+
 export async function mysqlSaveSettings(
   settings: WidgetSettings,
   defaultSettings: WidgetSettings,
@@ -688,4 +750,3 @@ export async function mysqlSaveSettings(
     ]
   );
 }
-

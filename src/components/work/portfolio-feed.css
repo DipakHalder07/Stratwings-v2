@@ -121,6 +121,11 @@
   }
 }
 
+.feed-act.is-liked {
+  opacity: 1;
+  translate: 0 0;
+}
+
 .feed-act.is-liked svg {
   animation: sw-feed-pop 0.5s var(--feed-ease);
   fill: #ff3b6b;

@@ -8,20 +8,22 @@ import {
   Briefcase,
   CalendarCheck,
   Check,
+  Code2,
   Copy,
   Database,
   Download,
+  Heart,
   LayoutDashboard,
   Lock,
   LogOut,
   Mail,
   Menu,
   MessageCircle,
+  MessageSquare,
   Plus,
   RefreshCw,
   Search,
   SlidersHorizontal,
-  Sparkles,
   Trash2,
   Users,
   X,
@@ -30,7 +32,6 @@ import { StratwingsLogo } from "@/components/brand/StratwingsLogo";
 import type {
   AgencyStoreData,
   ApplicationStatus,
-  AuditStatus,
   BookingStatus,
   LeadStatus,
   StorageMode,
@@ -41,9 +42,11 @@ type TabId =
   | "overview"
   | "bookings"
   | "leads"
-  | "audits"
   | "applications"
+  | "dev"
   | "settings";
+
+type DevSubFilter = "all" | "comments" | "work_likes" | "site_likes";
 
 function cleanWhatsAppDigits(phone: string): string {
   const digits = phone.replace(/\D/g, "");
@@ -57,6 +60,7 @@ function formatShortDate(iso: string): string {
   return d.toLocaleDateString("en-IN", {
     day: "numeric",
     month: "short",
+    year: "numeric",
     hour: "2-digit",
     minute: "2-digit",
   });
@@ -90,6 +94,7 @@ export function AgencyDashboardClient() {
   const [mobileNavOpen, setMobileNavOpen] = React.useState(false);
   const [search, setSearch] = React.useState("");
   const [statusFilter, setStatusFilter] = React.useState("all");
+  const [devFilter, setDevFilter] = React.useState<DevSubFilter>("all");
   const [toast, setToast] = React.useState("");
   const [copiedCal, setCopiedCal] = React.useState(false);
 
@@ -105,7 +110,6 @@ export function AgencyDashboardClient() {
 
   // Settings draft state
   const [settingsDraft, setSettingsDraft] = React.useState<WidgetSettings | null>(null);
-  const [slotsInput, setSlotsInput] = React.useState("");
   const [savingSettings, setSavingSettings] = React.useState(false);
 
   const notify = React.useCallback((message: string) => {
@@ -131,12 +135,16 @@ export function AgencyDashboardClient() {
       const json = (await res.json()) as AgencyStoreData & {
         storageMode?: StorageMode;
       };
-      setData(json);
+      setData({
+        ...json,
+        devLikes: Array.isArray(json.devLikes) ? json.devLikes : [],
+        devComments: Array.isArray(json.devComments) ? json.devComments : [],
+        workLikes: Array.isArray(json.workLikes) ? json.workLikes : [],
+      });
       if (json.storageMode) {
         setStorageMode(json.storageMode);
       }
       setSettingsDraft(json.settings);
-      setSlotsInput(json.settings.timeSlots.join(", "));
       setAuthState("authenticated");
     } finally {
       setLoading(false);
@@ -164,12 +172,16 @@ export function AgencyDashboardClient() {
           storageMode?: StorageMode;
         };
         if (!active) return;
-        setData(json);
+        setData({
+          ...json,
+          devLikes: Array.isArray(json.devLikes) ? json.devLikes : [],
+          devComments: Array.isArray(json.devComments) ? json.devComments : [],
+          workLikes: Array.isArray(json.workLikes) ? json.workLikes : [],
+        });
         if (json.storageMode) {
           setStorageMode(json.storageMode);
         }
         setSettingsDraft(json.settings);
-        setSlotsInput(json.settings.timeSlots.join(", "));
         setAuthState("authenticated");
       } catch {
         if (active) setAuthState("locked");
@@ -217,9 +229,9 @@ export function AgencyDashboardClient() {
   };
 
   const updateItemStatus = async (
-    type: "booking" | "lead" | "audit" | "application",
+    type: "booking" | "lead" | "application",
     id: string,
-    status: BookingStatus | LeadStatus | AuditStatus | ApplicationStatus
+    status: BookingStatus | LeadStatus | ApplicationStatus
   ) => {
     const res = await fetch("/api/dashboard", {
       method: "PATCH",
@@ -238,7 +250,7 @@ export function AgencyDashboardClient() {
   };
 
   const deleteItem = async (
-    type: "booking" | "lead" | "audit" | "application",
+    type: "booking" | "lead" | "application" | "dev_like" | "dev_comment" | "work_like",
     id: string
   ) => {
     const res = await fetch("/api/dashboard", {
@@ -300,10 +312,6 @@ export function AgencyDashboardClient() {
     event.preventDefault();
     if (!settingsDraft) return;
     setSavingSettings(true);
-    const parsedSlots = slotsInput
-      .split(",")
-      .map((s) => s.trim())
-      .filter(Boolean);
 
     const res = await fetch("/api/dashboard", {
       method: "PATCH",
@@ -317,7 +325,6 @@ export function AgencyDashboardClient() {
         subtitle: settingsDraft.subtitle,
         ctaLabel: settingsDraft.ctaLabel,
         calUrl: settingsDraft.calUrl,
-        timeSlots: parsedSlots.length > 0 ? parsedSlots : settingsDraft.timeSlots,
       }),
     });
     setSavingSettings(false);
@@ -329,7 +336,6 @@ export function AgencyDashboardClient() {
       setData(json.data);
       if (json.storageMode) setStorageMode(json.storageMode);
       setSettingsDraft(json.data.settings);
-      setSlotsInput(json.data.settings.timeSlots.join(", "));
       notify("Widget & Cal.com settings saved");
     }
   };
@@ -366,19 +372,6 @@ export function AgencyDashboardClient() {
         ]),
       ]);
       notify("Exported Project Leads CSV");
-    } else if (activeTab === "audits") {
-      downloadCsv("stratwings-brand-audits.csv", [
-        ["Brand Target", "Email", "Phone", "Goal", "Status", "Notes"],
-        ...data.audits.map((a) => [
-          a.brandTarget,
-          a.email,
-          a.phone,
-          a.goal,
-          a.status,
-          a.notes,
-        ]),
-      ]);
-      notify("Exported Brand Audits CSV");
     } else if (activeTab === "applications") {
       downloadCsv("stratwings-career-applications.csv", [
         ["Name", "Role", "Email", "Phone", "Location", "Portfolio", "Resume", "Status"],
@@ -394,6 +387,29 @@ export function AgencyDashboardClient() {
         ]),
       ]);
       notify("Exported Career Applications CSV");
+    } else if (activeTab === "dev") {
+      downloadCsv("stratwings-dev-feedback-and-likes.csv", [
+        ["Type", "Name / Work Item", "Details / Tag", "Date"],
+        ...data.devComments.map((c) => [
+          "Site Comment",
+          c.name,
+          c.comment,
+          formatShortDate(c.createdAt),
+        ]),
+        ...data.devLikes.map((l) => [
+          "Site Like",
+          "Dipak Halder Profile",
+          l.visitorId,
+          formatShortDate(l.createdAt),
+        ]),
+        ...data.workLikes.map((w) => [
+          `Work Like (${w.itemKind})`,
+          w.itemTitle,
+          w.itemTag ? `#${w.itemTag}` : w.itemId,
+          formatShortDate(w.createdAt),
+        ]),
+      ]);
+      notify("Exported Dev Feedback & Likes CSV");
     }
   };
 
@@ -409,7 +425,7 @@ export function AgencyDashboardClient() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F8F9FB] px-5">
         <p className="font-display text-sm font-medium text-[#66666E]">
-          Loading Stratwings Agency Workspace...
+          Loading Stratwings Workspace...
         </p>
       </div>
     );
@@ -431,8 +447,8 @@ export function AgencyDashboardClient() {
             Agency Dashboard
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-[#66666E]">
-            Sign in to manage 1-1 Discovery Calls, incoming project leads, brand audits, career
-            applications, and your live Cal.com widget.
+            Sign in to manage Discovery Calls, project leads, career applications, website
+            feedback, and Cal.com widget settings.
           </p>
 
           <form onSubmit={handleLogin} className="mt-7 space-y-6">
@@ -455,11 +471,7 @@ export function AgencyDashboardClient() {
               />
               <p className="mt-2 text-xs text-[#66666E]">
                 Session stays signed in on this browser for{" "}
-                <span className="font-semibold text-black">30 days</span> before asking again.
-              </p>
-              <p className="mt-1 text-[11px] text-[#66666E]">
-                Default passcode: <code className="font-semibold text-black">stratwings2026</code>{" "}
-                (override via <code className="text-black">AGENCY_DASHBOARD_PIN</code>)
+                <span className="font-semibold text-black">30 days</span>.
               </p>
             </div>
 
@@ -472,7 +484,7 @@ export function AgencyDashboardClient() {
             <button
               type="submit"
               disabled={authSubmitting}
-              className="inline-flex h-11 w-full items-center justify-center rounded-full bg-[#171717] px-6 font-display text-sm font-medium text-[#FAFAFA] hover:bg-[#262626] disabled:opacity-50 cursor-pointer"
+              className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-full bg-[#171717] px-6 font-display text-sm font-medium text-[#FAFAFA] hover:bg-[#262626] disabled:opacity-50"
             >
               {authSubmitting ? "Signing in..." : "Open Agency Dashboard"}
             </button>
@@ -497,8 +509,9 @@ export function AgencyDashboardClient() {
   const q = search.trim().toLowerCase();
   const scheduledCallsCount = data.bookings.filter((b) => b.status === "scheduled").length;
   const newLeadsCount = data.leads.filter((l) => l.status === "new").length;
-  const pendingAuditsCount = data.audits.filter((a) => a.status !== "sent").length;
   const activeApplicantsCount = data.applications.filter((a) => a.status !== "archived").length;
+  const totalLikesCount = data.devLikes.length + data.workLikes.length;
+  const devBadgeCount = data.devComments.length + totalLikesCount;
 
   const filteredBookings = data.bookings.filter((b) => {
     const matchStatus = statusFilter === "all" || b.status === statusFilter;
@@ -522,16 +535,6 @@ export function AgencyDashboardClient() {
     return matchStatus && matchQuery;
   });
 
-  const filteredAudits = data.audits.filter((a) => {
-    const matchStatus = statusFilter === "all" || a.status === statusFilter;
-    const matchQuery =
-      !q ||
-      a.brandTarget.toLowerCase().includes(q) ||
-      a.email.toLowerCase().includes(q) ||
-      a.goal.toLowerCase().includes(q);
-    return matchStatus && matchQuery;
-  });
-
   const filteredApplications = data.applications.filter((a) => {
     const matchStatus = statusFilter === "all" || a.status === statusFilter;
     const matchQuery =
@@ -541,6 +544,57 @@ export function AgencyDashboardClient() {
       a.email.toLowerCase().includes(q);
     return matchStatus && matchQuery;
   });
+
+  const filteredDevComments = data.devComments.filter((c) => {
+    if (!q) return true;
+    return (
+      c.name.toLowerCase().includes(q) ||
+      c.comment.toLowerCase().includes(q)
+    );
+  });
+
+  const filteredWorkLikes = data.workLikes.filter((w) => {
+    if (!q) return true;
+    return (
+      w.itemTitle.toLowerCase().includes(q) ||
+      w.itemTag.toLowerCase().includes(q) ||
+      w.itemKind.toLowerCase().includes(q)
+    );
+  });
+
+  const workLikeSummaries = Array.from(
+    filteredWorkLikes.reduce<
+      Map<
+        string,
+        {
+          itemId: string;
+          itemTitle: string;
+          itemTag: string;
+          itemKind: "video" | "photo" | "website";
+          count: number;
+          lastLikedAt: string;
+        }
+      >
+    >((acc, entry) => {
+      const existing = acc.get(entry.itemId);
+      if (existing) {
+        existing.count += 1;
+        if (entry.createdAt > existing.lastLikedAt) {
+          existing.lastLikedAt = entry.createdAt;
+        }
+      } else {
+        acc.set(entry.itemId, {
+          itemId: entry.itemId,
+          itemTitle: entry.itemTitle,
+          itemTag: entry.itemTag,
+          itemKind: entry.itemKind,
+          count: 1,
+          lastLikedAt: entry.createdAt,
+        });
+      }
+      return acc;
+    }, new Map()).values()
+  ).sort((a, b) => b.count - a.count || b.lastLikedAt.localeCompare(a.lastLikedAt));
 
   const navItems: {
     id: TabId;
@@ -556,14 +610,15 @@ export function AgencyDashboardClient() {
       count: scheduledCallsCount,
     },
     { id: "leads", label: "Project Leads", icon: Briefcase, count: newLeadsCount },
-    { id: "audits", label: "Brand Audits", icon: Sparkles, count: pendingAuditsCount },
     { id: "applications", label: "Careers", icon: Users, count: activeApplicantsCount },
+    { id: "dev", label: "Dev", icon: Code2, count: devBadgeCount },
     { id: "settings", label: "Widget & Cal.com", icon: SlidersHorizontal },
   ];
 
   const selectTab = (tab: TabId) => {
     setActiveTab(tab);
     setStatusFilter("all");
+    setDevFilter("all");
     setSearch("");
     setMobileNavOpen(false);
   };
@@ -585,7 +640,7 @@ export function AgencyDashboardClient() {
                 key={item.id}
                 type="button"
                 onClick={() => selectTab(item.id)}
-                className={`flex w-full items-center justify-between rounded-[10px] px-3.5 py-2.5 text-sm font-medium cursor-pointer ${
+                className={`flex w-full cursor-pointer items-center justify-between rounded-[10px] px-3.5 py-2.5 text-sm font-medium ${
                   active
                     ? "bg-[#111114] text-white"
                     : "text-[#555555] hover:bg-[#F2F3F5] hover:text-black"
@@ -637,7 +692,7 @@ export function AgencyDashboardClient() {
           <button
             type="button"
             onClick={handleLogout}
-            className="flex w-full items-center gap-2 rounded-[8px] px-3 py-2 text-[#555555] hover:bg-[#F2F3F5] hover:text-black cursor-pointer"
+            className="flex w-full cursor-pointer items-center gap-2 rounded-[8px] px-3 py-2 text-[#555555] hover:bg-[#F2F3F5] hover:text-black"
           >
             <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Sign Out</span>
@@ -659,7 +714,7 @@ export function AgencyDashboardClient() {
                 type="button"
                 onClick={() => setMobileNavOpen(false)}
                 aria-label="Close navigation"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-black cursor-pointer"
+                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-black"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -673,7 +728,7 @@ export function AgencyDashboardClient() {
                     key={item.id}
                     type="button"
                     onClick={() => selectTab(item.id)}
-                    className={`flex w-full items-center justify-between rounded-[10px] px-3.5 py-2.5 text-sm font-medium cursor-pointer ${
+                    className={`flex w-full cursor-pointer items-center justify-between rounded-[10px] px-3.5 py-2.5 text-sm font-medium ${
                       active ? "bg-[#111114] text-white" : "text-[#555555]"
                     }`}
                   >
@@ -682,7 +737,11 @@ export function AgencyDashboardClient() {
                       <span>{item.label}</span>
                     </span>
                     {typeof item.count === "number" && item.count > 0 ? (
-                      <span className="rounded-full bg-white/15 px-2 py-0.5 text-[11px] font-semibold">
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                          active ? "bg-white/20 text-white" : "bg-[#F2F3F5] text-black"
+                        }`}
+                      >
                         {item.count}
                       </span>
                     ) : null}
@@ -697,7 +756,7 @@ export function AgencyDashboardClient() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="block w-full px-3 py-2 text-left text-[#555555] cursor-pointer"
+                className="block w-full cursor-pointer px-3 py-2 text-left text-[#555555]"
               >
                 Sign Out
               </button>
@@ -715,7 +774,7 @@ export function AgencyDashboardClient() {
               type="button"
               onClick={() => setMobileNavOpen(true)}
               aria-label="Open agency navigation"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-[8px] border border-black/15 text-black lg:hidden cursor-pointer"
+              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[8px] border border-black/15 text-black lg:hidden"
             >
               <Menu className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -735,7 +794,11 @@ export function AgencyDashboardClient() {
                   type="search"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search clients, brands..."
+                  placeholder={
+                    activeTab === "dev"
+                      ? "Search feedback, work items..."
+                      : "Search clients, brands..."
+                  }
                   className="h-10 w-56 rounded-[8px] border border-black/15 bg-[#FAFAFA] pl-9 pr-3 text-sm text-black placeholder:text-black/45 focus:border-black focus:bg-white focus:outline-none md:w-64"
                 />
               </div>
@@ -745,7 +808,7 @@ export function AgencyDashboardClient() {
               type="button"
               onClick={() => void fetchDashboardData()}
               aria-label="Refresh dashboard data"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] border border-black/15 bg-white text-black hover:border-black cursor-pointer"
+              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[8px] border border-black/15 bg-white text-black hover:border-black"
             >
               <RefreshCw
                 className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
@@ -757,7 +820,7 @@ export function AgencyDashboardClient() {
               <button
                 type="button"
                 onClick={handleExportCurrentCsv}
-                className="hidden h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-[8px] border border-black/15 bg-white px-3.5 text-xs font-medium text-black hover:border-black sm:inline-flex cursor-pointer"
+                className="hidden h-10 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[8px] border border-black/15 bg-white px-3.5 text-xs font-medium text-black hover:border-black sm:inline-flex"
               >
                 <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>Export CSV</span>
@@ -770,7 +833,7 @@ export function AgencyDashboardClient() {
                 setManualDate(new Date().toISOString().slice(0, 10));
                 setShowAddBooking(true);
               }}
-              className="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#171717] px-4 font-display text-xs font-medium text-[#FAFAFA] hover:bg-[#262626] cursor-pointer"
+              className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-[#171717] px-4 font-display text-xs font-medium text-[#FAFAFA] hover:bg-[#262626]"
             >
               <Plus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Log Call</span>
@@ -800,7 +863,7 @@ export function AgencyDashboardClient() {
                   type="button"
                   onClick={() => setShowAddBooking(false)}
                   aria-label="Close modal"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#66666E] hover:text-black cursor-pointer"
+                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#66666E] hover:text-black"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -902,13 +965,13 @@ export function AgencyDashboardClient() {
                   <button
                     type="button"
                     onClick={() => setShowAddBooking(false)}
-                    className="h-10 rounded-[8px] border border-black/15 px-4 text-xs font-medium text-black cursor-pointer"
+                    className="h-10 cursor-pointer rounded-[8px] border border-black/15 px-4 text-xs font-medium text-black"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="h-10 rounded-full bg-[#171717] px-5 text-xs font-medium text-[#FAFAFA] hover:bg-[#262626] cursor-pointer"
+                    className="h-10 cursor-pointer rounded-full bg-[#171717] px-5 text-xs font-medium text-[#FAFAFA] hover:bg-[#262626]"
                   >
                     Save Call
                   </button>
@@ -919,10 +982,10 @@ export function AgencyDashboardClient() {
         ) : null}
 
         {/* Workspace Body */}
-        <main className="flex-1 p-5 sm:p-8">
+        <div className="flex-1 p-5 sm:p-8">
           {activeTab === "overview" ? (
             <div className="space-y-8">
-              {/* 4 Clean Monochrome KPI Cards */}
+              {/* 4 Clean KPI Cards */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 {[
                   {
@@ -940,18 +1003,18 @@ export function AgencyDashboardClient() {
                     tab: "leads" as TabId,
                   },
                   {
-                    label: "Pending Audits",
-                    value: pendingAuditsCount,
-                    sub: `${data.audits.length} total requests`,
-                    icon: Sparkles,
-                    tab: "audits" as TabId,
-                  },
-                  {
                     label: "Active Applicants",
                     value: activeApplicantsCount,
                     sub: `${data.applications.length} total resumes`,
                     icon: Users,
                     tab: "applications" as TabId,
+                  },
+                  {
+                    label: "Site & Work Likes",
+                    value: totalLikesCount,
+                    sub: `${data.devComments.length} site feedback comments`,
+                    icon: Heart,
+                    tab: "dev" as TabId,
                   },
                 ].map((kpi) => {
                   const Icon = kpi.icon;
@@ -960,7 +1023,7 @@ export function AgencyDashboardClient() {
                       key={kpi.label}
                       type="button"
                       onClick={() => selectTab(kpi.tab)}
-                      className="flex flex-col rounded-[14px] border border-black/10 bg-white p-6 text-left hover:border-black/30 cursor-pointer"
+                      className="flex cursor-pointer flex-col rounded-[14px] border border-black/10 bg-white p-6 text-left hover:border-black/30"
                     >
                       <span className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] bg-[#F2F3F5] text-black">
                         <Icon className="h-4 w-4" aria-hidden="true" />
@@ -986,7 +1049,7 @@ export function AgencyDashboardClient() {
                     <button
                       type="button"
                       onClick={() => selectTab("bookings")}
-                      className="text-xs font-semibold text-[#2257EB] hover:underline cursor-pointer"
+                      className="cursor-pointer text-xs font-semibold text-[#2257EB] hover:underline"
                     >
                       View all
                     </button>
@@ -1049,50 +1112,8 @@ export function AgencyDashboardClient() {
                   )}
                 </section>
 
-                {/* Right Column: Live Widget Control + Latest Leads */}
+                {/* Right Column: Latest Project Leads + Latest Dev & Work Activity */}
                 <div className="space-y-6 xl:col-span-5">
-                  <section className="rounded-[14px] border border-black/10 bg-white p-6">
-                    <div className="flex items-center justify-between gap-3">
-                      <h2 className="font-display text-base font-bold text-black">
-                        Floating Booking Widget
-                      </h2>
-                      <span
-                        className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-                          data.settings.enabled
-                            ? "bg-[#16A34A]/10 text-[#15803D]"
-                            : "bg-black/10 text-[#555555]"
-                        }`}
-                      >
-                        {data.settings.enabled ? "Live on Site" : "Paused"}
-                      </span>
-                    </div>
-                    <p className="mt-2 text-xs leading-relaxed text-[#66666E]">
-                      Host: <strong className="text-black">{data.settings.hostName}</strong> (
-                      {data.settings.hostRole}) · {data.settings.timeSlots.length} daily slots active.
-                    </p>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      <button
-                        type="button"
-                        onClick={handleCopyCalLink}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-black/15 bg-white px-3 text-xs font-medium text-black hover:border-black cursor-pointer"
-                      >
-                        {copiedCal ? (
-                          <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                        ) : (
-                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                        )}
-                        <span>{copiedCal ? "Copied Cal Link" : "Copy Cal.com URL"}</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => selectTab("settings")}
-                        className="inline-flex h-9 items-center rounded-[8px] border border-black/15 bg-[#F2F3F5] px-3 text-xs font-medium text-black hover:border-black cursor-pointer"
-                      >
-                        Configure Widget
-                      </button>
-                    </div>
-                  </section>
-
                   <section className="rounded-[14px] border border-black/10 bg-white p-6">
                     <div className="flex items-center justify-between gap-4">
                       <h2 className="font-display text-base font-bold text-black">
@@ -1101,28 +1122,82 @@ export function AgencyDashboardClient() {
                       <button
                         type="button"
                         onClick={() => selectTab("leads")}
-                        className="text-xs font-semibold text-[#2257EB] hover:underline cursor-pointer"
+                        className="cursor-pointer text-xs font-semibold text-[#2257EB] hover:underline"
                       >
                         View all
                       </button>
                     </div>
-                    <div className="mt-4 divide-y divide-black/10">
-                      {data.leads.slice(0, 3).map((lead) => (
-                        <div key={lead.id} className="py-3">
-                          <div className="flex items-center justify-between gap-2">
-                            <p className="font-display text-sm font-bold text-black">
-                              {lead.company}
+                    {data.leads.length === 0 ? (
+                      <p className="mt-4 text-sm text-[#66666E]">No leads received yet.</p>
+                    ) : (
+                      <div className="mt-4 divide-y divide-black/10">
+                        {data.leads.slice(0, 3).map((lead) => (
+                          <div key={lead.id} className="py-3">
+                            <div className="flex items-center justify-between gap-2">
+                              <p className="font-display text-sm font-bold text-black">
+                                {lead.company}
+                              </p>
+                              <span className="text-xs font-medium text-[#2257EB]">
+                                {lead.budget}
+                              </span>
+                            </div>
+                            <p className="mt-0.5 text-xs text-[#66666E]">
+                              {lead.name} · {lead.service}
                             </p>
-                            <span className="text-xs font-medium text-[#2257EB]">
-                              {lead.budget}
-                            </span>
                           </div>
-                          <p className="mt-0.5 text-xs text-[#66666E]">
-                            {lead.name} · {lead.service}
-                          </p>
-                        </div>
-                      ))}
+                        ))}
+                      </div>
+                    )}
+                  </section>
+
+                  <section className="rounded-[14px] border border-black/10 bg-white p-6">
+                    <div className="flex items-center justify-between gap-4">
+                      <h2 className="font-display text-base font-bold text-black">
+                        Dev Feedback &amp; Work Likes
+                      </h2>
+                      <button
+                        type="button"
+                        onClick={() => selectTab("dev")}
+                        className="cursor-pointer text-xs font-semibold text-[#2257EB] hover:underline"
+                      >
+                        Open Dev Tab
+                      </button>
                     </div>
+
+                    <div className="mt-4 grid grid-cols-3 gap-2.5 text-center">
+                      <div className="rounded-[10px] bg-[#F8F9FB] px-2 py-3">
+                        <p className="font-display text-xl font-bold tabular-nums text-black">
+                          {data.devLikes.length}
+                        </p>
+                        <p className="mt-0.5 text-[11px] text-[#66666E]">Site Likes</p>
+                      </div>
+                      <div className="rounded-[10px] bg-[#F8F9FB] px-2 py-3">
+                        <p className="font-display text-xl font-bold tabular-nums text-black">
+                          {data.devComments.length}
+                        </p>
+                        <p className="mt-0.5 text-[11px] text-[#66666E]">Comments</p>
+                      </div>
+                      <div className="rounded-[10px] bg-[#F8F9FB] px-2 py-3">
+                        <p className="font-display text-xl font-bold tabular-nums text-black">
+                          {data.workLikes.length}
+                        </p>
+                        <p className="mt-0.5 text-[11px] text-[#66666E]">Work Likes</p>
+                      </div>
+                    </div>
+
+                    {data.devComments[0] ? (
+                      <div className="mt-4 border-t border-black/10 pt-3">
+                        <p className="text-xs font-semibold text-black">
+                          Latest feedback · {data.devComments[0].name}
+                        </p>
+                        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#555555]">
+                          {data.devComments[0].comment}
+                        </p>
+                        <p className="mt-1 text-[11px] text-[#66666E]">
+                          {formatShortDate(data.devComments[0].createdAt)}
+                        </p>
+                      </div>
+                    ) : null}
                   </section>
                 </div>
               </div>
@@ -1138,7 +1213,7 @@ export function AgencyDashboardClient() {
                     key={st}
                     type="button"
                     onClick={() => setStatusFilter(st)}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-medium capitalize cursor-pointer ${
+                    className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium capitalize ${
                       statusFilter === st
                         ? "bg-[#111114] text-white"
                         : "border border-black/15 bg-white text-[#555555]"
@@ -1153,7 +1228,7 @@ export function AgencyDashboardClient() {
                 <table className="w-full min-w-[720px] text-left text-sm">
                   <thead className="border-b border-black/10 bg-[#FAFAFA] text-xs font-semibold text-[#555555]">
                     <tr>
-                      <th className="px-5 py-3.5">Prospect & Brand</th>
+                      <th className="px-5 py-3.5">Prospect &amp; Brand</th>
                       <th className="px-5 py-3.5">Schedule (IST)</th>
                       <th className="px-5 py-3.5">Notes</th>
                       <th className="px-5 py-3.5">Status</th>
@@ -1230,7 +1305,7 @@ export function AgencyDashboardClient() {
                                 type="button"
                                 onClick={() => void deleteItem("booking", b.id)}
                                 aria-label={`Delete ${b.name}`}
-                                className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-black/15 text-[#66666E] hover:border-black hover:text-black cursor-pointer"
+                                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[6px] border border-black/15 text-[#66666E] hover:border-black hover:text-black"
                               >
                                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                               </button>
@@ -1254,7 +1329,7 @@ export function AgencyDashboardClient() {
                     key={st}
                     type="button"
                     onClick={() => setStatusFilter(st)}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-medium capitalize cursor-pointer ${
+                    className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium capitalize ${
                       statusFilter === st
                         ? "bg-[#111114] text-white"
                         : "border border-black/15 bg-white text-[#555555]"
@@ -1290,7 +1365,8 @@ export function AgencyDashboardClient() {
                             </span>
                           </div>
                           <p className="mt-1 text-xs text-[#66666E]">
-                            {lead.name} · {lead.industry} · {lead.email} · {lead.phone}
+                            {lead.name} · {lead.industry} · {lead.email} · {lead.phone} ·{" "}
+                            {formatShortDate(lead.createdAt)}
                           </p>
                           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#333333]">
                             {lead.message}
@@ -1329,100 +1405,11 @@ export function AgencyDashboardClient() {
                             type="button"
                             onClick={() => void deleteItem("lead", lead.id)}
                             aria-label={`Delete ${lead.company}`}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-black/15 text-[#66666E] hover:border-black hover:text-black cursor-pointer"
+                            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[6px] border border-black/15 text-[#66666E] hover:border-black hover:text-black"
                           >
                             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
                         </div>
-                      </div>
-                    </article>
-                  ))
-                )}
-              </div>
-            </div>
-          ) : null}
-
-          {/* TAB: BRAND AUDITS */}
-          {activeTab === "audits" ? (
-            <div className="space-y-5">
-              <div className="flex flex-wrap items-center gap-2">
-                {[
-                  { id: "all", label: "All" },
-                  { id: "pending", label: "Pending" },
-                  { id: "in_review", label: "In Review" },
-                  { id: "sent", label: "Sent" },
-                ].map((st) => (
-                  <button
-                    key={st.id}
-                    type="button"
-                    onClick={() => setStatusFilter(st.id)}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-medium cursor-pointer ${
-                      statusFilter === st.id
-                        ? "bg-[#111114] text-white"
-                        : "border border-black/15 bg-white text-[#555555]"
-                    }`}
-                  >
-                    {st.label}
-                  </button>
-                ))}
-              </div>
-
-              <div className="grid gap-4">
-                {filteredAudits.length === 0 ? (
-                  <div className="rounded-[14px] border border-black/10 bg-white p-10 text-center text-sm text-[#66666E]">
-                    No audit requests match this filter.
-                  </div>
-                ) : (
-                  filteredAudits.map((audit) => (
-                    <article
-                      key={audit.id}
-                      className="flex flex-col justify-between gap-4 rounded-[14px] border border-black/10 bg-white p-6 sm:flex-row sm:items-start"
-                    >
-                      <div>
-                        <p className="font-display text-base font-bold text-black">
-                          {audit.brandTarget}
-                        </p>
-                        <p className="mt-1 text-xs text-[#66666E]">
-                          {audit.email} {audit.phone ? `· ${audit.phone}` : ""} · Goal:{" "}
-                          <span className="font-medium text-black">{audit.goal}</span>
-                        </p>
-                        {audit.notes ? (
-                          <p className="mt-2.5 text-sm text-[#333333]">{audit.notes}</p>
-                        ) : null}
-                      </div>
-
-                      <div className="flex shrink-0 items-center gap-2">
-                        <select
-                          aria-label={`Audit status for ${audit.brandTarget}`}
-                          value={audit.status}
-                          onChange={(e) =>
-                            void updateItemStatus(
-                              "audit",
-                              audit.id,
-                              e.target.value as AuditStatus
-                            )
-                          }
-                          className="h-8 rounded-[6px] border border-black/15 bg-[#FAFAFA] px-2 text-xs font-medium text-black"
-                        >
-                          <option value="pending">Pending</option>
-                          <option value="in_review">In Review</option>
-                          <option value="sent">Sent</option>
-                        </select>
-                        <a
-                          href={`mailto:${audit.email}`}
-                          aria-label={`Email ${audit.email}`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-black/15 text-black hover:border-black"
-                        >
-                          <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                        </a>
-                        <button
-                          type="button"
-                          onClick={() => void deleteItem("audit", audit.id)}
-                          aria-label={`Delete audit ${audit.brandTarget}`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-black/15 text-[#66666E] hover:border-black hover:text-black cursor-pointer"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                        </button>
                       </div>
                     </article>
                   ))
@@ -1440,7 +1427,7 @@ export function AgencyDashboardClient() {
                     key={st}
                     type="button"
                     onClick={() => setStatusFilter(st)}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-medium capitalize cursor-pointer ${
+                    className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium capitalize ${
                       statusFilter === st
                         ? "bg-[#111114] text-white"
                         : "border border-black/15 bg-white text-[#555555]"
@@ -1474,7 +1461,8 @@ export function AgencyDashboardClient() {
                         </div>
                         <p className="mt-1 text-xs text-[#66666E]">
                           {app.email} {app.phone ? `· ${app.phone}` : ""} · Resume:{" "}
-                          <span className="font-medium text-black">{app.resumeName}</span>
+                          <span className="font-medium text-black">{app.resumeName}</span> ·{" "}
+                          {formatShortDate(app.createdAt)}
                         </p>
                         {app.portfolioUrl ? (
                           <a
@@ -1515,7 +1503,7 @@ export function AgencyDashboardClient() {
                           type="button"
                           onClick={() => void deleteItem("application", app.id)}
                           aria-label={`Delete application from ${app.name}`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-black/15 text-[#66666E] hover:border-black hover:text-black cursor-pointer"
+                          className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[6px] border border-black/15 text-[#66666E] hover:border-black hover:text-black"
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
@@ -1527,12 +1515,316 @@ export function AgencyDashboardClient() {
             </div>
           ) : null}
 
+          {/* TAB: DEV (Dipak Halder Profile Likes & Feedback + Work Likes with Dates) */}
+          {activeTab === "dev" ? (
+            <div className="space-y-6">
+              {/* 3 Dev KPI Cards */}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div className="rounded-[14px] border border-black/10 bg-white p-5">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-[8px] bg-[#FF3B6B]/10 text-[#E11D48]">
+                      <Heart className="h-4 w-4 fill-current" aria-hidden="true" />
+                    </span>
+                    <span className="text-[11px] font-medium text-[#66666E]">
+                      {data.devLikes[0]
+                        ? `Last: ${formatShortDate(data.devLikes[0].createdAt)}`
+                        : "No likes yet"}
+                    </span>
+                  </div>
+                  <p className="mt-4 font-display text-3xl font-bold tabular-nums text-black">
+                    {data.devLikes.length}
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-black">Website Likes</p>
+                  <p className="mt-0.5 text-xs text-[#66666E]">From Dipak Halder profile</p>
+                </div>
+
+                <div className="rounded-[14px] border border-black/10 bg-white p-5">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-[8px] bg-[#2257EB]/10 text-[#2257EB]">
+                      <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <span className="text-[11px] font-medium text-[#66666E]">
+                      {data.devComments[0]
+                        ? `Last: ${formatShortDate(data.devComments[0].createdAt)}`
+                        : "No comments yet"}
+                    </span>
+                  </div>
+                  <p className="mt-4 font-display text-3xl font-bold tabular-nums text-black">
+                    {data.devComments.length}
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-black">Site Feedback</p>
+                  <p className="mt-0.5 text-xs text-[#66666E]">Visitor comments &amp; notes</p>
+                </div>
+
+                <div className="rounded-[14px] border border-black/10 bg-white p-5">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-[8px] bg-[#F2F3F5] text-black">
+                      <Heart className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <span className="text-[11px] font-medium text-[#66666E]">
+                      {data.workLikes[0]
+                        ? `Last: ${formatShortDate(data.workLikes[0].createdAt)}`
+                        : "No work likes yet"}
+                    </span>
+                  </div>
+                  <p className="mt-4 font-display text-3xl font-bold tabular-nums text-black">
+                    {data.workLikes.length}
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-black">Work Portfolio Likes</p>
+                  <p className="mt-0.5 text-xs text-[#66666E]">
+                    Across {workLikeSummaries.length}{" "}
+                    {workLikeSummaries.length === 1 ? "item" : "items"}
+                  </p>
+                </div>
+              </div>
+
+              {/* Filter Pills */}
+              <div className="flex flex-wrap items-center gap-2">
+                {[
+                  { id: "all" as DevSubFilter, label: "All Dev Data" },
+                  {
+                    id: "comments" as DevSubFilter,
+                    label: `Feedback Comments (${data.devComments.length})`,
+                  },
+                  {
+                    id: "work_likes" as DevSubFilter,
+                    label: `Work Likes (${data.workLikes.length})`,
+                  },
+                  {
+                    id: "site_likes" as DevSubFilter,
+                    label: `Site Likes (${data.devLikes.length})`,
+                  },
+                ].map((pill) => (
+                  <button
+                    key={pill.id}
+                    type="button"
+                    onClick={() => setDevFilter(pill.id)}
+                    className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium ${
+                      devFilter === pill.id
+                        ? "bg-[#111114] text-white"
+                        : "border border-black/15 bg-white text-[#555555]"
+                    }`}
+                  >
+                    {pill.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Section 1: Website Feedback Comments */}
+              {devFilter === "all" || devFilter === "comments" ? (
+                <section className="rounded-[14px] border border-black/10 bg-white p-6">
+                  <div className="flex items-center justify-between gap-3">
+                    <h2 className="font-display text-base font-bold text-black">
+                      Website Feedback Comments
+                    </h2>
+                    <span className="text-xs text-[#66666E]">
+                      {filteredDevComments.length}{" "}
+                      {filteredDevComments.length === 1 ? "comment" : "comments"}
+                    </span>
+                  </div>
+
+                  {filteredDevComments.length === 0 ? (
+                    <p className="mt-5 text-sm text-[#66666E]">
+                      No website feedback comments yet. Visitors can submit feedback from Dipak
+                      Halder&apos;s profile on the Team page.
+                    </p>
+                  ) : (
+                    <div className="mt-4 divide-y divide-black/10">
+                      {filteredDevComments.map((item) => (
+                        <article
+                          key={item.id}
+                          className="flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-start"
+                        >
+                          <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <p className="font-display text-sm font-bold text-black">
+                                {item.name}
+                              </p>
+                              <span className="text-xs text-[#66666E]">
+                                · {formatShortDate(item.createdAt)}
+                              </span>
+                            </div>
+                            <p className="mt-1.5 text-sm leading-relaxed text-[#333333]">
+                              {item.comment}
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => void deleteItem("dev_comment", item.id)}
+                            aria-label={`Delete comment from ${item.name}`}
+                            className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-black/15 text-[#66666E] hover:border-black hover:text-black"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          </button>
+                        </article>
+                      ))}
+                    </div>
+                  )}
+                </section>
+              ) : null}
+
+              {/* Section 2: Work Portfolio Likes (Grouped Summary + Dated Activity) */}
+              {devFilter === "all" || devFilter === "work_likes" ? (
+                <section className="rounded-[14px] border border-black/10 bg-white p-6">
+                  <div className="flex items-center justify-between gap-3">
+                    <h2 className="font-display text-base font-bold text-black">
+                      Work Portfolio Likes
+                    </h2>
+                    <span className="text-xs text-[#66666E]">
+                      {filteredWorkLikes.length} total{" "}
+                      {filteredWorkLikes.length === 1 ? "like" : "likes"}
+                    </span>
+                  </div>
+
+                  {filteredWorkLikes.length === 0 ? (
+                    <p className="mt-5 text-sm text-[#66666E]">
+                      No work items liked yet. Likes from the Work page and case studies will
+                      appear here with dates.
+                    </p>
+                  ) : (
+                    <div className="mt-4 space-y-6">
+                      {/* Top Liked Items Summary */}
+                      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                        {workLikeSummaries.map((item) => (
+                          <div
+                            key={item.itemId}
+                            className="rounded-[12px] border border-black/10 bg-[#FAFAFA] p-4"
+                          >
+                            <div className="flex items-start justify-between gap-2">
+                              <div className="min-w-0">
+                                <p className="truncate font-display text-sm font-bold text-black">
+                                  {item.itemTitle}
+                                </p>
+                                <p className="mt-0.5 text-xs text-[#66666E]">
+                                  {item.itemTag ? `#${item.itemTag} · ` : ""}
+                                  <span className="capitalize">{item.itemKind}</span>
+                                </p>
+                              </div>
+                              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#FF3B6B]/10 px-2.5 py-1 text-xs font-semibold tabular-nums text-[#E11D48]">
+                                <Heart className="h-3 w-3 fill-current" aria-hidden="true" />
+                                {item.count}
+                              </span>
+                            </div>
+                            <p className="mt-2.5 text-[11px] text-[#66666E]">
+                              Last liked {formatShortDate(item.lastLikedAt)}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Dated Work Likes Log */}
+                      <div className="overflow-x-auto rounded-[10px] border border-black/10">
+                        <table className="w-full min-w-[540px] text-left text-xs">
+                          <thead className="border-b border-black/10 bg-[#FAFAFA] font-semibold text-[#555555]">
+                            <tr>
+                              <th className="px-4 py-2.5">Work Item</th>
+                              <th className="px-4 py-2.5">Type / Tag</th>
+                              <th className="px-4 py-2.5">Liked Date</th>
+                              <th className="px-4 py-2.5 text-right">Action</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-black/10">
+                            {filteredWorkLikes.map((entry) => (
+                              <tr key={entry.id}>
+                                <td className="px-4 py-3 font-medium text-black">
+                                  {entry.itemTitle}
+                                </td>
+                                <td className="px-4 py-3 text-[#66666E]">
+                                  <span className="capitalize">{entry.itemKind}</span>
+                                  {entry.itemTag ? ` · #${entry.itemTag}` : ""}
+                                </td>
+                                <td className="px-4 py-3 tabular-nums text-[#555555]">
+                                  {formatShortDate(entry.createdAt)}
+                                </td>
+                                <td className="px-4 py-3 text-right">
+                                  <button
+                                    type="button"
+                                    onClick={() => void deleteItem("work_like", entry.id)}
+                                    aria-label={`Remove like for ${entry.itemTitle}`}
+                                    className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[6px] border border-black/15 text-[#66666E] hover:border-black hover:text-black"
+                                  >
+                                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                                  </button>
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  )}
+                </section>
+              ) : null}
+
+              {/* Section 3: Website Likes Log (Dipak Halder Profile) */}
+              {devFilter === "all" || devFilter === "site_likes" ? (
+                <section className="rounded-[14px] border border-black/10 bg-white p-6">
+                  <div className="flex items-center justify-between gap-3">
+                    <h2 className="font-display text-base font-bold text-black">
+                      Website Likes Log (Dipak Halder Profile)
+                    </h2>
+                    <span className="text-xs text-[#66666E]">
+                      {data.devLikes.length} total{" "}
+                      {data.devLikes.length === 1 ? "like" : "likes"}
+                    </span>
+                  </div>
+
+                  {data.devLikes.length === 0 ? (
+                    <p className="mt-5 text-sm text-[#66666E]">
+                      No website likes recorded yet.
+                    </p>
+                  ) : (
+                    <div className="mt-4 overflow-x-auto rounded-[10px] border border-black/10">
+                      <table className="w-full min-w-[440px] text-left text-xs">
+                        <thead className="border-b border-black/10 bg-[#FAFAFA] font-semibold text-[#555555]">
+                          <tr>
+                            <th className="px-4 py-2.5">Source</th>
+                            <th className="px-4 py-2.5">Liked Date</th>
+                            <th className="px-4 py-2.5 text-right">Action</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-black/10">
+                          {data.devLikes.map((entry) => (
+                            <tr key={entry.id}>
+                              <td className="px-4 py-3 font-medium text-black">
+                                <span className="inline-flex items-center gap-1.5">
+                                  <Heart
+                                    className="h-3.5 w-3.5 fill-[#FF3B6B] text-[#FF3B6B]"
+                                    aria-hidden="true"
+                                  />
+                                  <span>Website Like</span>
+                                </span>
+                              </td>
+                              <td className="px-4 py-3 tabular-nums text-[#555555]">
+                                {formatShortDate(entry.createdAt)}
+                              </td>
+                              <td className="px-4 py-3 text-right">
+                                <button
+                                  type="button"
+                                  onClick={() => void deleteItem("dev_like", entry.id)}
+                                  aria-label="Remove website like"
+                                  className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[6px] border border-black/15 text-[#66666E] hover:border-black hover:text-black"
+                                >
+                                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                                </button>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </section>
+              ) : null}
+            </div>
+          ) : null}
+
           {/* TAB: WIDGET & CAL.COM SETTINGS */}
           {activeTab === "settings" && settingsDraft ? (
-            <div className="grid max-w-4xl gap-6 lg:grid-cols-12">
+            <div className="max-w-2xl">
               <form
                 onSubmit={handleSaveSettings}
-                className="rounded-[14px] border border-black/10 bg-white p-6 sm:p-8 lg:col-span-8"
+                className="rounded-[14px] border border-black/10 bg-white p-6 sm:p-8"
               >
                 <div className="flex items-center justify-between gap-4 border-b border-black/10 pb-5">
                   <div>
@@ -1543,7 +1835,7 @@ export function AgencyDashboardClient() {
                       Changes update the live floating widget across your Stratwings website.
                     </p>
                   </div>
-                  <label className="inline-flex items-center gap-2 text-xs font-semibold text-black cursor-pointer">
+                  <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-black">
                     <input
                       type="checkbox"
                       checked={settingsDraft.enabled}
@@ -1637,70 +1929,34 @@ export function AgencyDashboardClient() {
                       className="mt-1 w-full border-b border-black/25 py-2 text-sm text-black focus:border-black focus:outline-none"
                     />
                   </div>
-                  <div className="sm:col-span-2">
-                    <label className="block text-xs font-medium text-[#555555]">
-                      Daily IST Time Slots (comma-separated)
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={slotsInput}
-                      onChange={(e) => setSlotsInput(e.target.value)}
-                      placeholder="10:30 AM, 12:00 PM, 3:00 PM, 4:30 PM, 6:00 PM"
-                      className="mt-1 w-full border-b border-black/25 py-2 text-sm text-black focus:border-black focus:outline-none"
-                    />
-                  </div>
                 </div>
 
-                <div className="mt-8 flex items-center justify-end gap-3">
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={handleCopyCalLink}
+                    className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[8px] border border-black/15 bg-white px-3.5 text-xs font-medium text-black hover:border-black"
+                  >
+                    {copiedCal ? (
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                    ) : (
+                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                    )}
+                    <span>{copiedCal ? "Copied Cal Link" : "Copy Cal.com URL"}</span>
+                  </button>
+
                   <button
                     type="submit"
                     disabled={savingSettings}
-                    className="inline-flex h-11 items-center justify-center rounded-full bg-[#171717] px-6 font-display text-sm font-medium text-[#FAFAFA] hover:bg-[#262626] disabled:opacity-50 cursor-pointer"
+                    className="inline-flex h-11 cursor-pointer items-center justify-center rounded-full bg-[#171717] px-6 font-display text-sm font-medium text-[#FAFAFA] hover:bg-[#262626] disabled:opacity-50"
                   >
                     {savingSettings ? "Saving..." : "Save Widget Settings"}
                   </button>
                 </div>
               </form>
-
-              {/* Hostinger MySQL Database Status Card */}
-              <aside className="rounded-[14px] border border-black/10 bg-white p-6 lg:col-span-4">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] bg-[#F2F3F5] text-black">
-                    <Database className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <span
-                    className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-                      storageMode === "mysql"
-                        ? "bg-[#16A34A]/10 text-[#15803D]"
-                        : "bg-black/5 text-black"
-                    }`}
-                  >
-                    {storageMode === "mysql" ? "MySQL Active" : "Local Fallback"}
-                  </span>
-                </div>
-
-                <h3 className="mt-5 font-display text-base font-bold text-black">
-                  Hostinger MySQL Database
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#66666E]">
-                  {storageMode === "mysql"
-                    ? "All Discovery Calls, Leads, Brand Audits, Careers, and Widget Settings are saving directly into your MySQL database."
-                    : "Currently saving locally for development. When deploying on Hostinger Node.js, add your hPanel MySQL credentials and tables will auto-create on first request."}
-                </p>
-
-                <div className="mt-5 space-y-2 rounded-[8px] bg-[#FAFAFA] p-3.5 text-[11px] text-[#44444A]">
-                  <p className="font-semibold text-black">Hostinger Env Variables:</p>
-                  <code className="block">MYSQL_HOST=127.0.0.1</code>
-                  <code className="block">MYSQL_PORT=3306</code>
-                  <code className="block">MYSQL_DATABASE=your_db</code>
-                  <code className="block">MYSQL_USER=your_user</code>
-                  <code className="block">MYSQL_PASSWORD=your_pass</code>
-                </div>
-              </aside>
             </div>
           ) : null}
-        </main>
+        </div>
       </div>
     </div>
   );
