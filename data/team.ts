@@ -230,8 +230,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     photo: {
       src: "/images/team/team-member-olive-hoodie.jpg",
       alt: "Dipak Halder, Web Developer at Stratwings",
-      width: 1500,
-      height: 1796,
+      width: 1200,
+      height: 1600,
     },
     bio: "Builds websites and landing pages that load fast and behave on every screen.",
     specialties: ["Web Development", "Frontend Engineering", "Performance & SEO"],
