@@ -4,6 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ServiceDetail } from "@/types/service";
+import { Button } from "@/components/ui/button";
 import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
 import { getGsap } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
@@ -132,14 +133,15 @@ export function ServicesShowcase({ services }: ServicesShowcaseProps) {
                 <span className="font-display text-[15px] font-semibold text-ink tabular-nums lg:text-base">
                   {service.startingPriceLabel}
                 </span>
-                <Link
-                  href={`/services/${service.slug}`}
-                  aria-label={`See details: ${service.title}`}
-                  className="inline-flex min-h-11 shrink-0 items-center gap-2.5 bg-ink px-5 text-sm font-semibold text-white hover:bg-accent"
-                >
-                  <span>See details</span>
-                  <ElongatedArrow />
-                </Link>
+                <Button asChild variant="primary" size="md" className="shrink-0">
+                  <Link
+                    href={`/services/${service.slug}`}
+                    aria-label={`See details: ${service.title}`}
+                  >
+                    <span>See details</span>
+                    <ElongatedArrow />
+                  </Link>
+                </Button>
               </div>
             </article>
           ))}
