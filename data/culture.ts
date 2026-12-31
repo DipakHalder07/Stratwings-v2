@@ -45,7 +45,7 @@ export const PEOPLE_MILESTONES: PeopleMilestone[] = [
     role: "Web Developer",
     office: "Siliguri",
     dateLabel: "Engineering & Web",
-    note: "Builds websites that load fast and make sense the first time.",
+    note: "Built the page you're reading. Will notice if you zoom in.",
   },
 ];
 

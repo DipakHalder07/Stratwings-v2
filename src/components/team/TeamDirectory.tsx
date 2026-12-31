@@ -29,6 +29,33 @@ function LinkedInBadgeIcon() {
   );
 }
 
+/** Pretend client chat, right-hand bubbles belong to the team member. */
+function MemberChat({ name, messages }: { name: string; messages: NonNullable<TeamMember["chat"]> }) {
+  return (
+    <ul
+      aria-label={`A typical chat with ${name}`}
+      className="flex flex-col gap-1.5 rounded-[16px] bg-[#F2F4F8] p-3.5 text-[14px] leading-[1.4] dark:bg-white/[0.05]"
+    >
+      {messages.map((message) => {
+        const isMember = message.from === "member";
+        return (
+          <li
+            key={message.text}
+            className={`w-fit max-w-[85%] px-3.5 py-2 ${
+              isMember
+                ? "ml-auto rounded-[16px] rounded-br-[4px] bg-[#2257EB] text-white"
+                : "rounded-[16px] rounded-bl-[4px] bg-white text-black dark:bg-[#1C2740] dark:text-white"
+            }`}
+          >
+            <span className="sr-only">{isMember ? `${name}: ` : "Client: "}</span>
+            {message.text}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 interface DevFeedbackActionsProps {
   liked: boolean;
   likeCount: number;
@@ -227,7 +254,7 @@ function DevFeedbackActions({
         {submittedNotice ? (
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#16A34A]/10 px-3 py-1.5 text-xs font-semibold text-[#15803D] dark:bg-[#4ADE80]/15 dark:text-[#4ADE80]">
             <Check className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Thanks for your feedback!</span>
+            <span>Got it. You&apos;re a legend!</span>
           </span>
         ) : null}
       </div>
@@ -254,7 +281,7 @@ function DevFeedbackActions({
             maxLength={800}
             value={commentText}
             onChange={(e) => setCommentText(e.target.value)}
-            placeholder="Share any feedback about the website..."
+            placeholder="Love it? Hate the font? Tell me."
             aria-label="Website feedback comment"
             className="w-full resize-none rounded-[10px] border border-black/12 bg-white px-3.5 py-2.5 text-sm text-black placeholder:text-black/45 focus:border-[#2257EB] focus:outline-none dark:border-white/15 dark:bg-[#0A0F1D] dark:text-white dark:placeholder:text-white/40"
           />
@@ -265,7 +292,7 @@ function DevFeedbackActions({
               </p>
             ) : (
               <span className="text-xs text-[#66666E] dark:text-white/50">
-                Sent directly to Dipak
+                Straight to Dipak. No middleman.
               </span>
             )}
             <button
@@ -460,7 +487,11 @@ export function TeamDirectory({ members }: TeamDirectoryProps) {
           {selected ? (
             <Dialog.Content
               data-cursor="native"
-              className="fixed left-1/2 top-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-5xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[14px] bg-white text-black shadow-2xl focus:outline-none dark:border dark:border-white/12 dark:bg-[#0D1322] dark:text-white sm:w-[calc(100%-4rem)] md:h-[min(600px,calc(100dvh-4rem))] md:flex-row lg:rounded-[16px]"
+              className={`fixed left-1/2 top-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-5xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[14px] bg-white text-black shadow-2xl focus:outline-none dark:border dark:border-white/12 dark:bg-[#0D1322] dark:text-white sm:w-[calc(100%-4rem)] md:flex-row lg:rounded-[16px] ${
+                selected.chat
+                  ? "md:h-[min(690px,calc(100dvh-2rem))]"
+                  : "md:h-[min(600px,calc(100dvh-4rem))]"
+              }`}
             >
               {/* Left Portrait Column (42%) */}
               <div className="relative h-[38dvh] shrink-0 bg-[#E8E4DC] dark:bg-[#131B2E] md:h-full md:w-[42%]">
@@ -498,11 +529,33 @@ export function TeamDirectory({ members }: TeamDirectoryProps) {
                     {selected.role}
                   </Dialog.Description>
                   <div className="mt-5 space-y-4 text-[15px] leading-[1.6] text-black dark:text-white/90 sm:mt-6 sm:text-base">
+                    {selected.tagline ? (
+                      <p className="font-display text-[21px] font-medium leading-[1.25] tracking-[-0.02em] text-balance text-[#2257EB] dark:text-[#7DA7FF] sm:text-[24px]">
+                        {selected.tagline}
+                      </p>
+                    ) : null}
                     <p>{selected.bio}</p>
-                    <p className="text-black/70 dark:text-white/60">
-                      Studio: {selected.office} · {selected.specialties.join(" · ")}
-                    </p>
+                    {selected.chat ? (
+                      <MemberChat name={selected.name} messages={selected.chat} />
+                    ) : (
+                      <p className="text-black/70 dark:text-white/60">
+                        Studio: {selected.office} · {selected.specialties.join(" · ")}
+                      </p>
+                    )}
                   </div>
+
+                  {selected.chat ? (
+                    <ul aria-label="Skills" className="mt-5 flex flex-wrap gap-2">
+                      {selected.specialties.map((skill) => (
+                        <li
+                          key={skill}
+                          className="rounded-full border border-black/12 px-3 py-1 text-[13px] font-medium text-black/75 dark:border-white/15 dark:text-white/75"
+                        >
+                          {skill}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
 
                   {selected.id === DEV_MEMBER_ID ? (
                     <DevFeedbackActions

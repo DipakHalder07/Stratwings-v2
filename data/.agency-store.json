@@ -2,8 +2,20 @@
   "bookings": [],
   "leads": [],
   "applications": [],
-  "devLikes": [],
+  "devLikes": [
+    {
+      "id": "dl-myba1i5a-bf1c",
+      "visitorId": "v-3a02939c-0d17-4f3a-8e22-9669d423679e",
+      "createdAt": "2026-12-31T08:03:23.806Z"
+    }
+  ],
   "devComments": [
+    {
+      "id": "dc-myba16h5-pdot",
+      "name": "Anonymous",
+      "comment": "nice",
+      "createdAt": "2026-12-31T08:03:08.681Z"
+    },
     {
       "id": "dc-myb9vsyx-o2ur",
       "name": "Anonymous",

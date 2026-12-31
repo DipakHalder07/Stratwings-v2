@@ -9,6 +9,10 @@ export interface TeamMember {
   photo?: MediaAsset;
   initialPlaceholder?: string;
   bio: string;
+  /** Bold opening line in the profile dialog. */
+  tagline?: string;
+  /** Short chat shown as message bubbles in the profile dialog. */
+  chat?: { from: "client" | "member"; text: string }[];
   specialties: string[];
   favoriteCampaign: string;
   linkedinUrl?: string;
@@ -233,7 +237,14 @@ export const TEAM_MEMBERS: TeamMember[] = [
       width: 1200,
       height: 1600,
     },
-    bio: "Builds websites and landing pages that load fast and behave on every screen.",
+    tagline: "I built the website you're snooping around on.",
+    bio: "I make sites that load before you lose interest. Yes, I checked this one on your screen size too.",
+    chat: [
+      { from: "client", text: "Can you make the logo bigger?" },
+      { from: "member", text: "Already did. Refresh 😌" },
+      { from: "client", text: "Just one small change…" },
+      { from: "member", text: "Famous last words. On it." },
+    ],
     specialties: ["Web Development", "Frontend Engineering", "Performance & SEO"],
     favoriteCampaign: "Stratwings Web & Digital Launches",
     needsVerification: false,
