@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowRight } from "lucide-react";
 import { CLIENT_LOGOS } from "@data/home";
+import { WEBSITE_PORTFOLIO } from "@data/portfolios";
 import { getAllClients } from "@/lib/cms/clients";
 import { getServiceBySlug, getServiceSlugs } from "@/lib/cms/services";
 import { createPageMetadata } from "@/lib/seo/metadata";
@@ -15,6 +17,8 @@ import {
 import { JsonLd } from "@/components/shared/JsonLd";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { CaseStudyBanner } from "@/components/work/CaseStudyBanner";
+import { WebsitePortfolioView } from "@/components/work/WebsitePortfolioView";
+import { TechStackGrid } from "@/components/services/TechStackGrid";
 import {
   SolutionsAccordion,
   type SolutionAccordionItem,
@@ -175,10 +179,10 @@ const SERVICE_SEO_TITLES: Record<string, string> = {
 };
 
 const LOGO_TONE_CLASSES: Record<ClientLogoItem["logoTone"], string> = {
-  "light-png": "object-contain brightness-0 opacity-75",
-  "gold-png": "object-contain brightness-0 opacity-75",
-  "white-png": "object-contain brightness-0 opacity-80",
-  "paper-jpg": "object-contain mix-blend-multiply grayscale contrast-150 opacity-85",
+  "light-png": "object-contain brightness-0 opacity-75 dark:invert dark:opacity-90",
+  "gold-png": "object-contain brightness-0 opacity-75 dark:invert dark:opacity-90",
+  "white-png": "object-contain brightness-0 opacity-80 dark:invert dark:opacity-90",
+  "paper-jpg": "object-contain mix-blend-multiply grayscale contrast-150 opacity-85 dark:mix-blend-screen dark:invert dark:opacity-90",
   "dark-badge": "object-contain grayscale opacity-85 rounded-md",
 };
 
@@ -271,6 +275,7 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
   const displayIntro = solutionMeta?.intro ?? service.overview;
   const accordionItems = solutionMeta?.capabilities ?? buildFallbackCapabilities(service);
 
+  const isWebsiteService = service.slug === "website-design-development";
   const showcaseLogos = CLIENT_LOGOS.filter((l) => l.id !== "istana").slice(0, 9);
 
   // Order matching/related clients first, keeping complete 3-column rows matching live reference
@@ -317,42 +322,48 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
               {displayIntro}
             </p>
 
-            <div data-gsap-hairline aria-hidden="true" className="mt-5 h-0.5 w-[24%] bg-black" />
+            <div data-gsap-hairline aria-hidden="true" className="mt-5 h-0.5 w-[24%] bg-ink" />
 
-            <p data-gsap-reveal className="mt-5 text-[18px] font-semibold leading-[1.2] text-black sm:leading-[1.4]">
-              Proud to work with leading brands across India
+            <p data-gsap-reveal className="mt-5 text-[18px] font-medium leading-[1.2] text-ink sm:leading-[1.4]">
+              {isWebsiteService
+                ? "Technologies & languages we build with"
+                : "Proud to work with leading brands across India"}
             </p>
 
-            <ul data-gsap-children className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3">
-              {showcaseLogos.map((logo) => (
-                <li
-                  key={logo.id}
-                  className="flex min-h-[88px] items-center justify-center sm:min-h-[108px]"
-                >
-                  <span
-                    className={cn(
-                      "relative flex items-center justify-center",
-                      SHOWCASE_LOGO_BOX[logo.id] ?? "h-14 w-3/4 sm:h-16 sm:w-4/5"
-                    )}
+            {isWebsiteService ? (
+              <TechStackGrid />
+            ) : (
+              <ul data-gsap-children className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3">
+                {showcaseLogos.map((logo) => (
+                  <li
+                    key={logo.id}
+                    className="flex min-h-[88px] items-center justify-center sm:min-h-[108px]"
                   >
-                    {logo.logoSrc ? (
-                      <Image
-                        src={logo.logoSrc}
-                        alt={logo.name}
-                        fill
-                        loading="eager"
-                        sizes="(min-width: 640px) 160px, 130px"
-                        className={LOGO_TONE_CLASSES[logo.logoTone]}
-                      />
-                    ) : (
-                      <span className="text-sm font-bold tracking-tight text-black/65">
-                        {logo.name}
-                      </span>
-                    )}
-                  </span>
-                </li>
-              ))}
-            </ul>
+                    <span
+                      className={cn(
+                        "relative flex items-center justify-center",
+                        SHOWCASE_LOGO_BOX[logo.id] ?? "h-14 w-3/4 sm:h-16 sm:w-4/5"
+                      )}
+                    >
+                      {logo.logoSrc ? (
+                        <Image
+                          src={logo.logoSrc}
+                          alt={logo.name}
+                          fill
+                          loading="eager"
+                          sizes="(min-width: 640px) 160px, 130px"
+                          className={LOGO_TONE_CLASSES[logo.logoTone]}
+                        />
+                      ) : (
+                        <span className="text-sm font-bold tracking-tight text-black/65">
+                          {logo.name}
+                        </span>
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
 
@@ -363,8 +374,29 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
         </div>
       </section>
 
-      {/* 2. Related Case Studies Grid Flowing Into Curved Footer */}
-      {related.length > 0 ? (
+      {/* 2. Website & Tech Showcase (for Website Design & Development) or Related Case Studies */}
+      {isWebsiteService ? (
+        <section aria-labelledby="website-tech-work" className="relative z-[1] bg-white pt-10 sm:pt-14">
+          <div className="container-editorial flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 id="website-tech-work" data-gsap-split className="type-display-2 text-ink">
+                Websites &amp; tech case studies
+              </h2>
+              <p className="mt-2 text-[15px] text-ink-secondary">
+                Live Next.js, Shopify, and custom commerce builds shipped by our engineering team.
+              </p>
+            </div>
+            <Link
+              href="/work/websites"
+              className="inline-flex shrink-0 items-center gap-2 border-b border-black/45 pb-1 font-display text-sm font-medium text-ink hover:border-black dark:border-white/45 dark:hover:border-white"
+            >
+              <span>All Website Builds</span>
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </Link>
+          </div>
+          <WebsitePortfolioView items={WEBSITE_PORTFOLIO} />
+        </section>
+      ) : related.length > 0 ? (
         <section aria-labelledby="related-work" className="relative z-[1] bg-white py-12 sm:py-16">
           <div className="container-editorial">
           <h2 id="related-work" className="sr-only">

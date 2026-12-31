@@ -13,7 +13,10 @@ const ICON_LINK_CLASS =
 
 function BrowserFrame({ item, priority }: { item: WebsitePortfolioItem; priority: boolean }) {
   return (
-    <div className="overflow-hidden rounded-[10px] border border-black/10 bg-white shadow-[0_24px_48px_-24px_rgba(14,14,17,0.35)] sm:rounded-[12px]">
+    <div
+      data-theme-fixed
+      className="overflow-hidden rounded-[10px] border border-black/10 bg-white shadow-[0_24px_48px_-24px_rgba(14,14,17,0.35)] sm:rounded-[12px]"
+    >
       <div className="flex items-center gap-3 border-b border-black/10 bg-white px-3 py-2 sm:px-4 sm:py-2.5">
         <div className="flex w-12 items-center gap-1.5" aria-hidden="true">
           <span className="size-2.5 rounded-full bg-[#FF5F57]" />
@@ -72,10 +75,10 @@ export function WebsitePortfolioView({ items }: WebsitePortfolioViewProps) {
                 )}
               >
                 <div>
-                  <h2 className="text-[17px] leading-[1.3] font-bold text-black sm:text-2xl">
+                  <h2 className="font-display text-[17px] leading-[1.3] font-medium tracking-[-0.02em] text-ink sm:text-2xl">
                     {item.brand}
                   </h2>
-                  <p className="mt-0.5 text-[13px] text-[#555555] sm:mt-1 sm:text-[15px]">{item.title}</p>
+                  <p className="mt-0.5 text-[13px] text-ink-secondary sm:mt-1 sm:text-[15px]">{item.title}</p>
                 </div>
 
                 <div className="-mt-1.5 -mr-2.5 flex shrink-0">
