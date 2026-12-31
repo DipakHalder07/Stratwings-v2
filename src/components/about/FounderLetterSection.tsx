@@ -10,7 +10,7 @@ function StratwingsPostmarkStamp() {
       aria-hidden="true"
       viewBox="0 0 260 140"
       fill="none"
-      className="pointer-events-none absolute right-2 top-2 h-[84px] w-[156px] select-none text-[#2257EB]/[0.34] sm:right-5 sm:top-1 sm:h-[132px] sm:w-[245px]"
+      className="pointer-events-none absolute right-2 top-2 h-[84px] w-[156px] select-none text-[#2257EB]/[0.34] dark:text-[#60A5FA]/[0.38] sm:right-5 sm:top-1 sm:h-[132px] sm:w-[245px]"
     >
       <defs>
         <path id="stratwings-stamp-arc-bottom" d="M 142,70 A 46,46 0 0,0 234,70" />
@@ -67,7 +67,7 @@ function StratwingsPostmarkStamp() {
 
 function FounderSignature() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 220 46" fill="none" className="h-8 w-auto text-black sm:h-9">
+    <svg aria-hidden="true" viewBox="0 0 220 46" fill="none" className="h-8 w-auto text-black dark:text-white sm:h-9">
       {/* Fluid handwritten script signature for Naman Agarwal */}
       <path
         d="M8 34 C11 22, 14 10, 17 8 C20 15, 24 27, 28 33 C31 23, 35 12, 38 9 C39 17, 39 27, 42 32 C46 31, 49 23, 53 23 C55 23, 55 31, 59 31 C63 31, 66 23, 70 23 C73 23, 73 30, 77 30 C81 30, 84 22, 88 23 C91 24, 91 31, 95 31 C99 31, 102 22, 106 23 C109 24, 110 31, 114 29"
@@ -130,18 +130,18 @@ export function FounderLetterSection() {
           fill
           loading="eager"
           sizes="100vw"
-          className="object-cover object-center opacity-[0.6] mix-blend-multiply"
+          className="object-cover object-center opacity-[0.6] mix-blend-multiply dark:invert dark:opacity-[0.16] dark:mix-blend-screen"
         />
       </div>
 
-      {/* Top & bottom soft white fades so backdrop melts seamlessly into canvas */}
+      {/* Top & bottom soft fades so backdrop melts seamlessly into light & dark canvas */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white to-transparent dark:from-[#07090F]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white to-transparent dark:from-[#07090F]"
       />
 
       <div className="relative z-[1] mx-auto w-full max-w-[740px]">
@@ -158,11 +158,11 @@ export function FounderLetterSection() {
           {/* Subtle second postcard sheet peeking underneath */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 translate-y-1.5 rotate-[0.85deg] rounded-[4px] border border-black/[0.07] bg-white shadow-[0_14px_34px_-14px_rgba(14,14,17,0.12)]"
+            className="pointer-events-none absolute inset-0 translate-y-1.5 rotate-[0.85deg] rounded-[4px] border border-black/[0.07] bg-white shadow-[0_14px_34px_-14px_rgba(14,14,17,0.12)] dark:border-white/10 dark:bg-[#0B101D] dark:shadow-[0_18px_40px_-16px_rgba(0,0,0,0.7)]"
           />
 
           {/* Front angled stationery postcard */}
-          <article className="relative -rotate-[0.95deg] overflow-hidden rounded-[4px] border border-black/[0.08] bg-gradient-to-br from-[#FBFBFD] via-[#F6F7FA] to-[#F0F2F6] px-7 py-7 shadow-[0_24px_60px_-24px_rgba(14,14,17,0.22),0_4px_14px_-4px_rgba(14,14,17,0.06)] sm:px-9 sm:py-8">
+          <article className="relative -rotate-[0.95deg] overflow-hidden rounded-[4px] border border-black/[0.08] bg-gradient-to-br from-[#FBFBFD] via-[#F6F7FA] to-[#F0F2F6] px-7 py-7 shadow-[0_24px_60px_-24px_rgba(14,14,17,0.22),0_4px_14px_-4px_rgba(14,14,17,0.06)] dark:border-white/12 dark:from-[#131A2B] dark:via-[#0F1524] dark:to-[#0B101D] dark:shadow-[0_28px_70px_-24px_rgba(0,0,0,0.85),0_4px_18px_-4px_rgba(34,87,235,0.18)] sm:px-9 sm:py-8">
             {/* Pencil-sketched Stratwings team selfie blended cleanly into right corner */}
             <div
               aria-hidden="true"
@@ -181,7 +181,7 @@ export function FounderLetterSection() {
                   fill
                   loading="eager"
                   sizes="480px"
-                  className="object-cover object-right-bottom opacity-[0.44] mix-blend-multiply"
+                  className="object-cover object-right-bottom opacity-[0.44] mix-blend-multiply dark:invert dark:opacity-[0.22] dark:mix-blend-screen"
                 />
               </div>
             </div>
@@ -191,13 +191,13 @@ export function FounderLetterSection() {
 
             {/* Three minimalist postal zip boxes top-left */}
             <div aria-hidden="true" className="relative z-10 flex items-center gap-1.5">
-              <span className="h-3.5 w-4 rounded-[2px] border border-[#2257EB]/45" />
-              <span className="h-3.5 w-4 rounded-[2px] border border-[#2257EB]/45" />
-              <span className="h-3.5 w-4 rounded-[2px] border border-[#2257EB]/45" />
+              <span className="h-3.5 w-4 rounded-[2px] border border-[#2257EB]/45 dark:border-[#60A5FA]/50" />
+              <span className="h-3.5 w-4 rounded-[2px] border border-[#2257EB]/45 dark:border-[#60A5FA]/50" />
+              <span className="h-3.5 w-4 rounded-[2px] border border-[#2257EB]/45 dark:border-[#60A5FA]/50" />
             </div>
 
             {/* Concise Letter Narrative Copy */}
-            <div className="relative z-10 mt-10 max-w-[355px] space-y-3.5 text-[13px] leading-[1.58] text-[#2A2A32] sm:mt-5 sm:text-[13.5px]">
+            <div className="relative z-10 mt-10 max-w-[355px] space-y-3.5 text-[13px] leading-[1.58] text-[#2A2A32] dark:text-[#D5DCE8] sm:mt-5 sm:text-[13.5px]">
               <p>
                 Stratwings started in Siliguri with a simple idea: building a brand people remember
                 shouldn&apos;t feel complicated. Think clearly, build it properly, and never make
@@ -212,10 +212,10 @@ export function FounderLetterSection() {
             {/* Handwritten Signature & Founder Attribution */}
             <div className="relative z-10 mt-5">
               <FounderSignature />
-              <p className="mt-1.5 font-display text-[12.5px] font-bold leading-snug text-black">
+              <p className="mt-1.5 font-display text-[12.5px] font-bold leading-snug text-black dark:text-white">
                 Naman Agarwal
               </p>
-              <p className="text-[11.5px] text-[#66666E]">CEO, Stratwings</p>
+              <p className="text-[11.5px] text-[#66666E] dark:text-[#8B96AA]">CEO, Stratwings</p>
             </div>
           </article>
         </div>

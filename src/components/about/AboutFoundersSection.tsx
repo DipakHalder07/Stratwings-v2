@@ -77,7 +77,7 @@ export function AboutFoundersSection() {
 
           {/* Center Editorial Dark Stat Square matching reference layout */}
           <div data-founder-card className="flex flex-col">
-            <div className="flex aspect-square w-full flex-col items-center justify-center rounded-[16px] bg-[#161619] p-8 text-center text-white">
+            <div className="flex aspect-square w-full flex-col items-center justify-center rounded-[16px] bg-[#161619] p-8 text-center text-white dark:border dark:border-white/12 dark:bg-[#111624]">
               <span className="font-display text-[48px] font-medium leading-none tracking-[-0.035em] sm:text-[52px] lg:text-[60px]">
                 3+
               </span>

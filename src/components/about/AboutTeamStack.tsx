@@ -102,7 +102,7 @@ export function AboutTeamStack({
                     zIndex,
                     opacity: depth < 4 ? 1 : 0,
                   }}
-                  className={`absolute inset-0 rounded-[14px] bg-white p-2 shadow-[0_18px_46px_-18px_rgba(14,14,17,0.22),0_2px_10px_rgba(14,14,17,0.06)] ring-1 ring-black/[0.06] sm:rounded-[18px] sm:p-3.5 motion-safe:transition-[transform,opacity] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`absolute inset-0 rounded-[14px] bg-white p-2 shadow-[0_18px_46px_-18px_rgba(14,14,17,0.22),0_2px_10px_rgba(14,14,17,0.06)] ring-1 ring-black/[0.06] dark:bg-[#111624] dark:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)] dark:ring-white/12 sm:rounded-[18px] sm:p-3.5 motion-safe:transition-[transform,opacity] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     isFront
                       ? "cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-black"
                       : "pointer-events-none"
