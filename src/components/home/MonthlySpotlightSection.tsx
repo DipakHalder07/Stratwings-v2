@@ -11,7 +11,7 @@ export function MonthlySpotlightSection() {
     <section className="relative z-[1] bg-white py-16 md:py-24">
       <div className="container-editorial">
         <h2 data-gsap-split className="type-display-2 text-ink">
-          Trending now
+          Fresh case studies
         </h2>
 
         {/* Latest Wings of the Month edition */}
@@ -50,7 +50,7 @@ export function MonthlySpotlightSection() {
             <div className="mt-7">
               <Button asChild variant="primary" size="lg">
                 <Link href={`/wings-of-the-month/${latestEdition.slug}`}>
-                  <span>Read the edition</span>
+                  <span>See the case studies</span>
                   <ElongatedArrow />
                 </Link>
               </Button>

@@ -156,6 +156,8 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
     notFound();
   }
 
+  const stories = edition.highlights.filter((item) => !item.isTeam);
+  const teamNotes = edition.highlights.filter((item) => item.isTeam);
   const allEditions = getAllNutshellEditions();
   const moreEditions = allEditions
     .filter((item) => item.slug !== edition.slug)
@@ -168,6 +170,7 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: "Home", path: "/" },
+          { name: "Work", path: "/work" },
           { name: "Wings of the Month", path: "/wings-of-the-month" },
           { name: edition.title, path: `/wings-of-the-month/${edition.slug}` },
         ])}
@@ -213,7 +216,7 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
 
         {/* Stories: media and text swap sides on every row */}
         <div className="mt-14 space-y-14 md:mt-20 md:space-y-20 lg:space-y-24">
-          {edition.highlights.map((item, idx) => (
+          {stories.map((item, idx) => (
             <section
               key={item.id}
               data-gsap-children
@@ -261,6 +264,40 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
             </section>
           ))}
         </div>
+
+        {teamNotes.map((note) => (
+          <aside
+            key={note.id}
+            data-gsap-reveal
+            className="mt-14 flex items-center gap-4 border-t border-black/10 pt-6 md:mt-20"
+          >
+            {note.image ? (
+              <div className="relative size-14 shrink-0 overflow-hidden rounded-full bg-[#efefef]">
+                <SkeletonImage
+                  src={note.image.src}
+                  alt={note.image.alt}
+                  fill
+                  skeletonTone="light"
+                  skeletonSize="sm"
+                  sizes="56px"
+                  className="object-cover object-top"
+                />
+              </div>
+            ) : null}
+            <div className="min-w-0 flex-1">
+              <h3 className="font-display text-base font-medium leading-snug text-ink">{note.brand}</h3>
+              <p className="text-sm text-[#55555E]">{note.heading}</p>
+            </div>
+            {note.caseStudyHref ? (
+              <Link
+                href={note.caseStudyHref}
+                className="shrink-0 border-b border-black/50 pb-0.5 text-sm font-medium text-black hover:border-black"
+              >
+                {note.caseStudyLabel ?? "Meet the team"}
+              </Link>
+            ) : null}
+          </aside>
+        ))}
       </article>
 
       {/* More Editions Strip */}

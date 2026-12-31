@@ -78,8 +78,6 @@ const mdxComponents = {
 
 export async function generateStaticParams() {
   const posts = await getAllJournalPosts();
-  // Cache Components needs at least one param, and the blog has no posts right now
-  if (posts.length === 0) return [{ slug: "none" }];
   return posts.map((post) => ({ slug: post.slug }));
 }
 

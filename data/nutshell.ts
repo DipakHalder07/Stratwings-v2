@@ -4,7 +4,10 @@ export interface NutshellHighlightItem {
   brand: string;
   /** One-line hook under the title. */
   heading: string;
-  body: string;
+  /** Left out for team notes. */
+  body?: string;
+  /** Team news: shown as a small strip after the case studies. */
+  isTeam?: boolean;
   metric?: string;
   /** Shown on the tinted panel when a story has no photo or video. */
   logoSrc?: string;
@@ -102,7 +105,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
         id: "oct-employee",
         brand: "Salas Barman",
         heading: "Employee of the Month",
-        body: "Our Editor and Motion Designer kept the festive Reels coming all season, and every one of them was crisp. Take a bow, Salas.",
+        isTeam: true,
         image: {
           src: "/images/team/team-member-tshirt.jpg",
           alt: "Salas Barman, Editor & Motion Designer at Stratwings",
@@ -110,7 +113,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
           objectPosition: "top",
         },
         caseStudyHref: "/culture",
-        caseStudyLabel: "Explore Studio Culture",
+        caseStudyLabel: "Meet the team",
       },
     ],
   },
@@ -171,7 +174,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
         id: "sep-employee",
         brand: "Ritika Bindal",
         heading: "Employee of the Month",
-        body: "Our Brand Manager ran two hospitality launches back to back and kept both on track. Take a bow, Ritika.",
+        isTeam: true,
         image: {
           src: "/images/team/team-member-glasses.jpg",
           alt: "Ritika Bindal, Brand Manager at Stratwings",
@@ -179,7 +182,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
           objectPosition: "top",
         },
         caseStudyHref: "/team",
-        caseStudyLabel: "Meet the Full Team",
+        caseStudyLabel: "Meet the team",
       },
     ],
   },
@@ -241,7 +244,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
         id: "aug-studio-crew",
         brand: "Life at Stratwings",
         heading: "Dressed up and showing off",
-        body: "Between shoots we had ethnic day, a few honest creative reviews and our quarterly showreel screening.",
+        isTeam: true,
         image: {
           src: "/images/team/stratwings-team-group.jpg",
           alt: "The Stratwings team gathered together at our studio",
@@ -249,7 +252,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
           objectPosition: "top",
         },
         caseStudyHref: "/culture",
-        caseStudyLabel: "Explore Life at Stratwings",
+        caseStudyLabel: "See our culture",
       },
     ],
   },
@@ -382,14 +385,14 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
         id: "jun-studio-daylight",
         brand: "Behind the scenes",
         heading: "We needed more desks",
-        body: "More edit suites, better sound and bigger strategy teams, so your work comes back faster.",
+        isTeam: true,
         image: {
           src: "/images/team/stratwings-team-group.jpg",
           alt: "Stratwings creative studio collaboration in natural daylight",
           aspect: "16/9",
         },
         caseStudyHref: "/careers",
-        caseStudyLabel: "Explore Open Roles",
+        caseStudyLabel: "Join us",
       },
     ],
   },

@@ -94,6 +94,11 @@ export function SiteFooter() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/journal" className="hover:text-[#BAE6FD]">
+                    Blog
+                  </Link>
+                </li>
+                <li>
                   <Link href="/wings-of-the-month" className="hover:text-[#BAE6FD]">
                     Wings of the Month
                   </Link>

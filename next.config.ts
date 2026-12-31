@@ -16,9 +16,7 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/pricing", destination: "/contact", permanent: true },
-      // Blog and November edition are taken down; temporary so they can come back
-      { source: "/journal", destination: "/wings-of-the-month", permanent: false },
-      { source: "/journal/:slug*", destination: "/wings-of-the-month", permanent: false },
+      // November edition is taken down; temporary so it can come back
       {
         source: "/wings-of-the-month/november-edition",
         destination: "/wings-of-the-month",

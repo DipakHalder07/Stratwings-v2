@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { getAllNutshellEditions } from "@data/nutshell";
 import { getAllClients } from "@/lib/cms/clients";
 import { getAllServices } from "@/lib/cms/services";
+import { getAllJournalPosts } from "@/lib/cms/journal";
 import { getSiteUrl } from "@/lib/utils";
 
 const STATIC_ROUTES = [
@@ -14,6 +15,7 @@ const STATIC_ROUTES = [
   "/about",
   "/culture",
   "/team",
+  "/journal",
   "/wings-of-the-month",
   "/careers",
   "/contact",
@@ -24,9 +26,10 @@ const STATIC_ROUTES = [
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl();
-  const [clients, services] = await Promise.all([
+  const [clients, services, posts] = await Promise.all([
     getAllClients(),
     getAllServices(),
+    getAllJournalPosts(),
   ]);
 
   const lastMod = "2026-12-28";
@@ -36,7 +39,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
     url: `${siteUrl}${route}`,
     lastModified: lastMod,
-    changeFrequency: route === "" ? "weekly" : "monthly",
+    changeFrequency: route === "" || route === "/journal" ? "weekly" : "monthly",
     priority: route === "" ? 1 : route === "/work" || route === "/services" ? 0.9 : 0.7,
   }));
 
@@ -55,6 +58,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }));
 
+  const journalEntries: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: `${siteUrl}/journal/${post.slug}`,
+    lastModified: post.publishedAt,
+    changeFrequency: "monthly",
+    priority: 0.75,
+    images: [toAbsolute(post.coverImage.src)],
+  }));
+
   const nutshellEntries: MetadataRoute.Sitemap = getAllNutshellEditions().map(
     (edition) => ({
       url: `${siteUrl}/wings-of-the-month/${edition.slug}`,
@@ -68,6 +79,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticEntries,
     ...clientEntries,
     ...serviceEntries,
+    ...journalEntries,
     ...nutshellEntries,
   ];
 }

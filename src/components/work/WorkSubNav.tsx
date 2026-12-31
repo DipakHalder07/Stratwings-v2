@@ -3,7 +3,8 @@
 import * as React from "react";
 import Link from "next/link";
 import {
-  Asterisk,
+    Asterisk,
+  CalendarDays,
   Component,
   Film,
   Globe,
@@ -19,6 +20,7 @@ import {
 } from "@data/portfolios";
 import { HOTEL_VIDEOS } from "@data/hotel-media";
 import { CLIENTS } from "@data/clients";
+import { NUTSHELL_EDITIONS } from "@data/nutshell";
 import { DAILY_CREATIVITY_COUNT } from "@/components/work/DailyCreativityView";
 import { cn } from "@/lib/utils";
 
@@ -28,7 +30,8 @@ export type ActivePortfolioSection =
   | "daily-creativity"
   | "websites"
   | "brand-posts"
-  | "casestudy";
+  | "casestudy"
+  | "wings";
 
 interface WorkSubNavProps {
   active: ActivePortfolioSection;
@@ -62,6 +65,13 @@ const PORTFOLIO_LINKS: Array<{
     href: "/work?type=casestudy",
     icon: LayoutGrid,
     count: CLIENTS.length,
+  },
+  {
+    key: "wings",
+    label: "Wings of the Month",
+    href: "/wings-of-the-month",
+    icon: CalendarDays,
+    count: NUTSHELL_EDITIONS.length,
   },
   {
     key: "websites",

@@ -4,13 +4,15 @@ import { getAllNutshellEditions } from "@data/nutshell";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { EditorialBanner } from "@/components/shared/EditorialBanner";
+import { WorkSubNav } from "@/components/work/WorkSubNav";
+import { ALL_WORK } from "@/components/work/all-work";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 
 export const metadata = createPageMetadata({
   title: "Wings of the Month",
   description:
-    "Our favourite work from every month: brand campaigns, 3D CGI, Reels, ad films and the people at Stratwings Siliguri who made them.",
+    "Monthly case studies from Stratwings, a digital marketing agency in Siliguri: brand campaigns, 3D CGI, Reels and ad films, with the results.",
   path: "/wings-of-the-month",
 });
 
@@ -22,16 +24,19 @@ export default function MonthInANutshellPage() {
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: "Home", path: "/" },
+          { name: "Work", path: "/work" },
           { name: "Wings of the Month", path: "/wings-of-the-month" },
         ])}
       />
 
-      <section className="container-editorial relative z-[1] bg-white pt-10 pb-8 sm:pt-14 sm:pb-10">
+      <section className="container-editorial relative z-[1] bg-white pt-10 pb-5 sm:pt-14 sm:pb-6">
         <h1 className="type-hero text-ink">Wings of the Month</h1>
         <p data-gsap-hero-fade className="mt-3 text-[15px] leading-[1.6] text-[#555555] sm:text-base">
-          The work we couldn&apos;t stop talking about, month by month.
+          Our best case studies, month by month.
         </p>
       </section>
+
+      <WorkSubNav active="wings" allCount={ALL_WORK.length} />
 
       <section
         aria-label="Wings of the Month editions"
@@ -61,7 +66,7 @@ export default function MonthInANutshellPage() {
                 {latest.excerpt}
               </p>
               <span className="mt-5 inline-flex items-center gap-2 border-b border-black/50 pb-0.5 text-sm font-medium">
-                Read the edition
+                See the case studies
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </span>
             </div>

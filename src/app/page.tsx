@@ -11,6 +11,7 @@ import { BrandStatementSection } from "@/components/home/BrandStatementSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { ReelsShowcaseSection } from "@/components/home/ReelsShowcaseSection";
 import { ClientLogosSection } from "@/components/home/ClientLogosSection";
+import { BlogPreviewSection } from "@/components/home/BlogPreviewSection";
 import { MonthlySpotlightSection } from "@/components/home/MonthlySpotlightSection";
 import { PartnersSection } from "@/components/home/PartnersSection";
 import { TeamMindsSection } from "@/components/shared/TeamMindsSection";
@@ -109,6 +110,9 @@ export default async function HomePage() {
 
         {/* 8. Trending Now (latest Wings of the Month edition) */}
         <MonthlySpotlightSection />
+
+        {/* Blog */}
+        <BlogPreviewSection posts={homeData.journalPreview} />
 
         {/* 9. Unboxed Partner Spotlight */}
         <PartnersSection partners={homeData.partnerSpotlights} />
