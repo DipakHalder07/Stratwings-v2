@@ -3,7 +3,14 @@
   "leads": [],
   "applications": [],
   "devLikes": [],
-  "devComments": [],
+  "devComments": [
+    {
+      "id": "dc-myb9vsyx-o2ur",
+      "name": "Anonymous",
+      "comment": "nice",
+      "createdAt": "2026-12-31T07:58:57.897Z"
+    }
+  ],
   "workLikes": [],
   "settings": {
     "enabled": true,

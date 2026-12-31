@@ -38,7 +38,7 @@ const P: Record<string, MosaicPhoto> = {
   m11: { src: "/images/team/team-member-black-collar.jpg", alt: "Stratwings creative and studio team portrait" },
   m12: { src: "/images/team/team-member-folded-tee.jpg", alt: "Stratwings creative and studio team portrait" },
   m13: { src: "/images/team/team-member-embroidered-kurti.jpg", alt: "Stratwings creative and studio team portrait" },
-  m14: { src: "/images/team/team-member-olive-hoodie.jpg", alt: "Stratwings creative and studio team portrait" },
+  m14: { src: "/images/team/dipak-halder.jpg", alt: "Stratwings creative and studio team portrait" },
   m15: { src: "/images/team/team-member-charcoal-blazer.jpg", alt: "Stratwings creative and studio team portrait" },
   m16: { src: "/images/team/team-member-striped-kurta.jpg", alt: "Stratwings creative and studio team portrait" },
   m17: { src: "/images/team/team-member-performance-ai.jpg", alt: "Stratwings creative and studio team portrait" },

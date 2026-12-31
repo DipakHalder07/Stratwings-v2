@@ -228,7 +228,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     department: "Engineering & Design",
     office: "Siliguri",
     photo: {
-      src: "/images/team/team-member-olive-hoodie.jpg",
+      src: "/images/team/dipak-halder.jpg",
       alt: "Dipak Halder, Web Developer at Stratwings",
       width: 1200,
       height: 1600,
