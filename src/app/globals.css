@@ -345,7 +345,7 @@ html[data-custom-cursor] [data-cursor-arrow] {
 }
 
 .sw-liquid-fill {
-  transform: translateY(112%);
+  transform: translateY(155%);
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -90,7 +90,7 @@ export default function ContactPage() {
                 <ContactForm />
               </Suspense>
             </div>
-            <ul className="mt-12 divide-y divide-line border-y border-line">
+            <ul className="mt-12 divide-y divide-line border-t border-line">
               {CONTACT_CHANNELS.map(({ label, value, href, icon: Icon, external }) => (
                 <li key={label}>
                   <a
@@ -141,21 +141,20 @@ export default function ContactPage() {
                   {office.addressLine1}, {office.addressLine2}, {office.cityStateZip}
                 </address>
               </div>
-              <Button asChild variant="outline" size="md" className="self-start sm:self-auto">
+              <Button asChild variant="outline" size="md" className="w-full sm:w-auto">
                 <a href={office.mapsQueryUrl} target="_blank" rel="noopener noreferrer">
                   <MapPin className="size-4" aria-hidden="true" />
                   Get Directions
                 </a>
               </Button>
             </div>
-            <div className="mt-8 h-[340px] overflow-hidden rounded-[20px] border border-line bg-white sm:h-[420px] lg:h-[460px]">
+            <div className="mt-8 h-[340px] overflow-hidden rounded-[20px] bg-subtle sm:h-[420px] lg:h-[460px]">
               <iframe
                 src={office.mapsEmbedUrl}
                 title={`Map showing the Stratwings office in ${office.city}`}
-                loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
-                className="h-full w-full border-0"
+                className="block h-full w-full border-0 dark:invert-[0.9] dark:hue-rotate-180 dark:contrast-[0.95]"
               />
             </div>
           </div>
@@ -164,28 +163,32 @@ export default function ContactPage() {
 
       {/* 3. Discovery call */}
       <section id="book-call" className="relative z-[1] scroll-mt-16 bg-white py-16 lg:py-20">
-        <div className="container-editorial grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-4">
-            <h2 className="type-display-2 text-ink">Book a discovery call</h2>
-            <div className="mt-6 flex items-center gap-4">
+        <div className="container-editorial">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="type-display-2 text-ink">Book a discovery call</h2>
+              <p className="mt-3 flex items-center gap-2.5 text-[15px] text-ink-secondary">
+                <Clock className="h-4 w-4 shrink-0 text-ink-muted" strokeWidth={1.75} aria-hidden="true" />
+                Free 30-minute strategy session — pick a slot below.
+              </p>
+            </div>
+            <div className="flex items-center gap-3.5">
               <Image
                 src="/images/team/naman-agarwal.jpg"
                 alt="Naman Agarwal"
-                width={56}
-                height={56}
-                className="h-14 w-14 rounded-full object-cover object-top"
+                width={48}
+                height={48}
+                loading="eager"
+                className="h-12 w-12 shrink-0 rounded-full object-cover object-top"
               />
               <div>
-                <p className="font-semibold text-ink">Naman Agarwal</p>
+                <p className="font-medium text-ink">Naman Agarwal</p>
                 <p className="text-sm text-ink-secondary">CEO, Stratwings</p>
               </div>
             </div>
-            <p className="mt-6 flex items-center gap-3 border-t border-line pt-6 text-[15px] text-ink">
-              <Clock className="h-5 w-5 shrink-0 text-ink-muted" strokeWidth={1.75} aria-hidden="true" />
-              Free 30-minute call
-            </p>
           </div>
-          <div className="lg:col-span-8">
+
+          <div className="mt-8 w-full">
             <Booker />
           </div>
         </div>

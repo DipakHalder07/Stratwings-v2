@@ -358,8 +358,8 @@ export function ContactForm() {
         </p>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-        <Button type="submit" variant="primary" size="lg" disabled={isSubmitting}>
+      <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
+        <Button type="submit" variant="primary" size="lg" disabled={isSubmitting} className="w-full sm:w-auto">
           <span>{isSubmitting ? "Sending Brief..." : "Send Project Brief"}</span>
           <ElongatedArrow />
         </Button>
