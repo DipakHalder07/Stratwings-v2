@@ -82,7 +82,6 @@ export function MobileMenu({
   };
 
   const resourceLinks = [
-    { label: "Blog", href: "/journal" },
     {
       label: "Wings of the Month",
       href: "/wings-of-the-month",

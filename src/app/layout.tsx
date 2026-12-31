@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Montserrat, Playfair_Display, Sora } from "next/font/google";
 import { SITE_CONFIG } from "@data/site";
 import { getAllServices } from "@/lib/cms/services";
-import { getLatestMonthlyUpdate } from "@/lib/cms/monthly";
+import { getLatestNutshellEdition } from "@data/nutshell";
 import { getSiteUrl } from "@/lib/utils";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
@@ -106,10 +106,8 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const [services, latestMonthly] = await Promise.all([
-    getAllServices(),
-    getLatestMonthlyUpdate(),
-  ]);
+  const services = await getAllServices();
+  const latestEdition = getLatestNutshellEdition();
 
   return (
     <html
@@ -120,7 +118,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-screen flex-col bg-canvas text-ink">
         <script
           dangerouslySetInnerHTML={{
-            __html: `${getThemeInitScript()}${getAnnouncementScript(latestMonthly.displayMonth)}`,
+            __html: `${getThemeInitScript()}${getAnnouncementScript(latestEdition.displayMonth)}`,
           }}
         />
         <a
@@ -134,8 +132,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <SiteChrome
             announcement={
               <AnnouncementBar
-                monthLabel={latestMonthly.displayMonth}
-                href="/wings-of-the-month/november-edition"
+                monthLabel={latestEdition.displayMonth}
+                href={`/wings-of-the-month/${latestEdition.slug}`}
               />
             }
             header={

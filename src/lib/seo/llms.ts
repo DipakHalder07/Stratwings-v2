@@ -6,7 +6,6 @@ import { getAllNutshellEditions } from "@data/nutshell";
 import { SERVICES } from "@data/services";
 import { SITE_CONFIG } from "@data/site";
 import { TEAM_MEMBERS } from "@data/team";
-import { getAllJournalPosts } from "@/lib/cms/journal";
 import { getSiteUrl } from "@/lib/utils";
 
 function resolveAbsolute(urlOrPath: string, siteUrl: string): string {
@@ -22,7 +21,6 @@ export async function buildLlmsIndexMarkdown(): Promise<string> {
   cacheLife("hours");
 
   const siteUrl = getSiteUrl();
-  const [posts] = await Promise.all([getAllJournalPosts()]);
   const founders = TEAM_MEMBERS.filter(
     (m) => ["Founder", "Co-Founder", "CEO", "CTO"].includes(m.role)
   )
@@ -70,17 +68,13 @@ export async function buildLlmsIndexMarkdown(): Promise<string> {
         `- [${client.name} — ${client.headlineResult}](${siteUrl}/work/${client.slug}): ${client.industryLabel} in ${client.location}. Key result/scope: ${client.keyStat.value} (${client.keyStat.label}).${client.isSampleData ? " [Illustrative benchmark metrics]" : ""}`
     ),
     "",
-    "## Editorial Playbooks & Monthly Highlights",
+    "## Monthly Highlights",
     "",
     `- [Wings of the Month Archive](${siteUrl}/wings-of-the-month): Monthly wrap-ups spotlighting standout films, Reels, CGI campaigns, and brand launches.`,
-    ...posts.map(
-      (post) =>
-        `- [${post.title}](${siteUrl}/journal/${post.slug}): ${post.excerpt} (${post.displayDate})`
-    ),
     "",
     "## Optional",
     "",
-    `- [Full Knowledge Base (llms-full.txt)](${siteUrl}/llms-full.txt): Complete structured text export including full case studies, FAQs, deliverables, and blog articles.`,
+    `- [Full Knowledge Base (llms-full.txt)](${siteUrl}/llms-full.txt): Complete structured text export including full case studies, FAQs, and deliverables.`,
     `- [Sitemap XML](${siteUrl}/sitemap.xml): Full canonical URL index.`,
   ];
 
@@ -95,7 +89,6 @@ export async function buildLlmsFullMarkdown(): Promise<string> {
   cacheLife("hours");
 
   const siteUrl = getSiteUrl();
-  const [posts] = await Promise.all([getAllJournalPosts()]);
   const editions = getAllNutshellEditions();
   const studio = SITE_CONFIG.offices[0];
 
@@ -197,20 +190,6 @@ export async function buildLlmsFullMarkdown(): Promise<string> {
     );
   }
   lines.push("");
-
-  lines.push("## 6. Published Blog Playbooks", "");
-  for (const post of posts) {
-    const cleanBody = post.content
-      .replace(/^#+\s*/gm, "#### ")
-      .replace(/\n{3,}/g, "\n\n")
-      .trim();
-    lines.push(`### ${post.title} (${siteUrl}/journal/${post.slug})`);
-    lines.push(`- Category: ${post.category} | Published: ${post.publishedAt} | By: ${post.author}`);
-    lines.push(`- Excerpt: ${post.excerpt}`);
-    lines.push("");
-    lines.push(cleanBody);
-    lines.push("");
-  }
 
   return lines.join("\n");
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { getAllNutshellEditions } from "@data/nutshell";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
@@ -14,7 +15,7 @@ export const metadata = createPageMetadata({
 });
 
 export default function MonthInANutshellPage() {
-  const editions = getAllNutshellEditions();
+  const [latest, ...older] = getAllNutshellEditions();
 
   return (
     <GsapPageReveal className="bg-white text-black">
@@ -25,20 +26,50 @@ export default function MonthInANutshellPage() {
         ])}
       />
 
-      {/* Centered editorial headline matching our live reference */}
-      <section className="container-editorial relative z-[1] bg-white pt-12 pb-10 sm:pt-16 sm:pb-14 lg:pt-20 lg:pb-16">
-        <h1 className="type-hero text-center text-ink">
-          Wings of the Month
-        </h1>
+      <section className="container-editorial relative z-[1] bg-white pt-10 pb-8 sm:pt-14 sm:pb-10">
+        <h1 className="type-hero text-ink">Wings of the Month</h1>
+        <p data-gsap-hero-fade className="mt-3 text-[15px] leading-[1.6] text-[#555555] sm:text-base">
+          The work we couldn&apos;t stop talking about, month by month.
+        </p>
       </section>
 
-      {/* Clean 3-column edition card grid */}
       <section
         aria-label="Wings of the Month editions"
         className="container-editorial relative z-[1] bg-white pb-20 md:pb-28"
       >
-        <ul className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {editions.map((edition) => (
+        {/* Latest edition leads at full width */}
+        <article>
+          <Link
+            href={`/wings-of-the-month/${latest.slug}`}
+            data-cursor-text="Read Edition"
+            className="grid items-center gap-5 text-black lg:grid-cols-12 lg:gap-12"
+          >
+            <div className="lg:col-span-8">
+              <EditorialBanner
+                heading={latest.displayMonth.split(" ")[0]}
+                label="Wings of the Month"
+                accentHex={latest.banner.accentHex}
+                photo={latest.banner.photo}
+                priority
+                sizes="(min-width: 1024px) 45vw, 60vw"
+                className="rounded-[16px] lg:rounded-[20px]"
+              />
+            </div>
+            <div className="lg:col-span-4">
+              <h2 className="type-display-3 text-ink">{latest.introHeading}</h2>
+              <p className="mt-3 text-[15px] leading-[1.6] text-[#444444] sm:text-base">
+                {latest.excerpt}
+              </p>
+              <span className="mt-5 inline-flex items-center gap-2 border-b border-black/50 pb-0.5 text-sm font-medium">
+                Read the edition
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </span>
+            </div>
+          </Link>
+        </article>
+
+        <ul className="mt-12 grid grid-cols-1 gap-x-6 gap-y-10 border-t border-black/10 pt-10 sm:grid-cols-2 md:mt-16 md:pt-14">
+          {older.map((edition) => (
             <li key={edition.slug} data-gsap-stagger-item>
               <Link
                 href={`/wings-of-the-month/${edition.slug}`}
@@ -52,10 +83,10 @@ export default function MonthInANutshellPage() {
                   photo={edition.banner.photo}
                   className="rounded-[14px]"
                 />
-
-                <h2 className="mt-3 font-display text-[15px] font-medium leading-[1.4] text-black sm:text-base">
-                  {edition.title}
+                <h2 className="mt-4 font-display text-[18px] font-medium leading-[1.35] tracking-[-0.02em] text-ink sm:text-[20px]">
+                  {edition.introHeading}
                 </h2>
+                <p className="mt-1.5 text-[15px] leading-[1.6] text-[#555555]">{edition.excerpt}</p>
               </Link>
             </li>
           ))}

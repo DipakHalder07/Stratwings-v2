@@ -1,14 +1,16 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import {
   getAllNutshellEditions,
   getNutshellEditionBySlug,
+  type NutshellHighlightItem,
 } from "@data/nutshell";
 import { createPageMetadata } from "@/lib/seo/metadata";
-import { getSiteUrl } from "@/lib/utils";
+import { cn, getSiteUrl } from "@/lib/utils";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { ReadingProgressBar } from "@/components/journal/ReadingProgressBar";
 import { ShareButtons } from "@/components/journal/ShareButtons";
@@ -59,6 +61,93 @@ function EditionSkeleton() {
   );
 }
 
+const MEDIA_FRAME = "relative w-full overflow-hidden rounded-[16px] lg:rounded-[20px]";
+
+/** One wide frame per story: photo, film, vertical Reel on a tint, or the brand's logo and top number. */
+function HighlightMedia({ item, accentHex }: { item: NutshellHighlightItem; accentHex: string }) {
+  const tint = { backgroundColor: `color-mix(in srgb, ${accentHex} 12%, #FFFFFF)` };
+
+  if (item.video) {
+    const isVertical = item.video.aspect === "9/16";
+    const player = (
+      <VideoPlayer
+        video={{
+          id: item.video.id,
+          title: item.video.title,
+          url: item.video.src,
+          provider: "mp4",
+          poster: {
+            src: item.video.poster,
+            alt: item.video.title,
+            width: isVertical ? 720 : 1600,
+            height: isVertical ? 1280 : 900,
+          },
+        }}
+        aspectRatio={item.video.aspect}
+        cleanPhoneFrame
+        showCaption={false}
+        className="rounded-[14px] border-0 bg-[#0E0E11]"
+      />
+    );
+    if (!isVertical) return player;
+    return (
+      <div data-theme-fixed className={cn(MEDIA_FRAME, "px-6 py-8 sm:py-10")} style={tint}>
+        <div className="mx-auto w-full max-w-[250px] lg:max-w-[270px]">{player}</div>
+      </div>
+    );
+  }
+
+  if (item.image) {
+    return (
+      <div className={cn(MEDIA_FRAME, "aspect-[4/3] bg-[#efefef]")}>
+        <SkeletonImage
+          src={item.image.src}
+          alt={item.image.alt}
+          fill
+          loading="eager"
+          skeletonTone="light"
+          skeletonSize="md"
+          sizes="(min-width: 768px) 56vw, 92vw"
+          className={cn("object-cover", item.image.objectPosition === "top" && "object-top")}
+        />
+      </div>
+    );
+  }
+
+  const [figure, ...figureLabel] = item.metric?.split(" · ")[0]?.split(" ") ?? [];
+
+  return (
+    <div
+      data-theme-fixed
+      className={cn(
+        MEDIA_FRAME,
+        "flex aspect-[4/3] flex-col items-center justify-center gap-8 p-6 text-center text-[#0E0E11] sm:gap-10"
+      )}
+      style={tint}
+    >
+      {item.logoSrc ? (
+        <div className="relative h-16 w-44 sm:h-24 sm:w-64">
+          <Image
+            src={item.logoSrc}
+            alt={`${item.brand} logo`}
+            fill
+            sizes="256px"
+            className="object-contain brightness-0"
+          />
+        </div>
+      ) : null}
+      {figure ? (
+        <p className="font-display">
+          <span className="block text-[56px] leading-none font-medium tracking-[-0.045em] sm:text-[80px] lg:text-[104px]">
+            {figure}
+          </span>
+          <span className="mt-3 block text-base text-[#3F3F46] sm:text-lg">{figureLabel.join(" ")}</span>
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 async function NutshellEditionContent({ params }: NutshellEditionProps) {
   const { slug } = await params;
   const edition = getNutshellEditionBySlug(slug);
@@ -84,209 +173,93 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
         ])}
       />
 
-      <article className="container-editorial relative z-[1] bg-white text-black">
-        <div className="mx-auto max-w-[80rem] pt-10 pb-16 sm:pt-14 md:pb-24 lg:pt-20">
-          {/* Clean back link */}
-          <div className="mb-6">
-            <Link
-              href="/wings-of-the-month"
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#555555] hover:text-black"
-            >
-              <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>All Wings of the Month Editions</span>
-            </Link>
-          </div>
+      <article className="container-editorial relative z-[1] bg-white pt-8 pb-16 text-black sm:pt-12 md:pb-24">
+        <Link
+          href="/wings-of-the-month"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#555555] hover:text-black"
+        >
+          <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>All editions</span>
+        </Link>
 
-          <h1 className="type-display-1 text-ink">
-            {edition.title}
-          </h1>
-
-          {/* Publish Date + Share Bar */}
-          <div data-gsap-hero-fade className="mt-6 flex w-full flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between md:mt-8">
-            <p className="text-sm leading-[1.5] text-[#444444]">
-              <time dateTime={edition.publishedAt}>{edition.displayDate}</time>
-            </p>
-            <ShareButtons title={edition.title} url={fullUrl} />
-          </div>
-
-          {/* Rounded-20 Custom Monthly Edition Cover Poster */}
-          <EditorialBanner
-            heading={edition.displayMonth.split(" ")[0]}
-            label="Wings of the Month"
-            accentHex={edition.banner.accentHex}
-            photo={edition.banner.photo}
-            priority
-            className="mt-8 rounded-[20px] md:mt-10"
-          />
-
-          {/* Clean Centered Editorial Highlights Column */}
-          <div className="mt-10 sm:px-[10%] md:mt-14 lg:mt-16">
-            <h2 data-gsap-split className="type-display-3 text-ink">
-              {edition.introHeading}
-            </h2>
-            <p data-gsap-reveal className="mt-4 text-[15px] leading-[1.7] text-[#222222] sm:text-base">
+        {/* Split hero: title and intro beside the cover */}
+        <header className="mt-6 grid items-center gap-8 lg:mt-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <h1 className="type-display-2 text-balance text-ink">{edition.title}</h1>
+            <h2 className="type-display-3 mt-4 text-balance text-ink">{edition.introHeading}</h2>
+            <p data-gsap-hero-fade className="mt-4 text-base leading-[1.6] text-[#333333] sm:text-lg">
               {edition.introBody}
             </p>
-
-            <div className="mt-12 space-y-14">
-              {edition.highlights.map((item) => {
-                const isSpotlight =
-                  item.heading.includes("STUDIO SPOTLIGHT") ||
-                  item.caseStudyHref === "/culture";
-
-                if (isSpotlight) {
-                  return (
-                    <section
-                      key={item.id}
-                      data-gsap-children
-                      className="border-t border-black/10 pt-8"
-                    >
-                      <div className="flex flex-col gap-4 rounded-[14px] border border-black/10 bg-[#FAFAFA] p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-4">
-                        <div className="flex min-w-0 items-center gap-3.5">
-                          {item.image ? (
-                            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-[#efefef]">
-                              <SkeletonImage
-                                src={item.image.src}
-                                alt={item.image.alt}
-                                fill
-                                loading="eager"
-                                skeletonTone="light"
-                                skeletonSize="sm"
-                                sizes="56px"
-                                className="object-cover object-top"
-                              />
-                            </div>
-                          ) : null}
-                          <div className="min-w-0">
-                            <h3 className="truncate font-display text-[16px] font-bold leading-snug text-black sm:text-[17px]">
-                              {item.heading.replace(/^\d+\.\s*STUDIO SPOTLIGHT:\s*/i, "")}
-                            </h3>
-                            <p className="mt-0.5 line-clamp-1 text-[13px] text-[#55555E]">
-                              {item.body}
-                            </p>
-                          </div>
-                        </div>
-
-                        {item.caseStudyHref ? (
-                          <Link
-                            href={item.caseStudyHref}
-                            className="inline-flex shrink-0 items-center gap-1 self-start border-b border-black/45 pb-0.5 text-[13px] font-medium text-black hover:border-black sm:self-center"
-                          >
-                            <span>{item.caseStudyLabel ?? "Explore Studio Culture"}</span>
-                            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                          </Link>
-                        ) : null}
-                      </div>
-                    </section>
-                  );
-                }
-
-                return (
-                <section key={item.id} data-gsap-children className="border-t border-black/10 pt-10">
-                  <h3 className="font-display text-[20px] font-bold leading-[1.3] text-black sm:text-[26px]">
-                    {item.heading}
-                  </h3>
-
-                  {item.metric ? (
-                    <p className="mt-2 text-xs font-semibold text-accent-ink sm:text-sm">
-                      {item.metric}
-                    </p>
-                  ) : null}
-
-                  <p className="mt-4 text-[15px] leading-[1.7] text-[#222222] sm:text-base">
-                    {item.body}
-                  </p>
-
-                  {/* Embedded Playable Stratwings Video */}
-                  {item.video ? (
-                    <div
-                      className={
-                        item.video.aspect === "9/16"
-                          ? "mx-auto mt-8 w-full max-w-[340px]"
-                          : "mx-auto mt-8 w-full max-w-[680px]"
-                      }
-                    >
-                      <VideoPlayer
-                        video={{
-                          id: item.video.id,
-                          title: item.video.title,
-                          url: item.video.src,
-                          provider: "mp4",
-                          poster: {
-                            src: item.video.poster,
-                            alt: item.video.title,
-                            width: item.video.aspect === "9/16" ? 720 : 1600,
-                            height: item.video.aspect === "9/16" ? 1280 : 900,
-                          },
-                        }}
-                        aspectRatio={item.video.aspect}
-                        cleanPhoneFrame
-                        showCaption={false}
-                        className="rounded-[14px] border-0 bg-[#0E0E11]"
-                      />
-                    </div>
-                  ) : null}
-
-                  {/* Clean Edge-to-Edge Editorial Photo */}
-                  {item.image ? (
-                    <figure
-                      className={
-                        item.image.aspect === "3/2"
-                          ? "relative mx-auto mt-8 aspect-[3/2] w-full max-w-[680px] overflow-hidden rounded-[14px] bg-[#efefef]"
-                          : item.image.aspect === "4/3"
-                            ? "relative mx-auto mt-8 aspect-[4/3] w-full max-w-[540px] overflow-hidden rounded-[14px] bg-[#efefef]"
-                            : "relative mx-auto mt-8 aspect-video w-full max-w-[680px] overflow-hidden rounded-[14px] bg-[#efefef]"
-                      }
-                    >
-                      <SkeletonImage
-                        src={item.image.src}
-                        alt={item.image.alt}
-                        fill
-                        loading="eager"
-                        skeletonTone="light"
-                        skeletonSize="md"
-                        sizes="(min-width: 768px) 680px, 92vw"
-                        className={
-                          item.image.objectPosition === "top"
-                            ? "object-cover object-top"
-                            : "object-cover"
-                        }
-                      />
-                    </figure>
-                  ) : null}
-
-                  {/* Direct Brand Case Study / Instagram Links */}
-                  {item.caseStudyHref || item.instagramUrl ? (
-                    <div className="mt-6 flex flex-wrap items-center gap-5 text-sm font-medium">
-                      {item.caseStudyHref ? (
-                        <Link
-                          href={item.caseStudyHref}
-                          className="inline-flex items-center gap-1.5 border-b border-black/50 pb-0.5 text-black hover:border-black"
-                        >
-                          <span>{item.caseStudyLabel ?? "Read Brand Case Study"}</span>
-                          <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                        </Link>
-                      ) : null}
-
-                      {item.instagramUrl ? (
-                        <a
-                          href={item.instagramUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 border-b border-black/35 pb-0.5 text-[#333333] hover:border-black hover:text-black"
-                        >
-                          <InstagramLogoIcon className="h-4 w-4 shrink-0" />
-                          <span>Watch on Instagram</span>
-                          <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        </a>
-                      ) : null}
-                    </div>
-                  ) : null}
-                </section>
-                );
-              })}
+            <div data-gsap-hero-fade className="mt-7 flex flex-wrap items-center justify-between gap-4">
+              <time dateTime={edition.publishedAt} className="text-sm text-[#555555]">
+                {edition.displayDate}
+              </time>
+              <ShareButtons title={edition.title} url={fullUrl} />
             </div>
           </div>
+          <div className="lg:col-span-7">
+            <EditorialBanner
+              heading={edition.displayMonth.split(" ")[0]}
+              label="Wings of the Month"
+              accentHex={edition.banner.accentHex}
+              photo={edition.banner.photo}
+              priority
+              className="rounded-[16px] lg:rounded-[20px]"
+            />
+          </div>
+        </header>
+
+        
+
+        {/* Stories: media and text swap sides on every row */}
+        <div className="mt-14 space-y-14 md:mt-20 md:space-y-20 lg:space-y-24">
+          {edition.highlights.map((item, idx) => (
+            <section
+              key={item.id}
+              data-gsap-children
+              className="grid items-center gap-6 md:grid-cols-12 md:gap-10 lg:gap-16"
+            >
+              <div className={cn("md:col-span-7", idx % 2 === 1 && "md:order-last")}>
+                <HighlightMedia item={item} accentHex={edition.banner.accentHex} />
+              </div>
+
+              <div className="md:col-span-5">
+                <h3 className="font-display text-[26px] font-medium leading-[1.12] tracking-[-0.03em] text-balance text-ink sm:text-[32px] lg:text-[38px]">
+                  {item.brand}
+                </h3>
+                <p className="mt-3 text-lg font-medium leading-[1.4] text-ink">{item.heading}</p>
+                <p className="mt-3 text-[15px] leading-[1.7] text-[#444444] sm:text-base">{item.body}</p>
+                {item.metric ? (
+                  <p className="mt-4 text-sm font-semibold text-accent-ink">{item.metric}</p>
+                ) : null}
+
+                {item.caseStudyHref || item.instagramUrl ? (
+                  <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium">
+                    {item.caseStudyHref ? (
+                      <Link
+                        href={item.caseStudyHref}
+                        className="inline-flex items-center gap-1.5 border-b border-black/50 pb-0.5 text-black hover:border-black"
+                      >
+                        <span>{item.caseStudyLabel ?? "Read the case study"}</span>
+                        <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      </Link>
+                    ) : null}
+                    {item.instagramUrl ? (
+                      <a
+                        href={item.instagramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 border-b border-black/50 pb-0.5 text-black hover:border-black"
+                      >
+                        <InstagramLogoIcon className="h-4 w-4 shrink-0" />
+                        <span>Watch on Instagram</span>
+                      </a>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
+            </section>
+          ))}
         </div>
       </article>
 
@@ -325,7 +298,7 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
                     className="rounded-[12px]"
                   />
                   <h3 className="mt-3 font-display text-[15px] font-medium leading-[1.4] text-black">
-                    {other.title}
+                    {other.introHeading}
                   </h3>
                 </Link>
               </li>

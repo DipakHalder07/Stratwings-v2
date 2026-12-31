@@ -29,7 +29,6 @@ const MENU_LINKS: Record<MenuKey, { label: string; href: string; liveDot?: boole
     { label: "Contact", href: "/contact" },
   ],
   resources: [
-    { label: "Blog", href: "/journal" },
     { label: "Wings of the Month", href: "/wings-of-the-month", liveDot: true },
   ],
 };

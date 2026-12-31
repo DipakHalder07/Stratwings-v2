@@ -11,7 +11,7 @@ import { BrandStatementSection } from "@/components/home/BrandStatementSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { ReelsShowcaseSection } from "@/components/home/ReelsShowcaseSection";
 import { ClientLogosSection } from "@/components/home/ClientLogosSection";
-import { JournalPreviewSection } from "@/components/home/JournalPreviewSection";
+import { MonthlySpotlightSection } from "@/components/home/MonthlySpotlightSection";
 import { PartnersSection } from "@/components/home/PartnersSection";
 import { TeamMindsSection } from "@/components/shared/TeamMindsSection";
 
@@ -107,8 +107,8 @@ export default async function HomePage() {
         {/* 7. The Minds Behind The Work — Staggered 7-Column Team Mosaic */}
         <TeamMindsSection className="mt-8 md:mt-14" />
 
-        {/* 8. Trending Now ("Wings of the Month" + Blog Rows) */}
-        <JournalPreviewSection posts={homeData.journalPreview} />
+        {/* 8. Trending Now (latest Wings of the Month edition) */}
+        <MonthlySpotlightSection />
 
         {/* 9. Unboxed Partner Spotlight */}
         <PartnersSection partners={homeData.partnerSpotlights} />

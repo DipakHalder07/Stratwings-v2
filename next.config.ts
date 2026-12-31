@@ -16,6 +16,14 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/pricing", destination: "/contact", permanent: true },
+      // Blog and November edition are taken down; temporary so they can come back
+      { source: "/journal", destination: "/wings-of-the-month", permanent: false },
+      { source: "/journal/:slug*", destination: "/wings-of-the-month", permanent: false },
+      {
+        source: "/wings-of-the-month/november-edition",
+        destination: "/wings-of-the-month",
+        permanent: false,
+      },
       // Case studies that were taken down
       {
         source: "/work/:slug(anuraaga|kolkata-odyssey|banyan-bistro)",

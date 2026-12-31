@@ -64,7 +64,6 @@ export const SITE_CONFIG = {
     { label: "Work", href: "/work" },
     { label: "About", href: "/about" },
     { label: "Culture", href: "/culture" },
-    { label: "Blog", href: "/journal" },
   ] satisfies NavLinkItem[],
   footerNav: {
     agency: [
@@ -75,7 +74,6 @@ export const SITE_CONFIG = {
       { label: "Careers", href: "/careers", badge: "Hiring" },
     ] satisfies NavLinkItem[],
     resources: [
-      { label: "Blog & Insights", href: "/journal" },
       { label: "Wings of the Month", href: "/wings-of-the-month" },
       { label: "FAQs", href: "/faq" },
       { label: "Contact Us", href: "/contact" },

@@ -1,60 +1,20 @@
-"use client";
-
-import * as React from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { getLatestNutshellEdition } from "@data/nutshell";
-import type { JournalPostSummary } from "@/types/home";
 import { Button } from "@/components/ui/button";
 import { ElongatedArrow } from "@/components/ui/ElongatedArrow";
 import { EditorialBanner } from "@/components/shared/EditorialBanner";
-import { getGsap } from "@/lib/gsap";
 
-interface JournalPreviewSectionProps {
-  posts: JournalPostSummary[];
-}
-
-export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
-  const sectionRef = React.useRef<HTMLElement>(null);
+export function MonthlySpotlightSection() {
   const latestEdition = getLatestNutshellEdition();
 
-  React.useEffect(() => {
-    const { gsap } = getGsap();
-    const mm = gsap.matchMedia();
-
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const ctx = gsap.context(() => {
-        gsap.from("[data-journal-card]", {
-          y: 22,
-          opacity: 0,
-          duration: 0.6,
-          stagger: 0.08,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: "[data-journal-grid]",
-            start: "top 86%",
-            once: true,
-          },
-        });
-      }, sectionRef);
-
-      return () => ctx.revert();
-    });
-
-    return () => mm.revert();
-  }, []);
-
-  const secondaryPosts = posts.slice(0, 2);
-
   return (
-    <section ref={sectionRef} className="relative z-[1] bg-white py-16 md:py-24">
+    <section className="relative z-[1] bg-white py-16 md:py-24">
       <div className="container-editorial">
         <h2 data-gsap-split className="type-display-2 text-ink">
           Trending now
         </h2>
 
-        {/* Featured Monthly Highlights: Best of November Edition */}
+        {/* Latest Wings of the Month edition */}
         <article className="mt-10 grid items-center gap-8 md:mt-14 lg:grid-cols-2 lg:gap-10 xl:gap-14">
           <Link
             href={`/wings-of-the-month/${latestEdition.slug}`}
@@ -97,62 +57,6 @@ export function JournalPreviewSection({ posts }: JournalPreviewSectionProps) {
             </div>
           </div>
         </article>
-
-        {/* Bottom 2-column Blog articles strip cleanly separated from Wings of the Month */}
-        <div className="mt-12 border-t border-[#D4D8DD] pt-8 md:mt-14">
-          <div data-gsap-reveal className="mb-4 flex items-end justify-between gap-4">
-            <h3 className="type-display-3 text-ink">
-              From the Blog
-            </h3>
-            <Link
-              href="/journal"
-              className="inline-flex shrink-0 items-center gap-2 border-b border-black/50 pb-1 font-display text-sm font-medium text-ink hover:border-black"
-            >
-              <span>All Blog Articles</span>
-              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <ul
-            data-journal-grid
-            aria-label="Latest blog articles"
-            className="flex snap-x snap-mandatory gap-4 overflow-x-auto pt-2 [scrollbar-width:none] md:gap-14 md:pt-0 [&::-webkit-scrollbar]:hidden"
-          >
-            {secondaryPosts.map((post) => (
-              <li
-                key={post.slug}
-                data-journal-card
-                className="w-[85%] shrink-0 snap-start border-b border-[#D4D8DD] min-[600px]:w-[calc((100%-1rem)/2)] md:w-[calc((100%-3.5rem)/2)]"
-              >
-                <Link
-                  href={`/journal/${post.slug}`}
-                  data-cursor-text="Read Blog Article"
-                  className="flex flex-col gap-4 py-6 xl:flex-row xl:items-center xl:gap-7 xl:py-10"
-                >
-                  <EditorialBanner
-                    heading={post.banner.heading}
-                    label={post.category}
-                    accentHex={post.banner.accentHex}
-                    photo={{ ...post.coverImage, position: post.banner.position }}
-                    sizes="(min-width: 1280px) 200px, (min-width: 600px) 28vw, 55vw"
-                    className="shrink-0 rounded-xl xl:w-[300px]"
-                  />
-
-                  <div className="min-w-0 flex-1">
-                    <h4 className="font-display text-lg font-medium leading-snug tracking-[-0.02em] text-ink sm:text-xl">
-                      {post.title}
-                    </h4>
-                    <p className="mt-1.5 text-xs font-medium text-ink-muted">
-                      {post.category} · {post.readingTime}
-                    </p>
-                  </div>
-
-                  <ElongatedArrow className="hidden shrink-0 text-ink xl:ml-auto xl:block" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
   );

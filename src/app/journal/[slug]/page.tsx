@@ -78,6 +78,8 @@ const mdxComponents = {
 
 export async function generateStaticParams() {
   const posts = await getAllJournalPosts();
+  // Cache Components needs at least one param, and the blog has no posts right now
+  if (posts.length === 0) return [{ slug: "none" }];
   return posts.map((post) => ({ slug: post.slug }));
 }
 
@@ -117,7 +119,7 @@ function ArticleSkeleton() {
 async function JournalArticleContent({ params }: JournalArticleProps) {
   const { slug } = await params;
   if (slug.includes("month-in-a-nutshell")) {
-    redirect("/wings-of-the-month/november-edition");
+    redirect("/wings-of-the-month");
   }
   const post = await getJournalPostBySlug(slug);
 
