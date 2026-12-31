@@ -129,10 +129,7 @@ export function ServicesShowcase({ services }: ServicesShowcaseProps) {
                   </li>
                 ))}
               </ul>
-              <div className="mt-auto flex max-w-[520px] items-center justify-between gap-4">
-                <span className="font-display text-[15px] font-semibold text-ink tabular-nums lg:text-base">
-                  {service.startingPriceLabel}
-                </span>
+              <div className="mt-auto flex max-w-[520px] items-center">
                 <Button asChild variant="primary" size="md" className="shrink-0">
                   <Link
                     href={`/services/${service.slug}`}

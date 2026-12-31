@@ -259,7 +259,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
 
   return createPageMetadata({
     title: SERVICE_SEO_TITLES[service.slug] ?? `${service.title} in Siliguri`,
-    description: `${service.shortSummary} ${service.startingPriceLabel}.`,
+    description: service.shortSummary,
     path: `/services/${service.slug}`,
   });
 }
@@ -327,7 +327,6 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
           name: displayHeadline,
           serviceType: service.title,
           description: displayIntro,
-          startingPriceLabel: service.startingPriceLabel,
         })}
       />
       {service.faqs.length > 0 ? <JsonLd data={buildFaqPageJsonLd(service.faqs)} /> : null}

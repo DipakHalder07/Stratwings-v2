@@ -60,7 +60,7 @@ export async function buildLlmsIndexMarkdown(): Promise<string> {
     "",
     ...SERVICES.map(
       (service) =>
-        `- [${service.title}](${siteUrl}/services/${service.slug}): ${service.shortSummary} (${service.startingPriceLabel})`
+        `- [${service.title}](${siteUrl}/services/${service.slug}): ${service.shortSummary}`
     ),
     "",
     "## Case Studies",
@@ -135,7 +135,6 @@ export async function buildLlmsFullMarkdown(): Promise<string> {
 
   for (const service of SERVICES) {
     lines.push(`### ${service.title} (${siteUrl}/services/${service.slug})`);
-    lines.push(`- Starting Investment: ${service.startingPriceLabel}`);
     lines.push(`- Summary: ${service.overview}`);
     lines.push(`- Core Deliverables: ${service.deliverables.join("; ")}`);
     if (service.faqs.length > 0) {

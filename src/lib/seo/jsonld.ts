@@ -211,16 +211,13 @@ export function buildServiceJsonLd({
   name,
   serviceType,
   description,
-  startingPriceLabel,
 }: {
   slug: string;
   name: string;
   serviceType: string;
   description: string;
-  startingPriceLabel: string;
 }) {
   const siteUrl = getSiteUrl();
-  const startingPrice = Number(startingPriceLabel.match(/₹([\d,]+)/)?.[1]?.replace(/,/g, ""));
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -231,20 +228,6 @@ export function buildServiceJsonLd({
     provider: {
       "@id": `${siteUrl}/#organization`,
     },
-    ...(startingPrice > 0
-      ? {
-          offers: {
-            "@type": "Offer",
-            url: `${siteUrl}/services/${slug}`,
-            description: startingPriceLabel,
-            priceSpecification: {
-              "@type": "PriceSpecification",
-              minPrice: startingPrice,
-              priceCurrency: "INR",
-            },
-          },
-        }
-      : {}),
     areaServed: ["Siliguri", "North Bengal", "Kolkata", "India"],
   };
 }
