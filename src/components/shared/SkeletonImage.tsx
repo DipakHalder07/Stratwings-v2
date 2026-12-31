@@ -14,7 +14,7 @@ interface SkeletonImageProps extends ImageProps {
   skeletonTone?: LogoSkeletonTone;
   /** Centered StratWings monogram size inside the skeleton. */
   skeletonSize?: LogoSkeletonSize;
-  /** Accessible status label while loading. */
+  /** Screen reader status while loading. Usually unnecessary: the alt text is already there. */
   skeletonLabel?: string;
 }
 
@@ -47,7 +47,7 @@ export function SkeletonImage({
         <LogoSkeleton
           tone={skeletonTone}
           size={skeletonSize}
-          label={skeletonLabel ?? (alt ? `Loading ${alt}` : "Loading image")}
+          label={skeletonLabel}
         />
       ) : null}
       <Image
@@ -63,7 +63,8 @@ export function SkeletonImage({
           setLoaded(true);
           onError?.(e);
         }}
-        className={cn(fill ? "z-[1]" : "relative z-[1]", className)}
+        // Positioned and later in the DOM, so it paints over the skeleton without needing a z-index
+        className={cn(!fill && "relative", className)}
       />
     </>
   );

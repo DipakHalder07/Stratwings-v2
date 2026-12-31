@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
+import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { getGsap } from "@/lib/gsap";
 
 export function AboutFoundersSection() {
@@ -58,13 +58,15 @@ export function AboutFoundersSection() {
           {/* Founder 1: Naman Agarwal (Real Uploaded Studio Portrait) */}
           <article data-founder-card className="flex flex-col">
             <div className="relative aspect-square w-full overflow-hidden rounded-[16px] bg-[#0B2239]">
-              <Image
+              <SkeletonImage
                 src="/images/team/naman-agarwal.jpg"
                 alt="Naman Agarwal, CEO of Stratwings"
                 fill
                 loading="eager"
                 sizes="(min-width: 1024px) 30vw, (min-width: 640px) 32vw, 92vw"
                 className="object-cover object-top"
+                skeletonTone="light"
+                skeletonSize="md"
               />
             </div>
             <div className="mt-4">
@@ -93,13 +95,15 @@ export function AboutFoundersSection() {
           {/* Founder 2: Ayusman Goswami (Studio Portrait) */}
           <article data-founder-card className="flex flex-col">
             <div className="relative aspect-square w-full overflow-hidden rounded-[16px] bg-[#0B2239]">
-              <Image
+              <SkeletonImage
                 src="/images/team/ayusman-goswami.jpg"
                 alt="Ayusman Goswami, CTO of Stratwings"
                 fill
                 loading="eager"
                 sizes="(min-width: 1024px) 30vw, (min-width: 640px) 32vw, 92vw"
                 className="object-cover object-top"
+                skeletonTone="light"
+                skeletonSize="md"
               />
             </div>
             <div className="mt-4">

@@ -6,6 +6,10 @@ import { getAllServices } from "@/lib/cms/services";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { PortfolioExplorer } from "@/components/work/PortfolioExplorer";
 import { JsonLd } from "@/components/shared/JsonLd";
+import { SkeletonSurface } from "@/components/shared/Skeleton";
+import { ALL_WORK } from "@/components/work/all-work";
+import { WorkFeedSkeleton } from "@/components/work/WorkFeedSkeleton";
+import { WorkSubNav } from "@/components/work/WorkSubNav";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 
 export const metadata = createPageMetadata({
@@ -31,10 +35,10 @@ export default async function WorkPage() {
       />
       <Suspense
         fallback={
-          <div className="container-editorial bg-white pb-16">
+          <div className="bg-white">
             {/* Real heading and links so crawlers get content before the client explorer loads */}
-            <div className="pt-10 pb-5 sm:pt-14 sm:pb-6">
-              <h1 className="type-hero text-ink">
+            <div className="container-editorial pt-10 pb-5 sm:pt-14 sm:pb-6">
+              <h1 className="font-display text-[32px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0E0E11] sm:text-[42px] lg:text-[48px]">
                 Work worth showing off.
               </h1>
             </div>
@@ -47,13 +51,11 @@ export default async function WorkPage() {
                 </li>
               ))}
             </ul>
-            <div className="border-t border-[#bdbdbd] py-5">
-              <div className="ml-auto h-12 w-64 rounded-full bg-[#e6e5e5]" />
-            </div>
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              <div className="aspect-video rounded-[10px] bg-[#e6e5e5]" />
-              <div className="aspect-video rounded-[10px] bg-[#e6e5e5]" />
-              <div className="aspect-video rounded-[10px] bg-[#e6e5e5]" />
+            <WorkSubNav active="all" allCount={ALL_WORK.length} />
+            <div className="container-editorial min-h-[60vh] pb-16 md:pb-24">
+              <SkeletonSurface>
+                <WorkFeedSkeleton />
+              </SkeletonSurface>
             </div>
           </div>
         }

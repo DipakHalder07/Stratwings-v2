@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Image from "next/image";
+import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { SITE_CONFIG } from "@data/site";
 import { createPageMetadata } from "@/lib/seo/metadata";
@@ -8,6 +9,7 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from "@/lib/seo/jsonld";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { ContactFormSkeleton } from "@/components/forms/ContactFormSkeleton";
 import { Button } from "@/components/ui/button";
 import Booker from "@/components/shared/CalBooker";
 
@@ -86,7 +88,7 @@ export default function ContactPage() {
               Got a problem? Even better. We reply within one business day.
             </p>
             <div data-gsap-hero-fade className="mt-10">
-              <Suspense fallback={<div className="h-[580px] rounded-[20px] bg-subtle" />}>
+              <Suspense fallback={<ContactFormSkeleton />}>
                 <ContactForm />
               </Suspense>
             </div>
@@ -116,13 +118,15 @@ export default function ContactPage() {
                   idx > 0 ? "hidden lg:block" : ""
                 }`}
               >
-                <Image
+                <SkeletonImage
                   src={photo.src}
                   alt={photo.alt}
                   fill
                   loading={idx === 0 ? "eager" : "lazy"}
                   sizes={idx === 0 ? "(min-width: 1024px) 40vw, 92vw" : "(min-width: 1024px) 40vw, 1px"}
                   className="object-cover"
+                  skeletonTone="light"
+                  skeletonSize="md"
                 />
               </div>
             ))}

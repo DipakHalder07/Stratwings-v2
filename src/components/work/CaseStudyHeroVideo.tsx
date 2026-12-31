@@ -125,16 +125,28 @@ export function CaseStudyHeroVideo({
         className="relative aspect-video w-full overflow-hidden rounded-[20px] bg-black lg:col-span-8"
       >
         {showcaseVideo ? (
-          <video
-            ref={previewVideoRef}
-            src={showcaseVideo.url}
-            poster={showcaseVideo.poster.src}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
+          <>
+            {/* The poster sits under the video, which stays see-through until its first frame */}
+            <SkeletonImage
+              src={showcaseVideo.poster.src}
+              alt={showcaseVideo.poster.alt}
+              fill
+              priority
+              skeletonTone="light"
+              skeletonSize="lg"
+              sizes="(min-width: 1024px) 60vw, 92vw"
+              className="object-cover"
+            />
+            <video
+              ref={previewVideoRef}
+              src={showcaseVideo.url}
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </>
         ) : logo && heroReels.length > 0 ? (
           <div className="flex h-full w-full bg-white">
             <div
@@ -159,20 +171,21 @@ export function CaseStudyHeroVideo({
                 aria-label={`Play ${reel.title} in fullscreen`}
                 className="relative aspect-[9/16] h-full shrink-0 cursor-pointer overflow-hidden border-l-2 border-white bg-black focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
               >
-                <Image
+                <SkeletonImage
                   src={reel.poster.src}
                   alt={reel.poster.alt}
                   fill
                   priority
                   sizes="(min-width: 1024px) 19vw, 30vw"
                   className="object-cover"
+                  skeletonTone="dark"
+                  skeletonSize="md"
                 />
                 {/* Only the last reel plays, so the page loads one video */}
                 {idx === 1 ? (
                   <video
                     ref={previewVideoRef}
                     src={reel.url}
-                    poster={reel.poster.src}
                     muted
                     loop
                     playsInline

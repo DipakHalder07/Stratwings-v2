@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
+import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import Link from "next/link";
 import type { ServiceDetail } from "@/types/service";
 import { Button } from "@/components/ui/button";
@@ -79,13 +79,15 @@ export function ServicesShowcase({ services }: ServicesShowcaseProps) {
                 className="absolute inset-0"
                 style={idx > 0 ? { clipPath: HIDDEN_CLIP } : undefined}
               >
-                <Image
+                <SkeletonImage
                   src={service.coverImage.src}
                   alt={service.coverImage.alt}
                   fill
                   loading={idx < 2 ? "eager" : "lazy"}
                   sizes="(min-width: 1440px) 740px, 54vw"
                   className="object-cover"
+                  skeletonTone="light"
+                  skeletonSize="lg"
                 />
               </div>
             ))}
@@ -103,13 +105,15 @@ export function ServicesShowcase({ services }: ServicesShowcaseProps) {
               )}
             >
               <div className="relative mb-5 aspect-[16/10] w-full overflow-hidden bg-[#141418] lg:hidden">
-                <Image
+                <SkeletonImage
                   src={service.coverImage.src}
                   alt={service.coverImage.alt}
                   fill
                   loading={idx === 0 ? "eager" : "lazy"}
                   sizes="(min-width: 1024px) 1px, (min-width: 768px) 46vw, 92vw"
                   className="object-cover"
+                  skeletonTone="light"
+                  skeletonSize="lg"
                 />
               </div>
 

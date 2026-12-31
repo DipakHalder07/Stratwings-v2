@@ -20,6 +20,7 @@ import { CaseStudyBanner } from "@/components/work/CaseStudyBanner";
 import { WebsitePortfolioView } from "@/components/work/WebsitePortfolioView";
 import { TechStackGrid } from "@/components/services/TechStackGrid";
 import { MediaStackGrid } from "@/components/services/MediaStackGrid";
+import { BannerSkeleton, SkeletonBlock, SkeletonSurface, SkeletonText } from "@/components/shared/Skeleton";
 import {
   SolutionsAccordion,
   type SolutionAccordionItem,
@@ -266,19 +267,63 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
 
 function ServiceSkeleton() {
   return (
-    <div className="bg-white py-12">
-      <div className="container-editorial grid gap-10 sm:grid-cols-2">
-        <div className="space-y-5">
-          <div className="h-12 w-72 rounded bg-[#e6e5e5]" />
-          <div className="h-24 w-full rounded bg-[#e6e5e5]" />
-        </div>
-        <div className="space-y-4">
-          <div className="h-12 w-full rounded bg-[#e6e5e5]" />
-          <div className="h-12 w-full rounded bg-[#e6e5e5]" />
-          <div className="h-12 w-full rounded bg-[#e6e5e5]" />
+    <SkeletonSurface className="bg-white">
+      <div className="pt-10 pb-14 sm:pt-14 sm:pb-16 lg:pt-16">
+        <div className="container-editorial flex flex-col gap-10 sm:flex-row sm:gap-12 lg:gap-16">
+          <div className="w-full sm:w-1/2">
+            <SkeletonText chars={15} className="type-hero" />
+            <SkeletonText
+              chars={175}
+              className="mt-5 text-base leading-[1.2] sm:leading-[1.6] xl:mr-[60px] xl:text-[18px]"
+            />
+            <SkeletonBlock className="mt-5 h-0.5 w-[24%]" />
+            <SkeletonText chars={20} className="mt-5 text-[18px] leading-[1.2] sm:leading-[1.4]" />
+            <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3">
+              {Array.from({ length: 9 }, (_, idx) => (
+                <div key={idx} className="flex min-h-[88px] items-center justify-center sm:min-h-[108px]">
+                  <SkeletonBlock className="h-14 w-3/4 rounded-lg" />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="w-full sm:w-1/2">
+            <div className="mx-auto max-w-3xl pt-8 sm:pt-0 sm:pb-12 xl:py-0">
+              {[30, 24, 34, 27, 32, 25].map((chars, idx) => (
+                <div
+                  key={chars}
+                  className={cn(
+                    "flex items-center justify-between gap-6 py-4 md:py-5",
+                    idx > 0 && "border-t border-line"
+                  )}
+                >
+                  <SkeletonText
+                    chars={chars}
+                    className="font-display text-[17px] leading-[1.3] tracking-[-0.015em] md:text-[18px]"
+                  />
+                  <SkeletonBlock className="size-7 shrink-0 rounded-full md:size-8" />
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+
+      <div className="py-12 sm:py-16">
+        <div className="container-editorial">
+          <SkeletonText chars={26} className="type-display-2 mb-8" />
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+            {[0, 1, 2].map((card) => (
+              <div key={card}>
+                <BannerSkeleton />
+                <SkeletonText chars={14} className="mt-3 font-display text-sm leading-[1.3] sm:text-base" />
+                <SkeletonText chars={42} className="mt-1 text-[15px] leading-[1.45]" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </SkeletonSurface>
   );
 }
 

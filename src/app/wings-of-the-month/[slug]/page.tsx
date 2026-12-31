@@ -19,6 +19,8 @@ import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { VideoPlayer } from "@/components/shared/VideoPlayer";
 import { InstagramLogoIcon } from "@/components/ui/SocialIcons";
 import { JsonLd } from "@/components/shared/JsonLd";
+import { LogoSkeleton } from "@/components/shared/LogoSkeleton";
+import { BannerSkeleton, SkeletonBlock, SkeletonSurface, SkeletonText } from "@/components/shared/Skeleton";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 
 interface NutshellEditionProps {
@@ -52,12 +54,44 @@ export async function generateMetadata({
 
 function EditionSkeleton() {
   return (
-    <div className="container-editorial bg-white py-16">
-      <div className="mx-auto max-w-[80rem] space-y-6">
-        <div className="h-14 max-w-3xl rounded bg-[#efefef]" />
-        <div className="aspect-video w-full rounded-[20px] bg-[#efefef]" />
+    <SkeletonSurface className="bg-white">
+      <div className="container-editorial pt-8 pb-16 sm:pt-12 md:pb-24">
+        <SkeletonText chars={12} className="text-sm" />
+        <div className="mt-6 grid items-center gap-8 lg:mt-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <SkeletonText chars={33} className="type-display-2" />
+            <SkeletonText chars={34} className="type-display-3 mt-4" />
+            <SkeletonText chars={112} className="mt-4 text-base leading-[1.6] sm:text-lg" />
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+              <SkeletonText chars={12} className="text-sm" />
+              <SkeletonBlock className="h-8 w-40 rounded-[20px]" />
+            </div>
+          </div>
+          <BannerSkeleton className="rounded-[16px] lg:col-span-7 lg:rounded-[20px]" />
+        </div>
+
+        <div className="mt-14 space-y-14 md:mt-20 md:space-y-20 lg:space-y-24">
+          {[0, 1, 2].map((row) => (
+            <div key={row} className="grid items-center gap-6 md:grid-cols-12 md:gap-10 lg:gap-16">
+              <div className={cn("md:col-span-7", row % 2 === 1 && "md:order-last")}>
+                <div className={cn(MEDIA_FRAME, "aspect-[4/3]")}>
+                  <LogoSkeleton tone="light" size="lg" />
+                </div>
+              </div>
+              <div className="md:col-span-5">
+                <SkeletonText
+                  chars={14}
+                  className="font-display text-[26px] leading-[1.12] tracking-[-0.03em] sm:text-[32px] lg:text-[38px]"
+                />
+                <SkeletonText chars={36} className="mt-3 text-lg leading-[1.4]" />
+                <SkeletonText chars={150} className="mt-3 text-[15px] leading-[1.7] sm:text-base" />
+                <SkeletonText chars={20} className="mt-6 text-sm" />
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+    </SkeletonSurface>
   );
 }
 

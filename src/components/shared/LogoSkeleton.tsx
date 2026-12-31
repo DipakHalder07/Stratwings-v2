@@ -8,7 +8,7 @@ interface LogoSkeletonProps {
   tone?: LogoSkeletonTone;
   /** Monogram dimensions scaled to container size. */
   size?: LogoSkeletonSize;
-  /** Accessible status text (visually hidden). */
+  /** Announced to screen readers. Leave out for images, whose alt text already describes them. */
   label?: string;
   /** Additional container classes (e.g. rounded corners, positioning). */
   className?: string;
@@ -27,19 +27,18 @@ const SIZE_CLASSES: Record<LogoSkeletonSize, string> = {
 export function LogoSkeleton({
   tone = "dark",
   size = "md",
-  label = "Loading media",
+  label,
   className,
 }: LogoSkeletonProps) {
   const isDark = tone === "dark";
-  const fillColor = isDark ? "#FFFFFF" : "#0E0E11";
+  const fillColor = isDark ? "#FFFFFF" : "var(--skeleton-mark)";
 
   return (
     <div
-      role="status"
-      aria-label={label}
+      {...(label ? { role: "status", "aria-label": label } : { "aria-hidden": true })}
       className={cn(
         "pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden select-none",
-        isDark ? "bg-[#111114]" : "bg-[#ECEAE4]",
+        isDark ? "bg-[#111114]" : "skeleton-tone-light",
         className
       )}
     >
@@ -50,7 +49,7 @@ export function LogoSkeleton({
         style={{
           background: isDark
             ? "linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.03) 36%, rgba(255,255,255,0.085) 50%, rgba(255,255,255,0.03) 64%, transparent 100%)"
-            : "linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.32) 36%, rgba(255,255,255,0.72) 50%, rgba(255,255,255,0.32) 64%, transparent 100%)",
+            : "var(--skeleton-sheen)",
         }}
       />
 
@@ -74,7 +73,7 @@ export function LogoSkeleton({
         </g>
       </svg>
 
-      <span className="sr-only">{label}</span>
+      {label ? <span className="sr-only">{label}</span> : null}
     </div>
   );
 }

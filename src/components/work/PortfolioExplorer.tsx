@@ -41,13 +41,13 @@ interface PortfolioExplorerProps {
 }
 
 /** Width divided by height of the image a card shows at rest. */
-function mediaRatio(item: MixedWorkItem): number {
+export function mediaRatio(item: MixedWorkItem): number {
   if (item.kind === "website") return WEBSITE_CARD_RATIO;
   const image = item.kind === "video" ? item.video.poster : item.image;
   return image.width / image.height;
 }
 
-const isHotelItem = (item: MixedWorkItem) => item.kind === "video" && isHotelVideo(item.video);
+export const isHotelItem = (item: MixedWorkItem) => item.kind === "video" && isHotelVideo(item.video);
 
 export function PortfolioExplorer({
   clients,

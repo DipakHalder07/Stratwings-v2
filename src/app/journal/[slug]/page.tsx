@@ -13,6 +13,7 @@ import { ReadingProgressBar } from "@/components/journal/ReadingProgressBar";
 import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { EditorialBanner } from "@/components/shared/EditorialBanner";
 import { JsonLd } from "@/components/shared/JsonLd";
+import { BannerSkeleton, SkeletonBlock, SkeletonSurface, SkeletonText } from "@/components/shared/Skeleton";
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 
 interface JournalArticleProps {
@@ -105,12 +106,25 @@ export async function generateMetadata({
 
 function ArticleSkeleton() {
   return (
-    <div className="container-editorial bg-white py-16">
-      <div className="mx-auto max-w-[80rem] space-y-6">
-        <div className="h-14 max-w-3xl rounded bg-[#e6e5e5]" />
-        <div className="aspect-video w-full rounded-[20px] bg-[#e6e5e5]" />
+    <SkeletonSurface className="bg-white">
+      <div className="container-editorial">
+        <div className="mx-auto max-w-[80rem] pb-16 pt-16 md:pb-24 md:pt-24 lg:pt-28">
+          <SkeletonText chars={54} className="type-display-1 sm:pb-5" />
+          <div className="mt-8 flex w-full flex-col items-start sm:flex-row sm:items-end sm:justify-between md:mt-10 lg:mt-8">
+            <SkeletonText chars={12} className="text-sm leading-[1.5] max-[479px]:mb-4" />
+            <SkeletonBlock className="h-8 w-40 rounded-[20px]" />
+          </div>
+          <BannerSkeleton className="mt-12 rounded-[20px] md:mt-[4.5rem] lg:mt-8" />
+          <div className="mt-10 space-y-6 text-base leading-[1.7] sm:px-[10%] md:mt-14 lg:mt-16">
+            <SkeletonText chars={260} />
+            <SkeletonText chars={320} />
+            <SkeletonText chars={30} className="type-display-2" />
+            <SkeletonText chars={280} />
+            <SkeletonText chars={300} />
+          </div>
+        </div>
       </div>
-    </div>
+    </SkeletonSurface>
   );
 }
 

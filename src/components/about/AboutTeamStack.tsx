@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
+import { SkeletonImage } from "@/components/shared/SkeletonImage";
 
 export interface TeamStackPhoto {
   id: string;
@@ -109,7 +109,7 @@ export function AboutTeamStack({
                   }`}
                 >
                   <div className="relative h-full w-full overflow-hidden rounded-[8px] bg-[#EFECE6] sm:rounded-[10px]">
-                    <Image
+                    <SkeletonImage
                       src={photo.src}
                       alt={photo.alt}
                       fill
@@ -121,6 +121,8 @@ export function AboutTeamStack({
                           ? "object-cover object-top"
                           : "object-cover object-center"
                       }
+                      skeletonTone="light"
+                      skeletonSize="lg"
                     />
                   </div>
                 </div>

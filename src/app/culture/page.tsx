@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import Link from "next/link";
 import {
   BEHIND_THE_SHOOT_VIDEOS,
@@ -102,13 +102,15 @@ export default async function CulturePage() {
           }
           aside={
             <div className="relative aspect-[728/570] w-full sm:aspect-[3/2] lg:aspect-[728/570] overflow-hidden rounded-[20px] bg-subtle">
-              <Image
+              <SkeletonImage
                 src={TEAM_GROUP_PHOTO.src}
                 alt={TEAM_GROUP_PHOTO.alt}
                 fill
                 loading="eager"
                 sizes="(min-width: 1024px) 32vw, 92vw"
                 className="object-cover object-top"
+                skeletonTone="light"
+                skeletonSize="md"
               />
             </div>
           }
@@ -138,7 +140,7 @@ export default async function CulturePage() {
                 className={cn(idx === 0 && "col-span-2 sm:col-span-1")}
               >
                 <div className="relative aspect-square w-full overflow-hidden rounded-[20px] bg-subtle">
-                  <Image
+                  <SkeletonImage
                     src={entry.employeeOfTheMonth.photo.src}
                     alt={entry.employeeOfTheMonth.photo.alt}
                     fill
@@ -148,6 +150,8 @@ export default async function CulturePage() {
                         : "(min-width: 640px) 32vw, 46vw"
                     }
                     className="object-cover object-top"
+                    skeletonTone="light"
+                    skeletonSize="md"
                   />
                 </div>
                 <h3 className="mt-4 font-display text-base font-bold leading-snug text-ink sm:text-xl">

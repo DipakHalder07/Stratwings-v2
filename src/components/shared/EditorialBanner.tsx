@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { cn } from "@/lib/utils";
 import { StratwingsMark } from "@/components/brand/StratwingsLogo";
 
@@ -48,7 +48,7 @@ export function EditorialBanner({
           </div>
         </div>
         <div className="relative flex-1 bg-[#EFECE6]">
-          <Image
+          <SkeletonImage
             src={photo.src}
             alt={photo.alt}
             fill
@@ -57,6 +57,8 @@ export function EditorialBanner({
             sizes={sizes}
             className="object-cover"
             style={{ objectPosition: photo.position }}
+            skeletonTone="light"
+            skeletonSize="md"
           />
         </div>
       </div>

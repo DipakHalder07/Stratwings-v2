@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import type { ClientCaseStudy } from "@/types/client";
 
 export interface ClientLogoAsset {
@@ -208,7 +209,7 @@ export function CaseStudyBanner({ client, priority = false }: CaseStudyBannerPro
 
         {photo ? (
           <div className="relative flex-1 bg-[#EFECE6]">
-            <Image
+            <SkeletonImage
               src={photo.src}
               alt={photo.alt}
               fill
@@ -217,6 +218,8 @@ export function CaseStudyBanner({ client, priority = false }: CaseStudyBannerPro
               sizes="(min-width: 1024px) 22vw, (min-width: 640px) 28vw, 55vw"
               className="object-cover"
               style={{ objectPosition: art?.photo?.position }}
+              skeletonTone="light"
+              skeletonSize="md"
             />
           </div>
         ) : (

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { Button } from "@/components/ui/button";
 import { OPEN_ROLES } from "@data/careers";
 import { createPageMetadata } from "@/lib/seo/metadata";
@@ -71,13 +71,15 @@ const GALLERY_ROW_TWO: GalleryFrame[] = [
 function GalleryCard({ frame }: { frame: GalleryFrame }) {
   return (
     <div className="relative aspect-[16/10] w-[260px] shrink-0 overflow-hidden rounded-[14px] bg-[#efefef] sm:w-[330px] lg:w-[390px]">
-      <Image
+      <SkeletonImage
         src={frame.src}
         alt={frame.alt}
         fill
         loading="eager"
         sizes="(min-width: 1024px) 390px, (min-width: 640px) 330px, 260px"
         className={frame.objectTop ? "object-cover object-top" : "object-cover"}
+        skeletonTone="light"
+        skeletonSize="md"
       />
     </div>
   );

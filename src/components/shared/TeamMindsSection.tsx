@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
+import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { getGsap } from "@/lib/gsap";
@@ -282,7 +283,7 @@ function FlipPortraitTile({
       >
         {/* Front Face */}
         <div className="absolute inset-0 overflow-hidden rounded-[10px] bg-[#F4F4F6] [backface-visibility:hidden]">
-          <Image
+          <SkeletonImage
             src={frontPhoto.src}
             alt={decorative ? "" : frontPhoto.alt}
             fill
@@ -290,6 +291,8 @@ function FlipPortraitTile({
             fetchPriority="low"
             sizes={sizes}
             className="object-cover object-top"
+            skeletonTone="light"
+            skeletonSize="sm"
           />
         </div>
 
@@ -580,7 +583,7 @@ export function TeamMindsSection({
                           key={`${colIdx}-${dup}-${pIdx}`}
                           className="relative aspect-[3/3.55] w-full overflow-hidden rounded-[10px] bg-[#F4F4F6]"
                         >
-                          <Image
+                          <SkeletonImage
                             src={photo.src}
                             alt=""
                             fill
@@ -588,6 +591,8 @@ export function TeamMindsSection({
                             fetchPriority="low"
                             sizes="(max-width: 767px) 31vw, 1px"
                             className="object-cover object-top"
+                            skeletonTone="light"
+                            skeletonSize="sm"
                           />
                         </div>
                       ))}

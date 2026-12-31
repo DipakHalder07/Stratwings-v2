@@ -208,7 +208,7 @@ export function PortfolioFeedCard({
               height={slide.height}
               loading={priority ? "eager" : "lazy"}
               fetchPriority={priority ? "high" : "auto"}
-              skeletonTone="dark"
+              skeletonTone="light"
               skeletonSize="md"
               sizes={
                 ratio < 1

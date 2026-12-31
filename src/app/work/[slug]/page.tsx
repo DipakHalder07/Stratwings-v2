@@ -11,6 +11,8 @@ import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { getClientLogo } from "@/components/work/CaseStudyBanner";
 import { CaseStudyHeroVideo } from "@/components/work/CaseStudyHeroVideo";
 import { CaseStudyAllVideosSection } from "@/components/work/CaseStudyAllVideosSection";
+import { LogoSkeleton } from "@/components/shared/LogoSkeleton";
+import { SkeletonBlock, SkeletonSurface, SkeletonText } from "@/components/shared/Skeleton";
 
 interface ClientPageProps {
   params: Promise<{ slug: string }>;
@@ -57,10 +59,62 @@ const MAX_TITLE_LENGTH = 48;
 
 function ClientShowcaseSkeleton() {
   return (
-    <div className="container-editorial grid gap-8 bg-white pt-8 pb-12 sm:pt-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-      <div className="h-40 rounded bg-subtle lg:col-span-4" />
-      <div className="aspect-video w-full rounded-[20px] bg-subtle lg:col-span-8" />
-    </div>
+    <SkeletonSurface className="bg-white">
+      <div className="container-editorial grid gap-8 pt-8 pb-12 sm:pt-10 lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-16">
+        <div className="lg:col-span-4">
+          <SkeletonText chars={13} className="type-display-2" />
+          <SkeletonText chars={40} className="mt-3 text-[17px] leading-[1.5]" />
+          <div className="mt-6 space-y-4 border-t border-line pt-6 text-[15px] leading-[1.6]">
+            <div>
+              <SkeletonText chars={8} />
+              <SkeletonText chars={18} />
+            </div>
+            <div>
+              <SkeletonText chars={8} />
+              <SkeletonText chars={48} />
+            </div>
+          </div>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <SkeletonBlock className="h-11 w-32 rounded-tl-[20px] rounded-tr-[5px] rounded-br-[20px] rounded-bl-[5px]" />
+            <SkeletonBlock className="h-11 w-24 rounded-tl-[20px] rounded-tr-[5px] rounded-br-[20px] rounded-bl-[5px]" />
+          </div>
+        </div>
+        <div className="relative aspect-video w-full overflow-hidden rounded-[20px] lg:col-span-8">
+          <LogoSkeleton tone="light" size="lg" />
+        </div>
+      </div>
+
+      <div className="bg-subtle py-12 md:py-14">
+        <div className="container-editorial grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <SkeletonText chars={170} className="text-lg leading-[1.55] sm:text-xl lg:col-span-7" />
+          <div className="grid grid-cols-2 gap-6 lg:col-span-5">
+            {[0, 1].map((stat) => (
+              <div key={stat}>
+                <SkeletonText
+                  chars={5}
+                  className="font-display text-[32px] font-bold leading-none tracking-[-0.03em] sm:text-[40px]"
+                />
+                <SkeletonText chars={22} className="mt-1.5 text-sm leading-snug" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="container-editorial py-14 md:py-16">
+        <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <SkeletonText chars={19} className="type-display-3" />
+          <SkeletonText chars={14} className="text-[14px]" />
+        </div>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-[clamp(0.75rem,1.2vw,1.25rem)]">
+          {[0, 1, 2, 3].map((reel) => (
+            <div key={reel} className="relative aspect-[9/16] overflow-hidden rounded-[clamp(0.75rem,1.2vw,1.5rem)]">
+              <LogoSkeleton tone="light" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </SkeletonSurface>
   );
 }
 

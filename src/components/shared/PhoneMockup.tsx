@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import type { MediaAsset, VideoAsset } from "@/types/common";
 import { VideoPlayer } from "@/components/shared/VideoPlayer";
 import { cn } from "@/lib/utils";
@@ -67,7 +67,7 @@ export function PhoneMockup({
                 className="!aspect-auto h-full w-full rounded-none border-0"
               />
             ) : image ? (
-              <Image
+              <SkeletonImage
                 src={image.src}
                 alt={image.alt}
                 width={image.width}
@@ -76,6 +76,8 @@ export function PhoneMockup({
                 fetchPriority="low"
                 sizes="272px"
                 className="h-full w-full object-cover"
+                skeletonTone="dark"
+                skeletonSize="md"
               />
             ) : null}
 

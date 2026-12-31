@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
+import { SkeletonImage } from "@/components/shared/SkeletonImage";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { MediaAsset } from "@/types/common";
@@ -161,7 +162,7 @@ export function Lightbox({ images, activeIndex, onIndexChange }: LightboxProps) 
                     width: `min(100cqw, ${100 * ratio}cqh, ${currentImage.width * MAX_UPSCALE}px)`,
                   }}
                 >
-                  <Image
+                  <SkeletonImage
                     key={currentImage.src}
                     src={currentImage.src}
                     alt={currentImage.alt}
@@ -178,6 +179,8 @@ export function Lightbox({ images, activeIndex, onIndexChange }: LightboxProps) 
                       }));
                     }}
                     className="object-contain"
+                    skeletonTone="dark"
+                    skeletonSize="lg"
                   />
                 </div>
               </div>

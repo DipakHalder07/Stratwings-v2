@@ -283,6 +283,53 @@ html[data-custom-cursor] [data-cursor-arrow] {
   }
 }
 
+/* Skeleton palette: warm grey on light pages, navy on dark ones, light inside fixed-theme cards */
+:root,
+html.dark [data-theme-fixed] {
+  --skeleton-base: #eceae4;
+  --skeleton-mark: #0e0e11;
+  --skeleton-sheen: linear-gradient(105deg, transparent 0%, rgb(255 255 255 / 0.32) 36%, rgb(255 255 255 / 0.72) 50%, rgb(255 255 255 / 0.32) 64%, transparent 100%);
+}
+
+html.dark {
+  --skeleton-base: #1a2132;
+  --skeleton-mark: #ffffff;
+  --skeleton-sheen: linear-gradient(105deg, transparent 0%, rgb(255 255 255 / 0.02) 36%, rgb(255 255 255 / 0.06) 50%, rgb(255 255 255 / 0.02) 64%, transparent 100%);
+}
+
+.skeleton-tone-light,
+.skeleton-bone {
+  background-color: var(--skeleton-base);
+}
+
+/* Each wrapped line gets its own bar, sitting on the x-height of the text it stands for */
+.skeleton-text {
+  color: transparent;
+  background: linear-gradient(var(--skeleton-base), var(--skeleton-base)) center / 100% 58% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  user-select: none;
+}
+
+.skeleton-text::before {
+  content: attr(data-fill);
+}
+
+.skeleton-surface {
+  position: relative;
+  overflow: clip;
+}
+
+.skeleton-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(100%, 150vh);
+  pointer-events: none;
+  background: var(--skeleton-sheen);
+  animation: stratwings-shimmer 1.75s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
 .animate-skeleton-shimmer {
   animation: stratwings-shimmer 1.75s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
@@ -302,6 +349,7 @@ html[data-custom-cursor] [data-cursor-arrow] {
   .animate-spin-slow,
   .animate-skeleton-shimmer,
   .animate-skeleton-mark,
+  .skeleton-surface::after,
   .hero-cloud,
   .hero-sun,
   .vapor-in,
