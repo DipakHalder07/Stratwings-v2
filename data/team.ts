@@ -48,7 +48,12 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: "CTO",
     department: "Leadership",
     office: "Siliguri",
-    initialPlaceholder: "A",
+    photo: {
+      src: "/images/team/ayusman-goswami.jpg",
+      alt: "Ayusman Goswami, CTO of Stratwings",
+      width: 1200,
+      height: 1600,
+    },
     bio: "Co-founder. Keeps creative direction, campaign systems and everything in between running as one.",
     specialties: ["Creative Systems", "Operations", "Brand Direction"],
     favoriteCampaign: "Raag: 2M+ Reach in 60 Days",

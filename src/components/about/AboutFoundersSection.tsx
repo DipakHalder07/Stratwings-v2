@@ -90,19 +90,17 @@ export function AboutFoundersSection() {
             </div>
           </div>
 
-          {/* Founder 2: Ayusman Goswami (Clean First-Letter Initial "A" Placeholder) */}
+          {/* Founder 2: Ayusman Goswami (Studio Portrait) */}
           <article data-founder-card className="flex flex-col">
-            <div
-              role="img"
-              aria-label="Ayusman Goswami portrait placeholder"
-              className="flex aspect-square w-full items-center justify-center rounded-[16px] border border-black/10 bg-[#F2F3F5]"
-            >
-              <span
-                aria-hidden="true"
-                className="select-none font-display text-[92px] font-medium leading-none tracking-[-0.04em] text-ink sm:text-[104px] lg:text-[124px]"
-              >
-                A
-              </span>
+            <div className="relative aspect-square w-full overflow-hidden rounded-[16px] bg-[#0B2239]">
+              <Image
+                src="/images/team/ayusman-goswami.jpg"
+                alt="Ayusman Goswami, CTO of Stratwings"
+                fill
+                loading="eager"
+                sizes="(min-width: 1024px) 30vw, (min-width: 640px) 32vw, 92vw"
+                className="object-cover object-top"
+              />
             </div>
             <div className="mt-4">
               <h3 className="font-display text-[18px] font-medium leading-snug tracking-[-0.02em] text-ink sm:text-[19px]">
