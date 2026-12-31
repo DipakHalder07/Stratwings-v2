@@ -226,17 +226,17 @@ export function CustomCursor() {
       <div
         ref={arrowWrapRef}
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[250] text-ink will-change-transform"
+        className="pointer-events-none fixed top-0 left-0 z-[250] text-[#0B0B0E] will-change-transform dark:text-[#2257EB]"
       >
         <div ref={arrowSquishRef} className="absolute -top-6 -left-6 size-12">
           <div
             className={`size-full rounded-full bg-current transition-[opacity,scale] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-              arrowDir ? "scale-[1.7] opacity-85" : "scale-[0.4] opacity-0"
+              arrowDir ? "scale-[1.7] opacity-90" : "scale-[0.4] opacity-0"
             }`}
           />
         </div>
         <span
-          className={`absolute -top-[18px] -left-[18px] flex size-9 items-center justify-center text-base text-white transition-[opacity,scale,rotate] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+          className={`absolute -top-[18px] -left-[18px] flex size-9 items-center justify-center text-base font-medium text-white transition-[opacity,scale,rotate] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
             arrowDir
               ? "rotate-0 scale-100 opacity-100"
               : "rotate-[10deg] scale-[0.4] opacity-0"
@@ -262,7 +262,7 @@ export function CustomCursor() {
               {displayText}
             </div>
           ) : (
-            <div className="flex w-[10vw] min-w-32 items-center overflow-hidden rounded-full bg-black py-1">
+            <div className="flex w-[10vw] min-w-32 items-center overflow-hidden rounded-full bg-black py-1 dark:bg-[#2257EB] dark:ring-1 dark:ring-white/20">
               <div className="flex shrink-0">
                 {Array.from({ length: 4 }, (_, idx) => (
                   <span
