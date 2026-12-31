@@ -9,7 +9,7 @@ import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 export const metadata = createPageMetadata({
   title: "Wings of the Month",
   description:
-    "Explore the best of what Stratwings shipped every month: flagship brand campaigns, 3D CGI drops, high-performing Reels, ad films, and studio highlights.",
+    "Our favourite work from every month: brand campaigns, 3D CGI, Reels, ad films and the people at Stratwings Siliguri who made them.",
   path: "/wings-of-the-month",
 });
 

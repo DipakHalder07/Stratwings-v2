@@ -19,12 +19,11 @@ export default function NotFound() {
           </p>
 
           <h1 className="type-display-2 -mt-6 text-ink sm:-mt-10">
-            This page hasn&apos;t taken flight yet.
+            This page flew off somewhere.
           </h1>
 
           <p className="type-lead mt-4 text-ink-secondary">
-            The route you visited either moved or doesn&apos;t exist. Head back home,
-            browse our work, or message our team directly.
+            It moved, or it never existed. Head home, or message us and we&apos;ll point you the right way.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">

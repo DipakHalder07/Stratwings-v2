@@ -270,42 +270,42 @@ export const PARTNER_SPOTLIGHTS: PartnerSpotlightItem[] = [
     id: "meta",
     name: "Facebook & Instagram Ads",
     description:
-      "We put your best Reels and offers in front of the right people, then track every lead they bring in.",
+      "Your best Reels, in front of people who might actually buy. Every lead tracked.",
   },
   {
     id: "google-ads",
     name: "Google Search & YouTube Ads",
     description:
-      "Show up the moment people search for what you sell, with ad spend you pay to Google directly.",
+      "Be there the second someone searches for what you sell. You pay Google directly.",
   },
   {
     id: "search-console",
     name: "SEO & Local Search",
     description:
-      "Technical fixes, useful content, and Google Business Profile work that help more customers find you.",
+      "They Google it. They find you. Not the shop next door.",
   },
   {
     id: "shopify",
     name: "Online Stores",
     description:
-      "Shopify stores designed for mobile shoppers, with clear product pages and a simple checkout.",
+      "Shopify stores built for thumbs: clear product pages and a checkout that isn't a maze.",
   },
   {
     id: "nextjs",
     name: "Fast Business Websites",
     description:
-      "Custom websites that load quickly, read well on Google, and turn visitors into enquiries.",
+      "Websites that load before people lose interest, and turn visitors into enquiries.",
   },
   {
     id: "analytics",
     name: "Tracking & Reporting",
     description:
-      "See which channel brought each call, form, and WhatsApp message, in one clear monthly report.",
+      "See which channel brought each call, form and WhatsApp. One report, plain English.",
   },
   {
     id: "whatsapp",
     name: "WhatsApp Marketing",
     description:
-      "Quick replies and automatic follow-ups that turn ad clicks and enquiries into bookings.",
+      "Quick replies and automatic follow-ups, so no lead gets left on read.",
   },
 ];

@@ -150,7 +150,7 @@ export function FounderLetterSection() {
           id="founder-letter-heading"
           className="type-display-2 text-center text-ink"
         >
-          From our founder to you
+          A note from our founder
         </h2>
 
         {/* Stacked Two-Sheet Tactile Postcard matching live proportions */}
@@ -199,14 +199,13 @@ export function FounderLetterSection() {
             {/* Concise Letter Narrative Copy */}
             <div className="relative z-10 mt-10 max-w-[355px] space-y-3.5 text-[13px] leading-[1.58] text-[#2A2A32] sm:mt-5 sm:text-[13.5px]">
               <p>
-                Stratwings started in Siliguri with a simple idea: building standout brands and
-                websites shouldn&apos;t feel complicated. We&apos;ve seen how much difference the
-                right foundation makes every day. Clear thinking, solid systems, and craft that
-                serves a real purpose.
+                Stratwings started in Siliguri with a simple idea: building a brand people remember
+                shouldn&apos;t feel complicated. Think clearly, build it properly, and never make
+                something pretty that doesn&apos;t do a job.
               </p>
               <p>
-                Every project is a partnership, and every decision is made with long-term growth in
-                mind.
+                We treat your brand like we&apos;ll still be working on it years from now. That&apos;s
+                the plan, anyway.
               </p>
             </div>
 

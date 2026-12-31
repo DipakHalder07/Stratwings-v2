@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/shared/JsonLd";
 export const metadata = createPageMetadata({
   title: "Digital Marketing FAQs",
   description:
-    "Answers about Stratwings digital marketing services, pricing, monthly packages, ad spend, Reels shoots, websites, SEO, and reporting.",
+    "What digital marketing costs, who owns your ad accounts, how Reels shoots work and more. Straight answers from Stratwings in Siliguri.",
   path: "/faq",
 });
 
@@ -21,8 +21,8 @@ export default function FaqPage() {
       <JsonLd data={buildFaqPageJsonLd(allFaqs)} />
 
       <EditorialPageHero
-        lines={["Straight answers before", "we start building together."]}
-        subtitle="Everything founders ask about onboarding, on-site shoots, timelines, ad-account ownership, and pricing at our Siliguri studio."
+        lines={["You ask.", "We don't dodge."]}
+        subtitle="Pricing, timelines, shoots and who owns what. All the things you'd ask on the call anyway."
       />
 
       <section className="pt-4 pb-16 md:pb-24">

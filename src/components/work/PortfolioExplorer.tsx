@@ -109,7 +109,7 @@ export function PortfolioExplorer({
     industries.find((i) => i.slug === activeIndustry)?.name ?? activeIndustry;
 
   const headingByTab: Record<WorkTab, string> = {
-    all: "Works.",
+    all: "Work worth showing off.",
     "daily-creativity": "Daily Creativity.",
     casestudy: "Case Studies.",
   };
@@ -258,10 +258,10 @@ function EmptyWorkState({ onReset }: { onReset: () => void }) {
   return (
     <div className="border-t border-[#bdbdbd] py-16 text-center">
       <h2 className="text-lg font-bold text-black">
-        No case studies match this filter yet
+        Nothing here. Yet.
       </h2>
       <p className="mx-auto mt-2 max-w-md text-sm text-[#3F3F46]">
-        Reset the active filter to browse all StratWings case studies and creative campaigns.
+        Clear the filter and see everything we&apos;ve made.
       </p>
       <Button type="button" variant="primary" size="md" onClick={onReset} className="mt-6">
         Show All Work

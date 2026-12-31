@@ -116,10 +116,10 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
         {/* Left 1/3 column aligned with WorkingAtStratwingsSection heading spine */}
         <div className="lg:col-span-4 lg:pr-6">
           <h2 data-gsap-split className="type-display-2 text-ink">
-            Send your portfolio &amp; resume
+            Show us what you&apos;ve got
           </h2>
           <p data-gsap-reveal className="mt-4 text-[15px] leading-[1.6] text-[#66666E]">
-            No matching role? Choose &ldquo;General Application&rdquo;.
+            Don&apos;t see your role? Pick &ldquo;General Application&rdquo;.
           </p>
           <p data-gsap-reveal className="mt-5 text-sm text-[#66666E]">
             Or email your CV directly to{" "}
@@ -141,7 +141,7 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
             >
               <CheckCircle2 className="h-6 w-6 text-accent" aria-hidden="true" />
               <h3 className="mt-3 font-display text-xl font-medium tracking-[-0.02em] text-ink">
-                Application Sent!
+                Got it. Fingers crossed!
               </h3>
               <p className="mt-1.5 text-[15px] leading-[1.6] text-ink-secondary">{feedback}</p>
             </div>
@@ -305,7 +305,7 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
                   rows={3}
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
-                  placeholder="Tell us about a campaign, reel, website, or design you're proud of..."
+                  placeholder="Tell us about something you made that you still brag about..."
                   className="mt-1.5 w-full resize-y border-b border-black/30 bg-transparent px-0 py-2.5 text-base text-black placeholder:text-black/45 focus:border-black focus:outline-none"
                 />
               </div>

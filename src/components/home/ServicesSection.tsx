@@ -19,21 +19,21 @@ const SOLUTION_PILLARS: SolutionPillar[] = [
     headline: "Brand Solutions",
     href: "/services/social-media-marketing",
     summary:
-      "Brand strategy, visual identity, social media management, Reels, and commercial films produced in-house to keep your brand unforgettable every week.",
+      "Branding, social media, Reels and films that make people say “wait, who made this?”",
   },
   {
     slug: "tech-solutions",
     headline: "Tech Solutions",
     href: "/services/website-design-development",
     summary:
-      "High-speed Next.js websites, Shopify stores, direct booking systems, WhatsApp integrations, and technical SEO built to turn visits into enquiries.",
+      "Your website never takes a Sunday off. We build fast websites, Shopify stores and SEO that keep the enquiries coming.",
   },
   {
     slug: "media-solutions",
     headline: "Media Solutions",
     href: "/services/paid-ads-ppc",
     summary:
-      "Performance campaigns across Meta, Google Search, and YouTube backed by creative testing, server-side tracking, and transparent ROAS reporting.",
+      "Meta, Google and YouTube ads where every rupee gets a job, and we check if it showed up to work.",
   },
 ];
 

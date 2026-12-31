@@ -10,7 +10,7 @@ import { Marquee } from "@/components/shared/Marquee";
 export const metadata = createPageMetadata({
   title: "Digital Marketing Jobs in Siliguri",
   description:
-    "Join the Stratwings digital marketing team in Siliguri. See open roles in media, design, development, and video, and apply online with your portfolio.",
+    "Digital marketing jobs in Siliguri for people with ideas and opinions. See open roles in media, design, development and video, and send us your portfolio.",
   path: "/careers",
 });
 
@@ -102,13 +102,13 @@ export default function CareersPage() {
         <section className="container-editorial relative z-[1] pt-16 pb-12 text-center sm:pt-24 sm:pb-16">
           <div className="mx-auto max-w-3xl">
             <h1 className="type-hero text-ink">
-              Build the Work You&apos;ll
-              <span className="block">
-                Be <span className="text-[#2257EB]">Proud Of</span>
+              Make work your mum{" "}
+              <span className="sm:block">
+                will <span className="text-[#2257EB]">forward to everyone</span>
               </span>
             </h1>
             <p data-gsap-hero-fade className="mx-auto mt-4 max-w-xl text-[15px] leading-[1.6] text-[#555555] sm:text-base">
-              Brands, films, and websites, made at our Siliguri studio.
+              Brands, films and websites, made at our Siliguri studio by people who care a bit too much.
             </p>
             <div data-gsap-hero-fade className="mt-7 flex justify-center">
               <Button asChild variant="primary" size="md">

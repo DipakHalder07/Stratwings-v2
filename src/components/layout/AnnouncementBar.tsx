@@ -39,14 +39,14 @@ export function AnnouncementBar({ monthLabel, href }: AnnouncementBarProps) {
             className="flex min-w-0 flex-1 items-center justify-center gap-1.5 text-[11.5px] sm:text-[13px]"
           >
             <span className="truncate font-normal text-white">
-              <span className="sm:hidden">What We&apos;ve Been Up To In {shortMonth}.</span>
+              <span className="sm:hidden">What we got up to in {shortMonth}.</span>
               <span className="hidden sm:inline">
-                The Best of What We&apos;ve Been Up To In {shortMonth}.
+                {shortMonth} was busy. Here&apos;s the good stuff.
               </span>
             </span>
             <span className="inline-flex shrink-0 items-center gap-1 font-normal text-[#5B87FF]">
               <span className="sm:hidden">See highlights</span>
-              <span className="hidden sm:inline">Check it out here.</span>
+              <span className="hidden sm:inline">Take a look.</span>
               <svg
                 viewBox="0 0 18 18"
                 fill="none"

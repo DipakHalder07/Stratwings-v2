@@ -117,7 +117,7 @@ export function SiteFooter() {
             </nav>
 
             <div className="text-center text-[0.6875rem] leading-relaxed text-white/95 lg:text-right">
-              <p>Proudly crafted in India.</p>
+              <p>Made in Siliguri, fuelled by chai.</p>
               <p>
                 © {SITE_CONFIG.copyrightYear} {SITE_CONFIG.name}. All Rights
                 Reserved.

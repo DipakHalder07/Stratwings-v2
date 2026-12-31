@@ -47,7 +47,7 @@ export function AboutFoundersSection() {
           id="about-founders-heading"
           className="type-display-2 text-center text-ink"
         >
-          Our <span className="text-[#2257EB]">founders</span> lead the work
+          Our <span className="text-[#2257EB]">founders</span> started all this
         </h2>
 
         {/* Symmetric 3-Column Row: Co-Founder 1 · Dark Market Stat Card · Co-Founder 2 */}

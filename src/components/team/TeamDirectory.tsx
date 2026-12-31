@@ -44,7 +44,7 @@ export function TeamDirectory({ members }: TeamDirectoryProps) {
           id="team-directory-heading"
           className="text-center font-display text-[32px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#0E0E11] sm:text-[40px] lg:text-[46px]"
         >
-          People behind creating the pixels
+          The humans behind the pixels
         </h1>
 
         <ul className="mt-10 grid grid-cols-1 gap-x-5 gap-y-8 sm:mt-12 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-y-10 xl:gap-x-6">

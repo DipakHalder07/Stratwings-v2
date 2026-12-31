@@ -10,7 +10,7 @@ import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 export const metadata = createPageMetadata({
   title: "Website Design Portfolio",
   description:
-    "See websites for jewellers, real estate, hotels, food brands, a university, and online stores. Preview each homepage and visit the live site.",
+    "Website design portfolio by Stratwings: sites for jewellers, hotels, real estate, food brands, a university and online stores. Preview them, then visit.",
   path: "/work/websites",
 });
 
@@ -27,7 +27,7 @@ export default function WebsitesPortfolioPage() {
       <section className="container-editorial relative z-[1] flex flex-col items-start bg-white pt-10 pb-5 sm:pt-14 sm:pb-6">
         <div className="overflow-hidden">
           <h1 className="type-hero text-ink">
-            Websites.
+            Websites that work weekends.
           </h1>
         </div>
       </section>

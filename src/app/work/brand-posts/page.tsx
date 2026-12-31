@@ -11,7 +11,7 @@ import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 export const metadata = createPageMetadata({
   title: "Brand Identity & Social Posts Portfolio",
   description:
-    "Explore brand identities, logos, art direction, and high-saving Instagram carousels & campaign posts created by Stratwings.",
+    "Logos, brand identity design, Instagram carousels and campaign posts by Stratwings in Siliguri. The kind people save for later.",
   path: "/work/brand-posts",
 });
 
@@ -28,7 +28,7 @@ export default function BrandPostsPortfolioPage() {
       <section className="container-editorial relative z-[1] flex flex-col items-start bg-white pt-10 pb-5 sm:pt-14 sm:pb-6">
         <div className="overflow-hidden">
           <h1 className="type-hero text-ink">
-            Brand Identity.
+            Brand identity with a pulse.
           </h1>
         </div>
       </section>

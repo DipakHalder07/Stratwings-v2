@@ -48,7 +48,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
     displayMonth: "November 2026",
     title: "Wings of the Month November Edition",
     excerpt:
-      "4.8M+ combined reels views across hospitality and nightlife, the Chalsa twilight cinema film, and studio highlights.",
+      "4.8M+ combined Reels views, a twilight film in Chalsa and one very full Saturday night.",
     publishedAt: "2026-11-30",
     displayDate: "November 30, 2026",
     banner: {
@@ -60,14 +60,14 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       },
     },
     featuredBrand: "Grand Casa",
-    introHeading: "Stratwings' November: A Month Full of Ideas, Impact & Action",
+    introHeading: "November: Full rooms, late nights and 4.8M+ views",
     introBody:
-      "November brought a fresh wave of festive hospitality launches, viral nightlife Reels, and cinema-grade ad films from our Siliguri studio. Here is the best of what our teams shipped this month.",
+      "Festive hotels, packed lounges and films shot in the hills. Here's what our Siliguri studio got up to.",
     highlights: [
       {
         id: "nov-grand-casa",
-        heading: "1. GRAND CASA: Turning peak festive demand into +64% direct bookings",
-        body: "For Grand Casa's winter and festive calendar, we shifted creative focus away from generic property pan-shots toward sensory twilight suite walkthroughs paired with direct WhatsApp concierge CTAs and Google Business Profile velocity. Peak weekend inventory filled 18 days ahead of schedule while reducing third-party OTA commissions.",
+        heading: "1. GRAND CASA: Direct bookings up 64%",
+        body: "We swapped slow lobby pans for twilight suite walkthroughs, then sent people straight to WhatsApp. Peak weekends filled 18 days early, with fewer commissions going to travel sites.",
         metric: "+64% direct booking share · 490K top Reel views · 4.8x blended ROAS",
         image: {
           src: "/images/real/grand-casa-chef-counter.jpg",
@@ -80,8 +80,8 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       },
       {
         id: "nov-chalsa-film",
-        heading: "2. CHALSA HILLTOP RESORT: Twilight Cinema Commercial Cut",
-        body: "Shot on location in the Dooars hills, our flagship hospitality commercial blended golden-hour aerial framing, warm resort interiors, and crisp pacing built for both high-retention social ads and website hero playback.",
+        heading: "2. CHALSA HILLTOP RESORT: The twilight film",
+        body: "Golden hour in the Dooars does half the work. We did the other half: aerials, warm interiors and a cut made for social ads and the website.",
         video: {
           id: "nutshell-nov-chalsa",
           title: "Chalsa Hilltop Resort: Twilight Cinema Cut",
@@ -92,8 +92,8 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       },
       {
         id: "nov-raag",
-        heading: "3. RAAG SILIGURI: After-Dark Reels engineered past 60% hold",
-        body: "Saturday Night Drop: Raag After-Dark Cut topped our short-form leaderboard with 820K views. A tactile 1.8-second acoustic hook, tight rhythmic jump-cuts synced to crowd energy, and Thursday evening geofenced distribution drove packed weekend tables.",
+        heading: "3. RAAG SILIGURI: The Reel that sold out Saturday",
+        body: "820K views, more than any other Reel we made this month. A 1.8-second sound hook, cuts that move with the crowd and a well-timed Thursday evening push. The tables did the rest.",
         metric: "820K views · Sold-out Saturday tables",
         video: {
           id: "nutshell-nov-raag",
@@ -108,8 +108,8 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       },
       {
         id: "nov-summit-film",
-        heading: "4. SUMMIT ENIGMA: Atmospheric Hill-Resort Launch Film",
-        body: "We crafted a mood-first commercial built around misty morning balconies, warm timber suites, and spatial sound design so viewers felt the calm of the mountains within the first three seconds.",
+        heading: "4. SUMMIT ENIGMA: A film that makes you exhale",
+        body: "Misty balconies, warm timber rooms and the sound of absolutely nothing urgent. You feel the mountains within three seconds.",
         video: {
           id: "nutshell-nov-summit",
           title: "Summit Enigma: Hilltop Hospitality Film",
@@ -120,8 +120,8 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       },
       {
         id: "nov-employee",
-        heading: "5. STUDIO SPOTLIGHT: Celebrating Saheli Karmakar (Employee of the Month)",
-        body: "November's studio honour goes to Saheli Karmakar, Brand Manager in Siliguri, for leading three back-to-back hospitality campaigns and unlocking stronger retention across Q4 retainers.",
+        heading: "5. EMPLOYEE OF THE MONTH: Saheli Karmakar",
+        body: "Our Brand Manager led three hospitality campaigns back to back. We got tired just watching. Take a bow, Saheli.",
         image: {
           src: "/images/team/team-member-blazer.jpg",
           alt: "Saheli Karmakar, Brand Manager at Stratwings",
@@ -140,7 +140,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
     displayMonth: "October 2026",
     title: "Wings of the Month October Edition",
     excerpt:
-      "332K-view 3D CGI toy portal ad, Sunburn Reload citywide CGI, and festive flagship campaigns.",
+      "A 332K-view toy portal, a giant CGI banner over Siliguri and a Diwali film with feelings.",
     publishedAt: "2026-10-31",
     displayDate: "October 31, 2026",
     banner: {
@@ -152,35 +152,35 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       },
     },
     featuredBrand: "SpecsBunker",
-    introHeading: "October: 3D CGI Drops & Festive Launches",
+    introHeading: "October: CGI, Diwali and very little sleep",
     introBody:
-      "October was peak festive season in Siliguri. From viral mixed-reality CGI films to festival promos and Diwali brand commercials, here is what stood out from our desks.",
+      "Peak festive season in Siliguri. We made toys fly, hung a banner over the city and may have cried at our own Diwali film.",
     highlights: [
       {
         id: "oct-sushil-toys",
-        heading: "1. SUSHIL TOYS: Playful 3D CGI Portal Film hits 332K organic views",
-        body: "Our VFX and creative team transformed Siliguri's flagship toy destination into a mixed-reality 3D CGI portal ad film, sparking massive local shares and festive walk-ins across families and gift shoppers.",
+        heading: "1. SUSHIL TOYS: The toy portal with 332K organic views",
+        body: "We turned Siliguri's favourite toy shop into a 3D CGI portal. Kids wanted in. So did we.",
         metric: "332K views · Viral mixed-reality CGI rollout",
         instagramUrl: "https://www.instagram.com/sushiltoys_/reel/DR9XwZCkXVv/",
       },
       {
         id: "oct-sunburn-cgi",
-        heading: "2. SUNBURN RELOAD SILIGURI: Giant CGI Festival Banner Over the City",
-        body: "We dropped a larger-than-life CGI festival banner reveal floating above Siliguri's skyline to kick off pre-event ticket momentum for Sunburn Reload at Utssav Resorts.",
+        heading: "2. SUNBURN RELOAD SILIGURI: A giant banner over the city",
+        body: "Was it really there? No. Did people look up? Also possible. A CGI banner over the skyline kicked off the buzz for Sunburn Reload at Utssav Resorts.",
         metric: "64.6K views · Rapid early-bird pass velocity",
         instagramUrl: "https://www.instagram.com/east_unfiltered/reel/DB9YOAQhaaf/",
       },
       {
         id: "oct-tanishq-specsbunker",
-        heading: "3. TANISHQ MATIGARA & SPECSBUNKER: Festive Showroom & Diwali Films",
-        body: "Our production crew rolled out golden-hour showroom launch films for Tanishq Matigara alongside an emotional Diwali brand ad film for SpecsBunker's retail stores across Siliguri and India.",
+        heading: "3. TANISHQ MATIGARA & SPECSBUNKER: Showroom gold and a Diwali film",
+        body: "Golden-hour launch films for Tanishq Matigara, and a SpecsBunker Diwali film that makes you want to call home.",
         metric: "35.3K views on SpecsBunker Diwali Film · Flagship store launch",
         instagramUrl: "https://www.instagram.com/specsbunker/reel/DP8KRLokuBs/",
       },
       {
         id: "oct-employee",
-        heading: "4. STUDIO SPOTLIGHT: Celebrating Salas Barman (Employee of the Month)",
-        body: "October honours go to Salas Barman, Editor & Motion Designer in Siliguri, for crafting high-retention festive reels and crisp motion packages across our peak-season drops.",
+        heading: "4. EMPLOYEE OF THE MONTH: Salas Barman",
+        body: "Our Editor and Motion Designer kept the festive Reels coming all season, and every one of them was crisp. Take a bow, Salas.",
         image: {
           src: "/images/team/team-member-tshirt.jpg",
           alt: "Salas Barman, Editor & Motion Designer at Stratwings",
@@ -199,7 +199,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
     displayMonth: "September 2026",
     title: "Wings of the Month September Edition",
     excerpt:
-      "Relay Automation's 114K-view Sonos 5.1 audio film, Nidhi Tea Durga Puja storytelling, and Trinity vertical shoots.",
+      "A 114K-view film you can almost hear, a Pujo story over tea and a banquet hall worth getting married for.",
     publishedAt: "2026-09-30",
     displayDate: "September 30, 2026",
     banner: {
@@ -211,21 +211,21 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       },
     },
     featuredBrand: "Trinity Hotel",
-    introHeading: "September: Architectural Audio & Pujo Storytelling",
+    introHeading: "September: Big sound, warm tea and Pujo feelings",
     introBody:
-      "September balanced high-precision product filmmaking with heartfelt Bengali Durga Puja storytelling in Siliguri.",
+      "One month, two moods: very precise product films and very emotional Durga Puja storytelling.",
     highlights: [
       {
         id: "sep-relay-sonos",
-        heading: "1. RELAY AUTOMATION: Sonos 5.1 Wireless Audio Film crosses 114K views",
-        body: "Designed around crisp spatial sound transitions and clean architectural interiors, our smart-home launch film positioned Relay Automation directly in front of luxury architects and homeowners.",
+        heading: "1. RELAY AUTOMATION: The Sonos film with 114K views",
+        body: "Clean rooms, crisp sound and a Sonos 5.1 setup that made our own speakers feel bad. Made for architects and homeowners.",
         metric: "114K views · High-intent showroom inquiries",
         instagramUrl: "https://www.instagram.com/relay_automation/reel/DUFWI9Ok1M_/",
       },
       {
         id: "sep-trinity-reel",
-        heading: "2. TRINITY HOTEL & BANQUET: Suite & Banquet Vertical Film Series",
-        body: "Our Siliguri production team captured crisp vertical walkthroughs of Trinity's flagship banquet halls and guest suites tailored for wedding planners and festive family bookings.",
+        heading: "2. TRINITY HOTEL & BANQUET: Take the vertical tour",
+        body: "Banquet halls and guest suites, filmed for wedding planners and the families who'll have opinions.",
         video: {
           id: "nutshell-sep-trinity",
           title: "Trinity Hotel & Banquet: Vertical Suite Showcase",
@@ -236,14 +236,14 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       },
       {
         id: "sep-nidhi-tea",
-        heading: "3. NIDHI TEA: Shakti'r Golpo Durga Puja Brand Film",
-        body: "Rooted in Bengali warmth and everyday resilience, Shakti'r Golpo celebrated festive mornings over a cup of Nidhi Tea, building deep emotional recall ahead of Pujo retail peaks.",
+        heading: "3. NIDHI TEA: Shakti'r Golpo, a Durga Puja film",
+        body: "Festive mornings, everyday strength and a cup of Nidhi Tea. Best watched with one in hand.",
         instagramUrl: "https://www.instagram.com/nidhitea.siliguri/reel/DehTh09jSuZ/",
       },
       {
         id: "sep-employee",
-        heading: "4. STUDIO SPOTLIGHT: Celebrating Ritika Bindal (Employee of the Month)",
-        body: "Ritika Bindal, Business Manager in Siliguri, guided two flagship hospitality launches back-to-back while keeping campaign timelines and client growth targets on track.",
+        heading: "4. EMPLOYEE OF THE MONTH: Ritika Bindal",
+        body: "Our Business Manager ran two hospitality launches back to back and kept both on track. Take a bow, Ritika.",
         image: {
           src: "/images/team/team-member-glasses.jpg",
           alt: "Ritika Bindal, Business Manager at Stratwings",
@@ -262,7 +262,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
     displayMonth: "August 2026",
     title: "Wings of the Month August Edition",
     excerpt:
-      "Monsoon mountain escapes for Summit Hotels, CP Real Estate luxury residence campaigns, Ray-Ban Meta launch reels, and studio celebrations.",
+      "Rainy hills for Summit, 84% sold for CP Real Estate and glasses smarter than us.",
     publishedAt: "2026-08-31",
     displayDate: "August 31, 2026",
     banner: {
@@ -274,14 +274,14 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       },
     },
     featuredBrand: "Summit Hotels & Resorts",
-    introHeading: "August: Monsoon Escapes, Smart Eyewear & High-Velocity Lead Funnels",
+    introHeading: "August: Rain, real estate and Ray-Bans",
     introBody:
-      "August saw our creative and performance teams lean into moody monsoon storytelling, sharp tech-retail product reveals, and high-converting property lead funnels.",
+      "Everyone else hid from the rain. We filmed it. We also launched smart glasses and helped sell some very nice homes.",
     highlights: [
       {
         id: "aug-summit",
-        heading: "1. SUMMIT HOTELS & RESORTS: Monsoon Mountain Escape Vertical Series",
-        body: "Instead of slowing down during the rains, we turned Darjeeling and Gangtok's misty balconies into an irresistible monsoon escape story that kept mid-week occupancy healthy.",
+        heading: "1. SUMMIT HOTELS & RESORTS: Come for the rain",
+        body: "Monsoon is meant to be the quiet season. We made Darjeeling and Gangtok's misty balconies the reason to go, and midweek rooms stayed busy.",
         video: {
           id: "nutshell-aug-summit",
           title: "Summit Enigma: Monsoon Hospitality Vertical Cut",
@@ -292,22 +292,22 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       },
       {
         id: "aug-cp-real-estate",
-        heading: "2. CP REAL ESTATE: CP Greens Luxury Residences hits 84% sold",
-        body: "Walkthrough Reels paired with crisp WhatsApp site-visit lead forms showcased ready-to-move 3 and 4 BHK residences on Sevoke Road, driving qualified family site visits every week.",
+        heading: "2. CP REAL ESTATE: CP Greens hits 84% sold",
+        body: "Walkthrough Reels plus a simple WhatsApp form for site visits. Families came every week to see the 3 and 4 BHK homes on Sevoke Road.",
         metric: "84% inventory sold · High-intent site visits",
         instagramUrl: "https://www.instagram.com/cprealestate.in/reel/Darja__iprP/",
       },
       {
         id: "aug-specsbunker-meta",
-        heading: "3. SPECSBUNKER × RAY-BAN META: Smart Glasses Launch Reel",
-        body: "Fast studio lighting cues and clean product motion brought Ray-Ban Meta smart eyewear to life for tech-curious shoppers across SpecsBunker's retail footprint.",
+        heading: "3. SPECSBUNKER × RAY-BAN META: Glasses that do more than glasses",
+        body: "Quick lights, clean moves and one very clever pair of Ray-Bans, for anyone who reads the spec sheet first.",
         metric: "17.2K views · Strong in-store demo bookings",
         instagramUrl: "https://www.instagram.com/specsbunker/reel/DKj1mrpPil9/",
       },
       {
         id: "aug-studio-crew",
-        heading: "4. LIFE AT STRATWINGS: Studio Celebrations & Creative Sprints",
-        body: "Between back-to-back shoots, our Siliguri crew gathered for festive ethnic day, collaborative creative critiques, and our quarterly showreel review.",
+        heading: "4. LIFE AT STRATWINGS: Dressed up and showing off",
+        body: "Between shoots we had ethnic day, a few honest creative reviews and our quarterly showreel screening.",
         image: {
           src: "/images/team/stratwings-team-group.jpg",
           alt: "The Stratwings team gathered together at our studio",
@@ -326,7 +326,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
     displayMonth: "July 2026",
     title: "Wings of the Month July Edition",
     excerpt:
-      "Kari Leaf storefront CGI, Tiffins by Sagar Freedom Run storytelling, Veda's Events Qawwali recap, and Next.js website conversion builds.",
+      "Holograms on SF Road, a sold-out qawwali night and websites that don't keep you waiting.",
     publishedAt: "2026-07-31",
     displayDate: "July 31, 2026",
     banner: {
@@ -338,21 +338,21 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       },
     },
     featuredBrand: "Tiffins by Sagar",
-    introHeading: "July: Storefront CGI, Live Concerts & High-Speed Web Builds",
+    introHeading: "July: Holograms, qawwali and quick websites",
     introBody:
-      "July pushed our creative tech and culinary storytelling forward: mixed-reality storefront holograms, concert aftermovies, and blazing-fast Next.js websites built to convert.",
+      "We put a hologram on a restaurant, filmed a concert and shipped fast new websites. A normal July, then.",
     highlights: [
       {
         id: "jul-kari-leaf",
-        heading: "1. KARI LEAF SILIGURI: Mixed-Reality Storefront CGI & Kitchen Reels",
-        body: "We paired eye-catching storefront hologram CGI with authentic behind-the-counter kitchen moments to make SF Road's South Indian dining spot an instant local conversation starter.",
+        heading: "1. KARI LEAF SILIGURI: The dosa place with a hologram",
+        body: "CGI outside, real kitchen action inside. SF Road's South Indian spot gave people something to talk about, and something to eat while they did.",
         metric: "13.1K views · Strong weekend table traffic",
         instagramUrl: "https://www.instagram.com/karileaf_slg/reel/DGzpTmNM0TH/",
       },
       {
         id: "jul-sagar",
-        heading: "2. TIFFINS BY SAGAR: Taste Like Home & Freedom Run 2026 Film",
-        body: "From heartwarming homestyle meal storytelling to fast-cut vertical dining reels, our ongoing content engine keeps Tiffins by Sagar top-of-mind across Siliguri families.",
+        heading: "2. TIFFINS BY SAGAR: Tastes like home",
+        body: "Homestyle meals, fast-cut dining Reels and a Freedom Run 2026 film. Siliguri families know the name, and we keep reminding them.",
         video: {
           id: "nutshell-jul-sagar",
           title: "Sagar Dining: Homestyle Culinary Vertical Reel",
@@ -364,15 +364,15 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       },
       {
         id: "jul-vedas",
-        heading: "3. VEDA'S EVENTS: Sagar Wali Qawwali Cinematic Recap",
-        body: "Full teaser rollout, creator amplification, and same-week cinematic recap film at The Cindrella Hotel, Siliguri.",
+        heading: "3. VEDA'S EVENTS: Sagar Wali Qawwali",
+        body: "Teasers before, creators during and a recap film the same week, from The Cindrella Hotel, Siliguri.",
         metric: "21.4K views · Sold-out live evening",
         instagramUrl: "https://www.instagram.com/vedaseventslg/reel/DEHGjiVIK0Q/",
       },
       {
         id: "jul-web-craft",
-        heading: "4. WEB & TECH: Launching Mobile-First Conversion Websites",
-        body: "Our engineering desk shipped fast Next.js hospitality and partner storefronts engineered around local SEO schema, clean UX hierarchy, and instant WhatsApp inquiry flows.",
+        heading: "4. WEB & TECH: New websites, no waiting",
+        body: "New Next.js sites for hotels and partners, with local SEO built in and a WhatsApp button exactly where your thumb is.",
         caseStudyHref: "/work/websites",
         caseStudyLabel: "Explore Website Showcase",
       },
@@ -385,7 +385,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
     displayMonth: "June 2026",
     title: "Wings of the Month June Edition",
     excerpt:
-      "Istana Resort wellness film, Grand Casa summer dining reels, Siliguri Premier League VFX promos, and Alphabots fintech motion.",
+      "A film that tells you to breathe, cricket with special effects and a summer at Grand Casa.",
     publishedAt: "2026-06-30",
     displayDate: "June 30, 2026",
     banner: {
@@ -397,20 +397,20 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       },
     },
     featuredBrand: "Istana Resort & Spa",
-    introHeading: "June: Wellness Films, Sports VFX & Summer Hospitality Rollouts",
+    introHeading: "June: Deep breaths and big sixes",
     introBody:
-      "Mid-year kicked off with serene hillside wellness filmmaking, high-energy turf cricket VFX promos, fintech motion explainers, and fresh hospitality campaigns across North Bengal.",
+      "A calm film in the hills, a loud one on the cricket turf, and fintech and hotel work in between.",
     highlights: [
       {
         id: "jun-istana",
-        heading: "1. ISTANA RESORT & SPA: 'To Breathe' Hilltop Wellness Brand Film",
-        body: "Crafted on location for Istana by Sagar, this calm sensory hospitality film invited travelers to slow down and book direct hillside wellness stays.",
+        heading: "1. ISTANA RESORT & SPA: 'To Breathe'",
+        body: "A slow, quiet film for Istana by Sagar. It asks you to put the phone down, which is brave for an Instagram post.",
         instagramUrl: "https://www.instagram.com/stratwings/reel/DWdgtcpCEqQ/",
       },
       {
         id: "jun-grand-casa-summer",
-        heading: "2. THE GRAND CASA: Summer Staycation & Dining Reels",
-        body: "Crisp vertical dining and suite stories designed to drive mid-year weekend getaways and family dining reservations straight to the hotel concierge.",
+        heading: "2. THE GRAND CASA: Summer, sorted",
+        body: "Suites, dinners and weekend plans in vertical video, with bookings going straight to the hotel.",
         video: {
           id: "nutshell-jun-grand-casa",
           title: "The Grand Casa: Where Every Stay Feels Special",
@@ -423,15 +423,15 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       },
       {
         id: "jun-spl-vfx",
-        heading: "3. SILIGURI PREMIER LEAGUE: Motion-Tracked Cricket VFX Promo",
-        body: "High-tempo turf cricket VFX reels and registration countdown graphics powered 100+ local team signups across Siliguri.",
+        heading: "3. SILIGURI PREMIER LEAGUE: Cricket, but make it VFX",
+        body: "Turf cricket with special effects and a registration countdown. More than 100 local teams signed up.",
         metric: "13.2K views · 100+ teams registered",
         instagramUrl: "https://www.instagram.com/siliguripremierleague/reel/DHdczVzhruO/",
       },
       {
         id: "jun-studio-daylight",
-        heading: "4. BEHIND THE SCENES: Expanding Siliguri Studio Production",
-        body: "We expanded our in-house edit suites, sound design pipeline, and creative strategy pods to handle faster weekly turnaround across retainers.",
+        heading: "4. BEHIND THE SCENES: We needed more desks",
+        body: "More edit suites, better sound and bigger strategy teams, so your work comes back faster.",
         image: {
           src: "/images/team/stratwings-team-group.jpg",
           alt: "Stratwings creative studio collaboration in natural daylight",

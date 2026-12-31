@@ -47,7 +47,7 @@ const ABOUT_TEAM_PHOTOS: TeamStackPhoto[] = [
 export const metadata = createPageMetadata({
   title: "About Our Digital Marketing Agency",
   description:
-    "Founded in 2023 in Siliguri, Stratwings is a full-service digital marketing agency of strategists, designers, developers, media buyers, and filmmakers.",
+    "We're a digital marketing agency started in Siliguri in 2023: strategists, designers, developers, media buyers and filmmakers. Meet the people behind it.",
   path: "/about",
 });
 
@@ -65,7 +65,7 @@ export default function AboutPage() {
           type: "AboutPage",
           name: "About Stratwings",
           description:
-            "Founded in 2023 in Siliguri, Stratwings is a full-service digital marketing agency of strategists, designers, developers, media buyers, and filmmakers.",
+            "We're a digital marketing agency started in Siliguri in 2023: strategists, designers, developers, media buyers and filmmakers. Meet the people behind it.",
           path: "/about",
         })}
       />
@@ -85,15 +85,16 @@ export default function AboutPage() {
           <div className="grid w-full grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
             <div className="lg:col-span-7">
               <h1 className="type-hero text-ink">
-                Built by people who care{" "}
-                <span className="sm:block">about the work</span>
+                We make brands{" "}
+                <span className="sm:block">hard to ignore</span>
               </h1>
             </div>
 
             <div className="lg:col-span-5 lg:flex lg:flex-col lg:items-end">
               <div data-gsap-hero-fade className="w-full max-w-md">
                 <p className="text-[15px] leading-[1.6] text-[#555555] sm:text-base">
-                  Every brand has a story. We help you tell it right.
+                  Sweets, hotels, jewellery and a lot of chai. If it&apos;s worth talking about, we&apos;ve
+                  probably pointed a camera at it.
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -102,7 +103,7 @@ export default function AboutPage() {
                   </Button>
 
                   <Button asChild variant="outline" size="md">
-                    <Link href="/careers">View Open Positions</Link>
+                    <Link href="/careers">Join the Team</Link>
                   </Button>
                 </div>
               </div>
@@ -118,33 +119,22 @@ export default function AboutPage() {
       <section className="relative z-[1] bg-white px-5 pt-6 pb-[5%] sm:px-9 sm:pt-10 lg:px-[72px]">
         <div className="flex w-full flex-col gap-[25px] md:flex-row md:gap-0">
           <h2 data-gsap-split className="type-display-3 text-ink md:w-[29%] md:shrink-0">
-            Our mission: bringing flagship creative craft and measurable growth across India.
+            Big-city work. Siliguri address.
           </h2>
 
           <div data-gsap-children className="flex flex-col gap-[1.4em] text-base leading-[1.2] text-black md:pl-10 md:leading-[1.4] min-[1440px]:w-[70%]">
             <p>
-              Stratwings was founded in 2023 in Siliguri with one clear conviction: ambitious
-              hospitality, lifestyle, retail, and growth-stage brands outside metro agency rooms
-              deserve world-class creative taste and commercial accountability under one roof.
+              We started Stratwings in Siliguri in 2023 with one stubborn belief: you shouldn&apos;t
+              need a metro pin code to get great marketing.
             </p>
             <p>
-              Today we are a full-service digital marketing agency. Social media, SEO, paid ads,
-              websites, branding, and analytics sit alongside our own film, Reels, and 3D CGI
-              production, run by lean, senior-led teams at our Siliguri studio.
+              Today we&apos;re a full-service digital marketing agency. Social media, SEO, paid ads,
+              websites, branding and analytics sit next to our own film, Reels and 3D CGI crew. Same
+              studio, same plan, and yes, we argue about fonts.
             </p>
             <p>
-              Our aim is to simplify growth by acting as one cohesive partner across your entire
-              customer journey. Rather than handing briefs off between fragmented vendors, every
-              strategist, director, designer, media buyer, and developer ships together.
-            </p>
-            <p>
-              By aligning story and performance, we build campaigns that fill hotel rooms in peak
-              season, pack restaurant tables, drive bridal appointments, and sell out venues, turning
-              everyday touchpoints into lasting brand equity.
-            </p>
-            <p>
-              Unified strategy, craft, and technology built so your brand takes flight and compounds
-              month after month.
+              The goal never changes: full hotel rooms, busy tables, booked appointments. Likes are
+              lovely. Customers are better.
             </p>
           </div>
         </div>
@@ -158,8 +148,8 @@ export default function AboutPage() {
 
       {/* 6. Principles 4x2 Card Grid */}
       <AboutPrinciplesSection
-        title="Principles That Matter"
-        subtitle="Eight clear standards our Siliguri studio works by on every shoot, campaign, and website build."
+        title="House rules"
+        subtitle="Eight things we stick to on every shoot, campaign and website."
       />
     </GsapPageReveal>
   );

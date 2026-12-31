@@ -18,7 +18,7 @@ export const PEOPLE_MILESTONES: PeopleMilestone[] = [
     role: "Performance Marketer & AI Specialist",
     office: "Siliguri",
     dateLabel: "Performance & AI",
-    note: "Scales Meta & Google acquisition funnels alongside AI-assisted campaign workflows from our Siliguri studio.",
+    note: "Runs Meta and Google campaigns with a little help from AI.",
   },
   {
     id: "joiner-2",
@@ -27,7 +27,7 @@ export const PEOPLE_MILESTONES: PeopleMilestone[] = [
     role: "Editor & Motion Designer",
     office: "Siliguri",
     dateLabel: "Creative & Reels",
-    note: "Brings kinetic typography, beat-matched hospitality cuts, and snappy motion design to every campaign drop.",
+    note: "Makes type move, cuts land on the beat and Reels hard to skip.",
   },
   {
     id: "anniv-1",
@@ -36,7 +36,7 @@ export const PEOPLE_MILESTONES: PeopleMilestone[] = [
     role: "Graphic Designer",
     office: "Siliguri",
     dateLabel: "Creative & Design",
-    note: "Shapes festive campaigns, restaurant visuals, and unmistakable brand identities across our client roster.",
+    note: "Designs festive campaigns, restaurant visuals and brands you recognise at a glance.",
   },
   {
     id: "anniv-2",
@@ -45,7 +45,7 @@ export const PEOPLE_MILESTONES: PeopleMilestone[] = [
     role: "Web Developer",
     office: "Siliguri",
     dateLabel: "Engineering & Web",
-    note: "Builds fast, conversion-focused Next.js and modern web experiences engineered for speed and clarity.",
+    note: "Builds websites that load fast and make sense the first time.",
   },
 ];
 

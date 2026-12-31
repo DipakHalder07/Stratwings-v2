@@ -32,7 +32,7 @@ const PRINCIPLES: PrincipleCard[] = [
     tag: "01 · Outcomes",
     title: "Client Wins First",
     description:
-      "We measure success by bookings, footfall, and revenue, never vanity views.",
+      "Bookings, footfall and revenue first. Views are just the warm-up.",
     icon: TrendingUp,
   },
   {
@@ -40,7 +40,7 @@ const PRINCIPLES: PrincipleCard[] = [
     tag: "02 · Reliability",
     title: "Word Is Our Bond",
     description:
-      "Tight deadlines and clear promises kept from shoot day to live launch.",
+      "If we said Tuesday, it's Tuesday.",
     icon: ShieldCheck,
   },
   {
@@ -48,7 +48,7 @@ const PRINCIPLES: PrincipleCard[] = [
     tag: "03 · Aesthetics",
     title: "Craft Matters",
     description:
-      "Every film, feed, and website is designed to look sharp and unmistakably yours.",
+      "If it looks like everyone else's, we start again.",
     icon: Sparkles,
   },
   {
@@ -56,7 +56,7 @@ const PRINCIPLES: PrincipleCard[] = [
     tag: "04 · Partnership",
     title: "Win-Win Attitude",
     description:
-      "We work alongside founders as one team focused on long-term growth.",
+      "You grow, we grow. We sit on your side of the table.",
     icon: Handshake,
   },
   {
@@ -64,7 +64,7 @@ const PRINCIPLES: PrincipleCard[] = [
     tag: "05 · Culture",
     title: "Stay Relevant",
     description:
-      "Rooted in local trends, moments, and language so your brand leads conversations.",
+      "Local trends, local language, local jokes. Your brand gets there first.",
     icon: Compass,
   },
   {
@@ -72,7 +72,7 @@ const PRINCIPLES: PrincipleCard[] = [
     tag: "06 · Systems",
     title: "Tech That Simplifies",
     description:
-      "Fast websites, clean tracking, and WhatsApp flows that make buying effortless.",
+      "Fast sites, clean tracking and WhatsApp flows. Buying from you should feel easy.",
     icon: Cpu,
   },
   {
@@ -80,7 +80,7 @@ const PRINCIPLES: PrincipleCard[] = [
     tag: "07 · Execution",
     title: "Plan & Ship Fast",
     description:
-      "Sharp strategy paired with weekly testing so strong ideas go live quickly.",
+      "Good ideas go stale. We test weekly and get them out the door.",
     icon: Rocket,
   },
   {
@@ -88,14 +88,14 @@ const PRINCIPLES: PrincipleCard[] = [
     tag: "08 · Transparency",
     title: "Full Transparency",
     description:
-      "You own every ad account, pixel, domain, and dashboard from day one.",
+      "Ad accounts, pixels, domains, dashboards: all yours from day one.",
     icon: BarChart3,
   },
 ];
 
 export function AboutPrinciplesSection({
-  title = "Principles That Matter",
-  subtitle = "Eight clear standards our Siliguri studio works by on every shoot, campaign, and website build.",
+  title = "House rules",
+  subtitle = "Eight things we stick to on every shoot, campaign and website.",
 }: AboutPrinciplesSectionProps) {
   const sectionRef = React.useRef<HTMLElement>(null);
 

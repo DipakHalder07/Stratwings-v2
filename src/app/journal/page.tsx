@@ -8,7 +8,7 @@ import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 export const metadata = createPageMetadata({
   title: "Digital Marketing Blog & Guides",
   description:
-    "Practical guides on local SEO, Instagram Reels, brand storytelling, and digital marketing for Indian businesses, from the Stratwings team in Siliguri.",
+    "Digital marketing guides on local SEO, Instagram Reels and branding for Indian businesses. Useful, short and free of jargon, from Stratwings in Siliguri.",
   path: "/journal",
 });
 
@@ -25,11 +25,11 @@ export default async function JournalPage() {
       />
       <section className="container-editorial relative z-[1] flex flex-col items-start bg-white pt-10 pb-8 sm:pt-14">
         <h1 className="type-hero text-ink">
-          Blog
+          Marketing, minus the jargon
         </h1>
         <p data-gsap-hero-fade className="mt-3 max-w-2xl text-[15px] leading-[1.6] text-[#555555] sm:text-base">
-          Practical guides on local SEO, Instagram Reels, brand storytelling, and digital marketing
-          from our team in Siliguri.
+          Digital marketing guides on local SEO, Instagram Reels and branding. Steal whatever you
+          like.
         </p>
       </section>
 

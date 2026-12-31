@@ -93,13 +93,13 @@ export const CLIENTS: ClientCaseStudy[] = [
       width: 1080,
       height: 1920,
     },
-    headlineResult: "NS Jewellers: Crafting a timeless bridal jewellery identity & campaign film",
+    headlineResult: "NS Jewellers: Bridal jewellery that steals the wedding",
     keyStat: {
       value: "9:16 Film",
       label: "Bridal heritage film & visual identity system",
     },
     brief:
-      "NS Jewellers (Siliguri & Delhi) partnered with Stratwings to craft a timeless bridal heritage identity and vertical campaign film showcasing heirloom polki, kundan, and bridal sets.",
+      "NS Jewellers wanted brides in Siliguri and Delhi to feel something before they saw a price tag. We gave them a maroon-and-gold identity and a vertical film full of polki, kundan and heirloom drama.",
     challenge:
       "Elevating regional bridal jewellery storytelling to match luxury heritage houses while resonating with modern brides across Siliguri and Delhi.",
     approach:
@@ -196,13 +196,13 @@ export const CLIENTS: ClientCaseStudy[] = [
       width: 720,
       height: 1280,
     },
-    headlineResult: "LOD Siliguri: Crafting an elevated lounge identity & nightlife films",
+    headlineResult: "LOD Siliguri: A lounge that looks as good as it sounds",
     keyStat: {
       value: "360°",
       label: "Lounge visual identity, launch Reels & event coverage",
     },
     brief:
-      "LOD Siliguri partnered with Stratwings to craft an elevated lounge visual identity, moody hospitality cinematography, and high-retention vertical Reels built to fill weekend tables and signature cocktail nights.",
+      "LOD needed a look for the lounge and a reason to leave the house. We made the identity, the moody films and the Reels for weekend tables and cocktail nights.",
     challenge:
       "Positioning LOD Siliguri as the city's premier upscale lounge destination while balancing energetic weekend nightlife storytelling with refined dining and cocktail craft.",
     approach:
@@ -279,13 +279,13 @@ export const CLIENTS: ClientCaseStudy[] = [
       width: 1280,
       height: 720,
     },
-    headlineResult: "Shree Shyam Sweets: Heritage mithai storytelling & festive gifting films",
+    headlineResult: "Shree Shyam Sweets: Mithai films you can almost taste",
     keyStat: {
       value: "7 Films",
       label: "Brand commercials & high-retention festive Reels",
     },
     brief:
-      "Shree Shyam Sweets & Savories (shreeshyamsweets.com) partnered with Stratwings to produce a suite of cinema-grade brand commercials, festive gifting films, and vertical Reels celebrating handcrafted Indian mithai and savories.",
+      "We filmed Shree Shyam's handmade mithai and savouries like the celebrities they are. Brand commercials, festive gifting films and Reels. Please don't watch hungry.",
     challenge:
       "Translating the warmth, purity, and festive nostalgia of heritage mithai into scroll-stopping video formats for both walk-in Siliguri families and online gift-box buyers.",
     approach:
@@ -475,13 +475,13 @@ export const CLIENTS: ClientCaseStudy[] = [
       width: 1920,
       height: 1080,
     },
-    headlineResult: "Nouri: Fresh brand identity & Siliguri launch films",
+    headlineResult: "Nouri: A fresh face for Siliguri's food scene",
     keyStat: {
       value: "360°",
       label: "Brand identity, launch TVC & Reels campaign",
     },
     brief:
-      "Nouri partnered with Stratwings to craft a warm, memorable restaurant brand identity and launch film ecosystem in the heart of Siliguri — turning everyday fresh bowls, cafe plates, and warm architecture into instant neighborhood recall.",
+      "A new restaurant gets one first impression. We built Nouri's brand identity and launch films around fresh bowls, warm corners and food that looks good without trying.",
     challenge:
       "Launching a fresh-forward dining concept in Siliguri meant standing apart from generic takeaway outlets while connecting with commuters, fitness regulars, and families looking for joyful, wholesome meals.",
     approach:
@@ -686,7 +686,7 @@ export const CLIENTS: ClientCaseStudy[] = [
       label: "Organic & paid reach in 60 days",
     },
     brief:
-      "Raag wanted to own Friday and Saturday night culture in Siliguri, shifting perception from a neighbourhood lounge to the city's flagship destination for craft cocktails and live DJ nights.",
+      "Raag wanted Friday and Saturday nights in Siliguri. All of them. We helped turn a neighbourhood lounge into the plan: craft cocktails, live DJs and Reels that did the inviting.",
     challenge:
       "Weekend competition spiked rapidly while static event flyers were getting ignored in Instagram feeds. Table inquiries were inconsistent on weekdays and relied purely on walk-ins.",
     approach:
@@ -803,7 +803,7 @@ export const CLIENTS: ClientCaseStudy[] = [
       label: "Direct room & banquet inquiries",
     },
     brief:
-      "Grand Casa partnered with Stratwings to cement its luxury hospitality foothold in Siliguri and shift high-margin suite and wedding banquet bookings away from high-commission OTAs.",
+      "Grand Casa wanted guests to book direct, not through commission-hungry travel sites. We made the suites and wedding banquets impossible to scroll past, then made booking easy.",
     challenge:
       "OTA commissions ate into margin while social channels lacked architectural storytelling, room-tier clarity, and frictionless direct inquiry journeys.",
     approach:
@@ -911,13 +911,13 @@ export const CLIENTS: ClientCaseStudy[] = [
       height: 720,
     },
     headlineResult:
-      "Cosmos Global Pre-School: Multi-campus parent trust films & admissions Reels",
+      "Cosmos Global Pre-School: Films that win over parents first",
     keyStat: {
       value: "5 Films",
       label: "Brand stories & admissions Reels across 3 Siliguri campuses",
     },
     brief:
-      "Cosmos Global Pre-School (cosmospreschool.com) partnered with Stratwings across its Salugara, Salbari, and Punjabi Para campuses in Siliguri to produce heartfelt parent-trust brand films, campus walkthrough commercials, and vertical admissions Reels.",
+      "Choosing a preschool is scary, and that's just for the parents. We filmed all three Cosmos campuses in Siliguri (Salugara, Salbari and Punjabi Para) so families could feel at home before the first visit.",
     challenge:
       "Helping Siliguri families feel immediate emotional assurance when choosing their toddler's first school environment across three growing neighbourhood campuses.",
     approach:
@@ -1103,13 +1103,13 @@ export const CLIENTS: ClientCaseStudy[] = [
       height: 720,
     },
     headlineResult:
-      "Hashtag Siliguri: Signature mixology, culinary fire & evening launch films",
+      "Hashtag Siliguri: Cocktails, fire and very late nights",
     keyStat: {
       value: "6 Videos",
       label: "Nightlife films & food and drink Reels for Sevoke Road lounge",
     },
     brief:
-      "Hashtag Siliguri partnered with Stratwings for its Sevoke Road lounge, resto-pub, and late-night dining showcase at The Planet Mall—producing atmospheric bar films, craft culinary teasers, and vertical social Reels.",
+      "Flaming drinks, late dinners and a lounge at The Planet Mall on Sevoke Road. Hashtag had the vibe. We brought cameras, bar films, food teasers and Reels.",
     challenge:
       "Capturing the split-level energy of Siliguri's signature nightlife lounge—balancing glowing backbar acoustics, artisanal craft cocktails, and multi-cuisine table warmth on video.",
     approach:
@@ -1283,13 +1283,13 @@ export const CLIENTS: ClientCaseStudy[] = [
       height: 1280,
     },
     headlineResult:
-      "The Tea Cartel: Single-estate Darjeeling tea storytelling & tasting Reels",
+      "The Tea Cartel: Darjeeling tea with a story to spill",
     keyStat: {
       value: "3 Reels",
       label: "Storytelling tasting & botanical infusion Reels for specialty tea",
     },
     brief:
-      "The Tea Cartel (teacartel.in) partnered with Stratwings in Siliguri to bring its single-estate Himalayan harvests, signature wellness infusions like Blue Pea Green Tea, and everyday family chai rituals to life through story-driven vertical video.",
+      "Single-estate Himalayan tea, a Blue Pea brew that turns heads and family chai time. We poured it all into short vertical films. Yes, there was a lot of tasting.",
     challenge:
       "Distinguishing artisanal Darjeeling loose-leaf blends and herbal wellness infusions in a crowded tea category through warm, relatable home stories and tactile product storytelling.",
     approach:
@@ -1421,13 +1421,13 @@ export const CLIENTS: ClientCaseStudy[] = [
       height: 720,
     },
     headlineResult:
-      "Bagan Bari: Farm-to-cup Marionbarie chai storytelling & motion Reels",
+      "Bagan Bari: From the tea garden to your ghar",
     keyStat: {
       value: "3 Films",
       label: "Family narrative film, tasting proof & animated kinetic Reels",
     },
     brief:
-      "Bagan Bari ('From Our Bagan To Your Bari') partnered with Stratwings in Siliguri to introduce its single-estate Marionbarie Tea Estate harvests, Masala Blend, and Gulabi Chai across cinematic family storytelling, real customer proof Reels, and illustrated motion commercials.",
+      "Their line is 'From Our Bagan To Your Bari', so we followed the tea. Family films, real customer Reels and animated ads for Marionbarie Estate tea, Masala Blend and Gulabi Chai.",
     challenge:
       "Communicating both authentic single-estate farm-to-cup freshness from Marionbarie Tea Estate and everyday emotional connection across multi-generational chai drinkers.",
     approach:
@@ -1566,13 +1566,13 @@ export const CLIENTS: ClientCaseStudy[] = [
       height: 720,
     },
     headlineResult:
-      "Designwale: Story-led interior renovation films & spatial showcases",
+      "Designwale: Home renovation, minus the horror story",
     keyStat: {
       value: "3 Films",
       label: "Story-driven 16:9 interior & turnkey delivery commercials",
     },
     brief:
-      "Designwale (Siliguri) partnered with Stratwings to craft relatable homeowner narrative films, contractor-contrast humor commercials, and architectural walkthrough reveals showcasing modular kitchens, living spaces, and stress-free turnkey execution.",
+      "Everyone has a contractor story. We turned them into comedy ads, then showed what happens when Designwale does the job: modular kitchens, lovely living rooms and calm homeowners.",
     challenge:
       "Standing apart from generic contractor portfolios in Siliguri by highlighting accountability, expert design planning, and on-time residential handovers.",
     approach:
@@ -1719,13 +1719,13 @@ export const CLIENTS: ClientCaseStudy[] = [
       height: 720,
     },
     headlineResult:
-      "HIRS Siliguri: Boarding campus storytelling films & admissions carousel",
+      "HIRS Siliguri: Boarding school life, shown not told",
     keyStat: {
       value: "5 Films",
       label: "Campus life film, hostel Reels & 5-slide admissions carousel",
     },
     brief:
-      "Himalayan International Residential School (HIRS, hirs.in / @hirssiliguri) partnered with Stratwings in Siliguri across its co-educational CBSE residential and day-boarding campus to craft emotional parent-trust films, hostel & sports Reels, and high-converting admissions carousels.",
+      "Sending your child to boarding school is a big deal. For Himalayan International Residential School (HIRS), we filmed the hostel, the sports and the everyday moments parents wonder about, plus an admissions carousel.",
     challenge:
       "Helping parents across Eastern India visualize their child's daily residential growth—combining structured academic curiosity with warm pastoral care, athletics, music, and friendships.",
     approach:
@@ -1994,13 +1994,13 @@ export const CLIENTS: ClientCaseStudy[] = [
       height: 718,
     },
     headlineResult:
-      "Gokul Fresh: Wedding mithai boxes, Aam Season Reels & in-store hangout film",
+      "Gokul Fresh: Wedding boxes, mango season and mithai with friends",
     keyStat: {
       value: "3 Films",
       label: "Cafe hangout film, bridal mithai box & mango Reels + 5-slide wedding carousel",
     },
     brief:
-      "Gokul Fresh partnered with Stratwings across its Siliguri outlets at Sevoke Road and Checkpost to produce friend-group cafe films, bridal mithai box Reels, summer Aam Season drops, and a rich five-slide wedding sweets carousel.",
+      "Mithai isn't only for weddings and exam results. We filmed friends hanging out at Gokul Fresh, wedding boxes getting their close-up and mango season arriving in style, across Sevoke Road and Checkpost.",
     challenge:
       "Elevating a heritage Siliguri mithai and savories destination from everyday store purchases into sought-after wedding thali orders and seasonal celebration campaigns.",
     approach:
@@ -2293,13 +2293,13 @@ export const CLIENTS: ClientCaseStudy[] = [
       height: 720,
     },
     headlineResult:
-      "SpecsBunker: Emotional Diwali film, 3D ZEISS tech Reels & sunglasses carousel",
+      "SpecsBunker: A Diwali film, 3D lenses and very cool shades",
     keyStat: {
       value: "3 Films",
       label: "Diwali ad film, 3D ZEISS VISUFIT Reel & boutique sunglasses carousel",
     },
     brief:
-      "SpecsBunker partnered with Stratwings across its Siliguri and Indian optical stores to blend heartfelt festive storytelling with futuristic 3D ZEISS precision lens demos, relatable retail Reels, and scroll-stopping pop-culture eyewear carousels.",
+      "One brand, three moods. A Diwali film to make you call home, 3D ZEISS lens Reels to make you stare and a sunglasses carousel to make you add to cart.",
     challenge:
       "Standing apart from generic discount optical chains by positioning SpecsBunker as both an emotionally trusted family eyewear destination and a cutting-edge ZEISS fitting studio.",
     approach:

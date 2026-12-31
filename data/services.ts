@@ -7,49 +7,49 @@ export const SERVICES: ServiceDetail[] = [
     title: "Social Media Marketing",
     shortTitle: "Social Media",
     shortSummary:
-      "Scroll-stopping reels, editorial feeds, and community systems engineered for reach, saves, and footfall.",
-    heroHeadline: "Social channels that move audiences from scroll to booking.",
+      "Social media marketing people send to the group chat. Reels, posts and replies, planned, shot and posted by us.",
+    heroHeadline: "From scrolling past to showing up.",
     overview:
-      "We turn Instagram, Facebook, LinkedIn, and YouTube Shorts into compounding brand engines, pairing on-ground production shoots in Siliguri with sharp retention editing and monthly performance loops.",
+      "We run your Instagram, Facebook, LinkedIn and YouTube Shorts: ideas, shoots, edits, captions and replies. Every month we check what worked and do more of it.",
     startingPriceLabel: "From ₹25,000 / mo",
     deliverables: [
-      "Monthly content calendar & creative direction",
-      "Short-form Reels scripting, shoots, and retention editing",
-      "Editorial carousel & grid design system",
-      "Daily community management & DM response playbooks",
-      "Creator collaborations & local amplification",
-      "Monthly reach, save-rate, and inquiry reporting",
+      "Monthly content calendar and creative direction",
+      "Reels: scripts, shoots and edits",
+      "Carousel and grid design",
+      "Daily comments, DMs and community management",
+      "Creator collaborations and local buzz",
+      "Monthly report on reach, saves and enquiries",
     ],
     processSteps: [
       {
         step: "01",
         title: "Voice & Competitor Audit",
         description:
-          "We map your category's content gaps, audience hooks, and visual whitespace in week one.",
+          "Week one, we stalk your competitors (professionally) and find what nobody is posting.",
       },
       {
         step: "02",
         title: "Content Pillars & Production",
         description:
-          "Batch shoots, reel storyboards, and design templates lock in visual consistency without creative fatigue.",
+          "We shoot in batches, so you're never posting in a panic at 9 pm.",
       },
       {
         step: "03",
         title: "Publish, Engage & Iterate",
         description:
-          "Every fortnight we double down on top-retention formats and retire underperforming hooks.",
+          "Every two weeks, the winners get a sequel and the flops get retired.",
       },
     ],
     faqs: [
       {
         question: "Do you shoot reels on-site at our hotel, cafe, or studio?",
         answer:
-          "Yes. Our in-house production crew shoots on location across Siliguri, North Bengal, Kolkata, and travel destinations across India.",
+          "Yes, we come to you. Our own crew shoots across Siliguri, North Bengal, Kolkata and travel destinations across India.",
       },
       {
         question: "How soon will we see traction?",
         answer:
-          "Most accounts see measurable watch-time and reach lifts within the first 30 to 45 days as our testing sprint identifies winning hooks.",
+          "Most accounts see watch time and reach go up in the first 30 to 45 days, while we test which hooks work for you.",
       },
     ],
     relatedClientSlugs: ["grand-casa", "raag"],
@@ -67,48 +67,48 @@ export const SERVICES: ServiceDetail[] = [
     title: "Website Design & Development",
     shortTitle: "Web Design & Dev",
     shortSummary:
-      "Fast, conversion-first Next.js, Shopify, and custom websites built to load instantly and sell effortlessly.",
-    heroHeadline: "Websites designed like flagships and engineered for speed.",
+      "Website design and development that never takes a Sunday off. Fast Next.js, Shopify and custom sites, built to bring enquiries.",
+    heroHeadline: "Your hardest-working employee lives online.",
     overview:
-      "Your website is your highest-leverage salesperson. We design bespoke digital experiences and build them on modern stacks (Next.js, Shopify, Headless CMS) with Core Web Vitals, accessibility, and lead conversion baked in.",
+      "Your website talks to customers while you sleep, so let's make it good at its job. We design and build on Next.js, Shopify and headless CMS, with speed, accessibility and enquiries planned in from the start.",
     startingPriceLabel: "From ₹45,000 / project",
     deliverables: [
-      "UX architecture, wireframes, and interactive Figma prototypes",
-      "Bespoke mobile-first UI design system",
-      "Next.js, React, or Shopify Plus / Storefront engineering",
-      "Booking, CRM, WhatsApp, and payment gateway integrations",
-      "Technical SEO schema, analytics, and 90+ Lighthouse tuning",
+      "Wireframes and clickable Figma prototypes",
+      "Custom mobile-first design",
+      "Next.js, React or Shopify Plus / Storefront development",
+      "Booking, CRM, WhatsApp and payment integrations",
+      "Technical SEO, analytics and 90+ Lighthouse tuning",
     ],
     processSteps: [
       {
         step: "01",
         title: "Discovery & Conversion Mapping",
         description:
-          "We audit user journeys, drop-off points, and booking or checkout friction before touching a pixel.",
+          "Before touching a pixel, we find where people get lost, bored or stuck.",
       },
       {
         step: "02",
         title: "Editorial Design & Prototyping",
         description:
-          "You review clickable desktop and mobile prototypes with real brand messaging, never lorem ipsum.",
+          "You click through a real prototype with your real words. Lorem ipsum is banned.",
       },
       {
         step: "03",
         title: "Production Build & Launch QA",
         description:
-          "Strict TypeScript, responsive QA across devices, speed optimization, and smooth DNS/Vercel handoff.",
+          "We test on every screen we can find, speed it up and handle the launch.",
       },
     ],
     faqs: [
       {
         question: "Will our team be able to update content without developers?",
         answer:
-          "Absolutely. We structure data cleanly or wire up headless CMS tools like Sanity or Shopify admin so edits take seconds.",
+          "Absolutely. We set it up with clean data or a CMS like Sanity or Shopify admin, so edits take seconds.",
       },
       {
         question: "How long does a typical website build take?",
         answer:
-          "Marketing sites launch in 3 to 5 weeks; custom e-commerce or web apps take 6 to 10 weeks depending on integrations.",
+          "Marketing sites launch in 3 to 5 weeks. Custom e-commerce or web apps take 6 to 10 weeks, depending on integrations.",
       },
     ],
     relatedClientSlugs: ["grand-casa"],
@@ -126,43 +126,43 @@ export const SERVICES: ServiceDetail[] = [
     title: "Search Engine Optimization (SEO)",
     shortTitle: "SEO",
     shortSummary:
-      "Technical, local, and content SEO that puts your brand first when high-intent buyers search.",
-    heroHeadline: "Own high-intent search from Siliguri to nationwide.",
+      "SEO services for one simple goal: they Google it, they find you. Technical, local and content SEO, not the shop next door's.",
+    heroHeadline: "They Google it. They find you.",
     overview:
-      "Paid clicks stop the day budgets pause; organic search compounds every quarter. We combine technical health fixes, Google Business Profile dominance, and editorial content hubs to drive predictable organic pipeline.",
+      "Ads stop when the budget stops. Good SEO keeps showing up. We fix your site, sort out your Google Business Profile and write pages people actually search for.",
     startingPriceLabel: "From ₹20,000 / mo",
     deliverables: [
-      "Full technical crawl, Core Web Vitals, and indexation repair",
-      "Keyword intent mapping & local SEO (Siliguri, Kolkata, pan-India)",
-      "Google Business Profile optimization & review velocity playbook",
-      "On-page architecture, internal linking, and structured JSON-LD",
-      "Monthly search-console & conversion attribution dashboards",
+      "Technical audit, Core Web Vitals and indexing fixes",
+      "Keyword research and local SEO (Siliguri, Kolkata, pan-India)",
+      "Google Business Profile and a plan for more reviews",
+      "On-page SEO, internal links and structured data",
+      "Monthly Search Console and conversion reports",
     ],
     processSteps: [
       {
         step: "01",
         title: "Technical & Local Baseline",
         description:
-          "Fix crawl bottlenecks, duplicate pages, and Google Maps signals holding back rankings.",
+          "We clear out the broken bits, duplicate pages and Google Maps gaps holding you back.",
       },
       {
         step: "02",
         title: "Content & Authority Sprints",
         description:
-          "Publish intent-matched service pages, local landing pages, and genuinely helpful journal content.",
+          "We write the service pages, local pages and guides your customers are already searching for.",
       },
       {
         step: "03",
         title: "Rank & Pipeline Tracking",
         description:
-          "Track non-branded clicks, calls, bookings, and revenue rather than vanity impressions.",
+          "We track clicks, calls, bookings and revenue. Impressions don't pay rent.",
       },
     ],
     faqs: [
       {
         question: "Do you handle Google Maps / Local SEO for hospitality and retail?",
         answer:
-          "Yes. Local pack rankings are often the fastest revenue lever for restaurants, hotels, clinics, and studios.",
+          "Yes. For restaurants, hotels, clinics and studios, Google Maps is often the fastest way to new customers.",
       },
     ],
     relatedClientSlugs: ["grand-casa"],
@@ -180,43 +180,43 @@ export const SERVICES: ServiceDetail[] = [
     title: "Paid Ads (PPC)",
     shortTitle: "Paid Ads (PPC)",
     shortSummary:
-      "Full-funnel Meta and Google performance campaigns built around ROAS, qualified leads, and booked tables.",
-    heroHeadline: "Performance media where every rupee answers to pipeline.",
+      "Google Ads and Meta Ads where every rupee gets a job, and we check if it showed up to work.",
+    heroHeadline: "Every rupee gets a job.",
     overview:
-      "Creative is the new targeting. Our media buyers work directly beside our video editors and copywriters to ship high-velocity creative tests on Meta, Google Search, YouTube, and Performance Max.",
+      "A great ad does half the targeting for you. Our media buyers sit next to our editors and writers, so new ads for Meta, Google Search, YouTube and Performance Max get made and tested fast.",
     startingPriceLabel: "From ₹22,000 / mo + ad spend",
     deliverables: [
-      "Account restructure across Meta Ads, Google Search & YouTube",
-      "Weekly ad-creative testing sprints (UGC, reels, statics)",
-      "Server-side Pixel, CAPI, and GA4 conversion tracking",
-      "Dedicated high-converting landing pages & lead forms",
-      "Bi-weekly ROAS, CPL, and creative fatigue optimization",
+      "Account clean-up across Meta Ads, Google Search and YouTube",
+      "New ads tested every week (UGC, Reels, statics)",
+      "Server-side Pixel, CAPI and GA4 conversion tracking",
+      "Landing pages and lead forms made for each campaign",
+      "ROAS and cost-per-lead tune-ups every two weeks",
     ],
     processSteps: [
       {
         step: "01",
         title: "Tracking & Offer Calibration",
         description:
-          "Verify clean attribution (CAPI + GTM) and sharpen your hook before spending a rupee.",
+          "We get the tracking right and sharpen the offer before spending a rupee.",
       },
       {
         step: "02",
         title: "Creative Testing Matrix",
         description:
-          "Launch structured hook and offer variations to isolate profitable audiences quickly.",
+          "We test different hooks and offers to see who bites.",
       },
       {
         step: "03",
         title: "Scale Winning Funnels",
         description:
-          "Reallocate spend into proven winners while refreshing creative ahead of ad fatigue.",
+          "Winners get more budget. Tired ads get replaced before people get sick of them.",
       },
     ],
     faqs: [
       {
         question: "What minimum ad budget do you recommend?",
         answer:
-          "For local lead generation, we usually start at ₹30,000–₹50,000/month in media spend so campaigns gather statistically useful conversion data.",
+          "For local leads, we usually start at ₹30,000–₹50,000/month in ad spend. Less than that and there isn't enough data to learn from.",
       },
     ],
     relatedClientSlugs: ["raag"],
@@ -234,43 +234,43 @@ export const SERVICES: ServiceDetail[] = [
     title: "Branding & Identity",
     shortTitle: "Branding & Identity",
     shortSummary:
-      "Distinctive visual systems, naming, packaging, and brand books that make your business unmistakable.",
-    heroHeadline: "Identities built to command attention and premium pricing.",
+      "Branding and logo design for businesses tired of blending in. Names, logos, packaging and brand books.",
+    heroHeadline: "Look like the brand people already talk about.",
     overview:
-      "Great marketing can't rescue a forgettable brand. We craft cohesive verbal and visual identities from brand naming and logos to menus, packaging, signage, and digital guidelines.",
+      "Great marketing can't rescue a forgettable brand. We work out who you are, then design it: name, logo, menus, packaging, signage and the rulebook that keeps it all together.",
     startingPriceLabel: "From ₹40,000 / sprint",
     deliverables: [
-      "Brand positioning, naming, and messaging architecture",
-      "Primary & secondary logo marks, colour & typography systems",
-      "Packaging, menus, bridal tags, and physical collateral",
-      "Social grid art direction & motion identity cues",
-      "Comprehensive Brand Book ready for print and digital teams",
+      "Brand positioning, naming and messaging",
+      "Logos, colours and typography",
+      "Packaging, menus, bridal tags and print",
+      "Social media look and motion style",
+      "A brand book your print and digital teams can use",
     ],
     processSteps: [
       {
         step: "01",
         title: "Positioning Workshop",
         description:
-          "Clarify who you serve, what makes you different, and the emotional territory you own.",
+          "Who are you for, and why should they care? We don't leave the room until we know.",
       },
       {
         step: "02",
         title: "Visual Directions",
         description:
-          "Explore curated moodboards and real-world mockups, never isolated logos on white slides.",
+          "You see ideas on real signs, menus and boxes, not a lonely logo on a white slide.",
       },
       {
         step: "03",
         title: "System & Rollout Kit",
         description:
-          "Deliver production-ready vector assets, templates, and clear brand usage rules.",
+          "You get print-ready files, templates and rules anyone can follow.",
       },
     ],
     faqs: [
       {
         question: "Can you refresh our existing brand without starting from scratch?",
         answer:
-          "Yes. We regularly run brand evolutions that preserve hard-earned recognition while elevating typography, colour, and digital polish.",
+          "Yes. We keep what people already recognise and fix what's holding it back. Think haircut, not witness protection.",
       },
     ],
     relatedClientSlugs: ["nouri", "lod-siliguri"],
@@ -288,42 +288,42 @@ export const SERVICES: ServiceDetail[] = [
     title: "Content Marketing",
     shortTitle: "Content Marketing",
     shortSummary:
-      "Editorial shoots, documentary brand films, and long-form stories that build authority and trust.",
-    heroHeadline: "Original photography, films, and editorial copy worth sharing.",
+      "Content marketing with an actual plot. Brand films, photoshoots and blogs people finish.",
+    heroHeadline: "Content people finish. On purpose.",
     overview:
-      "We pair commercial art direction with strategic storytelling, producing hospitality films, bridal lookbooks, founder stories, and search-ready editorial journals that elevate perception across every touchpoint.",
+      "Hotel films, bridal lookbooks, founder stories and blogs that show up on Google. We find the story first, then bring the cameras.",
     startingPriceLabel: "From ₹30,000 / campaign",
     deliverables: [
-      "Art-directed commercial photoshoots (food, rooms, fashion, events)",
-      "Story-based brand documentaries & event aftermovies",
-      "Editorial blog posts, founder thought leadership & PR kits",
-      "Campaign concepts & seasonal launch storytelling",
+      "Photoshoots for food, rooms, fashion and events",
+      "Brand documentaries and event aftermovies",
+      "Blog posts, founder articles and PR kits",
+      "Campaign ideas and seasonal launches",
     ],
     processSteps: [
       {
         step: "01",
         title: "Narrative & Shot List",
         description:
-          "Translate campaign goals into a tight creative treatment, styling guide, and shoot schedule.",
+          "We turn your goal into a story, a shot list and a schedule everyone can follow.",
       },
       {
         step: "02",
         title: "Production Day",
         description:
-          "Lighting, styling, camera direction, and live social capture orchestrated in one efficient shoot.",
+          "Lights, styling, direction and live social capture, all in one well-fed shoot day.",
       },
       {
         step: "03",
         title: "Multi-Format Delivery",
         description:
-          "One shoot yields hero films, vertical reels, print stills, and ad variations for months of distribution.",
+          "One shoot gives you a main film, Reels, stills and ads for months of posting.",
       },
     ],
     faqs: [
       {
         question: "Do we get raw and multi-ratio exports for ads and print?",
         answer:
-          "Every production package includes web-optimized, 9:16 vertical, and high-resolution print-ready deliverables.",
+          "Yes. Every production package includes web-ready, 9:16 vertical and high-resolution print files.",
       },
     ],
     relatedClientSlugs: ["ns-jewellers", "grand-casa"],
@@ -341,42 +341,42 @@ export const SERVICES: ServiceDetail[] = [
     title: "Email Marketing & Automation",
     shortTitle: "Email & Automation",
     shortSummary:
-      "Lifecycle email, WhatsApp journeys, and CRM workflows that turn one-time buyers into loyal advocates.",
-    heroHeadline: "Automated journeys that nurture leads while your team sleeps.",
+      "Email marketing and WhatsApp automation that follows up, so you don't have to. Zero leads left on read.",
+    heroHeadline: "No lead left on read.",
     overview:
-      "Acquiring a customer once is expensive; bringing them back systematically is where real margin lives. We design welcome flows, cart recovery, event reminders, and WhatsApp CRM automations that feel personal, not spammy.",
+      "Finding a new customer costs money. Bringing back an old one costs a good message. We set up welcome notes, cart reminders, event nudges and WhatsApp follow-ups that sound like a person.",
     startingPriceLabel: "From ₹18,000 / mo",
     deliverables: [
-      "Lifecycle flow mapping (welcome, post-stay, win-back, VIP)",
-      "Custom responsive email design & copywriting",
-      "WhatsApp Business API & CRM lead routing automations",
-      "Audience segmentation, A/B testing & deliverability setup",
+      "Message flows for welcome, post-stay, win-back and VIP customers",
+      "Custom email design and writing",
+      "WhatsApp Business API and CRM lead routing",
+      "Audience groups, A/B tests and inbox delivery setup",
     ],
     processSteps: [
       {
         step: "01",
         title: "Funnel & CRM Audit",
         description:
-          "Identify where warm leads stall between inquiry, visit, and repeat purchase.",
+          "We find where good leads go quiet, from first enquiry to second purchase.",
       },
       {
         step: "02",
         title: "Flow Design & Integration",
         description:
-          "Build automated email + WhatsApp sequences synced cleanly with your forms and booking stack.",
+          "We build email and WhatsApp messages that talk to your forms and booking system.",
       },
       {
         step: "03",
         title: "Retention Optimization",
         description:
-          "Test timing, subject lines, and offers to steadily grow repeat revenue.",
+          "We test timing, subject lines and offers until more people come back.",
       },
     ],
     faqs: [
       {
         question: "Can you connect our website forms directly to WhatsApp and CRM?",
         answer:
-          "Yes. We automate instant lead notifications, follow-ups, and calendar booking links so zero inquiries slip through.",
+          "Yes. You get instant lead alerts, automatic follow-ups and booking links, so enquiries don't slip through.",
       },
     ],
     relatedClientSlugs: ["grand-casa"],
@@ -394,43 +394,43 @@ export const SERVICES: ServiceDetail[] = [
     title: "Analytics & Reporting",
     shortTitle: "Analytics & Reporting",
     shortSummary:
-      "Clean GA4, GTM, attribution, and executive dashboards so you always know what actually drives revenue.",
-    heroHeadline: "Crystal-clear attribution with zero vanity metrics and zero guesswork.",
+      "Marketing analytics without the headache. GA4, tracking and dashboards that show what actually brings in money.",
+    heroHeadline: "Know what's working. Drop what isn't.",
     overview:
-      "Every Stratwings engagement starts with measurement hygiene. We implement GA4, Google Tag Manager, Meta CAPI, and live Looker Studio dashboards tailored to the KPIs founders and marketing heads actually care about.",
+      "Every project starts with tracking, because guessing is expensive. We set up GA4, Google Tag Manager, Meta CAPI and live Looker Studio dashboards around the numbers you actually care about.",
     startingPriceLabel: "From ₹15,000 / setup",
     deliverables: [
-      "GA4 & Google Tag Manager event architecture",
-      "Form, WhatsApp, phone call, and e-commerce conversion tracking",
-      "Server-side Meta CAPI & Google Ads enhanced conversions",
-      "Real-time executive Looker Studio dashboards",
-      "Monthly plain-English insights & next-month action plans",
+      "GA4 and Google Tag Manager setup",
+      "Form, WhatsApp, phone call and e-commerce tracking",
+      "Server-side Meta CAPI and Google Ads enhanced conversions",
+      "Live Looker Studio dashboards",
+      "Monthly plain-English report and next steps",
     ],
     processSteps: [
       {
         step: "01",
         title: "Measurement Plan",
         description:
-          "Define the exact business actions (bookings, qualified calls, revenue) every channel is judged on.",
+          "We agree what counts as a win: bookings, good calls or revenue.",
       },
       {
         step: "02",
         title: "Clean Tag Implementation",
         description:
-          "Deploy audited GTM containers and verify zero duplicate firing across web and checkout flows.",
+          "We set up the tags and check nothing gets counted twice.",
       },
       {
         step: "03",
         title: "Decision-Ready Reporting",
         description:
-          "Deliver live dashboards plus concise monthly reviews that tell you what to scale next.",
+          "You get a live dashboard and a short monthly review that tells you what to do next.",
       },
     ],
     faqs: [
       {
         question: "Will we own our GA4, GTM, and ad accounts?",
         answer:
-          "100%. Every account, pixel, and dashboard lives under your brand's ownership from day one.",
+          "100%. Every account, pixel and dashboard is yours from day one.",
       },
     ],
     relatedClientSlugs: ["raag", "grand-casa"],

@@ -70,10 +70,10 @@ export function BrandPostPortfolioView({
       >
         <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <h2 data-gsap-split className="text-[18px] font-bold leading-[1.2] text-black sm:text-[32px]">
-            Visual Identities &amp; Brand Marks
+            Logos and brand identities
           </h2>
           <p className="text-sm text-[#555555]">
-            Logotypes, typography suites, and visual worlds built for category distinction.
+            Cover the name. You&apos;d still know who it is.
           </p>
         </div>
 

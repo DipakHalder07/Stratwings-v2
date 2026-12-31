@@ -5,7 +5,7 @@ import { TeamDirectory } from "@/components/team/TeamDirectory";
 export const metadata = createPageMetadata({
   title: "Meet Our Digital Marketing Team",
   description:
-    "Meet the strategists, designers, developers, editors, and filmmakers behind Stratwings, a full-service digital marketing agency in Siliguri.",
+    "Meet the strategists, designers, developers, editors and filmmakers at Stratwings, the digital marketing agency in Siliguri. Yes, they're this fun in person.",
   path: "/team",
 });
 

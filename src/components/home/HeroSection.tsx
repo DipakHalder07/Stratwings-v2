@@ -16,9 +16,9 @@ interface HeroSectionProps {
 }
 
 const TICKER_PHRASES = [
-  "IT'S TIME TO SOAR WITH STRATWINGS",
-  "COMMERCIAL FILMS · REELS · 3D CGI",
-  "SILIGURI · WEST BENGAL · INDIA",
+  "LESS SCROLLING PAST. MORE SHOWING UP.",
+  "BRAND FILMS · REELS · 3D CGI",
+  "MADE IN SILIGURI, SEEN ACROSS INDIA",
 ];
 
 export function HeroSection({ summaryLine, showreel }: HeroSectionProps) {
@@ -39,8 +39,9 @@ export function HeroSection({ summaryLine, showreel }: HeroSectionProps) {
                 data-gsap-hero-fade
                 className="max-w-[460px] text-[16px] leading-[1.55] text-[#6B6B76] sm:text-[18px]"
               >
-                A full-service agency in Siliguri for social media, SEO, ads,
-                websites, branding, and video, all handled by one team.
+                Your customers are already scrolling. We make them stop. Social
+                media, SEO, ads, websites, branding and video from one team in
+                Siliguri.
               </p>
 
               <p className="sr-only">{summaryLine}</p>

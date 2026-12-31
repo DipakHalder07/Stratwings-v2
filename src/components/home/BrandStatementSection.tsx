@@ -91,7 +91,7 @@ export function BrandStatementSection() {
         {/* Left column: bold title + 176px scroll-rotated architectural arrow */}
         <div className="relative lg:w-[34%] lg:shrink-0">
           <h2 data-gsap-split className="type-display-2 text-ink">
-            What defines us
+            One team. Zero boring posts.
           </h2>
 
           <div
@@ -112,20 +112,19 @@ export function BrandStatementSection() {
         {/* Right column: two-tier manifesto copy + pill CTA */}
         <div className="flex flex-col items-start gap-8 lg:gap-10">
           <h3 data-gsap-words className="type-display-3 text-ink">
-            We’re marketers, storytellers, designers, developers, and filmmakers
-            focused on one thing: growing your brand.
+            We’re marketers, designers, developers and filmmakers with one shared
+            obsession: getting your brand noticed, then getting it booked.
           </h3>
 
           <p data-gsap-reveal className="text-base font-medium leading-[1.4] text-[#838383]">
-            Social media, SEO, paid ads, websites, branding, and video all come
-            from one team in Siliguri. That means one plan, one point of contact,
-            and campaigns that turn attention into enquiries and bookings across
-            India.
+            Social media, SEO, paid ads, websites, branding and video, all from one
+            digital marketing agency in Siliguri. One plan. One number to call. No
+            “that’s the other vendor’s job”.
           </p>
 
           <Button asChild variant="primary" size="md">
             <Link href="/about" data-gsap-reveal>
-              Dive into our story
+              Read our story
             </Link>
           </Button>
         </div>

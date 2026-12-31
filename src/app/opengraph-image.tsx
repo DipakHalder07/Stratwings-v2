@@ -62,7 +62,7 @@ export default function RootOpenGraphImage() {
             maxWidth: "980px",
           }}
         >
-          Digital marketing and films for brands ready to soar.
+          Digital marketing people actually screenshot.
         </div>
 
         <div

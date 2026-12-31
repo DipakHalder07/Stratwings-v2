@@ -11,7 +11,7 @@ import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 export const metadata = createPageMetadata({
   title: "Digital Marketing Case Studies",
   description:
-    "See Stratwings case studies in social media, branding, websites, Reels, and brand films for hospitality, bridal, nightlife, retail, and D2C brands.",
+    "Digital marketing case studies from Stratwings: social media, branding, websites, Reels and films for hotels, restaurants, jewellers, schools and shops.",
   path: "/work",
 });
 
@@ -35,7 +35,7 @@ export default async function WorkPage() {
             {/* Real heading and links so crawlers get content before the client explorer loads */}
             <div className="pt-10 pb-5 sm:pt-14 sm:pb-6">
               <h1 className="type-hero text-ink">
-                Works.
+                Work worth showing off.
               </h1>
             </div>
             <ul className="sr-only">

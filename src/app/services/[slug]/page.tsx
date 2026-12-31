@@ -43,147 +43,147 @@ const SOLUTION_DISPLAY_META: Record<
   "social-media-marketing": {
     headline: "Brand Solutions",
     intro:
-      "Our strategists, art directors, filmmakers, and editors build distinctive brand worlds that command attention — combining positioning, visual identity, always-on social media, and flagship commercial films under one roof in Siliguri.",
+      "Look like the brand people already talk about. Strategists, designers, filmmakers and editors, one social media and branding team in Siliguri.",
     capabilities: [
       {
         id: "brand-strategy",
         title: "Brand Strategy & Positioning",
         description:
-          "Category research, audience insight, messaging architecture, and sharp market positioning that separate your brand from every lookalike competitor.",
+          "We work out what makes you different, then say it in a way people remember.",
       },
       {
         id: "smm",
         title: "Social Media Management",
         description:
-          "We go beyond vanity impressions to build insight-driven content engines that spark real community conversation, profile visits, and recurring bookings across Instagram, YouTube Shorts, and LinkedIn.",
+          "Posts people send to the group chat, replies that sound human and a plan behind both. Instagram, YouTube Shorts and LinkedIn.",
       },
       {
         id: "copy",
         title: "Original Content & Copywriting",
         description:
-          "Campaign hooks, carousel storytelling, reel scripts, and multi-platform voice systems crafted to sound distinctly human and drive saves and shares.",
+          "Hooks, scripts, captions and carousels that sound like a person wrote them. Because one did.",
       },
       {
         id: "design",
         title: "Visual Identity, Packaging & Graphic Design",
         description:
-          "Logo systems, typography guidelines, packaging suites, and modular social kits tailored to make your brand unmistakable online and across physical touchpoints.",
+          "Logos, fonts, packaging and social kits, so people know it's you before they read the name.",
       },
       {
         id: "reels",
         title: "Reels Production, Editing & 3D Motion",
         description:
-          "High-retention vertical Reels, kinetic motion graphics, 3D CGI visual hooks, and sound-synced cuts engineered for watch-through completion.",
+          "You get three seconds. We use all of them: Reels, motion graphics, 3D CGI and cuts that hit the beat.",
       },
       {
         id: "film",
         title: "Commercial Films & Product Photography",
         description:
-          "End-to-end on-location cinematography, hotel property tours, bridal & jewellery films, and tabletop food shoots produced in-house across Siliguri, North Bengal, and Kolkata.",
+          "Hotel tours, jewellery films and food shoots that should come with a hunger warning. Shot in-house across Siliguri, North Bengal and Kolkata.",
       },
       {
         id: "planning",
         title: "Campaign Planning & Festive Launches",
         description:
-          "Seasonal brand calendars, festive pushes, store openings, and full-funnel launch roadmaps aligned directly with revenue targets and peak booking windows.",
+          "Pujo, Diwali, wedding season, opening day. We plan early, so you're not the brand posting late.",
       },
       {
         id: "creators",
         title: "Creator Partnerships & Reputation Management",
         description:
-          "Hyperlocal creator seeding, niche hospitality reviewers, Google review velocity playbooks, and active community management that compound brand trust.",
+          "The right local creators, more Google reviews and someone always watching the comments.",
       },
       {
         id: "rebrand",
         title: "New Brand Launch & Rebranding",
         description:
-          "From naming, tone-of-voice, and logo craft to go-to-market launch films — taking ambitious brands from zero to category leadership.",
+          "New name, new look, new launch film. Or the same you, with a much better haircut.",
       },
     ],
   },
   "website-design-development": {
     headline: "Tech Solutions",
     intro:
-      "Our UI/UX designers, full-stack engineers, and conversion specialists architect fast Next.js websites, scalable Shopify stores, and custom booking/WhatsApp workflows engineered to turn traffic into measurable enquiries.",
+      "Your website never takes a Sunday off. We design and build fast Next.js sites, Shopify stores and WhatsApp booking flows that turn visitors into enquiries.",
     capabilities: [
       {
         id: "ux",
         title: "UX Architecture & Interactive Prototyping",
         description:
-          "Information architecture, responsive Figma design systems, and booking or checkout friction removal before a single line of production code is written.",
+          "We plan every screen in Figma and remove the annoying bits before writing any code.",
       },
       {
         id: "nextjs",
         title: "Custom Website Design & Next.js Engineering",
         description:
-          "Strict TypeScript, React 19, Next.js App Router, fluid interactions, and 90+ Core Web Vitals engineered for organic visibility and reliability.",
+          "Custom sites on Next.js and React, tuned for 90+ Core Web Vitals. Quick for people, clear for Google.",
       },
       {
         id: "shopify",
         title: "Shopify & Headless E-Commerce Storefronts",
         description:
-          "High-converting D2C product pages, bundle flows, regional checkout optimization, and WhatsApp cart recovery built to scale order volume.",
+          "Product pages that answer the question, a checkout that isn't a maze and WhatsApp nudges for forgotten carts.",
       },
       {
         id: "crm",
         title: "Direct Booking, CRM & WhatsApp Integrations",
         description:
-          "Frictionless lead forms, Cal.com & hotel booking engine handoffs, automated WhatsApp Business triggers, and zero-commission direct reservations.",
+          "Forms, calendars, hotel booking engines and WhatsApp, all talking to each other. Direct bookings, zero commission.",
       },
       {
         id: "schema",
         title: "Technical SEO & Structured Data",
         description:
-          "Semantic HTML, JSON-LD rich schema, automated OpenGraph previews, sitemap governance, and local search architecture baked directly into the build.",
+          "The behind-the-scenes work that helps Google understand you: clean code, schema, sitemaps and local search setup.",
       },
       {
         id: "care",
         title: "Speed Optimization, Hosting & Ongoing Support",
         description:
-          "Vercel edge deployments, asset compression, uptime monitoring, and continuous landing page iterations as your campaigns evolve.",
+          "Hosting, speed, uptime checks and updates. We don't launch and vanish.",
       },
     ],
   },
   "paid-ads-ppc": {
     headline: "Media Solutions",
     intro:
-      "Drive predictable leads, bookings, and store footfall through full-funnel media buying across Meta, Google Search, and YouTube — backed by rapid creative testing, server-side tracking, and clear ROAS reporting.",
+      "Every rupee gets a job. We run Meta, Google and YouTube ads, test new creative fast and show you exactly what came back.",
     capabilities: [
       {
         id: "meta",
         title: "Meta Ads & High-Velocity Creative Testing",
         description:
-          "Systematic 3-second hook and offer testing across Instagram Reels, Stories, and Feeds paired with hyperlocal radius targeting around high-intent neighbourhoods.",
+          "We test hooks and offers on Reels, Stories and Feeds, then aim the winners at the neighbourhoods that matter.",
       },
       {
         id: "google",
         title: "Google Search, Shopping & Performance Max",
         description:
-          "Capture active high-intent buyer searches across Siliguri, North Bengal, Kolkata, and pan-India while defending branded demand from aggregator platforms.",
+          "Be there when someone searches for what you sell, in Siliguri, North Bengal, Kolkata or anywhere in India. And don't let aggregators steal your name.",
       },
       {
         id: "youtube",
         title: "YouTube & Short-Form Video Campaigns",
         description:
-          "Skippable in-stream, Shorts, and remarketing video funnels built from our in-house commercial films to drive top-of-mind awareness and conversions.",
+          "Ads people don't rush to skip, cut from films we shoot ourselves.",
       },
       {
         id: "local",
         title: "Local Discovery & Footfall Campaigns",
         description:
-          "Google Maps, store-visit, call-only, and click-to-WhatsApp ad funnels designed for restaurants, hotels, retail showrooms, schools, and clinics.",
+          "Maps, call and click-to-WhatsApp ads that get people off the phone and through your door.",
       },
       {
         id: "capi",
         title: "Server-Side CAPI, GA4 & Conversion Tracking",
         description:
-          "Clean Google Tag Manager, GA4, and Meta Conversions API pipelines tying every ad rupee directly to verified calls, WhatsApp chats, forms, and bookings.",
+          "GA4, Tag Manager and Meta Conversions API, set up so every call, chat, form and booking points back to the ad that earned it.",
       },
       {
         id: "cro",
         title: "Landing Page & Funnel Optimization",
         description:
-          "Dedicated offer pages, seasonal campaign angles, and weekly budget reallocation so winning creatives scale while wasted spend is cut immediately.",
+          "One page, one offer, one clear button. Every week, budget moves to what's working.",
       },
     ],
   },
@@ -228,7 +228,7 @@ function buildFallbackCapabilities(service: ServiceDetail): SolutionAccordionIte
     title: item,
     description:
       service.processSteps[idx]?.description ??
-      `${service.shortSummary} Delivered inside every ${service.title.toLowerCase()} sprint with transparent weekly attribution.`,
+      `${service.shortSummary}`,
   }));
 
   const fromFaqs: SolutionAccordionItem[] = service.faqs.map((faq, idx) => ({
@@ -350,10 +350,10 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
 
             <p data-gsap-reveal className="mt-5 text-[18px] font-medium leading-[1.2] text-ink sm:leading-[1.4]">
               {isWebsiteService
-                ? "Technologies & languages we build with"
+                ? "What we build with"
                 : isMediaService
-                  ? "Ad platforms & attribution tools we run on"
-                  : "Proud to work with leading brands across India"}
+                  ? "Where we run your ads and track them"
+                  : "Brands that trust us"}
             </p>
 
             {isWebsiteService ? (
@@ -408,10 +408,10 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
           <div className="container-editorial flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 id="website-tech-work" data-gsap-split className="type-display-2 text-ink">
-                Websites &amp; tech case studies
+                Websites we&apos;ve built
               </h2>
               <p className="mt-2 text-[15px] text-ink-secondary">
-                Live Next.js, Shopify, and custom commerce builds shipped by our engineering team.
+                Real sites, live right now. Go on, click around.
               </p>
             </div>
             <Link
@@ -429,7 +429,7 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
           <div className="container-editorial">
             <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <h2 id="related-work" data-gsap-split className="type-display-2 text-ink">
-                {isMediaService ? "Growth & media case studies" : "Brand & campaign case studies"}
+                {isMediaService ? "Case studies, not promises" : "Case studies, not promises"}
               </h2>
               <Link
                 href="/work?type=casestudy"

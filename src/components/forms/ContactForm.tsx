@@ -115,7 +115,7 @@ export function ContactForm() {
         className="rounded-3xl border border-accent/40 bg-accent-soft p-8 sm:p-10"
       >
         <CheckCircle2 className="h-8 w-8 text-accent-ink" aria-hidden="true" />
-        <h2 className="type-display-3 mt-4 text-ink">Brief Received!</h2>
+        <h2 className="type-display-3 mt-4 text-ink">Got it. We&apos;re on it!</h2>
         <p className="mt-2 text-sm leading-relaxed text-ink-secondary sm:text-base">
           {submittedMessage}
         </p>
@@ -126,7 +126,7 @@ export function ContactForm() {
             size="md"
             onClick={() => setSubmittedMessage(null)}
           >
-            Send Another Inquiry
+            Send Another Message
           </Button>
           <Button asChild variant="primary" size="md">
             <a
@@ -135,7 +135,7 @@ export function ContactForm() {
               rel="noopener noreferrer"
             >
               <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Fast-Track on WhatsApp</span>
+              <span>Can&apos;t Wait? WhatsApp Us</span>
             </a>
           </Button>
         </div>
@@ -242,7 +242,7 @@ export function ContactForm() {
         {/* Multi-Select Service Checkbox Grid (synced with #contact-service input) */}
         <fieldset className="pt-2">
           <legend className="block text-[15px] font-medium text-black">
-            Which services are you interested in? <span className="text-[#2257EB]">*</span>
+            What do you need a hand with? <span className="text-[#2257EB]">*</span>
           </legend>
           <input id="contact-service" type="hidden" {...register("service")} />
           <div className="mt-3.5 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
@@ -337,13 +337,13 @@ export function ContactForm() {
             htmlFor="contact-message"
             className="block text-[15px] font-medium text-black"
           >
-            Project Goals &amp; Timeline <span className="text-[#2257EB]">*</span>
+            What are we making, and by when? <span className="text-[#2257EB]">*</span>
           </label>
           <textarea
             id="contact-message"
             rows={3}
             {...register("message")}
-            placeholder="Share your Instagram handle or website URL, target city, and what success looks like in the next 90 days..."
+            placeholder="Drop your Instagram or website, your city, and what a great next 90 days would look like..."
             className="mt-1.5 w-full resize-y border-b border-black/30 bg-transparent px-0 py-2.5 text-base text-black placeholder:text-black/45 focus:border-black focus:outline-none"
           />
           {errors.message ? (
@@ -360,7 +360,7 @@ export function ContactForm() {
 
       <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
         <Button type="submit" variant="primary" size="lg" disabled={isSubmitting} className="w-full sm:w-auto">
-          <span>{isSubmitting ? "Sending Brief..." : "Send Project Brief"}</span>
+          <span>{isSubmitting ? "Sending..." : "Send It Over"}</span>
           <ElongatedArrow />
         </Button>
 

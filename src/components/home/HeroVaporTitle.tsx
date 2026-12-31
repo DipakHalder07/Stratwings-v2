@@ -7,10 +7,10 @@ import { cn } from "@/lib/utils";
 type VaporPhase = "still" | "in" | "out";
 
 const HERO_PHRASES: readonly [string, string][] = [
-  ["Digital marketing & films", "for brands ready to soar."],
-  ["Reels, CGI & brand films", "engineered for retention."],
-  ["Websites, SEO & paid ads", "built to convert leads."],
-  ["Strategy, shoots & scale", "all under one studio roof."],
+  ["Digital marketing people", "actually screenshot."],
+  ["Reels, CGI & brand films", "people watch twice."],
+  ["Websites, SEO & paid ads", "that never take a day off."],
+  ["Big ideas, real shoots,", "one team in Siliguri."],
 ];
 
 function seededNoise(n: number): number {
@@ -167,7 +167,7 @@ export function HeroVaporTitle() {
       className="font-display text-[36px] font-medium leading-[1.08] tracking-[-0.035em] text-[#0E0E11] sm:text-[46px] lg:text-[54px]"
     >
       <span className="sr-only">
-        Digital marketing &amp; films for brands ready to soar.
+        Digital marketing people actually screenshot.
       </span>
       <span aria-hidden="true" className="grid">
         {HERO_PHRASES.map((lines) => (

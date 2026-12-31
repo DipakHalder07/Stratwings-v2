@@ -14,7 +14,7 @@ import Booker from "@/components/shared/CalBooker";
 export const metadata = createPageMetadata({
   title: "Contact Our Digital Marketing Team",
   description:
-    "Talk to Stratwings in Siliguri about social media, SEO, ads, websites, branding, or video. Send a message, WhatsApp, call, or book a free 30-minute call.",
+    "Talk to Stratwings, a digital marketing agency in Siliguri. Tell us about your brand by form, WhatsApp or phone, or book a free 30-minute call.",
   path: "/contact",
 });
 
@@ -71,7 +71,7 @@ export default function ContactPage() {
           type: "ContactPage",
           name: "Contact Stratwings Siliguri",
           description:
-            "Start a brand film, commercial shoot, 3D CGI reel, or creative project with Stratwings.",
+            "Contact Stratwings in Siliguri about social media, SEO, ads, websites, branding or video.",
           path: "/contact",
         })}
       />
@@ -80,10 +80,10 @@ export default function ContactPage() {
         <div className="container-editorial flex flex-col-reverse gap-10 py-10 sm:py-14 lg:flex-row lg:gap-14 lg:py-16">
           <div className="w-full lg:w-[60%]">
             <h1 className="type-hero text-ink">
-              Drop us a message
+              Got a brand? Let&apos;s talk.
             </h1>
             <p data-gsap-hero-fade className="mt-3 text-base text-ink-secondary">
-              We reply within one business day.
+              Got a problem? Even better. We reply within one business day.
             </p>
             <div data-gsap-hero-fade className="mt-10">
               <Suspense fallback={<div className="h-[580px] rounded-[20px] bg-subtle" />}>
@@ -136,7 +136,7 @@ export default function ContactPage() {
           <div key={office.id} className="container-editorial">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h2 className="type-display-2 text-ink">Contact us</h2>
+                <h2 className="type-display-2 text-ink">Come say hi in Siliguri</h2>
                 <address className="mt-3 text-base leading-[1.6] text-ink-secondary not-italic">
                   {office.addressLine1}, {office.addressLine2}, {office.cityStateZip}
                 </address>
@@ -166,10 +166,10 @@ export default function ContactPage() {
         <div className="container-editorial">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="type-display-2 text-ink">Book a discovery call</h2>
+              <h2 className="type-display-2 text-ink">Rather just talk?</h2>
               <p className="mt-3 flex items-center gap-2.5 text-[15px] text-ink-secondary">
                 <Clock className="h-4 w-4 shrink-0 text-ink-muted" strokeWidth={1.75} aria-hidden="true" />
-                Free 30-minute strategy session — pick a slot below.
+                Book a free 30-minute call. Pick a slot, bring your questions.
               </p>
             </div>
             <div className="flex items-center gap-3.5">

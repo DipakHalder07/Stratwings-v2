@@ -89,7 +89,7 @@ export function buildOrganizationJsonLd() {
     description: SITE_CONFIG.description,
     foundingDate: String(SITE_CONFIG.foundedYear),
     founder: founders,
-    slogan: "Digital marketing and films for brands ready to soar.",
+    slogan: "Digital marketing people actually screenshot.",
     knowsAbout: [
       "Digital Marketing",
       ...SERVICES.map((service) => service.title),

@@ -23,10 +23,10 @@ export default function GlobalError({
         <div className="mx-auto max-w-xl text-center">
           <Badge variant="accentSoft">Unexpected Error</Badge>
           <h1 className="type-display-2 mt-4 text-ink">
-            Something hit turbulence on our end.
+            Bit of turbulence. That one&apos;s on us.
           </h1>
           <p className="type-lead mt-4 text-ink-secondary">
-            Try reloading this view or head back to the Stratwings homepage.
+            Try again, or head back home while we fix it.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Button type="button" variant="primary" size="lg" onClick={reset}>

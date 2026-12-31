@@ -13,25 +13,25 @@ import { buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 export const metadata = createPageMetadata({
   title: "Digital Marketing Services in Siliguri",
   description:
-    "Social media marketing, SEO, paid ads, websites, branding, content, email and WhatsApp marketing, and analytics from one team at Stratwings in Siliguri.",
+    "Digital marketing services in Siliguri: social media, SEO, paid ads, websites, branding, content, email, WhatsApp and analytics. One team, one plan.",
   path: "/services",
 });
 
 const WORK_RHYTHM = [
   {
     when: "Week 1",
-    title: "Audit, tracking and plan",
-    desc: "We fix your tracking, check local competitors, and agree on the one number that matters most to your business.",
+    title: "We get nosy",
+    desc: "We fix your tracking, check out your competitors and agree on the one number that matters most.",
   },
   {
     when: "Weeks 2 to 4",
-    title: "Production and launch",
-    desc: "Shoots, Reels, design, landing pages, and the first set of ads go live.",
+    title: "We get busy",
+    desc: "Shoots, Reels, design, landing pages and your first ads go live.",
   },
   {
     when: "Every month",
-    title: "Test, cut and scale",
-    desc: "We test new creative, stop what is not working, and move budget to what is. You get a plain-English report.",
+    title: "We get picky",
+    desc: "What works gets more budget. What doesn't gets dropped. You get a plain-English report.",
   },
 ];
 
@@ -47,9 +47,9 @@ export default async function ServicesOverviewPage() {
         ])}
       />
       <EditorialPageHero
-        lines={["Eight digital marketing services.", "One team in Siliguri."]}
+        lines={["Eight digital marketing services.", "One group chat."]}
         showHairline={false}
-        subtitle="Your strategist, designer, developer, ads manager, and film crew work under one roof, so every channel follows the same plan."
+        subtitle="Strategist, designer, developer, ads manager and film crew, all in one Siliguri studio. No passing the brief around."
         actions={
           <>
             <Button asChild variant="primary" size="md">
@@ -72,7 +72,7 @@ export default async function ServicesOverviewPage() {
 
       <section className="border-t border-line bg-white py-14 text-ink md:py-20">
         <div className="container-editorial">
-          <SectionHeading title="How the work runs each month." className="mb-8 md:mb-12" />
+          <SectionHeading title="First we listen. Then we move." className="mb-8 md:mb-12" />
           <ol data-gsap-stagger-group className="grid md:grid-cols-3 md:gap-10">
             {WORK_RHYTHM.map((phase) => (
               <li

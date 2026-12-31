@@ -129,8 +129,8 @@ export function ReelsShowcaseSection({ reels }: ReelsShowcaseSectionProps) {
     <section className="relative overflow-x-clip bg-white py-18 text-ink scroll-mt-20 md:py-24">
       <div className="container-editorial relative z-10">
         <SectionHeading
-          title="Reels built for retention, saves & bookings."
-          description="Shot and cut in-house across Siliguri and Kolkata. Tap any phone to watch."
+          title="You get three seconds. We make them count."
+          description="Reels shot and cut by our own crew in Siliguri and Kolkata. Tap a phone, we dare you to watch just one."
           tone="light"
           action={
             <div className="flex w-full items-center justify-between gap-5 md:w-auto md:justify-end">

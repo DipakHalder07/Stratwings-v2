@@ -20,7 +20,7 @@ import { ClientGallerySection } from "@/components/work/ClientGallerySection";
 export const metadata = createPageMetadata({
   title: "Culture & Studio Life",
   description:
-    "Explore Stratwings studio culture in Siliguri: Employee of the Month archive, new joiners, work anniversaries, and shoot behind-the-scenes.",
+    "Life at the Stratwings studio in Siliguri: Employee of the Month, new joiners, work anniversaries, party photos and behind the scenes from our shoots.",
   path: "/culture",
 });
 
@@ -80,8 +80,8 @@ export default async function CulturePage() {
         <EditorialPageHero
           className="relative z-[1] bg-transparent"
           showHairline={false}
-          lines={["High craft, fast feedback,", "and celebrating our people."]}
-          subtitle="Great work only comes from curious teams who enjoy building together. Here is how we recognize standout sprints, welcome new talent, and celebrate milestones at our Siliguri studio."
+          lines={["Serious about the work.", "Not so serious about us."]}
+          subtitle="Inside our Siliguri studio: the wins, the new faces, the cake."
           actions={
             <>
               <Button asChild variant="primary" size="md">
@@ -113,14 +113,14 @@ export default async function CulturePage() {
         />
       </div>
 
-      <ClientGallerySection title="Our 1 year party" images={ONE_YEAR_PARTY_GALLERY} />
+      <ClientGallerySection title="We turned one. There was cake." images={ONE_YEAR_PARTY_GALLERY} />
 
       {/* Employee of the Month archive (live from /data/monthly/*.json) */}
       <section className="bg-white pt-10 pb-16 md:pt-14 md:pb-20">
         <div className="container-editorial">
           <SectionHeading
             title="Employee of the Month"
-            description="The people who set new craft benchmarks at our Siliguri studio."
+            description="The ones who made the rest of us look slow."
             className="mb-8 lg:mb-10"
           />
 
@@ -164,15 +164,15 @@ export default async function CulturePage() {
           data-gsap-stagger-group
           className="container-editorial grid gap-5 lg:grid-cols-2 lg:gap-6"
         >
-          <MilestonePanel title="New Joiners" people={newJoiners} />
-          <MilestonePanel title="Work Anniversaries" people={anniversaries} />
+          <MilestonePanel title="New faces" people={newJoiners} />
+          <MilestonePanel title="Still here, still brilliant" people={anniversaries} />
         </div>
       </section>
 
       {/* Shoot gallery */}
       <ClientGallerySection
         title="On set and on location"
-        description="Frames from our productions. Select any photo to see it full size."
+        description="Behind the scenes from our shoots. Tap any photo to see it full size."
         images={OFFICE_AND_EVENT_GALLERY}
       />
     </GsapPageReveal>

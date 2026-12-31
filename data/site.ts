@@ -6,7 +6,7 @@ export const SITE_CONFIG = {
   descriptor: "Digital Marketing Agency in Siliguri",
   playfulFooterTagline: "Shot and cut in Siliguri. Built to make audiences stop scrolling and show up.",
   description:
-    "Stratwings is a full-service digital marketing agency in Siliguri for social media, SEO, paid ads, websites, branding, Reels, and brand films across India.",
+    "Stratwings is a digital marketing agency in Siliguri for social media, SEO, ads, websites and Reels. One team, zero boring posts. Book a call.",
   email: "contact@stratwings.com",
   phoneDisplay: "+91 85830 02501",
   phoneRaw: "+918583002501",

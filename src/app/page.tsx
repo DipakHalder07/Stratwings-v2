@@ -19,7 +19,7 @@ const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   title: {
-    absolute: `${SITE_CONFIG.name} | ${SITE_CONFIG.descriptor}`,
+    absolute: `${SITE_CONFIG.descriptor} | ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.description,
   alternates: {
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: `${SITE_CONFIG.name} | ${SITE_CONFIG.descriptor}`,
+    title: `${SITE_CONFIG.descriptor} | ${SITE_CONFIG.name}`,
     description: SITE_CONFIG.description,
     url: "/",
     type: "website",
@@ -57,13 +57,13 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: `${SITE_CONFIG.name} | ${SITE_CONFIG.descriptor}`,
+        alt: `${SITE_CONFIG.descriptor} | ${SITE_CONFIG.name}`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_CONFIG.name} | ${SITE_CONFIG.descriptor}`,
+    title: `${SITE_CONFIG.descriptor} | ${SITE_CONFIG.name}`,
     description: SITE_CONFIG.description,
     images: ["/opengraph-image"],
   },

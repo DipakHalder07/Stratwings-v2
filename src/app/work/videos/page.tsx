@@ -18,7 +18,7 @@ import {
 export const metadata = createPageMetadata({
   title: "Video & Reels Production Portfolio",
   description:
-    "Watch Stratwings's commercial hospitality films, 3D CGI launches, and high-retention 9:16 vertical Reels built for organic reach and bookings.",
+    "Watch brand films, 3D CGI and Instagram Reels made in-house by Stratwings in Siliguri for hotels, restaurants, jewellers and more. Snacks recommended.",
   path: "/work/videos",
 });
 
@@ -37,7 +37,7 @@ export default function VideosPortfolioPage() {
           type: "CollectionPage",
           name: "Video & Reels Production Portfolio",
           description:
-            "Commercial property films, 3D CGI launches, and high-retention 9:16 vertical Reels shot and graded by Stratwings.",
+            "Brand films, 3D CGI and vertical Reels shot and graded in-house by Stratwings.",
           path: "/work/videos",
         })}
       />
@@ -54,7 +54,7 @@ export default function VideosPortfolioPage() {
       <section className="container-editorial relative z-[1] flex flex-col items-start bg-white pt-10 pb-5 sm:pt-14 sm:pb-6">
         <div className="overflow-hidden">
           <h1 className="type-hero text-ink">
-            Videos.
+            Videos worth the data.
           </h1>
         </div>
       </section>

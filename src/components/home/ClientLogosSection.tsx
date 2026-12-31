@@ -119,7 +119,7 @@ export function ClientLogosSection({ logos }: ClientLogosSectionProps) {
     <section aria-label="Brands we work with" className="relative z-[1] bg-white pb-8 md:pb-12">
       <div className="container-editorial">
         <SectionHeading
-          title="Brands we work with."
+          title="Brands that let us have fun."
           action={
             <Link
               href="/work?type=casestudy"

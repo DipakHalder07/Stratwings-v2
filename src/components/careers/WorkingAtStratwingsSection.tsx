@@ -25,31 +25,31 @@ const CULTURE_CARDS: CultureCard[] = [
   {
     id: "work-that-ships",
     title: "Work that actually ships",
-    description: "Real campaigns, films, and websites for real clients.",
+    description: "Real campaigns for real clients. Nothing dies in a folder called final_v7.",
     icon: Rocket,
   },
   {
     id: "ownership-day-one",
     title: "Ownership from day one",
-    description: "Your ideas and your decisions, from the first week.",
+    description: "Good idea in week one? Great. It's yours, go make it.",
     icon: ShieldCheck,
   },
   {
     id: "growth-along-challenges",
-    title: "Growth along challenges",
-    description: "Ambitious projects, with a team that helps you learn.",
+    title: "Hard things, good company",
+    description: "Big projects, plus a team that helps you figure them out.",
     icon: TrendingUp,
   },
   {
     id: "clarity-and-respect",
-    title: "We value clarity and respect",
-    description: "Clear briefs, realistic timelines, and no chaos.",
+    title: "Clear briefs, kind people",
+    description: "Realistic timelines, respectful feedback, no chaos.",
     icon: MessageSquare,
   },
   {
     id: "flexibility-real-life",
-    title: "Flexibility that fits real life",
-    description: "We care about results, not rigid hours.",
+    title: "You have a life. We noticed.",
+    description: "Results over rigid hours.",
     icon: Clock,
   },
 ];
@@ -102,9 +102,9 @@ export function WorkingAtStratwingsSection() {
               id="working-at-stratwings-heading"
               className="type-display-2 text-ink"
             >
-              What working at{" "}
-              <span className="lg:block">Stratwings looks</span>{" "}
-              <span className="lg:block">like?</span>
+              So, what&apos;s it{" "}
+              <span className="lg:block">actually like</span>{" "}
+              <span className="lg:block">in here?</span>
             </h2>
           </div>
 
