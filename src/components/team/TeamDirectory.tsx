@@ -504,7 +504,7 @@ export function TeamDirectory({ members }: TeamDirectoryProps) {
                     loading="eager"
                     skeletonTone="light"
                     skeletonSize="md"
-                    sizes="(min-width: 768px) 45vw, 100vw"
+                    sizes="(min-width: 768px) 420px, 92vw"
                     className="object-cover object-top"
                   />
                 ) : (

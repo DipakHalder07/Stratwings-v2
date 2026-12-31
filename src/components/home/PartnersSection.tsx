@@ -82,12 +82,13 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
           }}
         >
           {repeatedPartners.map((partner, idx) => {
+            const isClone = idx < count || idx >= count * 2;
             const isActive = idx === virtualIndex;
 
             return (
               <li
                 key={`${partner.id}-${idx}`}
-                aria-hidden={!isActive || undefined}
+                aria-hidden={isClone || !isActive || undefined}
                 style={{ width: `${itemWidth}px` }}
                 className={cn(
                   "flex shrink-0 flex-col items-center gap-4 text-center",
@@ -98,9 +99,15 @@ export function PartnersSection({ partners }: PartnersSectionProps) {
                 <span className="flex h-16 items-center justify-center">
                   <PlatformLogo id={partner.id} />
                 </span>
-                <h3 className="font-display text-lg font-medium tracking-[-0.02em] text-ink xl:text-xl">
-                  {partner.name}
-                </h3>
+                {isClone ? (
+                  <p className="font-display text-lg font-medium tracking-[-0.02em] text-ink xl:text-xl">
+                    {partner.name}
+                  </p>
+                ) : (
+                  <h3 className="font-display text-lg font-medium tracking-[-0.02em] text-ink xl:text-xl">
+                    {partner.name}
+                  </h3>
+                )}
                 <p className="max-w-xs text-sm leading-relaxed text-ink">
                   {partner.description}
                 </p>

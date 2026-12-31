@@ -23,7 +23,7 @@ export function EditorialBanner({
   accentHex,
   photo,
   priority = false,
-  sizes = "(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw",
+  sizes = "(min-width: 1024px) 28vw, (min-width: 640px) 52vw, 55vw",
   className = "rounded-[12px]",
 }: EditorialBannerProps) {
   return (

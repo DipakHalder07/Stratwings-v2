@@ -108,7 +108,7 @@ export function ServicesShowcase({ services }: ServicesShowcaseProps) {
                   alt={service.coverImage.alt}
                   fill
                   loading={idx === 0 ? "eager" : "lazy"}
-                  sizes="(min-width: 1024px) 1px, (min-width: 768px) 50vw, 100vw"
+                  sizes="(min-width: 1024px) 1px, (min-width: 768px) 46vw, 92vw"
                   className="object-cover"
                 />
               </div>

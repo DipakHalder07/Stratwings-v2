@@ -111,10 +111,10 @@ export function BrandStatementSection() {
 
         {/* Right column: two-tier manifesto copy + pill CTA */}
         <div className="flex flex-col items-start gap-8 lg:gap-10">
-          <h3 data-gsap-words className="type-display-3 text-ink">
+          <p data-gsap-words className="type-display-3 text-ink">
             We’re marketers, designers, developers and filmmakers with one shared
             obsession: getting your brand noticed, then getting it booked.
-          </h3>
+          </p>
 
           <p data-gsap-reveal className="text-base font-medium leading-[1.4] text-[#838383]">
             Social media, SEO, paid ads, websites, branding and video, all from one

@@ -381,7 +381,11 @@ export function VideoPlayer({
             fetchPriority={priority ? "high" : "low"}
             onLoad={() => setPosterReady(true)}
             onError={() => setPosterReady(true)}
-            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 80vw, 1200px"
+            sizes={
+              cleanPhoneFrame
+                ? "280px"
+                : "(max-width: 768px) 94vw, (max-width: 1280px) 80vw, 1200px"
+            }
             className={cn(
               "relative z-[1] h-full w-full object-cover",
               cleanCinemaHero && "scale-[1.36]"

@@ -26,7 +26,7 @@ export function ClientGallerySection({
   if (images.length === 0) return null;
 
   return (
-    <section className={cn("bg-surface py-16 md:py-20", className)}>
+    <section className={cn("bg-canvas py-16 md:py-20", className)}>
       <div className="container-editorial">
         <SectionHeading
           title={title}

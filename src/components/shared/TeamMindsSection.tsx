@@ -27,36 +27,37 @@ interface MosaicColumn {
 const P: Record<string, MosaicPhoto> = {
   m01: { src: "/images/team/naman-agarwal.jpg", alt: "Naman Agarwal, CEO of Stratwings" },
   m02: { src: "/images/team/salas-barman.jpg", alt: "Salas Barman, Editor & Motion Designer at Stratwings" },
-  m03: { src: "/images/team/team-member-maroon-zip.jpg", alt: "Stratwings creative and studio team portrait" },
-  m04: { src: "/images/team/team-member-black-shirt.jpg", alt: "Stratwings creative and studio team portrait" },
-  m05: { src: "/images/team/team-member-crew-tee.jpg", alt: "Stratwings creative and studio team portrait" },
-  m06: { src: "/images/team/team-member-overshirt.jpg", alt: "Stratwings creative and studio team portrait" },
-  m07: { src: "/images/team/team-member-crossed-arms.jpg", alt: "Stratwings creative and studio team portrait" },
-  m08: { src: "/images/team/team-member-black-buttonup.jpg", alt: "Stratwings creative and studio team portrait" },
-  m09: { src: "/images/team/team-member-glasses.jpg", alt: "Stratwings creative and studio team portrait" },
-  m10: { src: "/images/team/team-member-blazer.jpg", alt: "Stratwings creative and studio team portrait" },
-  m11: { src: "/images/team/team-member-black-collar.jpg", alt: "Stratwings creative and studio team portrait" },
-  m12: { src: "/images/team/team-member-folded-tee.jpg", alt: "Stratwings creative and studio team portrait" },
-  m13: { src: "/images/team/team-member-embroidered-kurti.jpg", alt: "Stratwings creative and studio team portrait" },
-  m14: { src: "/images/team/dipak-halder.jpg", alt: "Stratwings creative and studio team portrait" },
-  m15: { src: "/images/team/team-member-charcoal-blazer.jpg", alt: "Stratwings creative and studio team portrait" },
-  m16: { src: "/images/team/team-member-striped-kurta.jpg", alt: "Stratwings creative and studio team portrait" },
-  m17: { src: "/images/team/team-member-performance-ai.jpg", alt: "Stratwings creative and studio team portrait" },
-  m18: { src: "/images/team/team-member-dark-blazer.jpg", alt: "Stratwings creative and studio team portrait" },
-  m19: { src: "/images/team/team-member-knit-polo.jpg", alt: "Stratwings creative and studio team portrait" },
-  m20: { src: "/images/team/team-member-collared-shirt.jpg", alt: "Stratwings creative and studio team portrait" },
-  m21: { src: "/images/team/team-member-navy-polo.jpg", alt: "Stratwings creative and studio team portrait" },
-  m22: { src: "/images/team/team-member-lavender-kurti.jpg", alt: "Stratwings creative and studio team portrait" },
+  m03: { src: "/images/team/team-member-maroon-zip.jpg", alt: "Alankrita Biswas, Graphic Designer at Stratwings" },
+  m04: { src: "/images/team/team-member-black-shirt.jpg", alt: "Pragati Agarwal, Manager at Stratwings" },
+  m05: { src: "/images/team/team-member-crew-tee.jpg", alt: "Ashu Banerjee, Video Editor at Stratwings" },
+  m06: { src: "/images/team/team-member-overshirt.jpg", alt: "Paresh Sarkar, Video Editor at Stratwings" },
+  m07: { src: "/images/team/team-member-crossed-arms.jpg", alt: "Prince Agarwal, Video Editor at Stratwings" },
+  m08: { src: "/images/team/team-member-black-buttonup.jpg", alt: "Anit Basak, Video Editor at Stratwings" },
+  m09: { src: "/images/team/team-member-glasses.jpg", alt: "Ritika Bindal, Brand Manager at Stratwings" },
+  m10: { src: "/images/team/team-member-blazer.jpg", alt: "Saheli Karmakar, Brand Manager at Stratwings" },
+  m11: { src: "/images/team/ayusman-goswami.jpg", alt: "Ayusman Goswami, CTO of Stratwings" },
+  m12: { src: "/images/team/team-member-collared-shirt.jpg", alt: "Anindya De, Video Editor at Stratwings" },
+  m13: { src: "/images/team/team-member-embroidered-kurti.jpg", alt: "Ankita Choubey, Brand Manager at Stratwings" },
+  m14: { src: "/images/team/dipak-halder.jpg", alt: "Dipak Halder, Web Developer at Stratwings" },
+  m15: { src: "/images/team/team-member-charcoal-blazer.jpg", alt: "Gunjan Maheshwari, Brand Manager at Stratwings" },
+  m16: { src: "/images/team/team-member-striped-kurta.jpg", alt: "Shrinjoy Das, Video Editor at Stratwings" },
+  m17: { src: "/images/team/team-member-performance-ai.jpg", alt: "Binay Kedia, Performance Marketer & AI Specialist at Stratwings" },
+  m18: { src: "/images/team/team-member-dark-blazer.jpg", alt: "Abhijit Deb, Video Editor at Stratwings" },
+  m19: { src: "/images/team/team-member-knit-polo.jpg", alt: "Rajan Das, Video Editor at Stratwings" },
+  m20: { src: "/images/team/team-member-collared-shirt.jpg", alt: "Anindya De, Video Editor at Stratwings" },
+  m21: { src: "/images/team/team-member-navy-polo.jpg", alt: "Namrata Choubey, Brand Manager at Stratwings" },
+  m22: { src: "/images/team/team-member-lavender-kurti.jpg", alt: "Khushi Singhania, Brand Manager at Stratwings" },
 };
 
-const ALL_PORTRAITS: MosaicPhoto[] = Object.values(P);
+const ALL_PORTRAITS: MosaicPhoto[] = Array.from(
+  new Map(Object.values(P).map((photo) => [photo.src, photo])).values()
+);
 
 /**
  * 7-column staggered portrait arch top-to-bottom:
  * - Top edge: Col 1 & 7 open with full rounded top portraits; Col 2..6 open with staggered upward-fading ghost tiles.
- * - Mid arch: Cradles centered "The minds behind the work" + subtitle + "Schedule a call" CTA.
- * - Bottom wings: Col 1, Col 2, Col 6, and Col 7 extend smoothly below the CTA before feathering to white.
- * - Every portrait tile autonomously runs staggered 3D Y-axis flips cycling cleanly through all 20 team faces.
+ * - Mid arch: Cradles a single centered "The minds behind the work" heading + subtitle + "Schedule a call" CTA.
+ * - Bottom wings: Col 1, Col 2, Col 6, and Col 7 extend smoothly below the CTA before feathering out.
  */
 const DESKTOP_COLUMNS: MosaicColumn[] = [
   {
@@ -109,7 +110,7 @@ const DESKTOP_COLUMNS: MosaicColumn[] = [
     parity: "odd",
     tiles: [
       { kind: "ghost", direction: "up" },
-      { kind: "photo", sequence: [P.m20, P.m11, P.m14], flipDelayMs: 2200, flipIntervalMs: 5200 },
+      { kind: "photo", sequence: [P.m11, P.m20, P.m14], flipDelayMs: 2200, flipIntervalMs: 5200 },
       { kind: "ghost", direction: "down", subtle: true },
     ],
   },
@@ -194,18 +195,6 @@ const TABLET_COLUMNS: MosaicColumn[] = [
   },
 ];
 
-const MOBILE_TILES: Array<{ sequence: MosaicPhoto[]; flipDelayMs: number; flipIntervalMs: number }> = [
-  { sequence: [P.m21, P.m02, P.m17], flipDelayMs: 1600, flipIntervalMs: 5400 },
-  { sequence: [P.m14, P.m22, P.m18], flipDelayMs: 2600, flipIntervalMs: 5800 },
-  { sequence: [P.m15, P.m08, P.m19], flipDelayMs: 3600, flipIntervalMs: 6100 },
-  { sequence: [P.m01, P.m16, P.m10], flipDelayMs: 2100, flipIntervalMs: 5600 },
-  { sequence: [P.m04, P.m20, P.m07], flipDelayMs: 3100, flipIntervalMs: 5900 },
-  { sequence: [P.m11, P.m12, P.m03], flipDelayMs: 4100, flipIntervalMs: 6200 },
-  { sequence: [P.m05, P.m09, P.m13], flipDelayMs: 1900, flipIntervalMs: 5500 },
-  { sequence: [P.m06, P.m15, P.m21], flipDelayMs: 2900, flipIntervalMs: 6000 },
-  { sequence: [P.m13, P.m01, P.m14], flipDelayMs: 3900, flipIntervalMs: 6300 },
-];
-
 interface TeamMindsSectionProps {
   headingTag?: "h1" | "h2";
   className?: string;
@@ -213,9 +202,7 @@ interface TeamMindsSectionProps {
 
 /**
  * Autonomous 3D flip portrait card (perspective + rotateY 180deg increments).
- * Coordinates with sibling tiles via `claimNextPortrait` so the same team member
- * never appears in two places at the same time.
- * Respects prefers-reduced-motion and performs zero movement/scaling on hover.
+ * Back face and non-primary decorative duplicates use empty alt text and aria-hidden.
  */
 function FlipPortraitTile({
   tileId,
@@ -223,6 +210,7 @@ function FlipPortraitTile({
   flipDelayMs,
   flipIntervalMs,
   sizes,
+  decorative = false,
   claimNextPortrait,
 }: {
   tileId: string;
@@ -230,6 +218,7 @@ function FlipPortraitTile({
   flipDelayMs: number;
   flipIntervalMs: number;
   sizes: string;
+  decorative?: boolean;
   claimNextPortrait: (
     tileId: string,
     preferred: MosaicPhoto[],
@@ -295,22 +284,25 @@ function FlipPortraitTile({
         <div className="absolute inset-0 overflow-hidden rounded-[10px] bg-[#F4F4F6] [backface-visibility:hidden]">
           <Image
             src={frontPhoto.src}
-            alt={frontPhoto.alt}
+            alt={decorative ? "" : frontPhoto.alt}
             fill
-            loading="eager"
+            loading="lazy"
             fetchPriority="low"
             sizes={sizes}
             className="object-cover object-top"
           />
         </div>
 
-        {/* Back Face */}
-        <div className="absolute inset-0 overflow-hidden rounded-[10px] bg-[#F4F4F6] [backface-visibility:hidden] [transform:rotateY(180deg)]">
+        {/* Back Face (decorative flip buffer) */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 overflow-hidden rounded-[10px] bg-[#F4F4F6] [backface-visibility:hidden] [transform:rotateY(180deg)]"
+        >
           <Image
             src={backPhoto.src}
-            alt={backPhoto.alt}
+            alt=""
             fill
-            loading="eager"
+            loading="lazy"
             fetchPriority="low"
             sizes={sizes}
             className="object-cover object-top"
@@ -351,7 +343,7 @@ export function TeamMindsSection({
   const Heading = headingTag;
   const prefersReducedMotion = Boolean(useReducedMotion());
 
-  // Tracks active portrait src per tileId (scoped by d:/t:/m:) so no face appears twice at once
+  // Tracks active portrait src per tileId (scoped by d:/t:) so no face appears twice at once
   const activePortraitsRef = React.useRef<Map<string, string> | null>(null);
   if (activePortraitsRef.current === null) {
     const initial = new Map<string, string>();
@@ -368,9 +360,6 @@ export function TeamMindsSection({
           initial.set(`t:${col.id}-${idx}`, tile.sequence[0].src);
         }
       });
-    });
-    MOBILE_TILES.forEach((tile, idx) => {
-      initial.set(`m:mob-${idx}`, tile.sequence[0].src);
     });
     activePortraitsRef.current = initial;
   }
@@ -450,144 +439,120 @@ export function TeamMindsSection({
   return (
     <section
       ref={sectionRef}
-      aria-label="The minds behind the work"
+      aria-labelledby="team-minds-heading"
       className={cn("relative overflow-hidden bg-white py-14 md:py-0", className)}
     >
-      {/* Desktop (>=1024px): 7-Column Staggered Mosaic with Bottom Wings */}
-      <div className="container-editorial relative hidden lg:block lg:pb-12 xl:pb-16">
-        <div
-          style={{ gridTemplateColumns: "repeat(7, minmax(0, 1fr))" }}
-          className="grid gap-3 xl:gap-3.5"
-        >
-          {DESKTOP_COLUMNS.map((col) => (
-            <div
-              key={col.id}
-              data-minds-col={col.parity}
-              className={cn(
-                "flex flex-col gap-3 xl:gap-3.5 will-change-transform",
-                col.offsetClass
-              )}
+      <div className="container-editorial relative lg:pb-12 xl:pb-16">
+        {/* Single Semantic Heading, Copy & CTA (stacked on mobile, centered over arch on md/lg) */}
+        <div className="relative z-20 max-w-[460px] md:pointer-events-none md:absolute md:inset-x-0 md:bottom-14 md:mx-auto md:flex md:max-w-[430px] md:flex-col md:items-center md:px-6 md:text-center lg:bottom-auto lg:top-[56%] lg:max-w-[460px] lg:-translate-y-1/2 lg:px-4 xl:top-[55%] xl:max-w-[540px]">
+          <Heading id="team-minds-heading" className="type-display-2 text-ink">
+            The minds behind{" "}
+            <br />
+            the work
+          </Heading>
+          <p className="mt-3 text-[14.5px] leading-[1.5] text-[#71717A] md:mt-3.5 md:text-[15px] md:leading-[1.55] lg:mt-4 lg:max-w-[460px] xl:text-[17px]">
+            A crew of directors, cinematographers, editors and strategists bringing
+            brand stories from first concept to final cut.
+          </p>
+          <div className="mt-5 md:pointer-events-auto md:mt-6 lg:mt-7">
+            <Button
+              type="button"
+              variant="primary"
+              size="md"
+              {...CAL_POPUP_ATTRS}
+              className="w-full md:w-auto"
             >
-              {col.tiles.map((tile, idx) =>
-                tile.kind === "photo" ? (
-                  <FlipPortraitTile
-                    key={`${col.id}-${idx}`}
-                    tileId={`d:${col.id}-${idx}`}
-                    sequence={tile.sequence}
-                    flipDelayMs={tile.flipDelayMs}
-                    flipIntervalMs={tile.flipIntervalMs}
-                    sizes="(min-width: 1280px) 15vw, 15vw"
-                    claimNextPortrait={claimNextPortrait}
-                  />
-                ) : (
-                  <GhostTile
-                    key={`${col.id}-${idx}`}
-                    direction={tile.direction}
-                    subtle={tile.subtle}
-                  />
-                )
-              )}
-            </div>
-          ))}
+              Schedule a call
+            </Button>
+          </div>
         </div>
 
-        {/* Soft top feather dissolving top ghost tiles & edge portraits smoothly */}
+        {/* Desktop (>=1024px): Primary 7-Column Staggered Mosaic */}
+        <div className="relative hidden lg:block">
+          <div
+            style={{ gridTemplateColumns: "repeat(7, minmax(0, 1fr))" }}
+            className="grid gap-3 xl:gap-3.5"
+          >
+            {DESKTOP_COLUMNS.map((col) => (
+              <div
+                key={col.id}
+                data-minds-col={col.parity}
+                className={cn(
+                  "flex flex-col gap-3 xl:gap-3.5 will-change-transform",
+                  col.offsetClass
+                )}
+              >
+                {col.tiles.map((tile, idx) =>
+                  tile.kind === "photo" ? (
+                    <FlipPortraitTile
+                      key={`${col.id}-${idx}`}
+                      tileId={`d:${col.id}-${idx}`}
+                      sequence={tile.sequence}
+                      flipDelayMs={tile.flipDelayMs}
+                      flipIntervalMs={tile.flipIntervalMs}
+                      sizes="(min-width: 1280px) 185px, (min-width: 1024px) 14vw, 1px"
+                      claimNextPortrait={claimNextPortrait}
+                    />
+                  ) : (
+                    <GhostTile
+                      key={`${col.id}-${idx}`}
+                      direction={tile.direction}
+                      subtle={tile.subtle}
+                    />
+                  )
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28 bg-gradient-to-b from-white via-white/70 to-transparent dark:from-[#07090F] dark:via-[#07090F]/75"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-white via-white/80 to-transparent dark:from-[#07090F] dark:via-[#07090F]/85"
+          />
+        </div>
+
+        {/* Tablet (768px..1023px): Decorative duplicate responsive arch */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28 bg-gradient-to-b from-white via-white/70 to-transparent dark:from-[#07090F] dark:via-[#07090F]/75"
-        />
+          className="relative hidden h-[700px] md:block lg:hidden"
+        >
+          <div className="grid grid-cols-5 gap-3">
+            {TABLET_COLUMNS.map((col) => (
+              <div key={col.id} className={cn("flex flex-col gap-3", col.offsetClass)}>
+                {col.tiles.map((tile, idx) =>
+                  tile.kind === "photo" ? (
+                    <FlipPortraitTile
+                      key={`${col.id}-${idx}`}
+                      tileId={`t:${col.id}-${idx}`}
+                      sequence={tile.sequence}
+                      flipDelayMs={tile.flipDelayMs}
+                      flipIntervalMs={tile.flipIntervalMs}
+                      sizes="(min-width: 768px) 18vw, 1px"
+                      decorative
+                      claimNextPortrait={claimNextPortrait}
+                    />
+                  ) : (
+                    <GhostTile
+                      key={`${col.id}-${idx}`}
+                      direction={tile.direction}
+                      subtle={tile.subtle}
+                    />
+                  )
+                )}
+              </div>
+            ))}
+          </div>
 
-        {/* Subtle bottom feather over bottom edge while keeping Col 1/2/6/7 portraits crisp */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-white via-white/80 to-transparent dark:from-[#07090F] dark:via-[#07090F]/85"
-        />
-
-        {/* Centered Headline, Subtitle & Primary Schedule CTA cradled between top arch & bottom wings */}
-        <div className="absolute inset-x-0 top-[56%] z-20 mx-auto flex max-w-[460px] -translate-y-1/2 flex-col items-center px-4 text-center xl:top-[55%] xl:max-w-[540px]">
-          <Heading className="type-display-2 text-ink">
-            The minds behind
-            <br />
-            the work
-          </Heading>
-          <p className="mt-4 max-w-[460px] text-[15px] leading-[1.55] text-[#71717A] xl:text-[17px]">
-            A crew of directors, cinematographers, editors and strategists bringing
-            brand stories from first concept to final cut.
-          </p>
-          <Button type="button" variant="primary" size="md" {...CAL_POPUP_ATTRS} className="mt-7">
-            Schedule a call
-          </Button>
-        </div>
-      </div>
-
-      {/* Tablet (768px..1023px): Symmetrical 5-Column Staggered Arch with 3D Flips */}
-      <div className="container-editorial relative hidden h-[700px] md:block lg:hidden">
-        <div className="grid grid-cols-5 gap-3">
-          {TABLET_COLUMNS.map((col) => (
-            <div key={col.id} className={cn("flex flex-col gap-3", col.offsetClass)}>
-              {col.tiles.map((tile, idx) =>
-                tile.kind === "photo" ? (
-                  <FlipPortraitTile
-                    key={`${col.id}-${idx}`}
-                    tileId={`t:${col.id}-${idx}`}
-                    sequence={tile.sequence}
-                    flipDelayMs={tile.flipDelayMs}
-                    flipIntervalMs={tile.flipIntervalMs}
-                    sizes="20vw"
-                    claimNextPortrait={claimNextPortrait}
-                  />
-                ) : (
-                  <GhostTile
-                    key={`${col.id}-${idx}`}
-                    direction={tile.direction}
-                    subtle={tile.subtle}
-                  />
-                )
-              )}
-            </div>
-          ))}
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-24 bg-gradient-to-b from-white via-white/70 to-transparent dark:from-[#07090F] dark:via-[#07090F]/75" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-white via-white/85 to-transparent dark:from-[#07090F] dark:via-[#07090F]/85" />
         </div>
 
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-24 bg-gradient-to-b from-white via-white/70 to-transparent dark:from-[#07090F] dark:via-[#07090F]/75"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-t from-white via-white/85 to-transparent dark:from-[#07090F] dark:via-[#07090F]/85"
-        />
-
-        <div className="absolute inset-x-0 bottom-14 z-20 mx-auto flex max-w-[430px] flex-col items-center px-6 text-center">
-          <Heading className="type-display-2 text-ink">
-            The minds behind
-            <br />
-            the work
-          </Heading>
-          <p className="mt-3.5 text-[15px] leading-[1.55] text-[#71717A]">
-            A crew of directors, cinematographers, editors and strategists bringing
-            brand stories from first concept to final cut.
-          </p>
-          <Button type="button" variant="primary" size="md" {...CAL_POPUP_ATTRS} className="mt-6">
-            Schedule a call
-          </Button>
-        </div>
-      </div>
-
-      {/* Mobile (<768px): Top Copy + 3-Col Staggered Portrait Wall */}
-      <div className="container-editorial md:hidden">
-        <div className="max-w-[460px]">
-          <Heading className="type-display-2 text-ink">
-            The minds behind
-            <br />
-            the work
-          </Heading>
-          <p className="mt-3 text-[14.5px] leading-[1.5] text-[#71717A]">
-            A crew of directors, cinematographers, editors and strategists bringing
-            brand stories from first concept to final cut.
-          </p>
-        </div>
-
-        <div className="relative mt-6 h-[430px] overflow-hidden">
+        {/* Mobile (<768px): Decorative duplicate responsive 3-Col Staggered Portrait Wall */}
+        <div aria-hidden="true" className="relative mt-6 h-[430px] overflow-hidden md:hidden">
           <div className="grid grid-cols-3 gap-2.5">
             {[
               { dir: "down" as const, items: [P.m01, P.m04, P.m07, P.m10, P.m13] },
@@ -605,7 +570,11 @@ export function TeamMindsSection({
                   className="flex flex-col will-change-transform"
                 >
                   {[0, 1].map((dup) => (
-                    <div key={dup} className="flex flex-col gap-2.5 pb-2.5">
+                    <div
+                      key={dup}
+                      aria-hidden={dup === 1 || undefined}
+                      className="flex flex-col gap-2.5 pb-2.5"
+                    >
                       {col.items.map((photo, pIdx) => (
                         <div
                           key={`${colIdx}-${dup}-${pIdx}`}
@@ -613,11 +582,11 @@ export function TeamMindsSection({
                         >
                           <Image
                             src={photo.src}
-                            alt={dup === 0 ? photo.alt : ""}
+                            alt=""
                             fill
-                            loading="eager"
+                            loading="lazy"
                             fetchPriority="low"
-                            sizes="33vw"
+                            sizes="(max-width: 767px) 31vw, 1px"
                             className="object-cover object-top"
                           />
                         </div>
@@ -629,21 +598,8 @@ export function TeamMindsSection({
             ))}
           </div>
 
-          {/* Seamless top & bottom feathering with -1px overlap to prevent 1px seams */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-px inset-x-0 z-10 h-20 bg-gradient-to-b from-white via-white/85 to-transparent dark:from-[#07090F] dark:via-[#07090F]/85"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-px inset-x-0 z-10 h-20 bg-gradient-to-t from-white via-white/90 to-transparent dark:from-[#07090F] dark:via-[#07090F]/90"
-          />
-        </div>
-
-        <div className="relative z-10 mt-6">
-          <Button type="button" variant="primary" size="md" {...CAL_POPUP_ATTRS} className="w-full">
-            Schedule a call
-          </Button>
+          <div className="pointer-events-none absolute -top-px inset-x-0 z-10 h-20 bg-gradient-to-b from-white via-white/85 to-transparent dark:from-[#07090F] dark:via-[#07090F]/85" />
+          <div className="pointer-events-none absolute -bottom-px inset-x-0 z-10 h-20 bg-gradient-to-t from-white via-white/90 to-transparent dark:from-[#07090F] dark:via-[#07090F]/90" />
         </div>
       </div>
     </section>

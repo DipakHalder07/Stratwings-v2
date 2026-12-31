@@ -214,7 +214,7 @@ export function CaseStudyBanner({ client, priority = false }: CaseStudyBannerPro
               fill
               priority={priority}
               loading={priority ? "eager" : "lazy"}
-              sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw"
+              sizes="(min-width: 1024px) 22vw, (min-width: 640px) 28vw, 55vw"
               className="object-cover"
               style={{ objectPosition: art?.photo?.position }}
             />

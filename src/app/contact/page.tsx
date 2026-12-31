@@ -121,7 +121,7 @@ export default function ContactPage() {
                   alt={photo.alt}
                   fill
                   loading={idx === 0 ? "eager" : "lazy"}
-                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  sizes={idx === 0 ? "(min-width: 1024px) 40vw, 92vw" : "(min-width: 1024px) 40vw, 1px"}
                   className="object-cover"
                 />
               </div>

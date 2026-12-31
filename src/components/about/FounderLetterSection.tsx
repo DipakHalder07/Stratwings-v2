@@ -129,7 +129,7 @@ export function FounderLetterSection() {
           alt=""
           fill
           loading="eager"
-          sizes="100vw"
+          sizes="(min-width: 768px) 100vw, 1px"
           className="object-cover object-center opacity-[0.6] mix-blend-multiply dark:invert dark:opacity-[0.16] dark:mix-blend-screen"
         />
       </div>
