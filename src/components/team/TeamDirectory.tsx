@@ -14,6 +14,7 @@ interface TeamDirectoryProps {
 
 const DEV_MEMBER_ID = "dipak-halder";
 const SITE_LIKED_STORAGE_KEY = "sw_site_liked_v1";
+const BURST_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315];
 
 function LinkedInBadgeIcon() {
   return (
@@ -28,31 +29,46 @@ function LinkedInBadgeIcon() {
   );
 }
 
-interface DevFeedbackBoxProps {
+interface DevFeedbackActionsProps {
   liked: boolean;
   likeCount: number;
   commentCount: number;
   liking: boolean;
   onToggleLike: () => void;
   onCommentSubmitted: (newCount: number) => void;
-  variant: "card" | "dialog";
 }
 
-function DevFeedbackBox({
+function DevFeedbackActions({
   liked,
   likeCount,
   commentCount,
   liking,
   onToggleLike,
   onCommentSubmitted,
-  variant,
-}: DevFeedbackBoxProps) {
+}: DevFeedbackActionsProps) {
   const [commentOpen, setCommentOpen] = React.useState(false);
   const [visitorName, setVisitorName] = React.useState("");
   const [commentText, setCommentText] = React.useState("");
   const [submitting, setSubmitting] = React.useState(false);
   const [feedbackError, setFeedbackError] = React.useState("");
   const [submittedNotice, setSubmittedNotice] = React.useState(false);
+  const [bursting, setBursting] = React.useState(false);
+  const burstTimerRef = React.useRef<number | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (burstTimerRef.current) window.clearTimeout(burstTimerRef.current);
+    };
+  }, []);
+
+  const handleLikeClick = () => {
+    if (!liked) {
+      setBursting(true);
+      if (burstTimerRef.current) window.clearTimeout(burstTimerRef.current);
+      burstTimerRef.current = window.setTimeout(() => setBursting(false), 680);
+    }
+    onToggleLike();
+  };
 
   const handleCommentSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -101,74 +117,127 @@ function DevFeedbackBox({
     }
   };
 
-  const isDialog = variant === "dialog";
-
   return (
-    <div
-      className={
-        isDialog
-          ? "mt-6 rounded-[14px] border border-black/10 bg-[#F8F9FB] p-4 dark:border-white/12 dark:bg-white/[0.04]"
-          : "mt-3 rounded-[12px] border border-black/10 bg-[#F8F9FB] p-3 dark:border-white/12 dark:bg-white/[0.04]"
-      }
-    >
-      <p
-        className={
-          isDialog
-            ? "text-[13.5px] leading-relaxed text-[#3F3F46] dark:text-white/75"
-            : "text-[12px] leading-[1.45] text-[#555555] dark:text-white/70"
-        }
-      >
-        If you like this website, drop a like — or tap the comment icon to share feedback.
-      </p>
-
-      <div className="mt-2.5 flex items-center gap-2">
+    <div className="mt-5 border-t border-black/10 pt-5 dark:border-white/10">
+      <div className="flex flex-wrap items-center gap-3">
+        {/* Big Modern Animated Like Button (Stratwings logo-corner silhouette + liquid wave / burst) */}
         <button
           type="button"
-          onClick={onToggleLike}
+          onClick={handleLikeClick}
           disabled={liking}
           aria-pressed={liked}
           aria-label={liked ? "Unlike this website" : "Like this website"}
-          className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs font-semibold ${
+          className={`relative inline-flex h-[52px] cursor-pointer items-center justify-center gap-2.5 overflow-hidden rounded-tl-[20px] rounded-tr-[5px] rounded-br-[20px] rounded-bl-[5px] px-7 font-display text-[15px] font-semibold tracking-[-0.01em] select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2257EB] disabled:opacity-60 ${
             liked
-              ? "border-[#FF3B6B]/40 bg-[#FF3B6B]/10 text-[#E11D48] dark:border-[#FF3B6B]/50 dark:bg-[#FF3B6B]/15 dark:text-[#FF5C85]"
-              : "border-black/15 bg-white text-[#0E0E11] hover:border-black/35 dark:border-white/15 dark:bg-white/[0.06] dark:text-white dark:hover:border-white/35"
+              ? "border border-[#FF3B6B]/50 bg-gradient-to-r from-[#E11D48] via-[#FF3B6B] to-[#FB7185] text-white shadow-[0_12px_28px_-10px_rgba(255,59,107,0.65)]"
+              : "sw-btn-liquid border border-[#2257EB]/30 bg-white text-[#0E172A] hover:border-[#2257EB]/60 dark:border-[#3B82F6]/45 dark:bg-[#131B2E] dark:text-white dark:hover:border-[#60A5FA]"
           }`}
         >
-          <Heart
-            className={`h-3.5 w-3.5 ${liked ? "fill-[#FF3B6B] text-[#FF3B6B]" : ""}`}
-            aria-hidden="true"
-          />
-          <span className="tabular-nums">{likeCount > 0 ? likeCount : "Like"}</span>
+          {!liked ? (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+            >
+              <span className="sw-liquid-fill absolute inset-0 bg-gradient-to-t from-[#BFDBFE] via-[#DBEAFE] to-[#EFF6FF] text-[#EFF6FF] dark:from-[#1D4ED8] dark:via-[#2563EB] dark:to-[#3B82F6] dark:text-[#3B82F6]">
+                <svg
+                  viewBox="0 0 240 24"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  className="sw-liquid-wave absolute -top-5 left-0 h-6 w-[200%]"
+                >
+                  <path
+                    d="M0 12C20 2 40 2 60 12s40 10 60 0 40-10 60 0 40 10 60 0v12H0Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </span>
+            </span>
+          ) : null}
+
+          <span className="relative z-10 inline-flex items-center gap-2.5">
+            <span className="relative inline-flex items-center justify-center">
+              {BURST_ANGLES.map((angle) => (
+                <span
+                  key={angle}
+                  aria-hidden="true"
+                  className={`sw-dev-spark ${bursting ? "is-burst" : ""}`}
+                  style={{ "--a": `${angle}deg` } as React.CSSProperties}
+                />
+              ))}
+              <Heart
+                className={`h-5 w-5 ${
+                  liked
+                    ? "sw-dev-heart-pop fill-white text-white"
+                    : "text-[#FF3B6B]"
+                }`}
+                aria-hidden="true"
+              />
+            </span>
+            <span>{liked ? "Liked this site" : "Like this site"}</span>
+            {likeCount > 0 ? (
+              <span
+                className={`inline-flex min-w-[26px] items-center justify-center rounded-full px-2 py-0.5 text-xs font-bold tabular-nums ${
+                  liked
+                    ? "bg-white/25 text-white"
+                    : "bg-[#2257EB]/10 text-[#2257EB] dark:bg-white/15 dark:text-white"
+                }`}
+              >
+                {likeCount}
+              </span>
+            ) : null}
+          </span>
         </button>
 
-        <button
-          type="button"
-          onClick={() => {
-            setCommentOpen((prev) => !prev);
-            setFeedbackError("");
-          }}
-          aria-expanded={commentOpen}
-          aria-label={commentOpen ? "Hide feedback comment input" : "Add feedback comment"}
-          className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium ${
-            commentOpen
-              ? "border-[#2257EB] bg-[#2257EB] text-white"
-              : "border-black/15 bg-white text-[#0E0E11] hover:border-black/35 dark:border-white/15 dark:bg-white/[0.06] dark:text-white dark:hover:border-white/35"
-          }`}
-        >
-          <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-          {commentCount > 0 ? <span className="tabular-nums">{commentCount}</span> : null}
-        </button>
+        {/* Icon-Only Feedback Trigger with Modern Hover Tooltip */}
+        <div className="sw-dev-tip-wrap relative inline-flex">
+          <span
+            role="tooltip"
+            className="sw-dev-tooltip absolute bottom-full left-1/2 z-20 mb-2.5 whitespace-nowrap rounded-full bg-[#0E172A] px-3.5 py-1.5 font-display text-xs font-medium text-white shadow-[0_12px_28px_-8px_rgba(14,23,42,0.5)] dark:bg-white dark:text-[#0E172A]"
+          >
+            {commentOpen ? "Close feedback" : "Any feedback?"}
+            <span
+              aria-hidden="true"
+              className="absolute left-1/2 top-full -mt-1 h-2 w-2 -translate-x-1/2 rotate-45 bg-[#0E172A] dark:bg-white"
+            />
+          </span>
+
+          <button
+            type="button"
+            onClick={() => {
+              setCommentOpen((prev) => !prev);
+              setFeedbackError("");
+            }}
+            aria-expanded={commentOpen}
+            aria-label={commentOpen ? "Close feedback comment input" : "Any feedback? Add a comment"}
+            className={`relative inline-flex h-[52px] w-[52px] cursor-pointer items-center justify-center rounded-tl-[18px] rounded-tr-[5px] rounded-br-[18px] rounded-bl-[5px] border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2257EB] ${
+              commentOpen
+                ? "border-[#2257EB] bg-[#2257EB] text-white"
+                : "border-black/15 bg-[#F8F9FB] text-[#0E0E11] hover:border-[#2257EB]/50 hover:text-[#2257EB] dark:border-white/15 dark:bg-white/[0.06] dark:text-white dark:hover:border-[#60A5FA]/60 dark:hover:text-[#60A5FA]"
+            }`}
+          >
+            <MessageCircle className="h-5 w-5" aria-hidden="true" />
+            {commentCount > 0 ? (
+              <span className="absolute -right-1.5 -top-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#2257EB] px-1 text-[10px] font-bold tabular-nums text-white ring-2 ring-white dark:ring-[#0D1322]">
+                {commentCount}
+              </span>
+            ) : null}
+          </button>
+        </div>
 
         {submittedNotice ? (
-          <span className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[#15803D] dark:text-[#4ADE80]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#16A34A]/10 px-3 py-1.5 text-xs font-semibold text-[#15803D] dark:bg-[#4ADE80]/15 dark:text-[#4ADE80]">
             <Check className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Thanks!</span>
+            <span>Thanks for your feedback!</span>
           </span>
         ) : null}
       </div>
 
+      {/* Expandable Modern Feedback Comment Box */}
       {commentOpen ? (
-        <form onSubmit={handleCommentSubmit} className="mt-3 space-y-2">
+        <form
+          onSubmit={handleCommentSubmit}
+          className="mt-4 space-y-3 rounded-[16px] border border-black/10 bg-[#F8F9FB] p-4 dark:border-white/12 dark:bg-white/[0.04]"
+        >
           <input
             type="text"
             value={visitorName}
@@ -176,34 +245,39 @@ function DevFeedbackBox({
             maxLength={80}
             placeholder="Your name (optional)"
             aria-label="Your name (optional)"
-            className="w-full rounded-[8px] border border-black/15 bg-white px-2.5 py-1.5 text-xs text-black placeholder:text-black/45 focus:border-[#2257EB] focus:outline-none dark:border-white/15 dark:bg-[#0D1322] dark:text-white dark:placeholder:text-white/40"
+            className="w-full rounded-[10px] border border-black/12 bg-white px-3.5 py-2 text-sm text-black placeholder:text-black/45 focus:border-[#2257EB] focus:outline-none dark:border-white/15 dark:bg-[#0A0F1D] dark:text-white dark:placeholder:text-white/40"
           />
-          <div className="flex items-start gap-1.5">
-            <textarea
-              rows={2}
-              required
-              autoFocus
-              maxLength={800}
-              value={commentText}
-              onChange={(e) => setCommentText(e.target.value)}
-              placeholder="Share feedback on the site..."
-              aria-label="Website feedback comment"
-              className="min-w-0 flex-1 resize-none rounded-[8px] border border-black/15 bg-white px-2.5 py-1.5 text-xs text-black placeholder:text-black/45 focus:border-[#2257EB] focus:outline-none dark:border-white/15 dark:bg-[#0D1322] dark:text-white dark:placeholder:text-white/40"
-            />
+          <textarea
+            rows={2}
+            required
+            autoFocus
+            maxLength={800}
+            value={commentText}
+            onChange={(e) => setCommentText(e.target.value)}
+            placeholder="Share any feedback about the website..."
+            aria-label="Website feedback comment"
+            className="w-full resize-none rounded-[10px] border border-black/12 bg-white px-3.5 py-2.5 text-sm text-black placeholder:text-black/45 focus:border-[#2257EB] focus:outline-none dark:border-white/15 dark:bg-[#0A0F1D] dark:text-white dark:placeholder:text-white/40"
+          />
+          <div className="flex items-center justify-between gap-3">
+            {feedbackError ? (
+              <p role="alert" className="text-xs font-medium text-[#DC2626] dark:text-[#F87171]">
+                {feedbackError}
+              </p>
+            ) : (
+              <span className="text-xs text-[#66666E] dark:text-white/50">
+                Sent directly to Dipak
+              </span>
+            )}
             <button
               type="submit"
               disabled={submitting}
               aria-label="Submit feedback comment"
-              className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[8px] bg-[#2257EB] text-white hover:bg-[#1A47CC] disabled:opacity-50"
+              className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-tl-[16px] rounded-tr-[4px] rounded-br-[16px] rounded-bl-[4px] bg-gradient-to-r from-[#1D4ED8] via-[#2257EB] to-[#3B82F6] px-4 font-display text-xs font-semibold text-white disabled:opacity-50"
             >
               <Send className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{submitting ? "Sending..." : "Send Feedback"}</span>
             </button>
           </div>
-          {feedbackError ? (
-            <p role="alert" className="text-[11px] font-medium text-[#DC2626] dark:text-[#F87171]">
-              {feedbackError}
-            </p>
-          ) : null}
         </form>
       ) : null}
     </div>
@@ -368,18 +442,6 @@ export function TeamDirectory({ members }: TeamDirectoryProps) {
                     </a>
                   ) : null}
                 </div>
-
-                {member.id === DEV_MEMBER_ID ? (
-                  <DevFeedbackBox
-                    liked={siteLiked}
-                    likeCount={siteLikeCount}
-                    commentCount={siteCommentCount}
-                    liking={liking}
-                    onToggleLike={() => void handleToggleSiteLike()}
-                    onCommentSubmitted={setSiteCommentCount}
-                    variant="card"
-                  />
-                ) : null}
               </article>
             </li>
           ))}
@@ -398,10 +460,10 @@ export function TeamDirectory({ members }: TeamDirectoryProps) {
           {selected ? (
             <Dialog.Content
               data-cursor="native"
-              className="fixed left-1/2 top-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-5xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[14px] bg-white text-black shadow-2xl focus:outline-none sm:w-[calc(100%-4rem)] md:h-[min(600px,calc(100dvh-4rem))] md:flex-row lg:rounded-[16px]"
+              className="fixed left-1/2 top-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-5xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[14px] bg-white text-black shadow-2xl focus:outline-none dark:border dark:border-white/12 dark:bg-[#0D1322] dark:text-white sm:w-[calc(100%-4rem)] md:h-[min(600px,calc(100dvh-4rem))] md:flex-row lg:rounded-[16px]"
             >
               {/* Left Portrait Column (42%) */}
-              <div className="relative h-[38dvh] shrink-0 bg-[#E8E4DC] md:h-full md:w-[42%]">
+              <div className="relative h-[38dvh] shrink-0 bg-[#E8E4DC] dark:bg-[#131B2E] md:h-full md:w-[42%]">
                 {selected.photo ? (
                   <SkeletonImage
                     src={selected.photo.src}
@@ -415,10 +477,10 @@ export function TeamDirectory({ members }: TeamDirectoryProps) {
                     className="object-cover object-top"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-[#F2F3F5]">
+                  <div className="flex h-full w-full items-center justify-center bg-[#F2F3F5] dark:bg-[#131B2E]">
                     <span
                       aria-hidden="true"
-                      className="select-none font-display text-[108px] font-bold leading-none tracking-[-0.04em] text-[#0E0E11]"
+                      className="select-none font-display text-[108px] font-bold leading-none tracking-[-0.04em] text-[#0E0E11] dark:text-white"
                     >
                       {selected.initialPlaceholder ?? selected.name.charAt(0)}
                     </span>
@@ -429,28 +491,27 @@ export function TeamDirectory({ members }: TeamDirectoryProps) {
               {/* Right Narrative Column (58%) */}
               <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-6 sm:p-8 md:flex md:flex-col lg:p-12">
                 <div className="md:my-auto">
-                  <Dialog.Title className="pr-10 font-display text-[26px] font-bold leading-[1.15] text-black sm:text-[36px] lg:text-[44px]">
+                  <Dialog.Title className="pr-10 font-display text-[26px] font-bold leading-[1.15] text-black dark:text-white sm:text-[36px] lg:text-[44px]">
                     {selected.name}
                   </Dialog.Title>
-                  <Dialog.Description className="mt-2 text-sm uppercase leading-[1.4] tracking-[0.05em] text-black/70 sm:mt-3 sm:text-base">
+                  <Dialog.Description className="mt-2 text-sm uppercase leading-[1.4] tracking-[0.05em] text-black/70 dark:text-white/65 sm:mt-3 sm:text-base">
                     {selected.role}
                   </Dialog.Description>
-                  <div className="mt-5 space-y-4 text-[15px] leading-[1.6] text-black sm:mt-6 sm:text-base">
+                  <div className="mt-5 space-y-4 text-[15px] leading-[1.6] text-black dark:text-white/90 sm:mt-6 sm:text-base">
                     <p>{selected.bio}</p>
-                    <p className="text-black/70">
+                    <p className="text-black/70 dark:text-white/60">
                       Studio: {selected.office} · {selected.specialties.join(" · ")}
                     </p>
                   </div>
 
                   {selected.id === DEV_MEMBER_ID ? (
-                    <DevFeedbackBox
+                    <DevFeedbackActions
                       liked={siteLiked}
                       likeCount={siteLikeCount}
                       commentCount={siteCommentCount}
                       liking={liking}
                       onToggleLike={() => void handleToggleSiteLike()}
                       onCommentSubmitted={setSiteCommentCount}
-                      variant="dialog"
                     />
                   ) : null}
                 </div>
@@ -461,7 +522,7 @@ export function TeamDirectory({ members }: TeamDirectoryProps) {
                 <button
                   type="button"
                   aria-label="Close"
-                  className="absolute right-3 top-3 z-10 flex size-10 cursor-pointer items-center justify-center rounded-full bg-white/90 text-black shadow-md hover:bg-black hover:text-white sm:right-4 sm:top-4"
+                  className="absolute right-3 top-3 z-10 flex size-10 cursor-pointer items-center justify-center rounded-full bg-white/90 text-black shadow-md hover:bg-black hover:text-white dark:bg-[#162038]/90 dark:text-white dark:hover:bg-white dark:hover:text-black sm:right-4 sm:top-4"
                 >
                   <X className="size-5" aria-hidden="true" />
                 </button>
