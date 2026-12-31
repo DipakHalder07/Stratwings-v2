@@ -1,12 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
+  BEHIND_THE_SHOOT_VIDEOS,
   OFFICE_AND_EVENT_GALLERY,
   ONE_YEAR_PARTY_GALLERY,
   PEOPLE_MILESTONES,
   TEAM_GROUP_PHOTO,
   type PeopleMilestone,
 } from "@data/culture";
+import { BehindTheShootSection } from "@/components/culture/BehindTheShootSection";
 import { getAllMonthlyUpdates } from "@/lib/cms/monthly";
 import { cn } from "@/lib/utils";
 import { createPageMetadata } from "@/lib/seo/metadata";
@@ -169,10 +171,13 @@ export default async function CulturePage() {
         </div>
       </section>
 
+      {/* Behind the Shoot interactive reel showcase */}
+      <BehindTheShootSection items={BEHIND_THE_SHOOT_VIDEOS} />
+
       {/* Shoot gallery */}
       <ClientGallerySection
         title="On set and on location"
-        description="Behind the scenes from our shoots. Tap any photo to see it full size."
+        description="Production stills from our shoots. Tap any photo to see it full size."
         images={OFFICE_AND_EVENT_GALLERY}
       />
     </GsapPageReveal>

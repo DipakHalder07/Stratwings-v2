@@ -5,8 +5,18 @@ export const DASHBOARD_COOKIE_NAME = "sw_agency_session";
 export const SESSION_DURATION_SECONDS = 60 * 60 * 24 * 30; // 30 days
 export const SESSION_DURATION_MS = SESSION_DURATION_SECONDS * 1000;
 
+let warnedDefaultPin = false;
+
 function getDashboardPasscode(): string {
-  return process.env.AGENCY_DASHBOARD_PIN || "stratwings2026";
+  const configured = process.env.AGENCY_DASHBOARD_PIN?.trim();
+  if (configured) return configured;
+  if (process.env.NODE_ENV === "production" && !warnedDefaultPin) {
+    warnedDefaultPin = true;
+    console.warn(
+      "[Agency Auth] AGENCY_DASHBOARD_PIN is not set in production; set a strong custom passcode in your environment variables."
+    );
+  }
+  return "stratwings2026";
 }
 
 function getSigningSecret(): string {

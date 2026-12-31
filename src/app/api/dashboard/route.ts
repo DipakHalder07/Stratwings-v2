@@ -37,7 +37,14 @@ const patchSchema = z.discriminatedUnion("type", [
     headline: z.string().trim().min(4).max(120).optional(),
     subtitle: z.string().trim().min(4).max(240).optional(),
     ctaLabel: z.string().trim().min(2).max(50).optional(),
-    calUrl: z.string().trim().url().optional(),
+    calUrl: z
+      .string()
+      .trim()
+      .url()
+      .refine((v) => /^https?:\/\//i.test(v), {
+        message: "Booking URL must use https:// or http://.",
+      })
+      .optional(),
     timeSlots: z.array(z.string().trim().min(2).max(24)).min(1).max(12).optional(),
   }),
 ]);

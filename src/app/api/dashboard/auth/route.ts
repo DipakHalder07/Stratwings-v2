@@ -55,11 +55,15 @@ export async function POST(request: Request) {
   return response;
 }
 
-export async function DELETE() {
+export async function DELETE(request: Request) {
+  const isHttps =
+    request.headers.get("x-forwarded-proto") === "https" ||
+    request.url.startsWith("https://");
   const response = NextResponse.json({ ok: true, authenticated: false });
   response.cookies.set(DASHBOARD_COOKIE_NAME, "", {
     httpOnly: true,
     sameSite: "lax",
+    secure: isHttps,
     path: "/",
     maxAge: 0,
   });

@@ -1,4 +1,12 @@
-import type { MediaAsset } from "@/types/common";
+import type { MediaAsset, VideoAsset } from "@/types/common";
+
+export interface BehindTheShootItem {
+  id: string;
+  title: string;
+  tag: string;
+  ctaLabel: string;
+  video: VideoAsset;
+}
 
 export interface PeopleMilestone {
   id: string;
@@ -131,6 +139,85 @@ export const OFFICE_AND_EVENT_GALLERY: MediaAsset[] = [
     width: 1276,
     height: 718,
     caption: "Gokul Fresh Siliguri commercial film shoot",
+  },
+];
+
+export const BEHIND_THE_SHOOT_VIDEOS: BehindTheShootItem[] = [
+  {
+    id: "bts-set-lighting",
+    title: "Lighting the Set",
+    tag: "behindtheshoot",
+    ctaLabel: "Watch BTS",
+    video: {
+      id: "bts-set-lighting",
+      title: "Lighting the Set — Studio Rig & Softbox Reveal",
+      provider: "mp4",
+      url: "/videos/bts/bts-set-lighting.mp4",
+      poster: {
+        src: "/images/bts/bts-set-lighting.jpg",
+        alt: "Stratwings film crew framing a festive shoot under overhead softbox and volumetric studio lights",
+        width: 720,
+        height: 1280,
+      },
+      duration: "0:08",
+    },
+  },
+  {
+    id: "bts-camera-monitor",
+    title: "Live on the Monitor",
+    tag: "behindtheshoot",
+    ctaLabel: "Watch BTS",
+    video: {
+      id: "bts-camera-monitor",
+      title: "Live on the Monitor — Real-Time Cinema Playback",
+      provider: "mp4",
+      url: "/videos/bts/bts-camera-monitor.mp4",
+      poster: {
+        src: "/images/bts/bts-camera-monitor.jpg",
+        alt: "Camera monitor playing back a golden-lit festive dhunuchi dance take on set",
+        width: 1280,
+        height: 720,
+      },
+      duration: "0:12",
+    },
+  },
+  {
+    id: "bts-gimbal-dhunuchi",
+    title: "Tracking the Take",
+    tag: "behindtheshoot",
+    ctaLabel: "Watch BTS",
+    video: {
+      id: "bts-gimbal-dhunuchi",
+      title: "Tracking the Take — Low-Angle Gimbal Choreography",
+      provider: "mp4",
+      url: "/videos/bts/bts-gimbal-dhunuchi.mp4",
+      poster: {
+        src: "/images/bts/bts-gimbal-dhunuchi.jpg",
+        alt: "Cinematographer tracking a festive dhunuchi dancer on a handheld gimbal through warm haze",
+        width: 720,
+        height: 1280,
+      },
+      duration: "0:12",
+    },
+  },
+  {
+    id: "bts-low-angle-take",
+    title: "Into the Final Frame",
+    tag: "behindtheshoot",
+    ctaLabel: "Watch BTS",
+    video: {
+      id: "bts-low-angle-take",
+      title: "Into the Final Frame — Volumetric Haze & Floor Move",
+      provider: "mp4",
+      url: "/videos/bts/bts-low-angle-take.mp4",
+      poster: {
+        src: "/images/bts/bts-low-angle-take.jpg",
+        alt: "Low-angle gimbal move capturing a seated festive dance shot through studio sunbeams",
+        width: 720,
+        height: 1280,
+      },
+      duration: "0:16",
+    },
   },
 ];
 

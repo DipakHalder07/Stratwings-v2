@@ -7,6 +7,33 @@ import { addAgencyApplication } from "@/lib/agency/store";
 const MAX_RESUME_BYTES = 5 * 1024 * 1024;
 const ALLOWED_EXT = /\.(pdf|doc|docx)$/i;
 
+function hasValidResumeSignature(filename: string, buffer: Buffer): boolean {
+  if (buffer.length < 4) return false;
+  const lower = filename.toLowerCase();
+  if (lower.endsWith(".pdf")) {
+    return buffer.subarray(0, 5).toString("ascii") === "%PDF-";
+  }
+  if (lower.endsWith(".docx")) {
+    // OOXML (.docx) is a ZIP archive starting with PK\x03\x04
+    return (
+      buffer[0] === 0x50 &&
+      buffer[1] === 0x4b &&
+      buffer[2] === 0x03 &&
+      buffer[3] === 0x04
+    );
+  }
+  if (lower.endsWith(".doc")) {
+    // Legacy Word OLE Compound Document signature
+    return (
+      buffer[0] === 0xd0 &&
+      buffer[1] === 0xcf &&
+      buffer[2] === 0x11 &&
+      buffer[3] === 0xe0
+    );
+  }
+  return false;
+}
+
 export async function POST(request: Request) {
   try {
     const ip = getClientIp(request);
@@ -65,6 +92,12 @@ export async function POST(request: Request) {
     }
 
     const buffer = Buffer.from(await resumeEntry.arrayBuffer());
+    if (!hasValidResumeSignature(resumeEntry.name, buffer)) {
+      return NextResponse.json(
+        { error: "Uploaded file content does not match a valid PDF, DOC, or DOCX resume." },
+        { status: 400 }
+      );
+    }
     const data = metaResult.data;
 
     await addAgencyApplication({

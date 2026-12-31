@@ -66,10 +66,26 @@ function formatShortDate(iso: string): string {
   });
 }
 
+function toSafeHttpUrl(raw: string): string | null {
+  try {
+    const parsed = new URL(raw.trim());
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.toString();
+    }
+  } catch {
+    // Reject malformed or non-HTTP(S) URLs
+  }
+  return null;
+}
+
+function sanitizeCsvCell(value: unknown): string {
+  const str = String(value ?? "");
+  const safe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
+
 function downloadCsv(filename: string, rows: string[][]) {
-  const csv = rows
-    .map((r) => r.map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
-    .join("\n");
+  const csv = rows.map((r) => r.map(sanitizeCsvCell).join(",")).join("\n");
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -673,15 +689,17 @@ export function AgencyDashboardClient() {
               {storageMode === "mysql" ? "MySQL Connected" : "Local Storage"}
             </span>
           </div>
-          <a
-            href={data.settings.calUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-between rounded-[8px] px-3 py-2 text-[#555555] hover:bg-[#F2F3F5] hover:text-black"
-          >
-            <span>Open Cal.com</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+          {toSafeHttpUrl(data.settings.calUrl) ? (
+            <a
+              href={toSafeHttpUrl(data.settings.calUrl)!}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between rounded-[8px] px-3 py-2 text-[#555555] hover:bg-[#F2F3F5] hover:text-black"
+            >
+              <span>Open Cal.com</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          ) : null}
           <Link
             href="/"
             className="flex items-center gap-2 rounded-[8px] px-3 py-2 text-[#555555] hover:bg-[#F2F3F5] hover:text-black"
@@ -1464,9 +1482,9 @@ export function AgencyDashboardClient() {
                           <span className="font-medium text-black">{app.resumeName}</span> ·{" "}
                           {formatShortDate(app.createdAt)}
                         </p>
-                        {app.portfolioUrl ? (
+                        {toSafeHttpUrl(app.portfolioUrl) ? (
                           <a
-                            href={app.portfolioUrl}
+                            href={toSafeHttpUrl(app.portfolioUrl)!}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-[#2257EB] hover:underline"
