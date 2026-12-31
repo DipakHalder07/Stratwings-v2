@@ -1,25 +1,29 @@
 import type { MetadataRoute } from "next";
 import { getSiteUrl } from "@/lib/utils";
 
-const AI_SEARCH_CRAWLERS = [
+/** AI training and scraping crawlers explicitly disallowed from ingesting site content. */
+const BLOCKED_AI_CRAWLERS = [
   "GPTBot",
-  "OAI-SearchBot",
   "ChatGPT-User",
+  "OAI-SearchBot",
   "ClaudeBot",
-  "Claude-SearchBot",
-  "Claude-User",
   "Claude-Web",
+  "Claude-User",
+  "Claude-SearchBot",
   "anthropic-ai",
+  "Google-Extended",
+  "Applebot-Extended",
+  "Bytespider",
+  "CCBot",
+  "meta-externalagent",
+  "FacebookBot",
+  "Amazonbot",
+  "cohere-ai",
   "PerplexityBot",
   "Perplexity-User",
-  "Google-Extended",
-  "Applebot",
-  "Applebot-Extended",
-  "Amazonbot",
   "MistralAI-User",
-  "DuckAssistBot",
-  "cohere-ai",
-  "meta-externalagent",
+  "Diffbot",
+  "Omgilibot",
 ];
 
 export default function robots(): MetadataRoute.Robots {
@@ -32,12 +36,10 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/", "/dashboard"],
       },
       {
-        userAgent: AI_SEARCH_CRAWLERS,
-        allow: ["/", "/llms.txt", "/llms-full.txt"],
-        disallow: ["/api/", "/dashboard"],
+        userAgent: BLOCKED_AI_CRAWLERS,
+        disallow: "/",
       },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,
   };
 }
-
