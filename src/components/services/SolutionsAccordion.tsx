@@ -39,11 +39,11 @@ export function SolutionsAccordion({ items }: SolutionsAccordionProps) {
                     aria-controls={panelId}
                     onClick={() => setOpenId((prev) => (prev === item.id ? null : item.id))}
                     className={cn(
-                      "flex w-full items-center justify-between gap-6 py-4 text-left text-black cursor-pointer md:py-5",
-                      idx > 0 && "border-t border-[#c2c2c2]"
+                      "flex w-full items-center justify-between gap-6 py-4 text-left text-ink cursor-pointer md:py-5",
+                      idx > 0 && "border-t border-line"
                     )}
                   >
-                    <span className="text-[18px] font-bold leading-[1.2] sm:leading-[1.4] md:leading-[1.5] xl:text-base xl:leading-[27px]">
+                    <span className="font-display text-[17px] font-medium leading-[1.3] tracking-[-0.015em] md:text-[18px]">
                       {item.title}
                     </span>
                     <svg
@@ -73,7 +73,7 @@ export function SolutionsAccordion({ items }: SolutionsAccordionProps) {
                 >
                   <div className="overflow-hidden">
                     <div className="pb-5 md:pb-6">
-                      <p className="text-base leading-[1.4] text-black sm:text-sm sm:leading-[1.55]">
+                      <p className="text-[15px] leading-[1.6] text-ink-secondary">
                         {item.description}
                       </p>
                     </div>

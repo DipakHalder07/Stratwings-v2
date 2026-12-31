@@ -15,25 +15,25 @@ interface SolutionPillar {
 
 const SOLUTION_PILLARS: SolutionPillar[] = [
   {
-    slug: "social-and-films",
-    headline: "Social media & films people stop for",
+    slug: "brand-solutions",
+    headline: "Brand Solutions",
     href: "/services/social-media-marketing",
     summary:
-      "Content plans, Reels, brand films, and page management, shot and edited by our own team to keep your brand seen every week.",
+      "Brand strategy, visual identity, social media management, Reels, and commercial films produced in-house to keep your brand unforgettable every week.",
   },
   {
-    slug: "web-and-seo",
-    headline: "Websites & SEO that get you found",
+    slug: "tech-solutions",
+    headline: "Tech Solutions",
     href: "/services/website-design-development",
     summary:
-      "Fast websites, online stores, and local SEO that help customers find you on Google and get in touch.",
+      "High-speed Next.js websites, Shopify stores, direct booking systems, WhatsApp integrations, and technical SEO built to turn visits into enquiries.",
   },
   {
-    slug: "ads-and-analytics",
-    headline: "Ads & branding built to convert",
+    slug: "media-solutions",
+    headline: "Media Solutions",
     href: "/services/paid-ads-ppc",
     summary:
-      "Google, Facebook, and Instagram ads backed by strong branding, 3D CGI, and tracking that shows what works.",
+      "Performance campaigns across Meta, Google Search, and YouTube backed by creative testing, server-side tracking, and transparent ROAS reporting.",
   },
 ];
 

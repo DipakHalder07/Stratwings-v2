@@ -17,9 +17,9 @@ interface MegaMenuProps {
 
 const MENU_LINKS: Record<MenuKey, { label: string; href: string; liveDot?: boolean }[]> = {
   solutions: [
-    { label: "Social Media Marketing", href: "/services/social-media-marketing" },
-    { label: "Website Development", href: "/services/website-design-development" },
-    { label: "Paid Ads", href: "/services/paid-ads-ppc" },
+    { label: "Brand Solutions", href: "/services/social-media-marketing" },
+    { label: "Tech Solutions", href: "/services/website-design-development" },
+    { label: "Media Solutions", href: "/services/paid-ads-ppc" },
   ],
   about: [
     { label: "How We Work", href: "/about" },

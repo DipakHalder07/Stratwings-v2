@@ -19,6 +19,7 @@ import { GsapPageReveal } from "@/components/motion/GsapPageReveal";
 import { CaseStudyBanner } from "@/components/work/CaseStudyBanner";
 import { WebsitePortfolioView } from "@/components/work/WebsitePortfolioView";
 import { TechStackGrid } from "@/components/services/TechStackGrid";
+import { MediaStackGrid } from "@/components/services/MediaStackGrid";
 import {
   SolutionsAccordion,
   type SolutionAccordionItem,
@@ -34,133 +35,155 @@ interface ServicePageProps {
 const SOLUTION_DISPLAY_META: Record<
   string,
   {
+    headline: string;
     intro: string;
     capabilities: SolutionAccordionItem[];
   }
 > = {
   "social-media-marketing": {
+    headline: "Brand Solutions",
     intro:
-      "Our Strategists, Designers, Video Editors and Producers provide you with holistic solutions to grow your digital presence and achieve your business goals through both day-to-day content and integrated flagship campaigns.",
+      "Our strategists, art directors, filmmakers, and editors build distinctive brand worlds that command attention — combining positioning, visual identity, always-on social media, and flagship commercial films under one roof in Siliguri.",
     capabilities: [
+      {
+        id: "brand-strategy",
+        title: "Brand Strategy & Positioning",
+        description:
+          "Category research, audience insight, messaging architecture, and sharp market positioning that separate your brand from every lookalike competitor.",
+      },
       {
         id: "smm",
         title: "Social Media Management",
         description:
-          "We go beyond likes and vanity impressions to build insight-driven, sustainable content engines that spark real community conversation and recurring bookings across Instagram, YouTube Shorts, and LinkedIn.",
+          "We go beyond vanity impressions to build insight-driven content engines that spark real community conversation, profile visits, and recurring bookings across Instagram, YouTube Shorts, and LinkedIn.",
       },
       {
         id: "copy",
-        title: "Original Content and Copywriting",
+        title: "Original Content & Copywriting",
         description:
-          "Campaign hooks, carousel storytelling, reel scripts, and multi-platform voice systems crafted to sound distinctly human, own category culture, and drive saves and shares.",
+          "Campaign hooks, carousel storytelling, reel scripts, and multi-platform voice systems crafted to sound distinctly human and drive saves and shares.",
       },
       {
         id: "design",
-        title: "Graphic Design, Iconography and Illustrations",
+        title: "Visual Identity, Packaging & Graphic Design",
         description:
-          "Custom visual identities, editorial grid systems, packaging assets, and modular social kits tailored to make your brand unmistakable across mobile feeds and hospitality properties.",
+          "Logo systems, typography guidelines, packaging suites, and modular social kits tailored to make your brand unmistakable online and across physical touchpoints.",
       },
       {
         id: "reels",
-        title: "Video Editing and Animation",
+        title: "Reels Production, Editing & 3D Motion",
         description:
-          "High-retention vertical Reels, kinetic motion typography, sound-synced cuts, and 48-hour post-production turnarounds engineered for watch-through completion.",
+          "High-retention vertical Reels, kinetic motion graphics, 3D CGI visual hooks, and sound-synced cuts engineered for watch-through completion.",
       },
       {
         id: "film",
-        title: "Film Production, AVs and Product Photography",
+        title: "Commercial Films & Product Photography",
         description:
-          "End-to-end on-location cinematography, hotel property tours, tabletop food & nightlife shoots, and fashion lookbooks produced in-house across Siliguri, North Bengal, and Kolkata.",
+          "End-to-end on-location cinematography, hotel property tours, bridal & jewellery films, and tabletop food shoots produced in-house across Siliguri, North Bengal, and Kolkata.",
       },
       {
         id: "planning",
-        title: "Campaign Planning",
+        title: "Campaign Planning & Festive Launches",
         description:
-          "Seasonal property calendars, festive staycation pushes, VIP table drops, and full-funnel launch roadmaps aligned directly with revenue targets and peak booking windows.",
+          "Seasonal brand calendars, festive pushes, store openings, and full-funnel launch roadmaps aligned directly with revenue targets and peak booking windows.",
       },
       {
         id: "creators",
-        title: "Creator Partnerships & ORM",
+        title: "Creator Partnerships & Reputation Management",
         description:
-          "Hyperlocal creator seeding, niche hospitality reviewers, Google review velocity playbooks, and real-time community response workflows that strengthen brand trust.",
-      },
-      {
-        id: "ooh",
-        title: "Print, OOH, Event Collateral",
-        description:
-          "Menu suites, bridal packaging, table tents, launch backdrops, and offline event branding that mirror your digital aesthetic seamlessly at every physical touchpoint.",
+          "Hyperlocal creator seeding, niche hospitality reviewers, Google review velocity playbooks, and active community management that compound brand trust.",
       },
       {
         id: "rebrand",
-        title: "New Brand Launch and Rebranding",
+        title: "New Brand Launch & Rebranding",
         description:
-          "From naming, tone-of-voice, and logo craft to go-to-market content sprints, launching memorable modern brands from zero to market leadership.",
+          "From naming, tone-of-voice, and logo craft to go-to-market launch films — taking ambitious brands from zero to category leadership.",
       },
     ],
   },
   "website-design-development": {
+    headline: "Tech Solutions",
     intro:
-      "Our UI/UX Architects, Full-Stack Engineers, and CRO Specialists build high-speed digital flagships, custom Next.js experiences, and seamless commerce stacks built to convert traffic effortlessly.",
+      "Our UI/UX designers, full-stack engineers, and conversion specialists architect fast Next.js websites, scalable Shopify stores, and custom booking/WhatsApp workflows engineered to turn traffic into measurable enquiries.",
     capabilities: [
       {
         id: "ux",
         title: "UX Architecture & Interactive Prototyping",
         description:
-          "User-flow mapping, responsive Figma component systems, and booking/checkout friction removal before engineering begins.",
+          "Information architecture, responsive Figma design systems, and booking or checkout friction removal before a single line of production code is written.",
       },
       {
         id: "nextjs",
-        title: "Website Design & Next.js Builds",
+        title: "Custom Website Design & Next.js Engineering",
         description:
-          "Strict TypeScript, App Router, sub-second page transitions, and 90+ Lighthouse Core Web Vitals engineered for organic visibility and reliability.",
+          "Strict TypeScript, React 19, Next.js App Router, fluid interactions, and 90+ Core Web Vitals engineered for organic visibility and reliability.",
       },
       {
         id: "shopify",
-        title: "Shopify & Headless Storefronts",
+        title: "Shopify & Headless E-Commerce Storefronts",
         description:
-          "High-converting D2C product pages, bundle flows, WhatsApp cart recovery, and regional payment integrations built to scale order volume.",
+          "High-converting D2C product pages, bundle flows, regional checkout optimization, and WhatsApp cart recovery built to scale order volume.",
       },
       {
         id: "crm",
         title: "Direct Booking, CRM & WhatsApp Integrations",
         description:
-          "Frictionless inquiry forms, automated table reservation triggers, and zero-commission direct hotel booking handoffs.",
+          "Frictionless lead forms, Cal.com & hotel booking engine handoffs, automated WhatsApp Business triggers, and zero-commission direct reservations.",
       },
       {
         id: "schema",
         title: "Technical SEO & Structured Data",
         description:
-          "Semantic markup, JSON-LD breadcrumbs, automated OpenGraph cards, and clean URL governance baked directly into the build.",
+          "Semantic HTML, JSON-LD rich schema, automated OpenGraph previews, sitemap governance, and local search architecture baked directly into the build.",
+      },
+      {
+        id: "care",
+        title: "Speed Optimization, Hosting & Ongoing Support",
+        description:
+          "Vercel edge deployments, asset compression, uptime monitoring, and continuous landing page iterations as your campaigns evolve.",
       },
     ],
   },
   "paid-ads-ppc": {
+    headline: "Media Solutions",
     intro:
-      "Drive predictable bookings, footfall, and qualified pipeline through strategic, audience-aligned ad placement across Meta, Google Search, YouTube, and local discovery surfaces.",
+      "Drive predictable leads, bookings, and store footfall through full-funnel media buying across Meta, Google Search, and YouTube — backed by rapid creative testing, server-side tracking, and clear ROAS reporting.",
     capabilities: [
       {
         id: "meta",
         title: "Meta Ads & High-Velocity Creative Testing",
         description:
-          "Systematic 3-second hook testing across Reels, Stories, and carousels paired with local geofencing around high-intent neighbourhoods.",
+          "Systematic 3-second hook and offer testing across Instagram Reels, Stories, and Feeds paired with hyperlocal radius targeting around high-intent neighbourhoods.",
       },
       {
         id: "google",
-        title: "Google Search & Performance Max",
+        title: "Google Search, Shopping & Performance Max",
         description:
-          "Capture active high-intent queries across Siliguri, East India, and pan-India while defending branded search from OTA aggregators.",
+          "Capture active high-intent buyer searches across Siliguri, North Bengal, Kolkata, and pan-India while defending branded demand from aggregator platforms.",
+      },
+      {
+        id: "youtube",
+        title: "YouTube & Short-Form Video Campaigns",
+        description:
+          "Skippable in-stream, Shorts, and remarketing video funnels built from our in-house commercial films to drive top-of-mind awareness and conversions.",
+      },
+      {
+        id: "local",
+        title: "Local Discovery & Footfall Campaigns",
+        description:
+          "Google Maps, store-visit, call-only, and click-to-WhatsApp ad funnels designed for restaurants, hotels, retail showrooms, schools, and clinics.",
       },
       {
         id: "capi",
-        title: "Server-Side CAPI & Conversion Tracking",
+        title: "Server-Side CAPI, GA4 & Conversion Tracking",
         description:
-          "Clean GTM, GA4, and Meta Conversions API event pipelines tying ad spend directly to verified phone calls, WhatsApp leads, and bookings.",
+          "Clean Google Tag Manager, GA4, and Meta Conversions API pipelines tying every ad rupee directly to verified calls, WhatsApp chats, forms, and bookings.",
       },
       {
         id: "cro",
-        title: "Landing Page & Offer Optimization",
+        title: "Landing Page & Funnel Optimization",
         description:
-          "Dedicated offer funnels, seasonal festive hooks, and continuous split testing so every media rupee compounds.",
+          "Dedicated offer pages, seasonal campaign angles, and weekly budget reallocation so winning creatives scale while wasted spend is cut immediately.",
       },
     ],
   },
@@ -168,10 +191,10 @@ const SOLUTION_DISPLAY_META: Record<
 
 /** Search-focused page titles, kept under 60 characters with the brand suffix. */
 const SERVICE_SEO_TITLES: Record<string, string> = {
-  "social-media-marketing": "Social Media Marketing Agency in Siliguri",
-  "website-design-development": "Website Design & Development in Siliguri",
+  "social-media-marketing": "Brand Solutions & Social Media Agency in Siliguri",
+  "website-design-development": "Tech Solutions & Website Development in Siliguri",
   seo: "SEO Services in Siliguri",
-  "paid-ads-ppc": "Google & Meta Ads Agency in Siliguri",
+  "paid-ads-ppc": "Media Solutions & Paid Ads Agency in Siliguri",
   "branding-identity": "Branding & Logo Design in Siliguri",
   "content-marketing": "Content Marketing & Video in Siliguri",
   "email-marketing-automation": "Email & WhatsApp Marketing in Siliguri",
@@ -271,11 +294,12 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
   }
 
   const solutionMeta = SOLUTION_DISPLAY_META[service.slug];
-  const displayHeadline = service.title;
+  const displayHeadline = solutionMeta?.headline ?? service.title;
   const displayIntro = solutionMeta?.intro ?? service.overview;
   const accordionItems = solutionMeta?.capabilities ?? buildFallbackCapabilities(service);
 
   const isWebsiteService = service.slug === "website-design-development";
+  const isMediaService = service.slug === "paid-ads-ppc";
   const showcaseLogos = CLIENT_LOGOS.filter((l) => l.id !== "istana").slice(0, 9);
 
   // Order matching/related clients first, keeping complete 3-column rows matching live reference
@@ -327,11 +351,15 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
             <p data-gsap-reveal className="mt-5 text-[18px] font-medium leading-[1.2] text-ink sm:leading-[1.4]">
               {isWebsiteService
                 ? "Technologies & languages we build with"
-                : "Proud to work with leading brands across India"}
+                : isMediaService
+                  ? "Ad platforms & attribution tools we run on"
+                  : "Proud to work with leading brands across India"}
             </p>
 
             {isWebsiteService ? (
               <TechStackGrid />
+            ) : isMediaService ? (
+              <MediaStackGrid />
             ) : (
               <ul data-gsap-children className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3">
                 {showcaseLogos.map((logo) => (
@@ -399,31 +427,40 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
       ) : related.length > 0 ? (
         <section aria-labelledby="related-work" className="relative z-[1] bg-white py-12 sm:py-16">
           <div className="container-editorial">
-          <h2 id="related-work" className="sr-only">
-            Related case studies
-          </h2>
-          <ul data-gsap-children className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {related.map((client, idx) => (
-              <li key={client.slug} className="sm:px-[5px] sm:py-2.5">
-                <Link
-                  href={`/work/${client.slug}`}
-                  data-cursor-text="View Case Study"
-                  className="block text-black"
-                >
-                  <CaseStudyBanner
-                    client={client}
-                    priority={idx < 3}
-                  />
-                  <p className="mt-2.5 text-sm font-bold leading-[1.2] text-black sm:text-base sm:leading-[1.6]">
-                    {client.name}
-                  </p>
-                  <h3 className="py-2.5 text-base font-normal leading-[1.2] text-black sm:leading-[1.4] min-[1440px]:pb-0">
-                    {formatHeadline(client.headlineResult, client.name)}
-                  </h3>
-                </Link>
-              </li>
-            ))}
-          </ul>
+            <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <h2 id="related-work" data-gsap-split className="type-display-2 text-ink">
+                {isMediaService ? "Growth & media case studies" : "Brand & campaign case studies"}
+              </h2>
+              <Link
+                href="/work?type=casestudy"
+                className="inline-flex shrink-0 items-center gap-2 border-b border-black/45 pb-1 font-display text-sm font-medium text-ink hover:border-black dark:border-white/45 dark:hover:border-white"
+              >
+                <span>All Case Studies</span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
+            </div>
+            <ul data-gsap-children className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+              {related.map((client, idx) => (
+                <li key={client.slug}>
+                  <Link
+                    href={`/work/${client.slug}`}
+                    data-cursor-text="View Case Study"
+                    className="block text-ink"
+                  >
+                    <CaseStudyBanner
+                      client={client}
+                      priority={idx < 3}
+                    />
+                    <p className="mt-3 font-display text-sm font-medium leading-[1.3] text-ink sm:text-base">
+                      {client.name}
+                    </p>
+                    <h3 className="mt-1 text-[15px] font-normal leading-[1.45] text-ink-secondary">
+                      {formatHeadline(client.headlineResult, client.name)}
+                    </h3>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       ) : null}

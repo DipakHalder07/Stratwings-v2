@@ -41,9 +41,9 @@ const WORK_LINKS = [
 ];
 
 const SOLUTION_GROUPS = [
-  { label: "Social Media Marketing", href: "/services/social-media-marketing" },
-  { label: "Website Development", href: "/services/website-design-development" },
-  { label: "Paid Ads", href: "/services/paid-ads-ppc" },
+  { label: "Brand Solutions", href: "/services/social-media-marketing" },
+  { label: "Tech Solutions", href: "/services/website-design-development" },
+  { label: "Media Solutions", href: "/services/paid-ads-ppc" },
 ];
 
 const ABOUT_LINKS = [
