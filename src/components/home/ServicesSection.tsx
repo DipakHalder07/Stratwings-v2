@@ -55,8 +55,12 @@ function CornerSparkle({ className }: { className?: string }) {
   );
 }
 
-/** Slightly lighter per panel, so the edge of each one stays readable. */
-const CARD_TONES = ["#141418", "#1B1B21", "#23232B"];
+/** Slightly lighter per panel, so the edge of each one stays readable in both light and dark modes. */
+const CARD_TONE_CLASSES = [
+  "bg-[#141418] dark:bg-[#090D16] dark:bg-[radial-gradient(68%_55%_at_50%_0%,rgba(34,87,235,0.16),transparent_72%)]",
+  "bg-[#1B1B21] dark:bg-[#0D1322] dark:bg-[radial-gradient(68%_55%_at_50%_0%,rgba(59,130,246,0.18),transparent_72%)]",
+  "bg-[#23232B] dark:bg-[#11192D] dark:bg-[radial-gradient(68%_55%_at_50%_0%,rgba(34,87,235,0.22),transparent_72%)]",
+];
 
 /**
  * Full-width service panels. Each one pins under the header
@@ -130,21 +134,22 @@ export function ServicesSection() {
         <article
           key={pillar.slug}
           data-stack-card
-          style={{ zIndex: idx + 1, backgroundColor: CARD_TONES[idx] }}
+          style={{ zIndex: idx + 1 }}
           className={cn(
             "sticky top-16 flex h-[clamp(420px,76dvh,760px)] w-full flex-col items-center justify-center px-6 text-center text-white lg:top-[68px]",
-            idx > 0 && "border-t border-white/12"
+            CARD_TONE_CLASSES[idx],
+            idx === 0 ? "dark:border-t dark:border-white/10" : "border-t border-white/12"
           )}
         >
           <div
             data-service-sparkle
-            className="absolute top-8 left-6 text-white/70 sm:top-12 sm:left-12 xl:left-20"
+            className="absolute top-8 left-6 text-white/70 dark:text-[#60A5FA]/70 sm:top-12 sm:left-12 xl:left-20"
           >
             <CornerSparkle />
           </div>
           <div
             data-service-sparkle
-            className="absolute top-8 right-6 text-white/70 sm:top-12 sm:right-12 xl:right-20"
+            className="absolute top-8 right-6 text-white/70 dark:text-[#60A5FA]/70 sm:top-12 sm:right-12 xl:right-20"
           >
             <CornerSparkle />
           </div>
@@ -162,7 +167,7 @@ export function ServicesSection() {
               </Link>
             </h2>
 
-            <p className="mt-5 max-w-[600px] text-[15px] leading-[1.6] text-pretty text-white/75 sm:mt-6 sm:text-[18px]">
+            <p className="mt-5 max-w-[600px] text-[15px] leading-[1.6] text-pretty text-white/75 dark:text-[#B4BECE] sm:mt-6 sm:text-[18px]">
               {pillar.summary}
             </p>
           </div>
