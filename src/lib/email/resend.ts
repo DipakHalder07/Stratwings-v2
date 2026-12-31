@@ -65,7 +65,7 @@ export async function sendAgencyEmail({
   const apiKey = process.env.RESEND_API_KEY;
   const fromEmail =
     process.env.RESEND_FROM_EMAIL || "Stratwings Website <onboarding@resend.dev>";
-  const recipient = to || process.env.CONTACT_TO_EMAIL || "contact@stratwings.com";
+  const recipient = to || process.env.CONTACT_TO_EMAIL || "stratwingsofficial@gmail.com";
 
   if (!apiKey) {
     // Graceful local-dev fallback when RESEND_API_KEY is intentionally unset
