@@ -135,6 +135,17 @@ export async function POST(request: Request) {
       ],
     });
 
+    // The resume travels only in the email, so a saved application without it is not enough
+    if (!delivery.delivered && process.env.NODE_ENV === "production") {
+      return NextResponse.json(
+        {
+          error:
+            "We couldn't receive your resume right now. Please email it to contact@stratwings.com.",
+        },
+        { status: 503 }
+      );
+    }
+
     return NextResponse.json({
       ok: true,
       mode: delivery.mode,

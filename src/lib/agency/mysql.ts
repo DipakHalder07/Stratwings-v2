@@ -18,8 +18,14 @@ declare global {
   var __stratwingsMysqlSchemaReady: Promise<void> | undefined;
 }
 
+/** `DATABASE_URL` is the name Hostinger's database wizard uses. */
+function getMysqlUrl(): string | undefined {
+  const url = process.env.MYSQL_URL?.trim() || process.env.DATABASE_URL?.trim();
+  return url?.startsWith("mysql://") ? url : undefined;
+}
+
 export function isMysqlConfigured(): boolean {
-  const url = process.env.MYSQL_URL?.trim();
+  const url = getMysqlUrl();
   if (url) return true;
   const db = process.env.MYSQL_DATABASE?.trim();
   const user = process.env.MYSQL_USER?.trim();
@@ -31,7 +37,7 @@ function getPool(): Pool {
     return globalThis.__stratwingsMysqlPool;
   }
 
-  const url = process.env.MYSQL_URL?.trim();
+  const url = getMysqlUrl();
   const useSsl = process.env.MYSQL_SSL === "true";
 
   const pool = url

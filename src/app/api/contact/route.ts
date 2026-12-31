@@ -3,6 +3,7 @@ import { contactSchema } from "@/lib/validation/forms";
 import { checkRateLimit, getClientIp } from "@/lib/security/rate-limit";
 import { buildKeyValueEmailHtml, sendAgencyEmail } from "@/lib/email/resend";
 import { addAgencyLead } from "@/lib/agency/store";
+import { reachedTheTeam } from "@/lib/agency/submission";
 
 export async function POST(request: Request) {
   try {
@@ -66,6 +67,13 @@ export async function POST(request: Request) {
       replyTo: data.email,
       html,
     });
+
+    if (!reachedTheTeam(delivery)) {
+      return NextResponse.json(
+        { error: "Unable to send your message right now. Please WhatsApp us directly." },
+        { status: 503 }
+      );
+    }
 
     return NextResponse.json({
       ok: true,

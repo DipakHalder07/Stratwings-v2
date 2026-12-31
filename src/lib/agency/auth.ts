@@ -5,41 +5,43 @@ export const DASHBOARD_COOKIE_NAME = "sw_agency_session";
 export const SESSION_DURATION_SECONDS = 60 * 60 * 24 * 30; // 30 days
 export const SESSION_DURATION_MS = SESSION_DURATION_SECONDS * 1000;
 
-let warnedDefaultPin = false;
+let warnedMissingPin = false;
 
-function getDashboardPasscode(): string {
+/** The dashboard passcode, or null when production has none configured, which keeps the dashboard locked. */
+function getDashboardPasscode(): string | null {
   const configured = process.env.AGENCY_DASHBOARD_PIN?.trim();
   if (configured) return configured;
-  if (process.env.NODE_ENV === "production" && !warnedDefaultPin) {
-    warnedDefaultPin = true;
+  if (process.env.NODE_ENV !== "production") return "dev";
+  if (!warnedMissingPin) {
+    warnedMissingPin = true;
     console.warn(
-      "[Agency Auth] AGENCY_DASHBOARD_PIN is not set in production; set a strong custom passcode in your environment variables."
+      "[Agency Auth] AGENCY_DASHBOARD_PIN is not set, so /dashboard stays locked. Add it to your environment variables."
     );
   }
-  return "stratwings2026";
+  return null;
 }
 
-function getSigningSecret(): string {
+function getSigningSecret(passcode: string): string {
   return (
-    process.env.AGENCY_DASHBOARD_SECRET ||
-    crypto
-      .createHash("sha256")
-      .update(`sw-secret:${getDashboardPasscode()}:siliguri-v1`)
-      .digest("hex")
+    process.env.AGENCY_DASHBOARD_SECRET?.trim() ||
+    crypto.createHash("sha256").update(`sw-secret:${passcode}:siliguri-v1`).digest("hex")
   );
 }
 
+function signPayload(payload: string, passcode: string): string {
+  return crypto.createHmac("sha256", getSigningSecret(passcode)).update(payload).digest("hex");
+}
+
 export function createSessionToken(): string {
+  const passcode = getDashboardPasscode();
+  if (!passcode) throw new Error("AGENCY_DASHBOARD_PIN is not set.");
   const payload = `agency:${Date.now()}`;
-  const sig = crypto
-    .createHmac("sha256", getSigningSecret())
-    .update(payload)
-    .digest("hex");
-  return `${payload}.${sig}`;
+  return `${payload}.${signPayload(payload, passcode)}`;
 }
 
 export function verifySessionToken(token: string | undefined | null): boolean {
-  if (!token) return false;
+  const passcode = getDashboardPasscode();
+  if (!token || !passcode) return false;
   const lastDot = token.lastIndexOf(".");
   if (lastDot <= 0) return false;
   const payload = token.slice(0, lastDot);
@@ -52,20 +54,17 @@ export function verifySessionToken(token: string | undefined | null): boolean {
     return false;
   }
 
-  const expected = crypto
-    .createHmac("sha256", getSigningSecret())
-    .update(payload)
-    .digest("hex");
-
   const a = Buffer.from(sig);
-  const b = Buffer.from(expected);
+  const b = Buffer.from(signPayload(payload, passcode));
   if (a.length !== b.length) return false;
   return crypto.timingSafeEqual(a, b);
 }
 
 export function verifyPasscode(input: string): boolean {
+  const passcode = getDashboardPasscode();
+  if (!passcode) return false;
   const digestA = crypto.createHash("sha256").update(input.trim()).digest();
-  const digestB = crypto.createHash("sha256").update(getDashboardPasscode()).digest();
+  const digestB = crypto.createHash("sha256").update(passcode).digest();
   return crypto.timingSafeEqual(digestA, digestB);
 }
 

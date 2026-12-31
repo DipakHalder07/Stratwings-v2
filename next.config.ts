@@ -1,5 +1,24 @@
 import type { NextConfig } from "next";
 
+/** Pages of the previous static site that search engines still list. */
+const OLD_SITE_PAGES: Record<string, string> = {
+  index: "/",
+  about: "/about",
+  team: "/team",
+  services: "/services",
+  contact: "/contact",
+  portfolio: "/work",
+  projects: "/work",
+  "case-study": "/work?type=casestudy",
+  blog: "/journal",
+  "blog-details": "/journal",
+  website_development: "/services/website-design-development",
+  social_media_marketing: "/services/social-media-marketing",
+  search_engine_optimisation: "/services/seo",
+  advertisement: "/services/paid-ads-ppc",
+  automation: "/services/email-marketing-automation",
+};
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   cacheComponents: true,
@@ -38,6 +57,11 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      ...Object.entries(OLD_SITE_PAGES).map(([page, destination]) => ({
+        source: `/${page}.html`,
+        destination,
+        permanent: true,
+      })),
       { source: "/month-in-a-nutshell", destination: "/wings-of-the-month", permanent: true },
       {
         source: "/month-in-a-nutshell/:slug",

@@ -2,6 +2,9 @@
   "name": "stratwings-website",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -17,6 +20,10 @@
     "@radix-ui/react-accordion": "^1.3.1",
     "@radix-ui/react-dialog": "^1.3.1",
     "@radix-ui/react-slot": "^1.5.0",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "framer-motion": "^14.14.0",
@@ -34,19 +41,15 @@
     "remark-gfm": "^4.0.1",
     "resend": "^6.41.0",
     "tailwind-merge": "^3.7.3",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
     "playwright-core": "^1.65.2",
     "prettier": "^3.10.1",
-    "prettier-plugin-tailwindcss": "^0.8.1",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "prettier-plugin-tailwindcss": "^0.8.1"
   }
 }

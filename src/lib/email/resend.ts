@@ -55,13 +55,20 @@ export function buildKeyValueEmailHtml(
   `;
 }
 
+export interface EmailDelivery {
+  /** True only when Resend accepted the email. */
+  delivered: boolean;
+  mode: "resend" | "dev-log" | "failed";
+}
+
+/** Never throws: a failed email is reported in the result, so a submission already saved is not lost. */
 export async function sendAgencyEmail({
   subject,
   replyTo,
   to,
   html,
   attachments,
-}: SendAgencyEmailParams): Promise<{ delivered: boolean; mode: "resend" | "dev-log" }> {
+}: SendAgencyEmailParams): Promise<EmailDelivery> {
   const apiKey = process.env.RESEND_API_KEY;
   const fromEmail =
     process.env.RESEND_FROM_EMAIL || "Stratwings Website <onboarding@resend.dev>";
@@ -76,26 +83,27 @@ export async function sendAgencyEmail({
       subject,
       attachmentCount: attachments?.length ?? 0,
     });
-    return { delivered: true, mode: "dev-log" };
+    return { delivered: false, mode: "dev-log" };
   }
 
-  const resend = new Resend(apiKey);
-  const result = await resend.emails.send({
-    from: fromEmail,
-    to: recipient,
-    replyTo,
-    subject,
-    html,
-    attachments: attachments?.map((a) => ({
-      filename: a.filename,
-      content: a.content,
-    })),
-  });
-
-  if (result.error) {
-    throw new Error(result.error.message || "Failed to send email via Resend.");
+  try {
+    const resend = new Resend(apiKey);
+    const result = await resend.emails.send({
+      from: fromEmail,
+      to: recipient,
+      replyTo,
+      subject,
+      html,
+      attachments: attachments?.map((a) => ({
+        filename: a.filename,
+        content: a.content,
+      })),
+    });
+    if (result.error) throw new Error(result.error.message || "Failed to send email via Resend.");
+    return { delivered: true, mode: "resend" };
+  } catch (error) {
+    console.error("[Stratwings Email] Could not send:", error);
+    return { delivered: false, mode: "failed" };
   }
-
-  return { delivered: true, mode: "resend" };
 }
 
