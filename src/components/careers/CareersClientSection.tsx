@@ -137,13 +137,13 @@ export function CareersClientSection({ roles }: CareersClientSectionProps) {
           {status === "success" ? (
             <div
               role="status"
-              className="rounded-[4px] border border-black/10 bg-[#FAFAFA] p-6 sm:p-8"
+              className="rounded-[12px] border border-line bg-surface p-6 sm:p-8"
             >
-              <CheckCircle2 className="h-6 w-6 text-black" aria-hidden="true" />
+              <CheckCircle2 className="h-6 w-6 text-accent" aria-hidden="true" />
               <h3 className="mt-3 font-display text-xl font-medium tracking-[-0.02em] text-ink">
                 Application Sent!
               </h3>
-              <p className="mt-1.5 text-[15px] leading-[1.6] text-[#555555]">{feedback}</p>
+              <p className="mt-1.5 text-[15px] leading-[1.6] text-ink-secondary">{feedback}</p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="grid gap-7 sm:grid-cols-2">

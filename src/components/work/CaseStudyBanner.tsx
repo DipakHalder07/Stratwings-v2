@@ -167,7 +167,10 @@ export function CaseStudyBanner({ client, priority = false }: CaseStudyBannerPro
   const logo = art?.logo;
 
   return (
-    <div className="@container relative aspect-video w-full overflow-hidden rounded-[12px] ring-1 ring-black/[0.06] select-none">
+    <div
+      data-theme-fixed
+      className="@container relative aspect-video w-full overflow-hidden rounded-[12px] ring-1 ring-black/[0.06] dark:ring-white/10 select-none"
+    >
       <div className="flex h-full w-full">
         <div
           className="flex w-[43%] shrink-0 flex-col justify-between p-[5cqw] text-[#0E0E11]"

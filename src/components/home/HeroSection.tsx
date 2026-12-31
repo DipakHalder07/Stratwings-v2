@@ -6,6 +6,7 @@ import { HeroVaporTitle } from "@/components/home/HeroVaporTitle";
 import { HeroWeatherBackground } from "@/components/home/HeroWeatherBackground";
 import { StratwingsMark } from "@/components/brand/StratwingsLogo";
 import { Button } from "@/components/ui/button";
+import { HoldLiquidButton } from "@/components/ui/HoldLiquidButton";
 
 import type { VideoAsset } from "@/types/common";
 
@@ -60,14 +61,12 @@ export function HeroSection({ summaryLine, showreel }: HeroSectionProps) {
                   <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
                 </Link>
               </Button>
-              <Button
-                asChild
-                variant="outline"
-                size="md"
+              <HoldLiquidButton
+                href="/contact"
+                label="Book a Call"
+                holdingLabel="Keep holding"
                 className="w-full px-5 text-[13px] sm:w-auto sm:text-sm"
-              >
-                <Link href="/contact">Book a Call</Link>
-              </Button>
+              />
             </div>
 
             <p
