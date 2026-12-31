@@ -5,18 +5,15 @@ import { SocialPlatformIcon } from "@/components/ui/SocialIcons";
 
 export function SiteFooter() {
   return (
-    // The first 2px stay white in light mode so fractional page heights never show a seam above the curve
-    <div className="relative z-10 bg-[linear-gradient(to_bottom,white_2px,#07090F_2px)] dark:bg-[#07090F]">
-      {/* Curved white bottom transition in light mode; seamless obsidian divider in dark mode */}
-      <div
-        aria-hidden="true"
-        className="h-8 w-full rounded-b-[2rem] bg-white dark:h-px dark:rounded-none dark:bg-white/10 md:h-12 md:rounded-b-[3rem] dark:md:h-px dark:md:rounded-none"
-      />
-      <footer data-theme-fixed className="relative isolate overflow-hidden bg-[#07090F] text-white">
-        {/* Atmospheric bottom-rising StratWings blue aurora glow */}
+    <div className="relative z-10 bg-white dark:bg-[#07090F]">
+      <footer
+        data-theme-fixed
+        className="relative isolate overflow-hidden bg-[#07090F] text-white"
+      >
+        {/* Atmospheric bottom-rising StratWings blue aurora glow (light mode) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10"
+          className="pointer-events-none absolute inset-0 -z-10 dark:hidden"
           style={{
             backgroundImage: [
               "radial-gradient(ellipse 56% 78% at 6% 106%, rgba(34, 87, 235, 0.72) 0%, rgba(15, 36, 96, 0.34) 48%, transparent 76%)",
@@ -25,6 +22,25 @@ export function SiteFooter() {
               "linear-gradient(to top, rgba(147, 213, 255, 0.36) 0%, rgba(59, 130, 246, 0.16) 16%, transparent 46%)",
             ].join(", "),
           }}
+        />
+        {/* Atmospheric top-edge StratWings blue aurora glow (dark mode) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 hidden dark:block"
+          style={{
+            backgroundImage: [
+              "radial-gradient(ellipse 56% 78% at 6% 4%, rgba(34, 87, 235, 0.78) 0%, rgba(15, 36, 96, 0.38) 48%, transparent 76%)",
+              "radial-gradient(ellipse 56% 78% at 94% 4%, rgba(34, 87, 235, 0.78) 0%, rgba(15, 36, 96, 0.38) 48%, transparent 76%)",
+              "radial-gradient(ellipse 84% 54% at 50% 2%, rgba(147, 213, 255, 0.78) 0%, rgba(59, 130, 246, 0.58) 30%, rgba(29, 78, 216, 0.3) 58%, transparent 84%)",
+              "linear-gradient(to bottom, rgba(147, 213, 255, 0.4) 0%, rgba(59, 130, 246, 0.18) 22%, transparent 50%)",
+            ].join(", "),
+          }}
+        />
+
+        {/* Curved bottom edge of the page above dipping cleanly into the footer */}
+        <div
+          aria-hidden="true"
+          className="relative z-10 -mt-px h-8 w-full rounded-b-[2rem] bg-white dark:bg-[#07090F] md:h-12 md:rounded-b-[3rem]"
         />
 
         {/* Full-width monochrome ASCII wordmark canvas + pointer/click particle field */}
