@@ -25,12 +25,19 @@ const POST_FILTERS: Array<"All" | BrandPostFilter> = [
   "Editorial Campaigns",
 ];
 
+const LOGO_WRAPPER_BLEND: Partial<Record<ClientLogoItem["logoTone"], string>> = {
+  "paper-jpg": "mix-blend-multiply dark:mix-blend-screen",
+  "dark-badge": "mix-blend-multiply dark:mix-blend-screen",
+};
+
 const LOGO_TONE_CLASSES: Record<ClientLogoItem["logoTone"], string> = {
-  "light-png": "object-contain brightness-0 opacity-75",
-  "gold-png": "object-contain brightness-0 opacity-75",
-  "white-png": "object-contain brightness-0 opacity-80",
-  "paper-jpg": "object-contain mix-blend-multiply grayscale contrast-150 opacity-85",
-  "dark-badge": "object-contain grayscale opacity-85 rounded-md",
+  "light-png": "object-contain brightness-0 opacity-80 dark:invert dark:opacity-90",
+  "gold-png": "object-contain brightness-0 opacity-80 dark:invert dark:opacity-90",
+  "white-png": "object-contain brightness-0 opacity-85 dark:invert dark:opacity-90",
+  "paper-jpg":
+    "object-contain grayscale contrast-150 opacity-85 dark:invert dark:contrast-[1.6] dark:opacity-90",
+  "dark-badge":
+    "object-contain grayscale invert contrast-[1.8] opacity-90 dark:invert-0 dark:contrast-[1.5] dark:opacity-90",
 };
 
 export function BrandPostPortfolioView({
@@ -85,6 +92,7 @@ export function BrandPostPortfolioView({
                   <div
                     className={cn(
                       "relative",
+                      LOGO_WRAPPER_BLEND[logo.logoTone],
                       logo.id === "nouri"
                         ? "h-10 w-[124px]"
                         : logo.id === "shree-shyam-sweets" ||
@@ -109,7 +117,7 @@ export function BrandPostPortfolioView({
                 </div>
                 <div className="text-center">
                   <p className="text-xs font-semibold text-black">{logo.name}</p>
-                  <p className="mt-0.5 text-[10px] uppercase tracking-[0.08em] text-[#666666]">
+                  <p className="mt-0.5 text-[10px] uppercase tracking-[0.08em] text-[#666666] dark:text-white/60">
                     {logo.subtitle}
                   </p>
                 </div>
@@ -144,7 +152,7 @@ export function BrandPostPortfolioView({
             Feed Creatives, Carousels &amp; Campaign Artwork
           </h2>
 
-          <div className="flex w-fit max-w-full flex-wrap items-center gap-0.5 rounded-full bg-[#0A0A0A]/[0.04] p-1 shrink-0 lg:flex-nowrap">
+          <div className="flex w-fit max-w-full flex-wrap items-center gap-0.5 rounded-full bg-[#0A0A0A]/[0.04] p-1 shrink-0 dark:bg-white/[0.08] lg:flex-nowrap">
             {POST_FILTERS.map((tab) => {
               const active = filter === tab;
               return (
@@ -160,14 +168,14 @@ export function BrandPostPortfolioView({
                   className={cn(
                     "relative flex h-8 items-center rounded-full px-3 text-sm cursor-pointer select-none",
                     active
-                      ? "text-[#0A0A0A]"
-                      : "text-[#0A0A0A]/60 hover:text-[#0A0A0A]"
+                      ? "text-[#0A0A0A] dark:text-white"
+                      : "text-[#0A0A0A]/60 hover:text-[#0A0A0A] dark:text-white/65 dark:hover:text-white"
                   )}
                 >
                   {active ? (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-0 rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.12)]"
+                      className="absolute inset-0 rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.12)] dark:bg-[#1E293B]"
                     />
                   ) : null}
                   <span className="relative">{tab}</span>
