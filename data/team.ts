@@ -67,10 +67,10 @@ export const TEAM_MEMBERS: TeamMember[] = [
     department: "Creative & Reels",
     office: "Siliguri",
     photo: {
-      src: "/images/team/team-member-tshirt.jpg",
+      src: "/images/team/salas-barman.jpg",
       alt: "Salas Barman, Editor & Motion Designer at Stratwings",
-      width: 768,
-      height: 920,
+      width: 1200,
+      height: 1600,
     },
     bio: "Edits commercials, animates type and makes Reels hard to skip.",
     specialties: ["Video Editing", "Motion Design", "Reels Pacing"],

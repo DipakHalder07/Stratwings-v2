@@ -107,7 +107,7 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
         heading: "Employee of the Month",
         isTeam: true,
         image: {
-          src: "/images/team/team-member-tshirt.jpg",
+          src: "/images/team/salas-barman.jpg",
           alt: "Salas Barman, Editor & Motion Designer at Stratwings",
           aspect: "4/3",
           objectPosition: "top",

@@ -26,7 +26,7 @@ interface MosaicColumn {
 
 const P: Record<string, MosaicPhoto> = {
   m01: { src: "/images/team/naman-agarwal.jpg", alt: "Naman Agarwal, CEO of Stratwings" },
-  m02: { src: "/images/team/team-member-tshirt.jpg", alt: "Salas Barman, Editor & Motion Designer at Stratwings" },
+  m02: { src: "/images/team/salas-barman.jpg", alt: "Salas Barman, Editor & Motion Designer at Stratwings" },
   m03: { src: "/images/team/team-member-maroon-zip.jpg", alt: "Stratwings creative and studio team portrait" },
   m04: { src: "/images/team/team-member-black-shirt.jpg", alt: "Stratwings creative and studio team portrait" },
   m05: { src: "/images/team/team-member-crew-tee.jpg", alt: "Stratwings creative and studio team portrait" },
