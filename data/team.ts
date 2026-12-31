@@ -173,12 +173,12 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "ritika-bindal",
     name: "Ritika Bindal",
-    role: "Business Manager",
+    role: "Brand Manager",
     department: "Leadership",
     office: "Siliguri",
     photo: {
       src: "/images/team/team-member-glasses.jpg",
-      alt: "Ritika Bindal, Business Manager at Stratwings",
+      alt: "Ritika Bindal, Brand Manager at Stratwings",
       width: 768,
       height: 1024,
     },

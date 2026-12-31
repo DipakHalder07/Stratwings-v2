@@ -243,10 +243,10 @@ export const NUTSHELL_EDITIONS: NutshellEdition[] = [
       {
         id: "sep-employee",
         heading: "4. EMPLOYEE OF THE MONTH: Ritika Bindal",
-        body: "Our Business Manager ran two hospitality launches back to back and kept both on track. Take a bow, Ritika.",
+        body: "Our Brand Manager ran two hospitality launches back to back and kept both on track. Take a bow, Ritika.",
         image: {
           src: "/images/team/team-member-glasses.jpg",
-          alt: "Ritika Bindal, Business Manager at Stratwings",
+          alt: "Ritika Bindal, Brand Manager at Stratwings",
           aspect: "4/3",
           objectPosition: "top",
         },
