@@ -150,7 +150,7 @@ export function CaseStudyAllVideosSection({
               : "Brand Films & Reels"}
           </h2>
         </div>
-        <p className="text-[14px] font-medium text-black/70">
+        <p className="text-[14px] font-medium text-ink-secondary">
           {countParts.join(" · ")}
         </p>
       </div>

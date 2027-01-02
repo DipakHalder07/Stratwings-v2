@@ -138,7 +138,7 @@ export function MobileMenu({
                             <Link
                               href={item.href}
                               onClick={closeMenu}
-                              className="block py-2 text-[15px] font-medium text-black/75 hover:text-black"
+                              className="block py-2 text-[15px] font-medium text-ink-secondary hover:text-ink"
                             >
                               {item.label}
                             </Link>
@@ -177,7 +177,7 @@ export function MobileMenu({
                             <Link
                               href={item.href}
                               onClick={closeMenu}
-                              className="block py-2 text-[15px] font-medium text-black/80 hover:text-black"
+                              className="block py-2 text-[15px] font-medium text-ink-secondary hover:text-ink"
                             >
                               {item.label}
                             </Link>
@@ -216,7 +216,7 @@ export function MobileMenu({
                             <Link
                               href={item.href}
                               onClick={closeMenu}
-                              className="block py-2 text-[15px] font-medium text-black/75 hover:text-black"
+                              className="block py-2 text-[15px] font-medium text-ink-secondary hover:text-ink"
                             >
                               {item.label}
                             </Link>
@@ -255,7 +255,7 @@ export function MobileMenu({
                             <Link
                               href={item.href}
                               onClick={closeMenu}
-                              className="inline-flex items-center gap-2 py-2 text-[15px] font-medium text-black/75 hover:text-black"
+                              className="inline-flex items-center gap-2 py-2 text-[15px] font-medium text-ink-secondary hover:text-ink"
                             >
                               <span>{item.label}</span>
                               {item.liveDot ? (
@@ -278,7 +278,7 @@ export function MobileMenu({
                 <Link
                   href="/careers"
                   onClick={closeMenu}
-                  className="flex items-center justify-between py-1 font-display text-[20px] font-semibold tracking-[-0.015em] text-black hover:text-black/65"
+                  className="flex items-center justify-between py-1 font-display text-[20px] font-semibold tracking-[-0.015em] text-ink hover:text-ink-secondary"
                 >
                   <span>Careers</span>
                 </Link>

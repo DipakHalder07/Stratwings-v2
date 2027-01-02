@@ -72,7 +72,7 @@ export function JournalExplorer({ posts }: JournalExplorerProps) {
               <p className="mt-2 line-clamp-2 text-sm leading-[1.6] text-[#555555]">
                 {post.excerpt}
               </p>
-              <p className="mt-2.5 text-xs font-medium text-[#666666]">
+              <p className="mt-2.5 text-xs font-medium text-ink-muted">
                 {post.category} · {post.displayDate} · {post.readingTime}
               </p>
             </Link>

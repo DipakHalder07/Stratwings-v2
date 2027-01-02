@@ -680,15 +680,15 @@ html.dark :where(.text-black, .text-\[\#0E0E11\], .text-\[\#0B0B0E\], .text-\[\#
   color: var(--ink-primary);
 }
 
-html.dark :where(.text-\[\#27272A\], .text-\[\#3F3F46\], .text-\[\#444444\], .text-\[\#52525B\], .text-\[\#555555\]):not([data-theme-fixed]):not([data-theme-fixed] *) {
+html.dark :where(.text-\[\#27272A\], .text-\[\#333333\], .text-\[\#3F3F46\], .text-\[\#444444\], .text-\[\#52525B\], .text-\[\#555555\], .text-\[\#55555E\], .text-black\/80, .text-black\/75, .text-black\/70, .text-black\/65):not([data-theme-fixed]):not([data-theme-fixed] *) {
   color: var(--ink-secondary);
 }
 
-html.dark :where(.text-\[\#66666E\], .text-\[\#6B6B76\], .text-\[\#6E6D77\], .text-\[\#71717A\], .text-\[\#838383\]):not([data-theme-fixed]):not([data-theme-fixed] *) {
+html.dark :where(.text-\[\#666666\], .text-\[\#66666E\], .text-\[\#6B6B76\], .text-\[\#6E6D77\], .text-\[\#71717A\], .text-\[\#838383\]):not([data-theme-fixed]):not([data-theme-fixed] *) {
   color: var(--ink-muted);
 }
 
-html.dark :where(.border-black\/8, .border-black\/10, .border-black\/15, .border-black\/20, .border-black\/30, .border-black\/45, .border-black\/50, .border-\[\#D4D8DD\]):not([data-theme-fixed]):not([data-theme-fixed] *) {
+html.dark :where(.border-black, .border-black\/8, .border-black\/10, .border-black\/15, .border-black\/20, .border-black\/30, .border-black\/45, .border-black\/50, .border-\[\#D4D8DD\]):not([data-theme-fixed]):not([data-theme-fixed] *) {
   border-color: var(--border-subtle);
 }
 

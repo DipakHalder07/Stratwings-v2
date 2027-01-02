@@ -219,7 +219,7 @@ export function BrandPostPortfolioView({
                   <h3 className="text-base font-bold leading-[1.35] text-black">
                     {post.client}: {post.title}
                   </h3>
-                  <p className="mt-0.5 text-xs text-[#666666]">{post.formatLabel}</p>
+                  <p className="mt-0.5 text-xs text-ink-muted">{post.formatLabel}</p>
                 </div>
                 <div className="flex shrink-0 items-center gap-3">
                   {post.instagramUrl ? (

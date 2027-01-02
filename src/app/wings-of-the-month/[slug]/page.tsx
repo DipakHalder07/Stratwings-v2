@@ -224,7 +224,7 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
           <div className="lg:col-span-5">
             <h1 className="type-display-2 text-balance text-ink">{edition.title}</h1>
             <h2 className="type-display-3 mt-4 text-balance text-ink">{edition.introHeading}</h2>
-            <p data-gsap-hero-fade className="mt-4 text-base leading-[1.6] text-[#333333] sm:text-lg">
+            <p data-gsap-hero-fade className="mt-4 text-base leading-[1.6] text-ink-secondary sm:text-lg">
               {edition.introBody}
             </p>
             <div data-gsap-hero-fade className="mt-7 flex flex-wrap items-center justify-between gap-4">
@@ -320,7 +320,7 @@ async function NutshellEditionContent({ params }: NutshellEditionProps) {
             ) : null}
             <div className="min-w-0 flex-1">
               <h3 className="font-display text-base font-medium leading-snug text-ink">{note.brand}</h3>
-              <p className="text-sm text-[#55555E]">{note.heading}</p>
+              <p className="text-sm text-ink-muted">{note.heading}</p>
             </div>
             {note.caseStudyHref ? (
               <Link

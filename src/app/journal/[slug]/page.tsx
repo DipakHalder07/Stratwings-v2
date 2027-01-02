@@ -39,13 +39,13 @@ const mdxComponents = {
   ul: (props: React.HTMLAttributes<HTMLUListElement>) => (
     <ul
       {...props}
-      className="mt-4 mb-2.5 list-disc space-y-2 pl-10 text-[15px] leading-[1.6] text-[#333333] sm:text-[16px]"
+      className="mt-4 mb-2.5 list-disc space-y-2 pl-10 text-[15px] leading-[1.6] text-ink-secondary sm:text-[16px]"
     />
   ),
   ol: (props: React.HTMLAttributes<HTMLOListElement>) => (
     <ol
       {...props}
-      className="mt-4 mb-2.5 list-decimal space-y-2 pl-10 text-[15px] leading-[1.6] text-[#333333] sm:text-[16px]"
+      className="mt-4 mb-2.5 list-decimal space-y-2 pl-10 text-[15px] leading-[1.6] text-ink-secondary sm:text-[16px]"
     />
   ),
   strong: (props: React.HTMLAttributes<HTMLElement>) => (
@@ -72,7 +72,7 @@ const mdxComponents = {
   blockquote: (props: React.HTMLAttributes<HTMLQuoteElement>) => (
     <blockquote
       {...props}
-      className="my-6 border-l-2 border-black pl-5 text-[16px] italic leading-[1.6] text-[#333333]"
+      className="my-6 border-l-2 border-ink pl-5 text-[16px] italic leading-[1.6] text-ink-secondary"
     />
   ),
 };

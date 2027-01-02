@@ -23,7 +23,7 @@ function BrowserFrame({ item, priority }: { item: WebsitePortfolioItem; priority
           <span className="size-2.5 rounded-full bg-[#FEBC2E]" />
           <span className="size-2.5 rounded-full bg-[#28C840]" />
         </div>
-        <span className="mx-auto flex max-w-[70%] min-w-0 items-center gap-1.5 rounded-md bg-[#F4F4F5] px-3 py-1 text-[11px] font-medium text-black/70">
+        <span className="mx-auto flex max-w-[70%] min-w-0 items-center gap-1.5 rounded-md bg-[#F4F4F5] px-3 py-1 text-[11px] font-medium text-ink-secondary">
           <Lock className="size-3 shrink-0" aria-hidden="true" />
           <span className="truncate">{item.domain}</span>
         </span>
